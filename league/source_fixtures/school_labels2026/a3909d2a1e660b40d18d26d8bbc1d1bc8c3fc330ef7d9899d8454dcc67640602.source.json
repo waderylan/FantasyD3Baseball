@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "url": "https://goanchormen.com/sports/baseball/stats/2026/wentworth-institute-of-technology/boxscore/3572",
+  "fetched_at": "2026-12-04T20:31:09.446037+00:00",
+  "sha256": "a3909d2a1e660b40d18d26d8bbc1d1bc8c3fc330ef7d9899d8454dcc67640602",
+  "file": "a3909d2a1e660b40d18d26d8bbc1d1bc8c3fc330ef7d9899d8454dcc67640602.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "requested_url": "https://goanchormen.com/sports/baseball/stats/2026/wentworth-institute-of-technology/boxscore/3572",
+  "transport": "http",
+  "merge_origin": {
+    "directory": "C:\\Users\\Rylan Wade\\Desktop\\fantasy_d3_source_audit\\.local\\full-2026-captures-a",
+    "index": "url-3ba52c66cf5e19d763bf6ce5d85d51396eb1b50372d24f6244ba19e3382335cd.index.json",
+    "requested_url": "https://goanchormen.com/sports/baseball/stats/2026/wentworth-institute-of-technology/boxscore/3572",
+    "final_url": "https://goanchormen.com/sports/baseball/stats/2026/wentworth-institute-of-technology/boxscore/3572",
+    "sha256": "a3909d2a1e660b40d18d26d8bbc1d1bc8c3fc330ef7d9899d8454dcc67640602",
+    "fetched_at": "2026-12-04T20:31:09.446037+00:00",
+    "transport": "http"
+  }
+}

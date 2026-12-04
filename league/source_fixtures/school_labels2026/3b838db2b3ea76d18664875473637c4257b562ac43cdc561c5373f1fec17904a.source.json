@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "url": "https://gobrockport.com/sports/softball/stats/2026/concordia-university-texas/boxscore/12505",
+  "fetched_at": "2026-12-04T20:12:48.756605+00:00",
+  "sha256": "3b838db2b3ea76d18664875473637c4257b562ac43cdc561c5373f1fec17904a",
+  "file": "3b838db2b3ea76d18664875473637c4257b562ac43cdc561c5373f1fec17904a.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "requested_url": "https://gobrockport.com/sports/softball/stats/2026/concordia-university-texas/boxscore/12505",
+  "transport": "http",
+  "merge_origin": {
+    "directory": "C:\\Users\\Rylan Wade\\Desktop\\fantasy_d3_source_audit\\.local\\full-2026-captures-a",
+    "index": "url-f8299d24a1f1ee6244cbb1f0beabffb669460176080b3ca9c4322c18ceee4666.index.json",
+    "requested_url": "https://gobrockport.com/sports/softball/stats/2026/concordia-university-texas/boxscore/12505",
+    "final_url": "https://gobrockport.com/sports/softball/stats/2026/concordia-university-texas/boxscore/12505",
+    "sha256": "3b838db2b3ea76d18664875473637c4257b562ac43cdc561c5373f1fec17904a",
+    "fetched_at": "2026-12-04T20:12:48.756605+00:00",
+    "transport": "http"
+  }
+}

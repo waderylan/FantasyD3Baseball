@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "url": "https://bantamsports.com/sports/baseball/stats/2026/concordia-university-wis-/boxscore/10551",
+  "fetched_at": "2026-12-04T19:35:42.627968+00:00",
+  "sha256": "7b39a1719c564d63fc798af8c9161cde5c4f0afd624519394f64ae5b5f5b3de8",
+  "file": "7b39a1719c564d63fc798af8c9161cde5c4f0afd624519394f64ae5b5f5b3de8.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "requested_url": "https://bantamsports.com/sports/baseball/stats/2026/concordia-university-wis-/boxscore/10551",
+  "transport": "http",
+  "merge_origin": {
+    "directory": "C:\\Users\\Rylan Wade\\Desktop\\fantasy_D3_baseball\\.local\\full-2026-captures-b",
+    "index": "url-0c9bf654e63661b0758b2e8275bb796435f5f403e4d835b7f9fd38ff7b1bc1c9.index.json",
+    "requested_url": "https://bantamsports.com/sports/baseball/stats/2026/concordia-university-wis-/boxscore/10551",
+    "final_url": "https://bantamsports.com/sports/baseball/stats/2026/concordia-university-wis-/boxscore/10551",
+    "sha256": "7b39a1719c564d63fc798af8c9161cde5c4f0afd624519394f64ae5b5f5b3de8",
+    "fetched_at": "2026-12-04T19:35:42.627968+00:00",
+    "transport": "http"
+  }
+}

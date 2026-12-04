@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "url": "https://wiacsports.com/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRtnB0z93q2m6bQtBaK6MmBoOx5lNbsgMSVaDJSBOOjC4zMjzrp%2FkkPwtckVdX1kZrPYXpZrM4hN0BA5eogpm%2FxCrc2fgqxVwoFtclCdbVReIHhEure7BnxuWtbFDZgikM&path=baseball",
+  "fetched_at": "2026-12-04T20:38:28.086917+00:00",
+  "sha256": "0003ecfcca2fd92214683f9492f790e19b0490480430b86356017912798d4fd9",
+  "file": "0003ecfcca2fd92214683f9492f790e19b0490480430b86356017912798d4fd9.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "requested_url": "https://wiacsports.com/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRtnB0z93q2m6bQtBaK6MmBoOx5lNbsgMSVaDJSBOOjC4zMjzrp%2FkkPwtckVdX1kZrPYXpZrM4hN0BA5eogpm%2FxCrc2fgqxVwoFtclCdbVReIHhEure7BnxuWtbFDZgikM&path=baseball",
+  "transport": "http",
+  "merge_origin": {
+    "directory": "C:\\Users\\Rylan Wade\\Desktop\\fantasy_D3_baseball\\.local\\full-2026-captures-b",
+    "index": "url-156ab57b5fbabb065f1d025c02b0efb8e5376afb22af1cbacc756c7188a5aa7d.index.json",
+    "requested_url": "https://wiacsports.com/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRtnB0z93q2m6bQtBaK6MmBoOx5lNbsgMSVaDJSBOOjC4zMjzrp%2FkkPwtckVdX1kZrPYXpZrM4hN0BA5eogpm%2FxCrc2fgqxVwoFtclCdbVReIHhEure7BnxuWtbFDZgikM&path=baseball",
+    "final_url": "https://wiacsports.com/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRtnB0z93q2m6bQtBaK6MmBoOx5lNbsgMSVaDJSBOOjC4zMjzrp%2FkkPwtckVdX1kZrPYXpZrM4hN0BA5eogpm%2FxCrc2fgqxVwoFtclCdbVReIHhEure7BnxuWtbFDZgikM&path=baseball",
+    "sha256": "0003ecfcca2fd92214683f9492f790e19b0490480430b86356017912798d4fd9",
+    "fetched_at": "2026-12-04T20:38:28.086917+00:00",
+    "transport": "http"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "url": "https://rmcathletics.com/sports/softball/stats/2026/gallaudet-university/boxscore/16000",
+  "fetched_at": "2026-12-04T20:30:23.016701+00:00",
+  "sha256": "513e3bdab2819bb76d076313358c40363f6b58399fda1d68d22aa579cbe22fda",
+  "file": "513e3bdab2819bb76d076313358c40363f6b58399fda1d68d22aa579cbe22fda.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "requested_url": "https://rmcathletics.com/sports/softball/stats/2026/gallaudet-university/boxscore/16000",
+  "transport": "http",
+  "merge_origin": {
+    "directory": "C:\\Users\\Rylan Wade\\Desktop\\fantasy_D3_baseball\\.local\\full-2026-captures-b",
+    "index": "url-e8ba19bac22e61ce24c47ec97e6e625f9bc124d9321cebfc2acf1195cfb4762c.index.json",
+    "requested_url": "https://rmcathletics.com/sports/softball/stats/2026/gallaudet-university/boxscore/16000",
+    "final_url": "https://rmcathletics.com/sports/softball/stats/2026/gallaudet-university/boxscore/16000",
+    "sha256": "513e3bdab2819bb76d076313358c40363f6b58399fda1d68d22aa579cbe22fda",
+    "fetched_at": "2026-12-04T20:30:23.016701+00:00",
+    "transport": "http"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "url": "https://unweagles.com/sports/softball/stats/2026/north-park-university/boxscore/15546",
+  "fetched_at": "2026-12-04T19:58:02.325232+00:00",
+  "sha256": "bd6f88f6e4bae97a6a8f63235f0eef70c11fee11c4395e07462052682840016b",
+  "file": "bd6f88f6e4bae97a6a8f63235f0eef70c11fee11c4395e07462052682840016b.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "requested_url": "http://unweagles.com/sports/softball/stats/2026/north-park-university/boxscore/15546",
+  "transport": "http",
+  "merge_origin": {
+    "directory": "C:\\Users\\Rylan Wade\\Desktop\\fantasy_d3_source_audit\\.local\\full-2026-captures-a",
+    "index": "url-b875cfc63ed6332091027d51a377f6698839fb39b304c85cbc8f1694faf51949.index.json",
+    "requested_url": "http://unweagles.com/sports/softball/stats/2026/north-park-university/boxscore/15546",
+    "final_url": "https://unweagles.com/sports/softball/stats/2026/north-park-university/boxscore/15546",
+    "sha256": "bd6f88f6e4bae97a6a8f63235f0eef70c11fee11c4395e07462052682840016b",
+    "fetched_at": "2026-12-04T19:58:02.325232+00:00",
+    "transport": "http"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "url": "https://sjbkathletics.com/sports/softball/stats/2026/westconn/boxscore/4671",
+  "fetched_at": "2026-12-04T20:38:26.319042+00:00",
+  "sha256": "b28d26e23a92c053d16e11fe6b60f652753b16c937cadd4844ebb45ef6d86d6a",
+  "file": "b28d26e23a92c053d16e11fe6b60f652753b16c937cadd4844ebb45ef6d86d6a.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "requested_url": "https://www.sjbkathletics.com/sports/softball/stats/2026/westconn/boxscore/4671",
+  "transport": "http",
+  "merge_origin": {
+    "directory": "C:\\Users\\Rylan Wade\\Desktop\\fantasy_d3_source_audit\\.local\\full-2026-captures-a",
+    "index": "url-42a44d3574dcb02295cda24263c0e972e25b8d37843f892e3cb12b06b3a24526.index.json",
+    "requested_url": "https://www.sjbkathletics.com/sports/softball/stats/2026/westconn/boxscore/4671",
+    "final_url": "https://sjbkathletics.com/sports/softball/stats/2026/westconn/boxscore/4671",
+    "sha256": "b28d26e23a92c053d16e11fe6b60f652753b16c937cadd4844ebb45ef6d86d6a",
+    "fetched_at": "2026-12-04T20:38:26.319042+00:00",
+    "transport": "http"
+  }
+}

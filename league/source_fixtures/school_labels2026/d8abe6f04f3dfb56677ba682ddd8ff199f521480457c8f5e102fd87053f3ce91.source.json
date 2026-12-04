@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "url": "https://wildcats.sunypoly.edu/sports/softball/stats/2026/centenary-university-new-jersey-/boxscore/4894",
+  "fetched_at": "2026-12-04T20:13:34.054094+00:00",
+  "sha256": "d8abe6f04f3dfb56677ba682ddd8ff199f521480457c8f5e102fd87053f3ce91",
+  "file": "d8abe6f04f3dfb56677ba682ddd8ff199f521480457c8f5e102fd87053f3ce91.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "requested_url": "https://wildcats.sunypoly.edu/sports/softball/stats/2026/centenary-university-new-jersey-/boxscore/4894",
+  "transport": "http",
+  "merge_origin": {
+    "directory": "C:\\Users\\Rylan Wade\\Desktop\\fantasy_d3_source_audit\\.local\\full-2026-captures-a",
+    "index": "url-90c6a78eeee9c1f093316566407922462a4c1a85033d32f74048e659615d0786.index.json",
+    "requested_url": "https://wildcats.sunypoly.edu/sports/softball/stats/2026/centenary-university-new-jersey-/boxscore/4894",
+    "final_url": "https://wildcats.sunypoly.edu/sports/softball/stats/2026/centenary-university-new-jersey-/boxscore/4894",
+    "sha256": "d8abe6f04f3dfb56677ba682ddd8ff199f521480457c8f5e102fd87053f3ce91",
+    "fetched_at": "2026-12-04T20:13:34.054094+00:00",
+    "transport": "http"
+  }
+}

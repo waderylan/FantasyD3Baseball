@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "url": "https://vtsuhornets.com/sports/baseball/stats/2026/elmira-college/boxscore/4732",
+  "fetched_at": "2026-12-04T20:04:48.100466+00:00",
+  "sha256": "f5d07eb73404e8490b4bb62dd5b5d570d124100f70c61e75cfd0e234818b3a2b",
+  "file": "f5d07eb73404e8490b4bb62dd5b5d570d124100f70c61e75cfd0e234818b3a2b.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "requested_url": "https://vtsuhornets.com/sports/baseball/stats/2026/elmira-college/boxscore/4732",
+  "transport": "http",
+  "merge_origin": {
+    "directory": "C:\\Users\\Rylan Wade\\Desktop\\fantasy_d3_source_audit\\.local\\full-2026-captures-a",
+    "index": "url-a60f6c07b2faade1f80c01496a80e17761a366192dd795276103cede0e5c49ac.index.json",
+    "requested_url": "https://vtsuhornets.com/sports/baseball/stats/2026/elmira-college/boxscore/4732",
+    "final_url": "https://vtsuhornets.com/sports/baseball/stats/2026/elmira-college/boxscore/4732",
+    "sha256": "f5d07eb73404e8490b4bb62dd5b5d570d124100f70c61e75cfd0e234818b3a2b",
+    "fetched_at": "2026-12-04T20:04:48.100466+00:00",
+    "transport": "http"
+  }
+}

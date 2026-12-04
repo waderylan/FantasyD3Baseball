@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "url": "https://athletics.houghton.edu/sports/baseball/stats/2026/penn-state-du-bois/boxscore/6577",
+  "fetched_at": "2026-12-04T20:10:12.622236+00:00",
+  "sha256": "77cda105e2098c8573c4a9c989a0a0d188f51eaeb9e16bab2fd03a294ea11df9",
+  "file": "77cda105e2098c8573c4a9c989a0a0d188f51eaeb9e16bab2fd03a294ea11df9.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "requested_url": "https://athletics.houghton.edu/sports/baseball/stats/2026/penn-state-du-bois/boxscore/6577",
+  "transport": "http",
+  "merge_origin": {
+    "directory": "C:\\Users\\Rylan Wade\\Desktop\\fantasy_d3_source_audit\\.local\\full-2026-captures-a",
+    "index": "url-63f710bff76f8fe8afbe20c47346c7880a5d59af39f44373f6ac7d90989dfb96.index.json",
+    "requested_url": "https://athletics.houghton.edu/sports/baseball/stats/2026/penn-state-du-bois/boxscore/6577",
+    "final_url": "https://athletics.houghton.edu/sports/baseball/stats/2026/penn-state-du-bois/boxscore/6577",
+    "sha256": "77cda105e2098c8573c4a9c989a0a0d188f51eaeb9e16bab2fd03a294ea11df9",
+    "fetched_at": "2026-12-04T20:10:12.622236+00:00",
+    "transport": "http"
+  }
+}

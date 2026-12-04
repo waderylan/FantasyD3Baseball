@@ -16,6 +16,20 @@ ROOT = Path(__file__).parent / 'source_fixtures' / 'school_labels2026'
 
 
 class CapturedSchoolLabelTests(SimpleTestCase):
+    def test_actual_crosswired_sources_and_wrong_campuses_remain_rejected(self):
+        manifest = json.loads((ROOT / 'manifest.json').read_text(encoding='utf-8'))
+        for case in manifest.get('rejected_cases', []):
+            with self.subTest(label=case['label']):
+                game = case['game']
+                teams = {}
+                for side in ('home', 'away'):
+                    source = game[side + '_source']
+                    host = (urlsplit(source.get('athletics_url', '')).hostname or '').lower().removeprefix('www.')
+                    teams[game[side + '_team_name']] = [*source.get('aliases', []), *SOURCE_HOST_ALIASES.get(host, [])]
+                body, _ = read_capture(ROOT / case['metadata'])
+                with self.assertRaises(SourceError):
+                    parse_boxscore(body, teams=teams, game_date=dt.date.fromisoformat(game['date']), sport=game['sport'])
+
     def test_actual_official_boxes_parse_without_changing_date_or_score_guards(self):
         manifest = json.loads((ROOT / 'manifest.json').read_text(encoding='utf-8'))
         for case in manifest['cases']:
@@ -28,6 +42,12 @@ class CapturedSchoolLabelTests(SimpleTestCase):
                     teams[game[side + '_team_name']] = [*source.get('aliases', []), *SOURCE_HOST_ALIASES.get(host, [])]
                 body, metadata = read_capture(ROOT / case['metadata'])
                 self.assertEqual(metadata['sha256'], case['sha256'])
+                if case.get('expected_error'):
+                    with self.assertRaisesMessage(SourceError, case['expected_error']):
+                        parsed = parse_boxscore(body, teams=teams, game_date=dt.date.fromisoformat(game['date']), sport=game['sport'])
+                        validate_game_totals(parsed, game)
+                        compare_published_totals(body, parsed)
+                    continue
                 parsed = parse_boxscore(body, teams=teams, game_date=dt.date.fromisoformat(game['date']), sport=game['sport'])
                 validate_game_totals(parsed, game)
                 compare_published_totals(body, parsed)

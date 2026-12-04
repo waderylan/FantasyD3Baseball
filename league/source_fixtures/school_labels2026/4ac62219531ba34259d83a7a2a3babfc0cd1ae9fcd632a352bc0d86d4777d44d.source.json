@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "url": "https://gosaxons.com/sports/softball/stats/2026/university-of-pittsburgh-at-greensburg/boxscore/14468",
+  "fetched_at": "2026-12-04T20:12:09.797287+00:00",
+  "sha256": "4ac62219531ba34259d83a7a2a3babfc0cd1ae9fcd632a352bc0d86d4777d44d",
+  "file": "4ac62219531ba34259d83a7a2a3babfc0cd1ae9fcd632a352bc0d86d4777d44d.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "requested_url": "https://gosaxons.com/sports/softball/stats/2026/university-of-pittsburgh-at-greensburg/boxscore/14468",
+  "transport": "http",
+  "merge_origin": {
+    "directory": "C:\\Users\\Rylan Wade\\Desktop\\fantasy_d3_source_audit\\.local\\full-2026-captures-a",
+    "index": "url-aeea26e4156882e26e3a5ac02f5b4e17b82d6a63ca28051f4e865a7085d81414.index.json",
+    "requested_url": "https://gosaxons.com/sports/softball/stats/2026/university-of-pittsburgh-at-greensburg/boxscore/14468",
+    "final_url": "https://gosaxons.com/sports/softball/stats/2026/university-of-pittsburgh-at-greensburg/boxscore/14468",
+    "sha256": "4ac62219531ba34259d83a7a2a3babfc0cd1ae9fcd632a352bc0d86d4777d44d",
+    "fetched_at": "2026-12-04T20:12:09.797287+00:00",
+    "transport": "http"
+  }
+}

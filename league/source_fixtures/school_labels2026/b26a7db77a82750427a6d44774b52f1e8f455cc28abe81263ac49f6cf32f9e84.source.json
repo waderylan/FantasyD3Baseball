@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "url": "https://psuharrisburgsports.com/sports/baseball/stats/2026/russell-sage/boxscore/5517",
+  "fetched_at": "2026-12-04T20:10:55.657001+00:00",
+  "sha256": "b26a7db77a82750427a6d44774b52f1e8f455cc28abe81263ac49f6cf32f9e84",
+  "file": "b26a7db77a82750427a6d44774b52f1e8f455cc28abe81263ac49f6cf32f9e84.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "requested_url": "https://psuharrisburgsports.com/sports/baseball/stats/2026/russell-sage/boxscore/5517",
+  "transport": "http",
+  "merge_origin": {
+    "directory": "C:\\Users\\Rylan Wade\\Desktop\\fantasy_d3_source_audit\\.local\\full-2026-captures-a",
+    "index": "url-db01ab007ff8f311af3c30f6cad4b3e8246031402fbc664cf1ee72ecfc085ccc.index.json",
+    "requested_url": "https://psuharrisburgsports.com/sports/baseball/stats/2026/russell-sage/boxscore/5517",
+    "final_url": "https://psuharrisburgsports.com/sports/baseball/stats/2026/russell-sage/boxscore/5517",
+    "sha256": "b26a7db77a82750427a6d44774b52f1e8f455cc28abe81263ac49f6cf32f9e84",
+    "fetched_at": "2026-12-04T20:10:55.657001+00:00",
+    "transport": "http"
+  }
+}

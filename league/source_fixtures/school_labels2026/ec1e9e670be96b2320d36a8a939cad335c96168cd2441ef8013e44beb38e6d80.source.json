@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "url": "https://gonyuathletics.com/sports/baseball/stats/2026/elmhurst-university/boxscore/14450",
+  "fetched_at": "2026-12-04T19:52:37.761659+00:00",
+  "sha256": "ec1e9e670be96b2320d36a8a939cad335c96168cd2441ef8013e44beb38e6d80",
+  "file": "ec1e9e670be96b2320d36a8a939cad335c96168cd2441ef8013e44beb38e6d80.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "requested_url": "http://www.gonyuathletics.com/sports/baseball/stats/2026/elmhurst-university/boxscore/14450",
+  "transport": "http",
+  "merge_origin": {
+    "directory": "C:\\Users\\Rylan Wade\\Desktop\\fantasy_d3_source_audit\\.local\\full-2026-captures-a",
+    "index": "url-4d803074d3f4034c343202c4f3d58d3653a0429154e62be749b683200fa2a70f.index.json",
+    "requested_url": "http://www.gonyuathletics.com/sports/baseball/stats/2026/elmhurst-university/boxscore/14450",
+    "final_url": "https://gonyuathletics.com/sports/baseball/stats/2026/elmhurst-university/boxscore/14450",
+    "sha256": "ec1e9e670be96b2320d36a8a939cad335c96168cd2441ef8013e44beb38e6d80",
+    "fetched_at": "2026-12-04T19:52:37.761659+00:00",
+    "transport": "http"
+  }
+}

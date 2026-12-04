@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "url": "https://jcusports.com/sports/baseball/stats/2026/st-john-fisher-university/boxscore/16013",
+  "fetched_at": "2026-12-04T20:05:04.961707+00:00",
+  "sha256": "83d683cdac65b41c4d85fcea2138a504297c9163524c34107637441cfb366afe",
+  "file": "83d683cdac65b41c4d85fcea2138a504297c9163524c34107637441cfb366afe.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "requested_url": "http://www.jcusports.com/sports/baseball/stats/2026/st-john-fisher-university/boxscore/16013",
+  "transport": "http",
+  "merge_origin": {
+    "directory": "C:\\Users\\Rylan Wade\\Desktop\\fantasy_d3_source_audit\\.local\\full-2026-captures-a",
+    "index": "url-e094ae1b5073b97d2434f5117bd926ee6515b192451ecd9339148170bd5a21f6.index.json",
+    "requested_url": "http://www.jcusports.com/sports/baseball/stats/2026/st-john-fisher-university/boxscore/16013",
+    "final_url": "https://jcusports.com/sports/baseball/stats/2026/st-john-fisher-university/boxscore/16013",
+    "sha256": "83d683cdac65b41c4d85fcea2138a504297c9163524c34107637441cfb366afe",
+    "fetched_at": "2026-12-04T20:05:04.961707+00:00",
+    "transport": "http"
+  }
+}

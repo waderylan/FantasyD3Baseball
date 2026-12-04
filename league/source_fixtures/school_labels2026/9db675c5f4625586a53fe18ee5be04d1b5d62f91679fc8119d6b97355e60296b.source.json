@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "url": "https://greenbayphoenix.com/sports/softball/stats/2026/uw-river-falls/boxscore/10491",
+  "fetched_at": "2026-12-04T20:49:24.814459+00:00",
+  "sha256": "9db675c5f4625586a53fe18ee5be04d1b5d62f91679fc8119d6b97355e60296b",
+  "file": "9db675c5f4625586a53fe18ee5be04d1b5d62f91679fc8119d6b97355e60296b.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "requested_url": "http://www.greenbayphoenix.com/sports/softball/stats/2026/uw-river-falls/boxscore/10491",
+  "transport": "http",
+  "merge_origin": {
+    "directory": "C:\\Users\\Rylan Wade\\Desktop\\fantasy_D3_baseball\\.local\\full-2026-captures-b",
+    "index": "url-55fd1e81d749e49275f1eac7ec300a1119d25f00faa471ee692e3e072f3ec990.index.json",
+    "requested_url": "http://www.greenbayphoenix.com/sports/softball/stats/2026/uw-river-falls/boxscore/10491",
+    "final_url": "https://greenbayphoenix.com/sports/softball/stats/2026/uw-river-falls/boxscore/10491",
+    "sha256": "9db675c5f4625586a53fe18ee5be04d1b5d62f91679fc8119d6b97355e60296b",
+    "fetched_at": "2026-12-04T20:49:24.814459+00:00",
+    "transport": "http"
+  }
+}

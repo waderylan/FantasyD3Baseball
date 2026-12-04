@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "url": "https://wildcats.sunypoly.edu/sports/softball/stats/2026/mount-aloysius-college/boxscore/4893",
+  "fetched_at": "2026-12-04T20:13:25.661443+00:00",
+  "sha256": "900128ab1abe3c5b92424685a1e7482216316f4d4c43a92768cf27538ff0346e",
+  "file": "900128ab1abe3c5b92424685a1e7482216316f4d4c43a92768cf27538ff0346e.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "requested_url": "https://wildcats.sunypoly.edu/sports/softball/stats/2026/mount-aloysius-college/boxscore/4893",
+  "transport": "http",
+  "merge_origin": {
+    "directory": "C:\\Users\\Rylan Wade\\Desktop\\fantasy_d3_source_audit\\.local\\full-2026-captures-a",
+    "index": "url-ad6aaeeb99ad285aab75d6d76ebcc2fc309ab53deba1d2329510a1f9aed09546.index.json",
+    "requested_url": "https://wildcats.sunypoly.edu/sports/softball/stats/2026/mount-aloysius-college/boxscore/4893",
+    "final_url": "https://wildcats.sunypoly.edu/sports/softball/stats/2026/mount-aloysius-college/boxscore/4893",
+    "sha256": "900128ab1abe3c5b92424685a1e7482216316f4d4c43a92768cf27538ff0346e",
+    "fetched_at": "2026-12-04T20:13:25.661443+00:00",
+    "transport": "http"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "url": "https://newmacsports.com/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRzAbc1hlm930FbzW7JCSsA%2BqKJNLkokrB2WdIgolo0AI0XMkhKLd9bnz3LS8Z3Ubx87E5cAhGSsS%2B8GC86xogGEJ2lhVcsgUJbgaxqrFFTpMG4TOMtnBUi8xEage4puYO&path=softball",
+  "fetched_at": "2026-12-04T19:55:44.032466+00:00",
+  "sha256": "50fa8a96f927ef6ee7e5494dea584da6d1bcb0812e37fdedd93f4229e2183b21",
+  "file": "50fa8a96f927ef6ee7e5494dea584da6d1bcb0812e37fdedd93f4229e2183b21.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "requested_url": "https://newmacsports.com/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRzAbc1hlm930FbzW7JCSsA%2BqKJNLkokrB2WdIgolo0AI0XMkhKLd9bnz3LS8Z3Ubx87E5cAhGSsS%2B8GC86xogGEJ2lhVcsgUJbgaxqrFFTpMG4TOMtnBUi8xEage4puYO&path=softball",
+  "transport": "http",
+  "merge_origin": {
+    "directory": "C:\\Users\\Rylan Wade\\Desktop\\fantasy_D3_baseball\\.local\\full-2026-captures-b",
+    "index": "url-5c104f179c16188b9cf030cb1d82684dcb7146748e243d09a1ecda1b4d6e43f5.index.json",
+    "requested_url": "https://newmacsports.com/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRzAbc1hlm930FbzW7JCSsA%2BqKJNLkokrB2WdIgolo0AI0XMkhKLd9bnz3LS8Z3Ubx87E5cAhGSsS%2B8GC86xogGEJ2lhVcsgUJbgaxqrFFTpMG4TOMtnBUi8xEage4puYO&path=softball",
+    "final_url": "https://newmacsports.com/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRzAbc1hlm930FbzW7JCSsA%2BqKJNLkokrB2WdIgolo0AI0XMkhKLd9bnz3LS8Z3Ubx87E5cAhGSsS%2B8GC86xogGEJ2lhVcsgUJbgaxqrFFTpMG4TOMtnBUi8xEage4puYO&path=softball",
+    "sha256": "50fa8a96f927ef6ee7e5494dea584da6d1bcb0812e37fdedd93f4229e2183b21",
+    "fetched_at": "2026-12-04T19:55:44.032466+00:00",
+    "transport": "http"
+  }
+}

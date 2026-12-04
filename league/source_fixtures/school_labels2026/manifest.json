@@ -521,6 +521,1738 @@
       },
       "metadata": "6a49f0385c89ec1cab438e0435d93bd1cf3fae7dca890275b90a56cdc1e9b451.source.json",
       "sha256": "6a49f0385c89ec1cab438e0435d93bd1cf3fae7dca890275b90a56cdc1e9b451"
+    },
+    {
+      "label": "New York U. 13",
+      "game": {
+        "away_score": 13,
+        "away_source": {
+          "aliases": [],
+          "athletics_url": "http://www.gonyuathletics.com/",
+          "logo_url": ""
+        },
+        "away_team_name": "NYU",
+        "box_score_url": "http://www.gonyuathletics.com/sports/baseball/stats/2026/elmhurst-university/boxscore/14450",
+        "date": "2026-03-19",
+        "game_number": 1,
+        "game_time": "3:30 P.M.",
+        "home_score": 3,
+        "home_source": {
+          "aliases": [
+            "Elmhurst",
+            "ELMHURST"
+          ],
+          "athletics_url": "http://www.elmhurstbluejays.com/",
+          "logo_url": "https://cciw.org/images/logos/Elmhurst.png"
+        },
+        "home_team_name": "Elmhurst University",
+        "source_details": {
+          "all_day": false,
+          "display_fixture_key": "v1:a9096e4a76fbb1f2ad623a80189b81e4dcdc0d274404d0ec3e093f5e8ebdb954",
+          "event_id": "89325",
+          "event_status": "O",
+          "local_datetime": "2026-03-19T15:30:00",
+          "location_indicator": "N",
+          "neutral_hometeam": null,
+          "result_status": "L",
+          "result_text": "L 3-13 (7 inn.)",
+          "tba": false,
+          "utc_datetime": "2026-03-19T20:30:00"
+        },
+        "source_event_id": "cciw:baseball:89325",
+        "source_timezone": "",
+        "source_url": "https://cciw.org/calendar.aspx?path=baseball",
+        "sport": "baseball",
+        "start_time_utc": "2026-03-19T20:30:00Z",
+        "status": "FINAL"
+      },
+      "metadata": "ec1e9e670be96b2320d36a8a939cad335c96168cd2441ef8013e44beb38e6d80.source.json",
+      "sha256": "ec1e9e670be96b2320d36a8a939cad335c96168cd2441ef8013e44beb38e6d80"
+    },
+    {
+      "label": "St. Joseph's (L.I.) 9",
+      "game": {
+        "away_score": 9,
+        "away_source": {
+          "aliases": [],
+          "athletics_url": "https://sjliathletics.com/",
+          "logo_url": ""
+        },
+        "away_team_name": "St. Joseph's University Long Island",
+        "box_score_url": "https://athletics.houghton.edu/sports/baseball/stats/2026/st-josephs-university-long-island/boxscore/6637",
+        "date": "2026-03-06",
+        "game_number": 1,
+        "game_time": "10:00 A.M.",
+        "home_score": 5,
+        "home_source": {
+          "aliases": [
+            "Houghton"
+          ],
+          "athletics_url": "http://athletics.houghton.edu",
+          "logo_url": "https://empire8.com/images/2022/8/23/HOUGHTON_PRIMARY_LOGO_CLR.png"
+        },
+        "home_team_name": "Houghton University",
+        "source_details": {
+          "all_day": false,
+          "display_fixture_key": "v1:3598ad0c684035bbfd13b78bcac311e7da24b668b3126cb84c5e1cb231d36a6d",
+          "event_id": "77735",
+          "event_status": "O",
+          "local_datetime": "2026-03-06T10:00:00",
+          "location_indicator": "N",
+          "neutral_hometeam": true,
+          "result_status": "L",
+          "result_text": "L 5-9",
+          "tba": false,
+          "utc_datetime": "2026-03-06T15:00:00"
+        },
+        "source_event_id": "empire8:baseball:77735",
+        "source_timezone": "ET",
+        "source_url": "https://empire8.com/calendar.aspx?path=baseball",
+        "sport": "baseball",
+        "start_time_utc": "2026-03-06T15:00:00Z",
+        "status": "FINAL"
+      },
+      "metadata": "5e52e49fbb86c472060d0fa76c2f8efdca9dd195c074958afdb9220d95a42002.source.json",
+      "sha256": "5e52e49fbb86c472060d0fa76c2f8efdca9dd195c074958afdb9220d95a42002"
+    },
+    {
+      "label": "Wentworth 2",
+      "game": {
+        "away_score": 2,
+        "away_source": {
+          "aliases": [],
+          "athletics_url": "http://www.wentworthathletics.com",
+          "logo_url": ""
+        },
+        "away_team_name": "Wentworth Institute of Technology",
+        "box_score_url": "https://goanchormen.com/sports/baseball/stats/2026/wentworth-institute-of-technology/boxscore/3572",
+        "date": "2026-04-08",
+        "game_number": 1,
+        "game_time": "3:30 P.M.",
+        "home_score": 6,
+        "home_source": {
+          "aliases": [
+            "Rhode Island College",
+            "RIC"
+          ],
+          "athletics_url": "http://goanchormen.com/",
+          "logo_url": "https://littleeast.com/images/2025/1/9/member_rhodeisland.png"
+        },
+        "home_team_name": "Rhode Island College",
+        "source_details": {
+          "all_day": false,
+          "display_fixture_key": "v1:3dc14ab083bc1fab659b53217a969f749523bd04fcef591156cb82d96b494302",
+          "event_id": "61818",
+          "event_status": "O",
+          "local_datetime": "2026-04-08T15:30:00",
+          "location_indicator": "H",
+          "neutral_hometeam": null,
+          "result_status": "W",
+          "result_text": "W 6-2",
+          "tba": false,
+          "utc_datetime": "2026-04-08T19:30:00"
+        },
+        "source_event_id": "littleeast:baseball:61818",
+        "source_timezone": "ET",
+        "source_url": "https://littleeast.com/calendar.aspx?path=baseball",
+        "sport": "baseball",
+        "start_time_utc": "2026-04-08T19:30:00Z",
+        "status": "FINAL"
+      },
+      "metadata": "a3909d2a1e660b40d18d26d8bbc1d1bc8c3fc330ef7d9899d8454dcc67640602.source.json",
+      "sha256": "a3909d2a1e660b40d18d26d8bbc1d1bc8c3fc330ef7d9899d8454dcc67640602"
+    },
+    {
+      "label": "Stevens 12",
+      "game": {
+        "away_score": 12,
+        "away_source": {
+          "aliases": [],
+          "athletics_url": "http://www.stevensducks.com/",
+          "logo_url": ""
+        },
+        "away_team_name": "STEVENS TECH",
+        "box_score_url": "https://littleeast.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPZNVJwTilxSypSf8JT7A%2BNY3xamdxIK78X%2Fq2kdPwRtDHtEcdWEB95n6Y%2B5b56JGBYwRhDiQxa8SycZcwODmdaux3doFOewf3vsBrrE0L2VXD0YdGxERURcKa0PZi5Jah&path=baseball",
+        "date": "2026-04-08",
+        "game_number": 1,
+        "game_time": "4:00 P.M.",
+        "home_score": 5,
+        "home_source": {
+          "aliases": [
+            "Eastern Connecticut",
+            "ECSU"
+          ],
+          "athletics_url": "http://gowarriorathletics.com",
+          "logo_url": "https://littleeast.com/images/2026/4/14/EasternConnecticutStateUniv_E_Initial_Mark.png"
+        },
+        "home_team_name": "Eastern Connecticut State University",
+        "source_details": {
+          "all_day": false,
+          "display_fixture_key": "v1:fd53da48b5b552c450e3853786a337091e1e1926c9b623a32139bf1c41316bf0",
+          "event_id": "61968",
+          "event_status": "O",
+          "local_datetime": "2026-04-08T16:00:00",
+          "location_indicator": "H",
+          "neutral_hometeam": null,
+          "result_status": "L",
+          "result_text": "L 5-12",
+          "tba": false,
+          "utc_datetime": "2026-04-08T20:00:00"
+        },
+        "source_event_id": "littleeast:baseball:61968",
+        "source_timezone": "ET",
+        "source_url": "https://littleeast.com/calendar.aspx?path=baseball",
+        "sport": "baseball",
+        "start_time_utc": "2026-04-08T20:00:00Z",
+        "status": "FINAL"
+      },
+      "metadata": "aa9eff4c20dcd28131a6f514897cc19cf128a689c1093dafadeb7ffe8c0a248a.source.json",
+      "sha256": "aa9eff4c20dcd28131a6f514897cc19cf128a689c1093dafadeb7ffe8c0a248a"
+    },
+    {
+      "label": "York (Pa.) 14",
+      "game": {
+        "away_score": 14,
+        "away_source": {
+          "aliases": [],
+          "athletics_url": "http://www.ycpspartans.com",
+          "logo_url": ""
+        },
+        "away_team_name": "York College of Pennsylvania",
+        "box_score_url": "https://rmcathletics.com/sports/baseball/stats/2026/york-college-of-pennsylvania/boxscore/16037",
+        "date": "2026-03-25",
+        "game_number": 1,
+        "game_time": "3:30 P.M.",
+        "home_score": 3,
+        "home_source": {
+          "aliases": [
+            "Randolph-Macon",
+            "RMC"
+          ],
+          "athletics_url": "https://rmcathletics.com/",
+          "logo_url": "https://odaconline.com/images/2025/1/10/rmc_primary_dark_bg.png"
+        },
+        "home_team_name": "Randolph-Macon College",
+        "source_details": {
+          "all_day": false,
+          "display_fixture_key": "v1:18f800734c15ad31efd028c2b37c4b71324bf169339ae526483e3dfb7d5602cb",
+          "event_id": "161904",
+          "event_status": "O",
+          "local_datetime": "2026-03-25T15:30:00",
+          "location_indicator": "H",
+          "neutral_hometeam": null,
+          "result_status": "L",
+          "result_text": "L 3-14",
+          "tba": false,
+          "utc_datetime": "2026-03-25T19:30:00"
+        },
+        "source_event_id": "odac:baseball:161904",
+        "source_timezone": "ET",
+        "source_url": "https://odaconline.com/calendar.aspx?path=baseball",
+        "sport": "baseball",
+        "start_time_utc": "2026-03-25T19:30:00Z",
+        "status": "FINAL"
+      },
+      "metadata": "91c923a63b2734bfcd7e9c7abe1a82146dafe20e236ff8ecbcb700187bbd994c.source.json",
+      "sha256": "91c923a63b2734bfcd7e9c7abe1a82146dafe20e236ff8ecbcb700187bbd994c"
+    },
+    {
+      "label": "Illinois Tech 10",
+      "game": {
+        "away_score": 10,
+        "away_source": {
+          "aliases": [],
+          "athletics_url": "http://www.illinoistechathletics.com/",
+          "logo_url": ""
+        },
+        "away_team_name": "Illinois Institute of Technology",
+        "box_score_url": "https://athletics.uwsp.edu/sports/baseball/stats/2026/illinois-institute-of-technology/boxscore/12785",
+        "date": "2026-02-27",
+        "game_number": 1,
+        "game_time": "3:00 P.M.",
+        "home_score": 9,
+        "home_source": {
+          "aliases": [
+            "UW-Stevens Point",
+            "STP",
+            "Wis.-Stevens Point"
+          ],
+          "athletics_url": "http://athletics.uwsp.edu/",
+          "logo_url": "https://wiacsports.com/images/2019/3/27/logo_stevenpoints.png"
+        },
+        "home_team_name": "UW-Stevens Point",
+        "source_details": {
+          "all_day": false,
+          "display_fixture_key": "v1:b7fa3fcba3671b986add2107dae21727ddc9a9e834f60a41448d0139dd5825d1",
+          "event_id": "70036",
+          "event_status": "O",
+          "local_datetime": "2026-02-27T15:00:00",
+          "location_indicator": "N",
+          "neutral_hometeam": null,
+          "result_status": "L",
+          "result_text": "L 9-10 (11 inn.)",
+          "tba": false,
+          "utc_datetime": "2026-02-27T21:00:00"
+        },
+        "source_event_id": "wiac:baseball:70036",
+        "source_timezone": "CT",
+        "source_url": "https://wiacsports.com/calendar.aspx?path=baseball",
+        "sport": "baseball",
+        "start_time_utc": "2026-02-27T21:00:00Z",
+        "status": "FINAL"
+      },
+      "metadata": "d85d334e988b41ddff6efe3c69d8a5df6f4f069772cba0dbb568459e16332575.source.json",
+      "sha256": "d85d334e988b41ddff6efe3c69d8a5df6f4f069772cba0dbb568459e16332575"
+    },
+    {
+      "label": "Wis.-Superior 5",
+      "game": {
+        "away_score": 5,
+        "away_source": {
+          "aliases": [
+            "UW-Superior",
+            "SUP"
+          ],
+          "athletics_url": "http://www.uwsyellowjackets.com",
+          "logo_url": "https://wiacsports.com/images/logos/x11.png"
+        },
+        "away_team_name": "UW-Superior",
+        "box_score_url": "https://www.uwrfsports.com/sports/baseball/stats/2026/uw-superior/boxscore/7875",
+        "date": "2026-04-15",
+        "game_number": 1,
+        "game_time": "1:00 P.M.",
+        "home_score": 8,
+        "home_source": {
+          "aliases": [
+            "UW-River Falls",
+            "RF",
+            "Wis.-River Falls"
+          ],
+          "athletics_url": "http://www.uwrfsports.com/",
+          "logo_url": "https://wiacsports.com/images/2019/3/27/logo_riverfalls.png"
+        },
+        "home_team_name": "UW-River Falls",
+        "source_details": {
+          "all_day": false,
+          "display_fixture_key": "v1:9edfdee25a7deb56ae66914851c6707eb842706a870c3f7b53d83eee51017200",
+          "event_id": "70006",
+          "event_status": "O",
+          "local_datetime": "2026-04-15T13:00:00",
+          "location_indicator": "H",
+          "neutral_hometeam": null,
+          "result_status": "W",
+          "result_text": "W 8-5",
+          "tba": false,
+          "utc_datetime": "2026-04-15T18:00:00"
+        },
+        "source_event_id": "wiac:baseball:70006",
+        "source_timezone": "CT",
+        "source_url": "https://wiacsports.com/calendar.aspx?path=baseball",
+        "sport": "baseball",
+        "start_time_utc": "2026-04-15T18:00:00Z",
+        "status": "FINAL"
+      },
+      "metadata": "3fa2f88013247bb3fff65af122eb84bf2be232555e059c968b862718e04854e0.source.json",
+      "sha256": "3fa2f88013247bb3fff65af122eb84bf2be232555e059c968b862718e04854e0"
+    },
+    {
+      "label": "Penn St.-DuBois 15",
+      "game": {
+        "away_score": 6,
+        "away_source": {
+          "aliases": [
+            "Houghton"
+          ],
+          "athletics_url": "http://athletics.houghton.edu",
+          "logo_url": "https://empire8.com/images/2022/8/23/HOUGHTON_PRIMARY_LOGO_CLR.png"
+        },
+        "away_team_name": "Houghton University",
+        "box_score_url": "https://athletics.houghton.edu/sports/baseball/stats/2026/penn-state-du-bois/boxscore/6577",
+        "date": "2026-04-28",
+        "game_number": 1,
+        "game_time": "6:00 P.M.",
+        "home_score": 15,
+        "home_source": {
+          "aliases": [],
+          "athletics_url": "http://www.psuduboisathletics.com/",
+          "logo_url": ""
+        },
+        "home_team_name": "Penn State Du Bois",
+        "source_details": {
+          "all_day": false,
+          "display_fixture_key": "v1:957b8cf7fae4ea6de98d2528ab1fb7dd2991b29d2a8167ccefd3fbcf998a22df",
+          "event_id": "76695",
+          "event_status": "O",
+          "local_datetime": "2026-04-28T18:00:00",
+          "location_indicator": "A",
+          "neutral_hometeam": null,
+          "result_status": "L",
+          "result_text": "L 6-15",
+          "tba": false,
+          "utc_datetime": "2026-04-28T22:00:00"
+        },
+        "source_event_id": "empire8:baseball:76695",
+        "source_timezone": "ET",
+        "source_url": "https://empire8.com/calendar.aspx?path=baseball",
+        "sport": "baseball",
+        "start_time_utc": "2026-04-28T22:00:00Z",
+        "status": "FINAL"
+      },
+      "metadata": "77cda105e2098c8573c4a9c989a0a0d188f51eaeb9e16bab2fd03a294ea11df9.source.json",
+      "sha256": "77cda105e2098c8573c4a9c989a0a0d188f51eaeb9e16bab2fd03a294ea11df9"
+    },
+    {
+      "label": "PennState Harrisburg 9",
+      "game": {
+        "away_score": 9,
+        "away_source": {
+          "aliases": [],
+          "athletics_url": "https://psuharrisburgsports.com/",
+          "logo_url": ""
+        },
+        "away_team_name": "Penn State Harrisburg | NCAA Regional",
+        "box_score_url": "https://psuharrisburgsports.com/sports/baseball/stats/2026/russell-sage/boxscore/5517",
+        "date": "2026-05-15",
+        "game_number": 1,
+        "game_time": "11:00 A.M.",
+        "home_score": 2,
+        "home_source": {
+          "aliases": [
+            "Russell Sage",
+            "SAGE",
+            "Sage"
+          ],
+          "athletics_url": "http://www.sagegators.com",
+          "logo_url": "https://empire8.com/images/logos/sage_200x200.png"
+        },
+        "home_team_name": "Russell Sage College",
+        "source_details": {
+          "all_day": false,
+          "display_fixture_key": "v1:b699c503091a9565143361de9aa88fd3e39768df0218d6292f3b4811b2de5b07",
+          "event_id": "78627",
+          "event_status": "O",
+          "local_datetime": "2026-05-15T11:00:00",
+          "location_indicator": "H",
+          "neutral_hometeam": null,
+          "result_status": "L",
+          "result_text": "L 2-9",
+          "tba": false,
+          "utc_datetime": "2026-05-15T15:00:00"
+        },
+        "source_event_id": "empire8:baseball:78627",
+        "source_timezone": "",
+        "source_url": "https://empire8.com/calendar.aspx?path=baseball",
+        "sport": "baseball",
+        "start_time_utc": "2026-05-15T15:00:00Z",
+        "status": "FINAL"
+      },
+      "metadata": "b26a7db77a82750427a6d44774b52f1e8f455cc28abe81263ac49f6cf32f9e84.source.json",
+      "sha256": "b26a7db77a82750427a6d44774b52f1e8f455cc28abe81263ac49f6cf32f9e84"
+    },
+    {
+      "label": "Concordia (Texas) 7",
+      "game": {
+        "away_score": 7,
+        "away_source": {
+          "aliases": [],
+          "athletics_url": "http://athletics.concordia.edu/",
+          "logo_url": ""
+        },
+        "away_team_name": "Concordia University Texas",
+        "box_score_url": "https://gobrockport.com/sports/softball/stats/2026/concordia-university-texas/boxscore/12505",
+        "date": "2026-03-16",
+        "game_number": 1,
+        "game_time": "10:00 A.M.",
+        "home_score": 1,
+        "home_source": {
+          "aliases": [
+            "Brockport",
+            "SUNY Brockport",
+            "BRK"
+          ],
+          "athletics_url": "https://gobrockport.com/",
+          "logo_url": "https://empire8.com/images/logos/Brockport_Global_200x200.png"
+        },
+        "home_team_name": "Brockport",
+        "source_details": {
+          "all_day": false,
+          "display_fixture_key": "v1:22d6c87b2d436e79784302182577ed9d425d6d051df9004823f329087f0dc7bd",
+          "event_id": "77340",
+          "event_status": "O",
+          "local_datetime": "2026-03-16T10:00:00",
+          "location_indicator": "N",
+          "neutral_hometeam": true,
+          "result_status": "L",
+          "result_text": "L 1-7",
+          "tba": false,
+          "utc_datetime": "2026-03-16T14:00:00"
+        },
+        "source_event_id": "empire8:softball:77340",
+        "source_timezone": "ET",
+        "source_url": "https://empire8.com/calendar.aspx?path=softball",
+        "sport": "softball",
+        "start_time_utc": "2026-03-16T14:00:00Z",
+        "status": "FINAL"
+      },
+      "metadata": "3b838db2b3ea76d18664875473637c4257b562ac43cdc561c5373f1fec17904a.source.json",
+      "sha256": "3b838db2b3ea76d18664875473637c4257b562ac43cdc561c5373f1fec17904a"
+    },
+    {
+      "label": "Concordia-M'head 3",
+      "game": {
+        "away_score": 2,
+        "away_source": {
+          "aliases": [],
+          "athletics_url": "https://www.gocobbers.com/",
+          "logo_url": ""
+        },
+        "away_team_name": "Concordia (Minn.)",
+        "box_score_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPG1%2BkKGu3tdF61xWXq2aK8iJj%2BqipGJF5yQ6pOV4QY%2FzTyW7rGwOrfTG3j2vTOIqDaAiJnEfK%2Fz04pOA4ITg%2BZ6NOy484LEYIB6iZuZtqCSOGTA0JxYLEN2GP4SL9Hqjt&path=softball",
+        "date": "2026-03-06",
+        "game_number": 1,
+        "game_time": "4:45 P.M.",
+        "home_score": 1,
+        "home_source": {
+          "aliases": [
+            "RPI"
+          ],
+          "athletics_url": "http://www.rpiathletics.com",
+          "logo_url": "https://libertyleagueathletics.com/images/logos/q16.png"
+        },
+        "home_team_name": "Rensselaer Polytechnic Institute",
+        "source_details": {
+          "all_day": false,
+          "display_fixture_key": "v1:ed71ccc1445e5b39ab3843c5fe0918877ba04bb5822a9ae6b067986481aab806",
+          "event_id": "68675",
+          "event_status": "O",
+          "local_datetime": "2026-03-06T16:45:00",
+          "location_indicator": "N",
+          "neutral_hometeam": null,
+          "result_status": "L",
+          "result_text": "L 1-2",
+          "tba": false,
+          "utc_datetime": "2026-03-06T21:45:00"
+        },
+        "source_event_id": "liberty:softball:68675",
+        "source_timezone": "ET",
+        "source_url": "https://libertyleagueathletics.com/calendar.aspx?path=softball",
+        "sport": "softball",
+        "start_time_utc": "2026-03-06T21:45:00Z",
+        "status": "FINAL"
+      },
+      "metadata": "7fc2eedb6c1a0629f02f01ebb918149edd28d271beee0a56c8ca72e60898f2b2.source.json",
+      "sha256": "7fc2eedb6c1a0629f02f01ebb918149edd28d271beee0a56c8ca72e60898f2b2",
+      "expected_error": "box-score runs 3 differ from calendar final score 2."
+    },
+    {
+      "label": "Saint Joseph (Conn.) 3",
+      "game": {
+        "away_score": 3,
+        "away_source": {
+          "aliases": [],
+          "athletics_url": "http://www.usjbluejays.com",
+          "logo_url": ""
+        },
+        "away_team_name": "University of Saint Joseph (Game 1)",
+        "box_score_url": "https://littleeast.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPI2BrjJHd%2B9Qz8gKC16kdWKtfzL4tqr5NUXZ5EoORC9%2BNHq0DR21MXrH1ElwtkjCUK0oLc%2FiCvwGLCAfQ6wC4rXm9wKXmdjB3qbhWnr5VngsD5sBMRVLhIVJKqzLV7gQQ&path=baseball",
+        "date": "2026-03-13",
+        "game_number": 1,
+        "game_time": "3:45 P.M.",
+        "home_score": 2,
+        "home_source": {
+          "aliases": [
+            "UMass Dartmouth",
+            "umassdart",
+            "Mass.-Dartmouth"
+          ],
+          "athletics_url": "http://www.corsairathletics.com",
+          "logo_url": "https://littleeast.com/images/logos/UMASS_Dartmouth.png"
+        },
+        "home_team_name": "UMass Dartmouth",
+        "source_details": {
+          "all_day": false,
+          "display_fixture_key": "v1:1efb04a416b053b7ed4c9e4f32d7ce52e2a35d97454aa6fc3de7f638c60ae514",
+          "event_id": "62030",
+          "event_status": "O",
+          "local_datetime": "2026-03-13T15:45:00",
+          "location_indicator": "N",
+          "neutral_hometeam": true,
+          "result_status": "L",
+          "result_text": "L 2-3 8 inn.",
+          "tba": false,
+          "utc_datetime": "2026-03-13T19:45:00"
+        },
+        "source_event_id": "littleeast:baseball:62030",
+        "source_timezone": "ET",
+        "source_url": "https://littleeast.com/calendar.aspx?path=baseball",
+        "sport": "baseball",
+        "start_time_utc": "2026-03-13T19:45:00Z",
+        "status": "FINAL"
+      },
+      "metadata": "b9b14e22729f1cde323683206c6b5ee369cf367aa3e513ac06acecb57570d835.source.json",
+      "sha256": "b9b14e22729f1cde323683206c6b5ee369cf367aa3e513ac06acecb57570d835"
+    },
+    {
+      "label": "St. Joseph's (Brkln) 2",
+      "game": {
+        "away_score": 3,
+        "away_source": {
+          "aliases": [
+            "Western Connecticut",
+            "westconn"
+          ],
+          "athletics_url": "https://westconnathletics.com/",
+          "logo_url": "https://littleeast.com/images/2025/1/9/member_westconn.png"
+        },
+        "away_team_name": "Western Connecticut State University",
+        "box_score_url": "https://www.sjbkathletics.com/sports/softball/stats/2026/westconn/boxscore/4671",
+        "date": "2026-04-03",
+        "game_number": 2,
+        "game_time": "4:00 P.M.",
+        "home_score": 2,
+        "home_source": {
+          "aliases": [],
+          "athletics_url": "https://www.sjbkathletics.com/landing/index",
+          "logo_url": ""
+        },
+        "home_team_name": "St. Joseph's University Brooklyn",
+        "source_details": {
+          "all_day": false,
+          "display_fixture_key": "v1:1b980e5a5eace00da92ff3be6d2338a54c313461ec880f46b055f4865838d2b4",
+          "event_id": "61636",
+          "event_status": "O",
+          "local_datetime": "2026-04-03T16:00:00",
+          "location_indicator": "A",
+          "neutral_hometeam": null,
+          "result_status": "W",
+          "result_text": "W 3-2",
+          "tba": false,
+          "utc_datetime": "2026-04-03T20:00:00"
+        },
+        "source_event_id": "littleeast:softball:61636",
+        "source_timezone": "ET",
+        "source_url": "https://littleeast.com/calendar.aspx?path=softball",
+        "sport": "softball",
+        "start_time_utc": "2026-04-03T20:00:00Z",
+        "status": "FINAL"
+      },
+      "metadata": "b28d26e23a92c053d16e11fe6b60f652753b16c937cadd4844ebb45ef6d86d6a.source.json",
+      "sha256": "b28d26e23a92c053d16e11fe6b60f652753b16c937cadd4844ebb45ef6d86d6a"
+    },
+    {
+      "label": "Mass. Maritime 14",
+      "game": {
+        "away_score": 14,
+        "away_source": {
+          "aliases": [
+            "Massachusetts Maritime",
+            "Massachusetts Maritime Academy",
+            "MassachusettsMaritime"
+          ],
+          "athletics_url": "http://www.mmabucs.com",
+          "logo_url": "https://newmacsports.com/images/logos/MMA Official Logo.png"
+        },
+        "away_team_name": "Massachusetts Maritime Academy",
+        "box_score_url": "https://clarkathletics.com/sports/baseball/stats/2026/massachusetts-maritime-academy/boxscore/19153",
+        "date": "2026-03-11",
+        "game_number": 1,
+        "game_time": "4:00 P.M.",
+        "home_score": 12,
+        "home_source": {
+          "aliases": [
+            "Clark",
+            "Clark University",
+            "clark"
+          ],
+          "athletics_url": "http://www.clarkathletics.com",
+          "logo_url": "https://newmacsports.com/images/logos/Clark_Mass.png"
+        },
+        "home_team_name": "Clark University",
+        "source_details": {
+          "all_day": false,
+          "display_fixture_key": "v1:d258b9d9d6c027da4c40584fc93f7b1bb2a5ebbcaa5f2e6527df7f9b9890b392",
+          "event_id": "76016",
+          "event_status": "O",
+          "local_datetime": "2026-03-11T16:00:00",
+          "location_indicator": "H",
+          "neutral_hometeam": null,
+          "result_status": "L",
+          "result_text": "L 12-14",
+          "tba": false,
+          "utc_datetime": "2026-03-11T20:00:00"
+        },
+        "source_event_id": "newmac:baseball:76016",
+        "source_timezone": "ET",
+        "source_url": "https://newmacsports.com/calendar.aspx?path=baseball",
+        "sport": "baseball",
+        "start_time_utc": "2026-03-11T20:00:00Z",
+        "status": "FINAL"
+      },
+      "metadata": "51fba62bb605b08c5355d5c107530158c3615e17e400628908644cae6fd6b7f9.source.json",
+      "sha256": "51fba62bb605b08c5355d5c107530158c3615e17e400628908644cae6fd6b7f9"
+    },
+    {
+      "label": "Wis.-Green Bay 11",
+      "game": {
+        "away_score": 6,
+        "away_source": {
+          "aliases": [
+            "UW-River Falls",
+            "RF",
+            "Wis.-River Falls"
+          ],
+          "athletics_url": "http://www.uwrfsports.com/",
+          "logo_url": "https://wiacsports.com/images/2019/3/27/logo_riverfalls.png"
+        },
+        "away_team_name": "UW-River Falls",
+        "box_score_url": "http://www.greenbayphoenix.com/sports/softball/stats/2026/uw-river-falls/boxscore/10491",
+        "date": "2026-03-31",
+        "game_number": 1,
+        "game_time": "2:00 P.M.",
+        "home_score": 11,
+        "home_source": {
+          "aliases": [],
+          "athletics_url": "http://www.greenbayphoenix.com/",
+          "logo_url": ""
+        },
+        "home_team_name": "Green Bay",
+        "source_details": {
+          "all_day": false,
+          "display_fixture_key": "v1:2818739f26803765c038c0afd12f3515690501a58c12b1670a31ade947438557",
+          "event_id": "69657",
+          "event_status": "O",
+          "local_datetime": "2026-03-31T14:00:00",
+          "location_indicator": "A",
+          "neutral_hometeam": null,
+          "result_status": "L",
+          "result_text": "L 6-11",
+          "tba": false,
+          "utc_datetime": "2026-03-31T19:00:00"
+        },
+        "source_event_id": "wiac:softball:69657",
+        "source_timezone": "CT",
+        "source_url": "https://wiacsports.com/calendar.aspx?path=softball",
+        "sport": "softball",
+        "start_time_utc": "2026-03-31T19:00:00Z",
+        "status": "FINAL"
+      },
+      "metadata": "9db675c5f4625586a53fe18ee5be04d1b5d62f91679fc8119d6b97355e60296b.source.json",
+      "sha256": "9db675c5f4625586a53fe18ee5be04d1b5d62f91679fc8119d6b97355e60296b",
+      "expected_error": "Cannot attribute a pitching change for 'Paeton Kringel'"
+    },
+    {
+      "label": "North Park Universit 2",
+      "game": {
+        "away_score": 8,
+        "away_source": {
+          "aliases": [
+            "Northwestern-St Paul",
+            "Northwestern (Minn.)"
+          ],
+          "athletics_url": "http://unweagles.com",
+          "logo_url": ""
+        },
+        "away_team_name": "Northwestern-St. Paul",
+        "box_score_url": "http://unweagles.com/sports/softball/stats/2026/north-park-university/boxscore/15546",
+        "date": "2026-03-10",
+        "game_number": 1,
+        "game_time": "10:15 A.M.",
+        "home_score": 2,
+        "home_source": {
+          "aliases": [
+            "North Park",
+            "NPU"
+          ],
+          "athletics_url": "http://athletics.northpark.edu/",
+          "logo_url": "https://cciw.org/images/logos/NPUShield2024.png"
+        },
+        "home_team_name": "North Park University",
+        "source_details": {
+          "all_day": false,
+          "display_fixture_key": "v1:56f325bdc04a512dde80c0cbeef90a26b2d28d64688ae594d3c5c811615e205c",
+          "event_id": "88259",
+          "event_status": "O",
+          "local_datetime": "2026-03-10T10:15:00",
+          "location_indicator": "N",
+          "neutral_hometeam": null,
+          "result_status": "L",
+          "result_text": "L 2-8 ",
+          "tba": false,
+          "utc_datetime": "2026-03-10T15:15:00"
+        },
+        "source_event_id": "cciw:softball:88259",
+        "source_timezone": "CT",
+        "source_url": "https://cciw.org/calendar.aspx?path=softball",
+        "sport": "softball",
+        "start_time_utc": "2026-03-10T15:15:00Z",
+        "status": "FINAL"
+      },
+      "metadata": "bd6f88f6e4bae97a6a8f63235f0eef70c11fee11c4395e07462052682840016b.source.json",
+      "sha256": "bd6f88f6e4bae97a6a8f63235f0eef70c11fee11c4395e07462052682840016b"
+    },
+    {
+      "label": "Vermont State Lyndon 9",
+      "game": {
+        "away_score": 14,
+        "away_source": {
+          "aliases": [
+            "Elmira"
+          ],
+          "athletics_url": "http://athletics.elmira.edu/",
+          "logo_url": "https://empire8.com/images/2019/7/11/elmira_200x200_79.png"
+        },
+        "away_team_name": "Elmira College",
+        "box_score_url": "https://vtsuhornets.com/sports/baseball/stats/2026/elmira-college/boxscore/4732",
+        "date": "2026-03-02",
+        "game_number": 1,
+        "game_time": "10:00 A.M.",
+        "home_score": 9,
+        "home_source": {
+          "aliases": [
+            "VSU Lyndon",
+            "VSUL"
+          ],
+          "athletics_url": "https://vtsuhornets.com/",
+          "logo_url": "https://empire8.com/images/logos/Lyndon.png"
+        },
+        "home_team_name": "VSU Lyndon",
+        "source_details": {
+          "all_day": false,
+          "display_fixture_key": "v1:719ae73476e4665166418356c48cf8a7fd4051d4fc52ab60ad9e51fa6e1eabd3",
+          "event_id": "77723",
+          "event_status": "O",
+          "local_datetime": "2026-03-02T10:00:00",
+          "location_indicator": "N",
+          "neutral_hometeam": false,
+          "result_status": "W",
+          "result_text": "W 14-9",
+          "tba": false,
+          "utc_datetime": "2026-03-02T15:00:00"
+        },
+        "source_event_id": "empire8:baseball:77723",
+        "source_timezone": "ET",
+        "source_url": "https://empire8.com/calendar.aspx?path=baseball",
+        "sport": "baseball",
+        "start_time_utc": "2026-03-02T15:00:00Z",
+        "status": "FINAL"
+      },
+      "metadata": "f5d07eb73404e8490b4bb62dd5b5d570d124100f70c61e75cfd0e234818b3a2b.source.json",
+      "sha256": "f5d07eb73404e8490b4bb62dd5b5d570d124100f70c61e75cfd0e234818b3a2b"
+    },
+    {
+      "label": "St. John Fisher Cardinals 5",
+      "game": {
+        "away_score": 5,
+        "away_source": {
+          "aliases": [
+            "St. John Fisher",
+            "Fisher"
+          ],
+          "athletics_url": "http://athletics.sjfc.edu",
+          "logo_url": "https://empire8.com/images/logos/SJF_2022.png"
+        },
+        "away_team_name": "St. John Fisher University",
+        "box_score_url": "http://www.jcusports.com/sports/baseball/stats/2026/st-john-fisher-university/boxscore/16013",
+        "date": "2026-03-03",
+        "game_number": 1,
+        "game_time": "4:30 P.M.",
+        "home_score": 1,
+        "home_source": {
+          "aliases": [],
+          "athletics_url": "http://www.jcusports.com/",
+          "logo_url": ""
+        },
+        "home_team_name": "John Carroll University",
+        "source_details": {
+          "all_day": false,
+          "display_fixture_key": "v1:50f97de7d60d5e3d2742a0ce440852492702ea13e160ecd962f4f6c0b03b3902",
+          "event_id": "77419",
+          "event_status": "O",
+          "local_datetime": "2026-03-03T16:30:00",
+          "location_indicator": "N",
+          "neutral_hometeam": false,
+          "result_status": "W",
+          "result_text": "W 5-1",
+          "tba": false,
+          "utc_datetime": "2026-03-03T21:30:00"
+        },
+        "source_event_id": "empire8:baseball:77419",
+        "source_timezone": "ET",
+        "source_url": "https://empire8.com/calendar.aspx?path=baseball",
+        "sport": "baseball",
+        "start_time_utc": "2026-03-03T21:30:00Z",
+        "status": "FINAL"
+      },
+      "metadata": "83d683cdac65b41c4d85fcea2138a504297c9163524c34107637441cfb366afe.source.json",
+      "sha256": "83d683cdac65b41c4d85fcea2138a504297c9163524c34107637441cfb366afe",
+      "expected_error": "play-by-play attributes 0 HR allowed; opposing batting notes report 1."
+    },
+    {
+      "label": "Pitt.-Greensburg 1",
+      "game": {
+        "away_score": 1,
+        "away_source": {
+          "aliases": [],
+          "athletics_url": "http://pittgreensburgathletics.com/",
+          "logo_url": ""
+        },
+        "away_team_name": "University of Pittsburgh at Greensburg",
+        "box_score_url": "https://gosaxons.com/sports/softball/stats/2026/university-of-pittsburgh-at-greensburg/boxscore/14468",
+        "date": "2026-03-13",
+        "game_number": 1,
+        "game_time": "9:00 A.M.",
+        "home_score": 9,
+        "home_source": {
+          "aliases": [
+            "Alfred"
+          ],
+          "athletics_url": "http://gosaxons.com/",
+          "logo_url": "https://empire8.com/images/logos/AlfredSaxons01.png"
+        },
+        "home_team_name": "Alfred University",
+        "source_details": {
+          "all_day": false,
+          "display_fixture_key": "v1:e9502e918a1327f03b4cf3535bd3f93f5a039a975fdbec734e70e50137e66010",
+          "event_id": "77087",
+          "event_status": "O",
+          "local_datetime": "2026-03-13T09:00:00",
+          "location_indicator": "N",
+          "neutral_hometeam": true,
+          "result_status": "W",
+          "result_text": "W 9-1 (5 INN)",
+          "tba": false,
+          "utc_datetime": "2026-03-13T13:00:00"
+        },
+        "source_event_id": "empire8:softball:77087",
+        "source_timezone": "ET",
+        "source_url": "https://empire8.com/calendar.aspx?path=softball",
+        "sport": "softball",
+        "start_time_utc": "2026-03-13T13:00:00Z",
+        "status": "FINAL"
+      },
+      "metadata": "4ac62219531ba34259d83a7a2a3babfc0cd1ae9fcd632a352bc0d86d4777d44d.source.json",
+      "sha256": "4ac62219531ba34259d83a7a2a3babfc0cd1ae9fcd632a352bc0d86d4777d44d"
+    },
+    {
+      "label": "Centenary Cyclones Softball 4",
+      "game": {
+        "away_score": 4,
+        "away_source": {
+          "aliases": [],
+          "athletics_url": "http://www.centenarycyclones.com",
+          "logo_url": ""
+        },
+        "away_team_name": "Centenary University (New Jersey)",
+        "box_score_url": "https://wildcats.sunypoly.edu/sports/softball/stats/2026/centenary-university-new-jersey-/boxscore/4894",
+        "date": "2026-03-19",
+        "game_number": 1,
+        "game_time": "12:00 P.M.",
+        "home_score": 8,
+        "home_source": {
+          "aliases": [
+            "Poly",
+            "SUNY Poly",
+            "POLY"
+          ],
+          "athletics_url": "https://wildcats.sunypoly.edu/",
+          "logo_url": "https://empire8.com/images/logos/SUNY_Poly_Wildcats_200px.png"
+        },
+        "home_team_name": "Poly",
+        "source_details": {
+          "all_day": false,
+          "display_fixture_key": "v1:fe56a6612bdb3a0337a129c8dbf47a7f43949574f7a3265704d203d0ced99491",
+          "event_id": "77739",
+          "event_status": "O",
+          "local_datetime": "2026-03-19T12:00:00",
+          "location_indicator": "N",
+          "neutral_hometeam": null,
+          "result_status": "W",
+          "result_text": "W 8-4",
+          "tba": false,
+          "utc_datetime": "2026-03-19T16:00:00"
+        },
+        "source_event_id": "empire8:softball:77739",
+        "source_timezone": "ET",
+        "source_url": "https://empire8.com/calendar.aspx?path=softball",
+        "sport": "softball",
+        "start_time_utc": "2026-03-19T16:00:00Z",
+        "status": "FINAL"
+      },
+      "metadata": "d8abe6f04f3dfb56677ba682ddd8ff199f521480457c8f5e102fd87053f3ce91.source.json",
+      "sha256": "d8abe6f04f3dfb56677ba682ddd8ff199f521480457c8f5e102fd87053f3ce91",
+      "expected_error": "Poly pitching er: parsed 0, source total 1."
+    },
+    {
+      "label": "Mt. Aloysius Mounties 3",
+      "game": {
+        "away_score": 3,
+        "away_source": {
+          "aliases": [],
+          "athletics_url": "http://mountieathletics.com/",
+          "logo_url": ""
+        },
+        "away_team_name": "Mount Aloysius College",
+        "box_score_url": "https://wildcats.sunypoly.edu/sports/softball/stats/2026/mount-aloysius-college/boxscore/4893",
+        "date": "2026-03-19",
+        "game_number": 1,
+        "game_time": "10:00 A.M.",
+        "home_score": 0,
+        "home_source": {
+          "aliases": [
+            "Poly",
+            "SUNY Poly",
+            "POLY"
+          ],
+          "athletics_url": "https://wildcats.sunypoly.edu/",
+          "logo_url": "https://empire8.com/images/logos/SUNY_Poly_Wildcats_200px.png"
+        },
+        "home_team_name": "Poly",
+        "source_details": {
+          "all_day": false,
+          "display_fixture_key": "v1:f0cde782f0fb36e6ebbe49c3e1985db158569b848c77178f3eca6fa2b317c27e",
+          "event_id": "77742",
+          "event_status": "O",
+          "local_datetime": "2026-03-19T10:00:00",
+          "location_indicator": "N",
+          "neutral_hometeam": null,
+          "result_status": "L",
+          "result_text": "L 0-3",
+          "tba": false,
+          "utc_datetime": "2026-03-19T14:00:00"
+        },
+        "source_event_id": "empire8:softball:77742",
+        "source_timezone": "ET",
+        "source_url": "https://empire8.com/calendar.aspx?path=softball",
+        "sport": "softball",
+        "start_time_utc": "2026-03-19T14:00:00Z",
+        "status": "FINAL"
+      },
+      "metadata": "900128ab1abe3c5b92424685a1e7482216316f4d4c43a92768cf27538ff0346e.source.json",
+      "sha256": "900128ab1abe3c5b92424685a1e7482216316f4d4c43a92768cf27538ff0346e"
+    },
+    {
+      "label": "Concordia Wisconsin 5",
+      "game": {
+        "away_score": 5,
+        "away_source": {
+          "aliases": [],
+          "athletics_url": "http://www.cuwfalcons.com/",
+          "logo_url": ""
+        },
+        "away_team_name": "Concordia University (Wis.)",
+        "box_score_url": "https://bantamsports.com/sports/baseball/stats/2026/concordia-university-wis-/boxscore/10551",
+        "date": "2026-03-15",
+        "game_number": 1,
+        "game_time": "4:00 P.M.",
+        "home_score": 6,
+        "home_source": {
+          "aliases": [
+            "Trinity",
+            "trinity"
+          ],
+          "athletics_url": "http://bantamsports.com",
+          "logo_url": "https://nescac.com/images/logos/Trinity_CT.png"
+        },
+        "home_team_name": "Trinity",
+        "source_details": {
+          "all_day": false,
+          "display_fixture_key": "v1:3be43ac64dead037544360aae8d7fde212a4ee07b30f0d24058b9c5e28cbcc34",
+          "event_id": "120530",
+          "event_status": "O",
+          "local_datetime": "2026-03-15T16:00:00",
+          "location_indicator": "N",
+          "neutral_hometeam": null,
+          "result_status": "W",
+          "result_text": "W 6-5",
+          "tba": false,
+          "utc_datetime": "2026-03-15T20:00:00"
+        },
+        "source_event_id": "nescac:baseball:120530",
+        "source_timezone": "ET",
+        "source_url": "https://nescac.com/calendar.aspx?path=baseball",
+        "sport": "baseball",
+        "start_time_utc": "2026-03-15T20:00:00Z",
+        "status": "FINAL"
+      },
+      "metadata": "7b39a1719c564d63fc798af8c9161cde5c4f0afd624519394f64ae5b5f5b3de8.source.json",
+      "sha256": "7b39a1719c564d63fc798af8c9161cde5c4f0afd624519394f64ae5b5f5b3de8"
+    },
+    {
+      "label": "Colby Mules 3",
+      "game": {
+        "away_score": 6,
+        "away_source": {
+          "aliases": [],
+          "athletics_url": "http://www.gonyuathletics.com/",
+          "logo_url": ""
+        },
+        "away_team_name": "New York University",
+        "box_score_url": "https://colbyathletics.com/sports/baseball/stats/2026/new-york-university/boxscore/20157",
+        "date": "2026-03-20",
+        "game_number": 1,
+        "game_time": "4:00 P.M.",
+        "home_score": 3,
+        "home_source": {
+          "aliases": [
+            "Colby",
+            "colby"
+          ],
+          "athletics_url": "http://gocolbymules.com/",
+          "logo_url": "https://nescac.com/images/logos/Colby-College.png"
+        },
+        "home_team_name": "Colby",
+        "source_details": {
+          "all_day": false,
+          "display_fixture_key": "v1:02b040337b09913749f446a14b4da98a0a7550ffa1b9a08105ea7d58a0fae58b",
+          "event_id": "122096",
+          "event_status": "O",
+          "local_datetime": "2026-03-20T16:00:00",
+          "location_indicator": "N",
+          "neutral_hometeam": true,
+          "result_status": "L",
+          "result_text": "L 3-6",
+          "tba": false,
+          "utc_datetime": "2026-03-20T20:00:00"
+        },
+        "source_event_id": "nescac:baseball:122096",
+        "source_timezone": "ET",
+        "source_url": "https://nescac.com/calendar.aspx?path=baseball",
+        "sport": "baseball",
+        "start_time_utc": "2026-03-20T20:00:00Z",
+        "status": "FINAL"
+      },
+      "metadata": "60c0dec6eedf6ea1e542cf11b82955e32698fad84daea1fb9f53b03ec2c1f39b.source.json",
+      "sha256": "60c0dec6eedf6ea1e542cf11b82955e32698fad84daea1fb9f53b03ec2c1f39b"
+    },
+    {
+      "label": "United State Coast Guard Academy 9",
+      "game": {
+        "away_score": 1,
+        "away_source": {
+          "aliases": [],
+          "athletics_url": "http://www.beaverathletics.com",
+          "logo_url": ""
+        },
+        "away_team_name": "Penn State Beaver",
+        "box_score_url": "https://newmacsports.com/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRIVvgMG8DbBIoAn4RbBprmsami69UBX6cgZVO3MD6elK7AW5YLvKnWh2C28E0Eu2ciAIzbuRCNl0NbPJs0Eyz8wIUO7KV01SnbetRBmO61AiPr9XmVXjJo3UxXCgKbry9&path=softball",
+        "date": "2026-03-11",
+        "game_number": 1,
+        "game_time": "1:00 P.M.",
+        "home_score": 9,
+        "home_source": {
+          "aliases": [
+            "Coast Guard",
+            "United States Coast Guard Academy",
+            "coastguard"
+          ],
+          "athletics_url": "https://www.uscgasports.com/",
+          "logo_url": "https://newmacsports.com/images/2023/8/24/cga_sidearm.jpg"
+        },
+        "home_team_name": "United States Coast Guard Academy",
+        "source_details": {
+          "all_day": false,
+          "display_fixture_key": "v1:74cc5f8ddcdf13b98d570a0a29968e7778254a1b6c15961e38cb02019de67c7e",
+          "event_id": "75183",
+          "event_status": "O",
+          "local_datetime": "2026-03-11T13:00:00",
+          "location_indicator": "N",
+          "neutral_hometeam": null,
+          "result_status": "W",
+          "result_text": "W 9-1 (5 Inn.)",
+          "tba": false,
+          "utc_datetime": "2026-03-11T17:00:00"
+        },
+        "source_event_id": "newmac:softball:75183",
+        "source_timezone": "ET",
+        "source_url": "https://newmacsports.com/calendar.aspx?path=softball",
+        "sport": "softball",
+        "start_time_utc": "2026-03-11T17:00:00Z",
+        "status": "FINAL"
+      },
+      "metadata": "aefb31d36e32993077ffcdb6b2d2b2e32da4c3c62bc48267b34508ac0d88a44d.source.json",
+      "sha256": "aefb31d36e32993077ffcdb6b2d2b2e32da4c3c62bc48267b34508ac0d88a44d"
+    },
+    {
+      "label": "William Patterson 1",
+      "game": {
+        "away_score": 11,
+        "away_source": {
+          "aliases": [],
+          "athletics_url": "http://kohawkathletics.com/",
+          "logo_url": ""
+        },
+        "away_team_name": "Coe",
+        "box_score_url": "https://njacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPL6cuTOv3wS2cgUEF6BHGi9hGO%2BPBxq7J11wzsDz3XGM4ecUCqG20w0zXHjcREy4i0rMChNdX3gOMnihCRc9UYb9ZRvON72Qsc6okKhFlJzw%3D&path=baseball",
+        "date": "2026-03-17",
+        "game_number": 2,
+        "game_time": "12:30 P.M.",
+        "home_score": 1,
+        "home_source": {
+          "aliases": [
+            "William Paterson",
+            "WPU"
+          ],
+          "athletics_url": "http://www.wpupioneers.com",
+          "logo_url": "https://njacsports.com/images/logos/William_Paterson.png"
+        },
+        "home_team_name": "William Paterson",
+        "source_details": {
+          "all_day": false,
+          "display_fixture_key": "v1:b210e3dac318e3a7c31b2058be310e24c027da6576e30a3bed212585384ec24d",
+          "event_id": "109475",
+          "event_status": "O",
+          "local_datetime": "2026-03-17T12:30:00",
+          "location_indicator": "N",
+          "neutral_hometeam": null,
+          "result_status": "L",
+          "result_text": "L 1-11 (7 inn.)",
+          "tba": false,
+          "utc_datetime": "2026-03-17T16:30:00"
+        },
+        "source_event_id": "njac:baseball:109475",
+        "source_timezone": "ET",
+        "source_url": "https://njacsports.com/calendar.aspx?path=baseball",
+        "sport": "baseball",
+        "start_time_utc": "2026-03-17T16:30:00Z",
+        "status": "FINAL"
+      },
+      "metadata": "9eb3dfbb0d82ef441a665fc27bec2e23f655353c67e346f88c94bfcaee902ce8.source.json",
+      "sha256": "9eb3dfbb0d82ef441a665fc27bec2e23f655353c67e346f88c94bfcaee902ce8"
+    },
+    {
+      "label": "RNDMAC 17",
+      "game": {
+        "away_score": 0,
+        "away_source": {
+          "aliases": [
+            "Gallaudet",
+            "GU"
+          ],
+          "athletics_url": "https://gallaudetbison.com/",
+          "logo_url": "https://odaconline.com/images/logos/Gallaudet-University.png"
+        },
+        "away_team_name": "Gallaudet University",
+        "box_score_url": "https://rmcathletics.com/sports/softball/stats/2026/gallaudet-university/boxscore/16000",
+        "date": "2026-03-07",
+        "game_number": 1,
+        "game_time": "1:30 P.M.",
+        "home_score": 17,
+        "home_source": {
+          "aliases": [
+            "Randolph-Macon",
+            "RMC"
+          ],
+          "athletics_url": "https://rmcathletics.com/",
+          "logo_url": "https://odaconline.com/images/2025/1/10/rmc_primary_dark_bg.png"
+        },
+        "home_team_name": "Randolph-Macon College",
+        "source_details": {
+          "all_day": false,
+          "display_fixture_key": "v1:bdb7c814c776eae0588d0b95af9cc202486211813f6a9151d0f7a7c53b25a0ed",
+          "event_id": "161436",
+          "event_status": "O",
+          "local_datetime": "2026-03-07T13:30:00",
+          "location_indicator": "N",
+          "neutral_hometeam": null,
+          "result_status": "W",
+          "result_text": "W 17-0 (5 inn.)",
+          "tba": false,
+          "utc_datetime": "2026-03-07T18:30:00"
+        },
+        "source_event_id": "odac:softball:161436",
+        "source_timezone": "ET",
+        "source_url": "https://odaconline.com/calendar.aspx?path=softball",
+        "sport": "softball",
+        "start_time_utc": "2026-03-07T18:30:00Z",
+        "status": "FINAL"
+      },
+      "metadata": "513e3bdab2819bb76d076313358c40363f6b58399fda1d68d22aa579cbe22fda.source.json",
+      "sha256": "513e3bdab2819bb76d076313358c40363f6b58399fda1d68d22aa579cbe22fda"
+    },
+    {
+      "label": "MSOE 2",
+      "game": {
+        "away_score": 2,
+        "away_source": {
+          "aliases": [],
+          "athletics_url": "https://msoeraiders.com/",
+          "logo_url": ""
+        },
+        "away_team_name": "Milwaukee School of Engineering",
+        "box_score_url": "https://wiacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPbUkfWgD0IusIY3mqzngCDykYJWhOPD%2FrcZc3ZD989Ww%2F8ZGz1eqiYXVoifqLoNnmJZgTvpsERVjQU2%2BUXCOLggff2C1E1izNdT7Rf0F54mtxgZbZG11tS%2FSQ9y1qp9EG&path=baseball",
+        "date": "2026-03-19",
+        "game_number": 1,
+        "game_time": "5:00 P.M.",
+        "home_score": 19,
+        "home_source": {
+          "aliases": [
+            "UW-Platteville",
+            "PLT",
+            "UWP",
+            "Wis.-Platteville"
+          ],
+          "athletics_url": "https://letsgopioneers.com/",
+          "logo_url": "https://wiacsports.com/images/2019/3/27/logo_platteville.png"
+        },
+        "home_team_name": "UW-Platteville",
+        "source_details": {
+          "all_day": false,
+          "display_fixture_key": "v1:18c8c0082b8135808b8f0189f4c31993dad0eee090129a2d2cafd6c3c03f73e3",
+          "event_id": "70897",
+          "event_status": "O",
+          "local_datetime": "2026-03-19T17:00:00",
+          "location_indicator": "N",
+          "neutral_hometeam": null,
+          "result_status": "W",
+          "result_text": "W 19-2 (7 inn.)",
+          "tba": false,
+          "utc_datetime": "2026-03-19T22:00:00"
+        },
+        "source_event_id": "wiac:baseball:70897",
+        "source_timezone": "",
+        "source_url": "https://wiacsports.com/calendar.aspx?path=baseball",
+        "sport": "baseball",
+        "start_time_utc": "2026-03-19T22:00:00Z",
+        "status": "FINAL"
+      },
+      "metadata": "5348778528269262eaf10a57d5bb3509cc3149bd265b2d00dcec15fa10acf517.source.json",
+      "sha256": "5348778528269262eaf10a57d5bb3509cc3149bd265b2d00dcec15fa10acf517"
+    },
+    {
+      "label": "Lawrence Univ. Wis. 4",
+      "game": {
+        "away_score": 4,
+        "away_source": {
+          "aliases": [],
+          "athletics_url": "http://vikings.lawrence.edu",
+          "logo_url": ""
+        },
+        "away_team_name": "Lawrence",
+        "box_score_url": "https://wiacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPt8RAIf9u%2FBV0QRDmcZZCYsNhcYYMcqK7T5dBOJsGty64gCgBhym%2BufLGwM2qmOm%2Fw6Agd5rUCoWO3BUXwAHhuGuD%2B4Xyv9lAx2BVB5PZPis%3D&path=baseball",
+        "date": "2026-03-23",
+        "game_number": 1,
+        "game_time": "10:00 A.M.-E.T.",
+        "home_score": 20,
+        "home_source": {
+          "aliases": [
+            "UW-La Crosse",
+            "LC"
+          ],
+          "athletics_url": "http://www.uwlathletics.com/",
+          "logo_url": "https://wiacsports.com/images/2019/3/27/logo_lacrosse.png"
+        },
+        "home_team_name": "UW-La Crosse",
+        "source_details": {
+          "all_day": false,
+          "event_id": "69871",
+          "event_status": "O",
+          "local_datetime": "2026-03-23T00:00:00",
+          "location_indicator": "N",
+          "neutral_hometeam": null,
+          "result_status": "W",
+          "result_text": "W 20-4 (7 inn.)",
+          "tba": false,
+          "utc_datetime": "2026-03-23T05:00:00"
+        },
+        "source_event_id": "wiac:baseball:69871",
+        "source_timezone": "CT",
+        "source_url": "https://wiacsports.com/calendar.aspx?path=baseball",
+        "sport": "baseball",
+        "start_time_utc": "2026-03-23T05:00:00Z",
+        "status": "FINAL"
+      },
+      "metadata": "289819947d71db3d0eeab29ed18c631d9e382f908a9927351dfbf3f64cbb01d5.source.json",
+      "sha256": "289819947d71db3d0eeab29ed18c631d9e382f908a9927351dfbf3f64cbb01d5"
+    },
+    {
+      "label": "Me.-Farmington 2",
+      "game": {
+        "away_score": 2,
+        "away_source": {
+          "aliases": [],
+          "athletics_url": "http://athletics.umf.maine.edu/",
+          "logo_url": ""
+        },
+        "away_team_name": "Farmington (ME)",
+        "box_score_url": "https://wiacsports.com/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRtnB0z93q2m6bQtBaK6MmBoOx5lNbsgMSVaDJSBOOjC4zMjzrp%2FkkPwtckVdX1kZrPYXpZrM4hN0BA5eogpm%2FxCrc2fgqxVwoFtclCdbVReIHhEure7BnxuWtbFDZgikM&path=baseball",
+        "date": "2026-03-18",
+        "game_number": 1,
+        "game_time": "9:00 A.M.-E.T.",
+        "home_score": 10,
+        "home_source": {
+          "aliases": [
+            "UW-Eau Claire",
+            "EC",
+            "UWEC"
+          ],
+          "athletics_url": "http://www.blugolds.com/",
+          "logo_url": "https://wiacsports.com/images/2020/1/15/UWEauClaire_Logo.png"
+        },
+        "home_team_name": "UW-Eau Claire",
+        "source_details": {
+          "all_day": false,
+          "event_id": "69839",
+          "event_status": "O",
+          "local_datetime": "2026-03-18T00:00:00",
+          "location_indicator": "N",
+          "neutral_hometeam": null,
+          "result_status": "W",
+          "result_text": "W 10-2",
+          "tba": false,
+          "utc_datetime": "2026-03-18T05:00:00"
+        },
+        "source_event_id": "wiac:baseball:69839",
+        "source_timezone": "CT",
+        "source_url": "https://wiacsports.com/calendar.aspx?path=baseball",
+        "sport": "baseball",
+        "start_time_utc": "2026-03-18T05:00:00Z",
+        "status": "FINAL"
+      },
+      "metadata": "0003ecfcca2fd92214683f9492f790e19b0490480430b86356017912798d4fd9.source.json",
+      "sha256": "0003ecfcca2fd92214683f9492f790e19b0490480430b86356017912798d4fd9"
+    },
+    {
+      "label": "Wis.-Stout 3",
+      "game": {
+        "away_score": 3,
+        "away_source": {
+          "aliases": [],
+          "athletics_url": "http://athletics.uwstout.edu/",
+          "logo_url": ""
+        },
+        "away_team_name": "UW-Stout",
+        "box_score_url": "https://www.rutgersnewarkathletics.com/sports/baseball/stats/2026/uw-stout/boxscore/9725",
+        "date": "2026-03-14",
+        "game_number": 1,
+        "game_time": "12:15 P.M.",
+        "home_score": 4,
+        "home_source": {
+          "aliases": [
+            "Rutgers-Newark",
+            "NEWARK"
+          ],
+          "athletics_url": "http://www.rutgersnewarkathletics.com",
+          "logo_url": "https://njacsports.com/images/logos/RutgersNewark2024.png"
+        },
+        "home_team_name": "Rutgers-Newark",
+        "source_details": {
+          "all_day": false,
+          "display_fixture_key": "v1:c001f61a5ce2d52e44333d53c71c1b35eee8271176de2b5b157485b00ef2f3b0",
+          "event_id": "110178",
+          "event_status": "O",
+          "local_datetime": "2026-03-14T12:15:00",
+          "location_indicator": "N",
+          "neutral_hometeam": null,
+          "result_status": "W",
+          "result_text": "W 4-3",
+          "tba": false,
+          "utc_datetime": "2026-03-14T16:15:00"
+        },
+        "source_event_id": "njac:baseball:110178",
+        "source_timezone": "ET",
+        "source_url": "https://njacsports.com/calendar.aspx?path=baseball",
+        "sport": "baseball",
+        "start_time_utc": "2026-03-14T16:15:00Z",
+        "status": "FINAL"
+      },
+      "metadata": "9a3b86dba045f2d440a36a142050ac2bbd9cbeeb8a914cf317d14f6032beb7ef.source.json",
+      "sha256": "9a3b86dba045f2d440a36a142050ac2bbd9cbeeb8a914cf317d14f6032beb7ef"
+    },
+    {
+      "label": "UW-Plattville 8",
+      "game": {
+        "away_score": 7,
+        "away_source": {
+          "aliases": [
+            "Northwestern-St Paul",
+            "Northwestern (Minn.)"
+          ],
+          "athletics_url": "http://unweagles.com",
+          "logo_url": ""
+        },
+        "away_team_name": "Northwestern (MN)",
+        "box_score_url": "https://letsgopioneers.com/sports/softball/stats/2026/university-of-northwestern-mn-/boxscore/8064",
+        "date": "2026-02-28",
+        "game_number": 1,
+        "game_time": "5:30 P.M.",
+        "home_score": 8,
+        "home_source": {
+          "aliases": [
+            "UW-Platteville",
+            "PLT",
+            "UWP",
+            "Wis.-Platteville"
+          ],
+          "athletics_url": "https://letsgopioneers.com/",
+          "logo_url": "https://wiacsports.com/images/2019/3/27/logo_platteville.png"
+        },
+        "home_team_name": "UW-Platteville",
+        "source_details": {
+          "all_day": false,
+          "display_fixture_key": "v1:c264c621001e454985325e9eb6dbfc4f5375a25bda93a3eb7403d5becbed7101",
+          "event_id": "69588",
+          "event_status": "O",
+          "local_datetime": "2026-02-28T17:30:00",
+          "location_indicator": "N",
+          "neutral_hometeam": true,
+          "result_status": "W",
+          "result_text": "W 8-7",
+          "tba": false,
+          "utc_datetime": "2026-02-28T23:30:00"
+        },
+        "source_event_id": "wiac:softball:69588",
+        "source_timezone": "CT",
+        "source_url": "https://wiacsports.com/calendar.aspx?path=softball",
+        "sport": "softball",
+        "start_time_utc": "2026-02-28T23:30:00Z",
+        "status": "FINAL"
+      },
+      "metadata": "9a20c613d6680583370b71e79782445d6a26a43da42b91aee7794972ece302bc.source.json",
+      "sha256": "9a20c613d6680583370b71e79782445d6a26a43da42b91aee7794972ece302bc"
+    },
+    {
+      "label": "St. Catherine's U 4",
+      "game": {
+        "away_score": 4,
+        "away_source": {
+          "aliases": [
+            "St. Catherine",
+            "St. Kate's"
+          ],
+          "athletics_url": "http://www.stkatesathletics.com/",
+          "logo_url": ""
+        },
+        "away_team_name": "St. Catherine (MN)",
+        "box_score_url": "https://www.stoutbluedevils.com/sports/softball/stats/2026/st-catherine-university/boxscore/15558",
+        "date": "2026-02-28",
+        "game_number": 1,
+        "game_time": "11:00 A.M.",
+        "home_score": 11,
+        "home_source": {
+          "aliases": [
+            "UW-Stout",
+            "ST",
+            "Wis.-Stout"
+          ],
+          "athletics_url": "http://www.stoutbluedevils.com",
+          "logo_url": "https://wiacsports.com/images/2021/2/19/Stout_Blaze_2020.png"
+        },
+        "home_team_name": "UW-Stout",
+        "source_details": {
+          "all_day": false,
+          "display_fixture_key": "v1:d00985fd7e1447e66bb61207971ada8f5896b5f6da7a3b86d0ae92f85bebf75b",
+          "event_id": "69711",
+          "event_status": "O",
+          "local_datetime": "2026-02-28T11:00:00",
+          "location_indicator": "N",
+          "neutral_hometeam": null,
+          "result_status": "W",
+          "result_text": "W 11-4",
+          "tba": false,
+          "utc_datetime": "2026-02-28T17:00:00"
+        },
+        "source_event_id": "wiac:softball:69711",
+        "source_timezone": "CT",
+        "source_url": "https://wiacsports.com/calendar.aspx?path=softball",
+        "sport": "softball",
+        "start_time_utc": "2026-02-28T17:00:00Z",
+        "status": "FINAL"
+      },
+      "metadata": "8fae4a195aed2f7544a5b27dd1fe9e029f229257223014e8f42012bd01b3f18f.source.json",
+      "sha256": "8fae4a195aed2f7544a5b27dd1fe9e029f229257223014e8f42012bd01b3f18f"
+    }
+  ],
+  "rejected_cases": [
+    {
+      "label": "Hobart",
+      "game": {
+        "away_score": 0,
+        "away_source": {
+          "aliases": [],
+          "athletics_url": "http://clarksonathletics.com/",
+          "logo_url": ""
+        },
+        "away_team_name": "Clarkson",
+        "box_score_url": "https://centennial.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPfK8coRyCvYzH138WGb%2Ft50kkXcrV9lhMxbLoOf%2FKB4U3FyxaUPZFFEO7N9U%2BQquJAYwROgdm6LwGfIOx7GDqV4XLtsKdiocZ2RccJ272%2Ftgwg8m%2F%2BZAEoy%2Fvibm3sYUN&path=baseball",
+        "date": "2026-02-28",
+        "game_number": 1,
+        "game_time": "11:00 A.M.",
+        "home_score": 3,
+        "home_source": {
+          "aliases": [
+            "Franklin & Marshall",
+            "Franklin & Marshall College",
+            "FM"
+          ],
+          "athletics_url": "https://godiplomats.com/",
+          "logo_url": "https://centennial.org/images/logos/Franklin_and_Marshall.png"
+        },
+        "home_team_name": "Franklin & Marshall College",
+        "source_details": {
+          "all_day": false,
+          "display_fixture_key": "v1:eff944a0260a4be64875e6642391a62dbea25f24dd1f9c35c21ea8302e4fe8d8",
+          "event_id": "92456",
+          "event_status": "O",
+          "local_datetime": "2026-02-28T11:00:00",
+          "location_indicator": "H",
+          "neutral_hometeam": null,
+          "result_status": "W",
+          "result_text": "W 3-0",
+          "tba": false,
+          "utc_datetime": "2026-02-28T16:00:00"
+        },
+        "source_event_id": "centennial:baseball:92456",
+        "source_timezone": "ET",
+        "source_url": "https://centennial.org/calendar.aspx?path=baseball",
+        "sport": "baseball",
+        "start_time_utc": "2026-02-28T16:00:00Z",
+        "status": "FINAL"
+      },
+      "metadata": "851f848facc83bf415036855c5fc8a728ee82a1c7eeb0abfb9f70c365997688f.source.json",
+      "sha256": "851f848facc83bf415036855c5fc8a728ee82a1c7eeb0abfb9f70c365997688f"
+    },
+    {
+      "label": "Alfred St.",
+      "game": {
+        "away_score": 6,
+        "away_source": {
+          "aliases": [
+            "Brockport",
+            "SUNY Brockport",
+            "BRK"
+          ],
+          "athletics_url": "https://gobrockport.com/",
+          "logo_url": "https://empire8.com/images/logos/Brockport_Global_200x200.png"
+        },
+        "away_team_name": "Brockport",
+        "box_score_url": "https://empire8.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPxSVPlhcF7lBb2QyBsuA8UCG6z%2F%2F6bYdBDHiCZJwvNgzwkwMVMYn9E9yDcvMtLBt5ZmtuZUiA9Ld8AdKSqqy6WlQZZJJpH7oWlC48YyeDliYaMEMeovH%2BZO7ce3l169W2%2BnISzer5aJ2yqMCtZ%2FtRTw%3D%3D&path=baseball",
+        "date": "2026-02-28",
+        "game_number": 1,
+        "game_time": "11:00 A.M.",
+        "home_score": 7,
+        "home_source": {
+          "aliases": [],
+          "athletics_url": "http://www.nphawks.com/",
+          "logo_url": ""
+        },
+        "home_team_name": "New Paltz",
+        "source_details": {
+          "all_day": false,
+          "display_fixture_key": "v1:09bc86386e35ccbceff1d5fd06bc9f0cd2b02f76f7700cc0041114f224c6ede8",
+          "event_id": "76609",
+          "event_status": "O",
+          "local_datetime": "2026-02-28T11:00:00",
+          "location_indicator": "N",
+          "neutral_hometeam": false,
+          "result_status": "L",
+          "result_text": "L 6-7",
+          "tba": false,
+          "utc_datetime": "2026-02-28T16:00:00"
+        },
+        "source_event_id": "empire8:baseball:76609",
+        "source_timezone": "ET",
+        "source_url": "https://empire8.com/calendar.aspx?path=baseball",
+        "sport": "baseball",
+        "start_time_utc": "2026-02-28T16:00:00Z",
+        "status": "FINAL"
+      },
+      "metadata": "743c08a5a0c49f70de2e88c260d02b2420b7f3e4975ec5700d3dd871b576c94c.source.json",
+      "sha256": "743c08a5a0c49f70de2e88c260d02b2420b7f3e4975ec5700d3dd871b576c94c"
+    },
+    {
+      "label": "St. Mary's (Ind.)",
+      "game": {
+        "away_score": 4,
+        "away_source": {
+          "aliases": [],
+          "athletics_url": "http://www.saintmaryssports.com/",
+          "logo_url": ""
+        },
+        "away_team_name": "Saint Mary's University (Minn.)",
+        "box_score_url": "https://newmacsports.com/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRzAbc1hlm930FbzW7JCSsA%2BqKJNLkokrB2WdIgolo0AI0XMkhKLd9bnz3LS8Z3Ubx87E5cAhGSsS%2B8GC86xogGEJ2lhVcsgUJbgaxqrFFTpMG4TOMtnBUi8xEage4puYO&path=softball",
+        "date": "2026-03-10",
+        "game_number": 1,
+        "game_time": "7:00 P.M.",
+        "home_score": 3,
+        "home_source": {
+          "aliases": [
+            "Emerson",
+            "Emerson College",
+            "emerson"
+          ],
+          "athletics_url": "https://emersonlions.com/",
+          "logo_url": "https://newmacsports.com/images/logos/header_bg.png"
+        },
+        "home_team_name": "Emerson College",
+        "source_details": {
+          "all_day": false,
+          "display_fixture_key": "v1:204052f1eb35addd8c979b3d31d74fc2d247d81c2fd0f8d23a2e036c7ab4c0b2",
+          "event_id": "75036",
+          "event_status": "O",
+          "local_datetime": "2026-03-10T19:00:00",
+          "location_indicator": "N",
+          "neutral_hometeam": null,
+          "result_status": "L",
+          "result_text": "L 3-4",
+          "tba": false,
+          "utc_datetime": "2026-03-10T23:00:00"
+        },
+        "source_event_id": "newmac:softball:75036",
+        "source_timezone": "ET",
+        "source_url": "https://newmacsports.com/calendar.aspx?path=softball",
+        "sport": "softball",
+        "start_time_utc": "2026-03-10T23:00:00Z",
+        "status": "FINAL"
+      },
+      "metadata": "50fa8a96f927ef6ee7e5494dea584da6d1bcb0812e37fdedd93f4229e2183b21.source.json",
+      "sha256": "50fa8a96f927ef6ee7e5494dea584da6d1bcb0812e37fdedd93f4229e2183b21"
+    },
+    {
+      "label": "Johnson & Wales - Charlotte",
+      "game": {
+        "away_score": 2,
+        "away_source": {
+          "aliases": [],
+          "athletics_url": "http://www.jwuathletics.com",
+          "logo_url": ""
+        },
+        "away_team_name": "Johnson & Wales University",
+        "box_score_url": "https://odaconline.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPgd4tJHq%2BHNkuPI2BoSAq8f9tH%2BTtjv6e13kjzaFWHSQQbx44rkATd5vsK%2FsydWgg0m4HZ%2FogOvdkbGlEC2sWrUB%2ByoS2hXK%2BUs323sl5Ocn3hjt2zFGNlpCHLBjfKiwm&path=baseball",
+        "date": "2026-03-29",
+        "game_number": 1,
+        "game_time": "12:00 P.M.",
+        "home_score": 13,
+        "home_source": {
+          "aliases": [
+            "Batten",
+            "BATN"
+          ],
+          "athletics_url": "https://battenathletics.com/",
+          "logo_url": "https://odaconline.com/images/logos/Virginia_Wesleyan_Marlins_Athletic_Logo.svg (1) (1) (1).png"
+        },
+        "home_team_name": "Batten University",
+        "source_details": {
+          "all_day": false,
+          "display_fixture_key": "v1:5b4241b72194caa6d4c962f6df41ef64a3aff50d34cab48991df9ce6d6844e8d",
+          "event_id": "162088",
+          "event_status": "O",
+          "local_datetime": "2026-03-29T12:00:00",
+          "location_indicator": "H",
+          "neutral_hometeam": null,
+          "result_status": "W",
+          "result_text": "W 13-2",
+          "tba": false,
+          "utc_datetime": "2026-03-29T16:00:00"
+        },
+        "source_event_id": "odac:baseball:162088",
+        "source_timezone": "ET",
+        "source_url": "https://odaconline.com/calendar.aspx?path=baseball",
+        "sport": "baseball",
+        "start_time_utc": "2026-03-29T16:00:00Z",
+        "status": "FINAL"
+      },
+      "metadata": "53ff22296596973dd78e3719a34c27558179026cd65a450d4a73f6b20264abbf.source.json",
+      "sha256": "53ff22296596973dd78e3719a34c27558179026cd65a450d4a73f6b20264abbf"
     }
   ]
 }

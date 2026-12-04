@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "url": "https://stoutbluedevils.com/sports/softball/stats/2026/st-catherine-university/boxscore/15558",
+  "fetched_at": "2026-12-04T20:45:09.094662+00:00",
+  "sha256": "8fae4a195aed2f7544a5b27dd1fe9e029f229257223014e8f42012bd01b3f18f",
+  "file": "8fae4a195aed2f7544a5b27dd1fe9e029f229257223014e8f42012bd01b3f18f.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "requested_url": "https://www.stoutbluedevils.com/sports/softball/stats/2026/st-catherine-university/boxscore/15558",
+  "transport": "http",
+  "merge_origin": {
+    "directory": "C:\\Users\\Rylan Wade\\Desktop\\fantasy_D3_baseball\\.local\\full-2026-captures-b",
+    "index": "url-dbf8eddbd1583de7fd708a05d3ab791e4d5c1d15564f5c6e71fd1b0aad4abce0.index.json",
+    "requested_url": "https://www.stoutbluedevils.com/sports/softball/stats/2026/st-catherine-university/boxscore/15558",
+    "final_url": "https://stoutbluedevils.com/sports/softball/stats/2026/st-catherine-university/boxscore/15558",
+    "sha256": "8fae4a195aed2f7544a5b27dd1fe9e029f229257223014e8f42012bd01b3f18f",
+    "fetched_at": "2026-12-04T20:45:09.094662+00:00",
+    "transport": "http"
+  }
+}
