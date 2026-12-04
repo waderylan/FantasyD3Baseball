@@ -421,6 +421,20 @@
         ]
       },
       "capture": "d862a19bf4ced3c66d80eb57fda8377a78b89a884376a10c9b85adafc66f4078-e963a5f946a69f34.source.json"
+    },
+    {
+      "event": "cciw:baseball:89320",
+      "date": "2026-03-10",
+      "sport": "baseball",
+      "teams": {
+        "Southwest Minnesota State University": [
+          "Southwest Minnesota"
+        ],
+        "Carthage College": [
+          "Carthage (WI)"
+        ]
+      },
+      "capture": "bd5bd5a07fe00ab854898cb1abcc5c8ac0f92533d003cec718297fa0e09db5ae-8f3ad6fbbbe360e3.source.json"
     }
   ]
 }

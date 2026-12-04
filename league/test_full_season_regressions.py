@@ -13,6 +13,16 @@ ROOT = Path(__file__).parent / 'source_fixtures' / 'full_season_regressions2026'
 
 
 class FullSeasonFormatTests(SimpleTestCase):
+    def test_surname_period_initial_pitching_change_uses_exact_game_staff(self):
+        case = next(case for case in json.loads((ROOT / 'manifest.json').read_text())['cases'] if case['event'] == 'cciw:baseball:89320')
+        raw, metadata = read_capture(ROOT / case['capture'])
+        options = {'teams': case['teams'], 'sport': 'baseball', 'game_date': dt.date.fromisoformat(case['date'])}
+        parsed = parse_boxscore(raw, **options)
+        self.assertEqual([row['outs'] for records in parsed['pitching'].values() for row in records
+                          if row['first_name'] == 'Jameson' and row['last_name'] == 'Quinn'], [3])
+        with self.assertRaisesMessage(SourceError, 'Cannot attribute a pitching change'):
+            parse_boxscore(raw.replace(b'Quinn. J.', b'Quinn. Q.'), **options)
+
     def test_official_school_displays_preserve_wrong_opponent_rejection(self):
         cases = json.loads((ROOT / 'manifest.json').read_text())['cases'][1:]
         for case in cases:

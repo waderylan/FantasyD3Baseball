@@ -716,6 +716,11 @@ def _attribute_pitching_home_runs(soup, output, teams, explicit_hr):
             match = match_name(comma_initial[1], comma_initial[2], pitchers)
             if match is not None:
                 return match
+        reversed_initial = re.fullmatch(r"([A-Za-z][A-Za-z'’ -]+)\.\s+([A-Za-z])\.", name)
+        if reversed_initial:
+            match = match_name(reversed_initial[2], reversed_initial[1], pitchers)
+            if match is not None:
+                return match
         # The pitching table can contain a fixed-width abbreviated name while
         # the play text contains its full form. Check that direction as well.
         target = {'first_name': given, 'last_name': surname}
