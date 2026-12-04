@@ -528,12 +528,13 @@ def coaches(request, league):
         entry = owned.get(coach.real_team_id)
         display = entry.coach if entry else coach
         rows.append({'coach': display, 'team': entry.team if entry else None,
-                     'owned_coach': entry.coach if entry else None, 'in_pool': True,
-                     'points': scoring.coach_points(coach, league)})
+                     'owned_coach': entry.coach if entry else None, 'in_pool': True})
     for school_id, entry in owned.items():
         if school_id not in seen:
-            rows.append({'coach': entry.coach, 'team': entry.team, 'owned_coach': entry.coach, 'in_pool': False,
-                         'points': scoring.coach_points(entry.coach, league)})
+            rows.append({'coach': entry.coach, 'team': entry.team, 'owned_coach': entry.coach, 'in_pool': False})
+    totals = scoring.coach_point_totals([row['coach'] for row in rows], league)
+    for row in rows:
+        row['points'] = totals[row['coach'].pk]
     rows.sort(key=lambda row: (row['coach'].real_team.name, row['coach'].pk))
     return render_league(request, 'coaches', rows=rows, coach_teams=league.teams.all())
 

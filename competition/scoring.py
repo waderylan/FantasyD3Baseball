@@ -5,6 +5,7 @@ from decimal import Decimal
 from types import SimpleNamespace
 
 from django.core.exceptions import ValidationError
+from django.db.models import Count
 from django.utils import timezone
 
 from league.models import HittingGameLog, PitchingGameLog, RealGame
@@ -77,12 +78,21 @@ def _player_game_points(player_ids, league, start, end, excluded_dates=()):
 
 
 def coach_points(coach, league, start_date=None, end_date=None, excluded_dates=()):
+    return coach_point_totals([coach], league, start_date, end_date, excluded_dates)[coach.pk]
+
+
+def coach_point_totals(coaches, league, start_date=None, end_date=None, excluded_dates=()):
+    """Score program and historical named staff together in one game query."""
+    coaches = list(coaches)
+    totals = {coach.pk: Decimal('0') for coach in coaches}
     start, end = _period(league, start_date, end_date)
-    if start > end:
-        return Decimal('0')
-    wins = RealGame.objects.filter(winner_id=coach.real_team_id, winner__sport=league.sport,
-                                   date__range=(start, end)).exclude(date__in=excluded_dates).count()
-    return Decimal(wins) * _weights(league)['coach_win']
+    if start > end or not coaches:
+        return totals
+    wins = dict(RealGame.objects.filter(winner_id__in={coach.real_team_id for coach in coaches},
+        winner__sport=league.sport, date__range=(start, end)).exclude(date__in=excluded_dates)
+        .values('winner_id').annotate(wins=Count('pk')).values_list('winner_id', 'wins'))
+    weight = _weights(league)['coach_win']
+    return {coach.pk: Decimal(wins.get(coach.real_team_id, 0)) * weight for coach in coaches}
 
 
 def team_week_breakdown(team, week):
