@@ -1,0 +1,25 @@
+{% extends 'competition/base.html' %}
+{% block title %}Try the demo · Fantasy D3{% endblock %}
+{% block content %}
+<h1>Try Fantasy D3</h1>
+<p>Browse a sample baseball or softball league without an account. Teams, players, and game statistics are fictional examples from the 2026 season.</p>
+<p>The demo is read-only. Choose a team to see its roster, matchups, draft results, and standings.</p>
+{% for sample in demo_leagues %}
+<section class="panel" aria-labelledby="demo-{{ sample.pk }}">
+  <h2 id="demo-{{ sample.pk }}">{{ sample.get_sport_display }} demo</h2>
+  <p>{{ sample.name }} · {{ sample.season }} · Sample data</p>
+  <form action="{% url 'demo:switch' %}" method="post">
+    {% csrf_token %}
+    <input type="hidden" name="league_id" value="{{ sample.pk }}">
+    <label for="team-{{ sample.pk }}">View as team</label>
+    <select id="team-{{ sample.pk }}" name="team_id" required>
+      {% for team in sample.teams.all %}<option value="{{ team.pk }}">{{ team.name }}</option>{% endfor %}
+    </select>
+    <button type="submit">Open {{ sample.get_sport_display|lower }} demo</button>
+  </form>
+</section>
+{% empty %}
+<p class="message">The sample leagues are being prepared. Please check back soon.</p>
+{% endfor %}
+<p><a href="{% url 'competition:login' %}">Sign in</a> · <a href="{% url 'competition:register' %}">Create an account</a></p>
+{% endblock %}
