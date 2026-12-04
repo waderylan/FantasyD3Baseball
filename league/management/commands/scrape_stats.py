@@ -162,6 +162,7 @@ class Command(BaseCommand):
                     game, parsed, prepared = prepare_source_game(game, options, imported_teams=imported_teams,
                         reader=read_game, preparer=prepare_game_logs, recoveries=iter_boxscore_recoveries, trace=item)
                     item['url'] = game['box_score_url']
+                    item['phase'] = 'persistence'
                     result = store_game(game, prepared, force=options['force'], dry_run=options['dry_run'])
                     item.update(status='ok', omitted_teams=prepared['omitted_teams'], **result)
                     self.stdout.write(f'{game["date"]} {game["away_team_name"]} at {game["home_team_name"]}: {result["lines"]} lines validated.')

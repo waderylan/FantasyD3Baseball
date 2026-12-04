@@ -89,6 +89,8 @@ class IdentitySourceRecoveryTests(TestCase):
             if command == 'audit_game_sources':
                 self.assertEqual(data['identity_validated'], 1)
                 self.assertEqual(len(item['recovery_captures']), 1)
+            else:
+                self.assertEqual(item['phase'], 'persistence')
         self.assertFalse(RealGame.objects.exists())
         self.assertFalse(HittingGameLog.objects.exists())
 
