@@ -51,7 +51,15 @@ The source APIs are `/api/ingest/` and `/api/ingest/schedule/`. They require `Au
 uv run python manage.py export_stats --sport baseball --conference liberty --start-date 2026-03-01 --end-date 2026-03-31 --send --url https://your-host.example
 ```
 
-Supply the secret through `INGEST_SECRET`. Use `--dry-run` to inspect a redacted preview. Export transport requires HTTPS outside loopback and refuses redirects so credentials are never forwarded to another origin. Send the catalog fixture to the same host before referencing new program/player identities.
+Supply the secret through `INGEST_SECRET`. Use `--dry-run` to inspect a redacted preview. Export transport requires HTTPS outside loopback and refuses redirects so credentials are never forwarded to another origin. Provision the matching catalog before referencing new program/player identities.
+
+Catalog-only fixtures use natural identities, so database primary keys may differ between machines:
+
+```text
+uv run python manage.py dump_scraper_fixture --season 2026 --output .local/catalog-2026.json
+```
+
+After backing up the destination, an authorized operator can import the trusted file with `loaddata`. Conferences match by slug, programs by sport and canonical abbreviation, memberships by program/season, and players by program/season/source ID. A unique unsourced historical player can acquire a verified source ID. Ambiguous unsourced identities abort instead of selecting a row. Existing private roster references retain their local primary keys. Run `setup_catalog` for the appropriate verified sources first so both machines use canonical program codes. Catalog files contain public source records; they contain no accounts or fantasy competitions.
 
 ## Automation
 

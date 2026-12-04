@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 
 from django.core import serializers
-from django.core.management.base import BaseCommand
+from django.core.management.base import BaseCommand, CommandError
 
 from league.models import Conference, ConferenceMembership, RealTeam, Player
 
@@ -26,7 +26,21 @@ class Command(BaseCommand):
             if queryset.model in (Player, ConferenceMembership) and options['season']:
                 queryset = queryset.filter(season=options['season'])
             known = {field.name for field in queryset.model._meta.fields}
-            records.extend(json.loads(serializers.serialize('json', queryset, fields=[field for field in desired if field in known])))
+            relations = {RealTeam: 'conference', ConferenceMembership: 'team', Player: 'real_team'}
+            if queryset.model in relations:
+                queryset = queryset.select_related(relations[queryset.model])
+            objects = list(queryset)
+            identities = set()
+            for obj in objects:
+                key = obj.natural_key()
+                if isinstance(obj, Player) and not obj.source_id:
+                    key = (*key[:-2], *(value.casefold() for value in key[-2:]))
+                if key in identities:
+                    raise CommandError(f'Ambiguous {obj._meta.label} identity {key}; reconcile before exporting.')
+                identities.add(key)
+            records.extend(json.loads(serializers.serialize('json', objects,
+                use_natural_foreign_keys=True, use_natural_primary_keys=True,
+                fields=[field for field in desired if field in known])))
         output = Path(options['output'])
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_text(json.dumps(records, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')

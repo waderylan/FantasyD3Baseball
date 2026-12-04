@@ -1,7 +1,9 @@
 from django.db import models
+from .catalog_keys import ConferenceManager, MembershipManager, PlayerManager, RealTeamManager
 
 
 class Conference(models.Model):
+    objects = ConferenceManager()
     name = models.CharField(max_length=150, unique=True)
     slug = models.SlugField(unique=True)
     website_url = models.URLField(max_length=500)
@@ -17,8 +19,12 @@ class Conference(models.Model):
     def __str__(self):
         return self.name
 
+    def natural_key(self):
+        return (self.slug,)
+
 
 class RealTeam(models.Model):
+    objects = RealTeamManager()
     name = models.CharField(max_length=100)
     abbreviation = models.CharField(max_length=10)
     sport = models.CharField(max_length=10, choices=[('baseball', 'Baseball'), ('softball', 'Softball')], default='baseball')
@@ -40,8 +46,12 @@ class RealTeam(models.Model):
     def __str__(self):
         return self.name
 
+    def natural_key(self):
+        return (self.abbreviation, self.sport)
+
 
 class ConferenceMembership(models.Model):
+    objects = MembershipManager()
     conference = models.ForeignKey(Conference, on_delete=models.CASCADE, related_name='memberships')
     team = models.ForeignKey(RealTeam, on_delete=models.CASCADE, related_name='conference_memberships')
     season = models.PositiveSmallIntegerField(db_index=True)
@@ -50,6 +60,9 @@ class ConferenceMembership(models.Model):
 
     class Meta:
         constraints = [models.UniqueConstraint(fields=['team', 'season'], name='team_conference_per_season')]
+
+    def natural_key(self):
+        return (*self.team.natural_key(), self.season)
 
 
 POSITION_CHOICES = [
@@ -73,6 +86,7 @@ PITCHING_POSITIONS = {'P'}
 
 
 class Player(models.Model):
+    objects = PlayerManager()
     first_name = models.CharField(max_length=50)
     last_name = models.CharField(max_length=50)
     season = models.PositiveSmallIntegerField(default=2026, db_index=True)
@@ -98,6 +112,9 @@ class Player(models.Model):
 
     def __str__(self):
         return f"{self.first_name} {self.last_name} ({self.position})"
+
+    def natural_key(self):
+        return (*self.real_team.natural_key(), self.season, self.source_id, self.first_name, self.last_name)
 
     @property
     def is_pitcher(self):
