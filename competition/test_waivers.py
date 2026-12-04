@@ -11,7 +11,7 @@ from django.core.management.base import CommandError
 from django.urls import reverse
 from django.utils import timezone
 
-from league.models import Conference, Player, RealTeam
+from league.models import Conference, ConferenceMembership, Player, RealTeam
 from .models import League, LeaguePolicy, RosterEntry, Team
 from .waiver_models import WaiverAccount, WaiverClaim
 from .waivers import cancel_round, change_claim, open_round, process_round, process_due_round, submit_claim
@@ -25,6 +25,7 @@ class WaiverTests(TestCase):
         self.stranger = get_user_model().objects.create_user('stranger')
         self.conference = Conference.objects.create(name='Test', slug='test')
         self.school = RealTeam.objects.create(name='College', abbreviation='COL', conference=self.conference)
+        ConferenceMembership.objects.create(team=self.school, conference=self.conference, season=2026, sport='baseball')
         self.league = League.objects.create(name='League', commissioner=self.first, season=2026, status='active', roster_size=2)
         self.league.conferences.add(self.conference)
         self.policy = LeaguePolicy.objects.create(league=self.league, features={'waivers': True})

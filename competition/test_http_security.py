@@ -7,7 +7,7 @@ from django.contrib.auth import get_user_model
 from django.test import Client, TestCase
 from django.urls import reverse
 
-from league.models import Conference, Player, RealGame, RealTeam
+from league.models import Conference, ConferenceMembership, Player, RealGame, RealTeam
 from . import services
 from .models import Activity, Matchup, Team, Week
 
@@ -22,7 +22,9 @@ class HttpSecurityTests(TestCase):
         cls.conference = Conference.objects.create(name='Public Conference', slug='public')
         cls.other_conference = Conference.objects.create(name='Other Conference', slug='other')
         cls.school = RealTeam.objects.create(name='Public School', abbreviation='PUB', conference=cls.conference)
+        ConferenceMembership.objects.create(team=cls.school, conference=cls.conference, season=2026, sport='baseball')
         cls.other_school = RealTeam.objects.create(name='Other School', abbreviation='OTH', conference=cls.other_conference)
+        ConferenceMembership.objects.create(team=cls.other_school, conference=cls.other_conference, season=2026, sport='baseball')
         cls.player = Player.objects.create(first_name='Visible', last_name='Player', position='IF', real_team=cls.school, season=2026)
         cls.other_player = Player.objects.create(first_name='Hidden', last_name='Player', position='IF', real_team=cls.other_school, season=2026)
         cls.league = services.create_league(actor=cls.owner, name='Friends League', season=2026,

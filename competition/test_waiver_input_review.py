@@ -6,7 +6,7 @@ from django.test import TestCase
 from django.urls import reverse
 from django.utils import timezone
 
-from league.models import Conference, Player, RealTeam
+from league.models import Conference, ConferenceMembership, Player, RealTeam
 from . import operations, services, waivers
 from .models import League, LeaguePolicy, Team
 from .operations_models import default_features
@@ -21,6 +21,7 @@ class WaiverInputReviewTests(TestCase):
         cls.new = users.objects.create_user(username='waiver-ui-new')
         conference = Conference.objects.create(name='Waiver UI source', slug='waiver-ui-review')
         school = RealTeam.objects.create(name='Waiver UI college', abbreviation='WUI', conference=conference)
+        ConferenceMembership.objects.create(team=school, conference=conference, season=2026, sport='baseball')
         cls.player = Player.objects.create(first_name='Secret', last_name='Target', position='P', season=2026, real_team=school)
         cls.league = services.create_league(actor=cls.owner, name='Waiver review', season=2026,
             conference_ids=[conference.pk], team_name='Owner')

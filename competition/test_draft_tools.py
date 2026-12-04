@@ -8,7 +8,7 @@ from django.test import Client, TestCase, override_settings
 from django.urls import include, path, reverse
 from django.utils import timezone
 
-from league.models import Conference, HittingGameLog, Player, RealGame, RealTeam
+from league.models import Conference, ConferenceMembership, HittingGameLog, Player, RealGame, RealTeam
 from . import draft_tools, services
 from .models import Activity, DraftPick, LeaguePolicy, RosterEntry, SiteAudit, Team
 from .operations_models import default_features
@@ -31,7 +31,9 @@ class DraftToolsTests(TestCase):
         cls.conference = Conference.objects.create(name='Liberty', slug='liberty')
         cls.other_conference = Conference.objects.create(name='Other', slug='other')
         cls.school = RealTeam.objects.create(name='Home', abbreviation='HOME', conference=cls.conference)
+        ConferenceMembership.objects.create(team=cls.school, conference=cls.conference, season=2026, sport='baseball')
         cls.other_school = RealTeam.objects.create(name='Other', abbreviation='OTHER', conference=cls.other_conference)
+        ConferenceMembership.objects.create(team=cls.other_school, conference=cls.other_conference, season=2026, sport='baseball')
         cls.players = [Player.objects.create(first_name='Player', last_name=f'{i:02}', position='IF', season=2026, real_team=cls.school) for i in range(8)]
         cls.other_player = Player.objects.create(first_name='Outside', last_name='Pool', position='IF', season=2026, real_team=cls.other_school)
         cls.league = services.create_league(actor=cls.owner, name='Friends', season=2026, conference_ids=[cls.conference.pk], team_name='Home')

@@ -7,7 +7,7 @@ from django.core.management import call_command, CommandError
 from django.test import TestCase
 from django.utils import timezone
 
-from league.models import Conference, Player, RealTeam
+from league.models import Conference, ConferenceMembership, Player, RealTeam
 from . import draft_clock, services, waivers
 from .community_models import Notification
 from .models import DraftClock, LeaguePolicy, Team, Week
@@ -22,6 +22,7 @@ class LeagueJobsTests(TestCase):
         self.friend = users.objects.create_user(username='jobs-friend')
         conference = Conference.objects.create(name='Jobs conference', slug='jobs-source')
         school = RealTeam.objects.create(name='Jobs school', abbreviation='JOB', conference=conference)
+        ConferenceMembership.objects.create(team=school, conference=conference, season=2026, sport='baseball')
         self.players = [Player.objects.create(real_team=school, season=2026, position='IF',
             first_name=f'Player{i}', last_name='Jobs') for i in range(8)]
         self.drafting = services.create_league(actor=self.owner, name='Draft job', season=2026,

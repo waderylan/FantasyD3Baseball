@@ -46,10 +46,12 @@ class SeasonPoolBoundaryTests(TestCase):
         self.assert_pool(self.league(2026), [], [])
         self.assert_pool(self.league(2027), [], [])
 
-    def test_unconfigured_legacy_fixture_compatibility_is_explicitly_bounded(self):
-        self.assert_pool(self.league(2027), [self.future], [self.coach])
+    def test_unconfigured_programs_require_an_explicit_annual_membership(self):
+        self.assert_pool(self.league(2027), [], [])
         ConferenceMembership.objects.create(team=self.program, conference=self.second, season=2028, sport='baseball')
         self.assert_pool(self.league(2027), [], [])
+        ConferenceMembership.objects.create(team=self.program, conference=self.first, season=2027, sport='baseball')
+        self.assert_pool(self.league(2027), [self.future], [self.coach])
 
     def test_sport_and_pending_position_boundaries_remain_in_force(self):
         softball = RealTeam.objects.create(name='Program', abbreviation='PROGRAM', sport='softball', conference=self.first)

@@ -11,7 +11,7 @@ from django.test import TestCase, TransactionTestCase
 from django.urls import reverse
 from django.utils import timezone
 
-from league.models import Conference, Player, RealTeam
+from league.models import Conference, ConferenceMembership, Player, RealTeam
 from . import draft_clock, draft_tools, operations, services, tests as core_tests
 from .models import Activity, Draft, DraftClock, DraftPick, LeaguePolicy, SiteAudit, Team
 from .operations_models import default_features
@@ -26,6 +26,7 @@ class DraftClockTests(TestCase):
         cls.outsider = users.objects.create_user(username='clock-outsider')
         conference = Conference.objects.create(name='Clock conference', slug='clock-conference')
         school = RealTeam.objects.create(name='Clock college', abbreviation='CLOCK', conference=conference)
+        ConferenceMembership.objects.create(team=school, conference=conference, season=2026, sport='baseball')
         cls.players = [Player.objects.create(first_name='Player', last_name=str(i), position='IF', season=2026, real_team=school) for i in range(8)]
         cls.league = services.create_league(actor=cls.owner, name='Clock league', season=2026,
             conference_ids=[conference.pk], team_name='Home', roster_size=2)

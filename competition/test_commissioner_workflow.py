@@ -5,7 +5,7 @@ from django.core.exceptions import PermissionDenied, ValidationError
 from django.test import TestCase
 from django.urls import reverse
 
-from league.models import Conference, Player, RealGame, RealTeam
+from league.models import Conference, ConferenceMembership, Player, RealGame, RealTeam
 from . import forms, operations, services
 from .models import Draft, SiteAudit, Team
 
@@ -17,6 +17,7 @@ class CommissionerWorkflowTests(TestCase):
         self.friend = users.objects.create_user(username='friend-workflow')
         self.conference = Conference.objects.create(name='Conference', slug='workflow')
         self.school = RealTeam.objects.create(name='School', abbreviation='SCH', conference=self.conference)
+        ConferenceMembership.objects.create(team=self.school, conference=self.conference, season=2026, sport='baseball')
         self.player = Player.objects.create(first_name='Real', last_name='Athlete', real_team=self.school, season=2026, position='IF')
         self.league = services.create_league(actor=self.owner, name='League', season=2026, conference_ids=[self.conference.pk], team_name='Owner')
         self.other = Team.objects.create(league=self.league, owner=self.friend, name='Friend')

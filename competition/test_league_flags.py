@@ -6,7 +6,7 @@ from django.core.exceptions import ValidationError
 from django.test import TestCase
 from django.utils import timezone
 
-from league.models import Coach, Conference, RealGame, RealTeam
+from league.models import Coach, Conference, ConferenceMembership, RealGame, RealTeam
 from . import operations, scoring, services
 from .models import CoachRosterEntry, Week
 from .operations_models import default_features
@@ -19,6 +19,7 @@ class CoachFlagTests(TestCase):
         owner = get_user_model().objects.create_user(username='coach-control')
         conference = Conference.objects.create(name='Source Conference', slug='coach-source')
         home = RealTeam.objects.create(name='Home School', abbreviation='HOM', conference=conference)
+        ConferenceMembership.objects.create(team=home, conference=conference, season=2026, sport='baseball')
         away = RealTeam.objects.create(name='Away School', abbreviation='AWA')
         league = services.create_league(actor=owner, name='Friends', season=2026,
                                        conference_ids=[conference.pk], team_name='Team')

@@ -35,6 +35,8 @@ class CompetitionTests(TestCase):
         cls.other_conference = Conference.objects.create(name='Other', slug='other')
         cls.real = RealTeam.objects.create(name='College', abbreviation='COL', conference=cls.conference)
         cls.opponent = RealTeam.objects.create(name='Visitor', abbreviation='VIS', conference=cls.other_conference)
+        ConferenceMembership.objects.create(team=cls.real, conference=cls.conference, season=2026, sport='baseball')
+        ConferenceMembership.objects.create(team=cls.opponent, conference=cls.other_conference, season=2026, sport='baseball')
         cls.players = [Player.objects.create(first_name=f'First{i}', last_name=f'Last{i}', position='IF' if i < 10 else 'P', season=2026, real_team=cls.real) for i in range(20)]
         cls.league = create_league(actor=cls.owner, name='Friends', season=2026, conference_ids=[cls.conference.pk], team_name='Home')
         cls.home = cls.league.teams.get(owner=cls.owner)
@@ -136,7 +138,7 @@ class CompetitionTests(TestCase):
                 add_player(self.home, player, actor=self.owner)
 
     def test_annual_membership_overrides_current_conference(self):
-        ConferenceMembership.objects.create(team=self.real, conference=self.other_conference, season=2026)
+        ConferenceMembership.objects.filter(team=self.real, season=2026).update(conference=self.other_conference)
         self.assertFalse(eligible_players(self.league).filter(real_team=self.real).exists())
         self.real.conference = self.other_conference
         self.real.save()
@@ -145,6 +147,7 @@ class CompetitionTests(TestCase):
 
     def test_sport_separates_programs_and_draft_pools(self):
         softball_program = RealTeam.objects.create(name='College', abbreviation='COL', conference=self.conference, sport='softball')
+        ConferenceMembership.objects.create(team=softball_program, conference=self.conference, season=2026, sport='softball')
         softball_player = Player.objects.create(first_name='Softball', last_name='Player', position='IF', real_team=softball_program, season=2026)
         softball_coach = Coach.objects.create(first_name='Softball', last_name='Coach', real_team=softball_program)
         softball_league = create_league(actor=self.owner, name='Softball Friends', season=2026, conference_ids=[self.conference.pk], team_name='Softball Team', sport='softball')
@@ -501,6 +504,7 @@ class SQLiteConcurrencyTests(TransactionTestCase):
         self.third = get_user_model().objects.create_user(username='third')
         conference = Conference.objects.create(name='Conference', slug='conference')
         real = RealTeam.objects.create(name='College', abbreviation='COL', conference=conference)
+        ConferenceMembership.objects.create(team=real, conference=conference, season=2026, sport='baseball')
         self.players = [Player.objects.create(first_name=f'Player{i}', last_name='Test', position='IF', season=2026, real_team=real) for i in range(4)]
         self.league = create_league(actor=self.owner, name='Concurrent', season=2026, conference_ids=[conference.pk], team_name='Home')
         self.home = self.league.teams.get()

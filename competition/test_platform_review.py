@@ -9,7 +9,7 @@ from django.test import RequestFactory, TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
 
-from league.models import Conference, Player, RealTeam
+from league.models import Conference, ConferenceMembership, Player, RealTeam
 from . import draft_tools, operations, services
 from .models import Activity, League, LeaguePolicy, Lineup, RosterEntry, SiteAudit, Team, Week
 
@@ -26,6 +26,7 @@ class PlatformReviewTests(TestCase):
         cls.staff.user_permissions.set(Permission.objects.filter(content_type__app_label='competition'))
         conference = Conference.objects.create(name='Review Conference', slug='review')
         school = RealTeam.objects.create(name='Review School', abbreviation='REV', conference=conference)
+        ConferenceMembership.objects.create(team=school, conference=conference, season=2026, sport='baseball')
         cls.players = [Player.objects.create(first_name=f'Player{i}', last_name='Review', position='IF', season=2026, real_team=school) for i in range(4)]
         cls.league = services.create_league(actor=cls.owner, name='Review League', season=2026, conference_ids=[conference.pk], team_name='Home')
         cls.home = cls.league.teams.get()

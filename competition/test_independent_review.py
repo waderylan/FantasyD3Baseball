@@ -5,7 +5,7 @@ from django.contrib.auth import get_user_model
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.test import TestCase
 
-from league.models import Conference, Player, RealTeam
+from league.models import Conference, ConferenceMembership, Player, RealTeam
 from . import services
 from .models import League, RosterEntry, Team, Week, default_scoring
 
@@ -19,6 +19,7 @@ class AuthorityFreshnessTests(TestCase):
         cls.third = users.objects.create_user(username='third')
         conference = Conference.objects.create(name='Conference', slug='conference')
         school = RealTeam.objects.create(name='College', abbreviation='COL', conference=conference)
+        ConferenceMembership.objects.create(team=school, conference=conference, season=2026, sport='baseball')
         cls.player = Player.objects.create(first_name='Test', last_name='Player', position='IF', season=2026, real_team=school)
         cls.league = services.create_league(actor=cls.owner, name='League', season=2026, conference_ids=[conference.pk], team_name='Home')
         cls.home = cls.league.teams.get()
@@ -62,6 +63,7 @@ class DraftMoveFeasibilityTests(TestCase):
         friend = users.objects.create_user(username='friend')
         conference = Conference.objects.create(name='Conference', slug='conference')
         school = RealTeam.objects.create(name='College', abbreviation='COL', conference=conference)
+        ConferenceMembership.objects.create(team=school, conference=conference, season=2026, sport='baseball')
         league = services.create_league(actor=owner, name='League', season=2026, conference_ids=[conference.pk], team_name='Home')
         home = league.teams.get()
         Team.objects.create(league=league, owner=friend, name='Away')

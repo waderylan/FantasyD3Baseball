@@ -9,7 +9,7 @@ from django.test import TestCase
 from django.urls import reverse
 from django.utils import timezone
 
-from league.models import Conference, Player, RealTeam
+from league.models import Conference, ConferenceMembership, Player, RealTeam
 from . import notifications, services, trade_block
 from .community_models import Announcement, Notification, NotificationPreference, TradeListing, TradeNeed
 from .models import Draft, LeaguePolicy, RosterEntry, SiteAudit, Team, Trade, Week
@@ -25,6 +25,7 @@ class CommunityTests(TestCase):
         cls.outsider = users.objects.create_user(username='community-outsider')
         cls.conference = Conference.objects.create(name='College conference', slug='community')
         cls.school = RealTeam.objects.create(name='Source school', abbreviation='CMS', conference=cls.conference)
+        ConferenceMembership.objects.create(team=cls.school, conference=cls.conference, season=2026, sport='baseball')
         cls.players = [Player.objects.create(first_name=f'First{i}', last_name=f'Last{i}', position='IF',
             season=2026, real_team=cls.school) for i in range(8)]
         cls.league = services.create_league(actor=cls.owner, name='Community league', season=2026,

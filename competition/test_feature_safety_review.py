@@ -8,7 +8,7 @@ from django.db import transaction
 from django.test import TestCase, TransactionTestCase
 from django.utils import timezone
 
-from league.models import Conference, Player, RealTeam
+from league.models import Conference, ConferenceMembership, Player, RealTeam
 from . import draft_clock, notifications, operations, services, trade_block, waivers
 from .community_models import Notification, TradeListing
 from .models import Draft, DraftClock, DraftPick, League, LeaguePolicy, RosterEntry, Team
@@ -26,6 +26,7 @@ class FeatureSafetyReviewTests(TestCase):
         cls.replacement = users.objects.create_user(username='safety-replacement')
         conf = Conference.objects.create(name='Review conference', slug='safety-review')
         school = RealTeam.objects.create(name='Review school', abbreviation='SAFETY', conference=conf)
+        ConferenceMembership.objects.create(team=school, conference=conf, season=2026, sport='baseball')
         cls.players = [Player.objects.create(first_name='Player', last_name=str(i), position='IF', season=2026, real_team=school) for i in range(8)]
         cls.league = services.create_league(actor=cls.owner, name='Review league', season=2026,
             conference_ids=[conf.pk], team_name='Home', roster_size=2)
