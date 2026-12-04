@@ -518,8 +518,13 @@ def team_settings(request, league):
 @member
 def coaches(request, league):
     from .models import CoachRosterEntry
-    owned = {entry.coach_id: entry.team for entry in CoachRosterEntry.objects.filter(league=league, released_at__isnull=True).select_related('team')}
-    rows = [{'coach': coach, 'team': owned.get(coach.pk), 'points': scoring.coach_points(coach, league)} for coach in services.eligible_coaches(league)]
+    owned = {entry.coach.real_team_id: entry for entry in CoachRosterEntry.objects.filter(league=league, released_at__isnull=True).select_related('team', 'coach')}
+    rows = []
+    for coach in services.eligible_coaches(league):
+        entry = owned.get(coach.real_team_id)
+        rows.append({'coach': coach, 'team': entry.team if entry else None,
+                     'owned_coach': bool(entry and entry.coach_id == coach.pk),
+                     'points': scoring.coach_points(coach, league)})
     return render_league(request, 'coaches', rows=rows)
 
 

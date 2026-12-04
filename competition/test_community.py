@@ -292,3 +292,19 @@ class CommunityTests(TestCase):
         response = self.client.get(reverse('competition:standings', args=[self.league.pk]))
         self.assertContains(response, '1.25')
         self.assertContains(response, '1.34')
+
+    def test_school_coach_wins_cannot_be_rostered_twice_under_two_staff_names(self):
+        from league.models import Coach
+        self.active()
+        head = Coach.objects.create(real_team=self.school, first_name='Head', last_name='Coach')
+        assistant = Coach.objects.create(real_team=self.school, first_name='Assistant', last_name='Coach')
+        services.add_coach(self.home, head, actor=self.owner)
+        with self.assertRaises(ValidationError):
+            services.add_coach(self.away, assistant, actor=self.friend)
+        self.client.force_login(self.owner)
+        response = self.client.get(reverse('competition:coaches', args=[self.league.pk]))
+        self.assertEqual({row['team'].pk for row in response.context['rows']}, {self.home.pk})
+        self.assertContains(response, reverse('competition:coach_action', args=[self.league.pk, head.pk, 'drop']))
+        self.assertNotContains(response, reverse('competition:coach_action', args=[self.league.pk, assistant.pk, 'drop']))
+        services.drop_coach(self.home, head, actor=self.owner)
+        services.add_coach(self.away, assistant, actor=self.friend)

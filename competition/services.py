@@ -621,8 +621,8 @@ def add_coach(team, coach, *, actor):
     _freeze_started(league)
     if not eligible_coaches(league).filter(pk=coach.pk).exists():
         raise ValidationError('This coach is outside the selected conferences.')
-    if CoachRosterEntry.objects.filter(league=league, coach=coach, released_at__isnull=True).exists():
-        raise ValidationError('This coach is already rostered in this league.')
+    if CoachRosterEntry.objects.filter(league=league, coach__real_team_id=coach.real_team_id, released_at__isnull=True).exists():
+        raise ValidationError('A coach from this school is already rostered in this league.')
     if team.coach_roster.filter(released_at__isnull=True).exists():
         raise ValidationError('This team already has a coach.')
     entry = CoachRosterEntry.objects.create(league=league, team=team, coach=coach)
