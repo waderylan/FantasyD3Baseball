@@ -488,17 +488,21 @@ def parse_boxscore(html, *, teams, game_date=None, sport=None):
             raise SourceError(f'Box score does not identify {sport}.')
     if game_date is not None:
         title = soup.title.get_text(' ', strip=True) if soup.title else ''
-        date_match = re.search(r'\b(\d{1,2})/(\d{1,2})/(\d{4})\b', title)
-        if not date_match:
-            for label in soup.select('dt'):
-                if label.get_text(' ', strip=True).rstrip(':').lower() == 'date':
-                    value = label.find_next_sibling('dd')
-                    date_match = re.search(r'\b(\d{1,2})/(\d{1,2})/(\d{4})\b', value.get_text() if value else '')
-                    if date_match:
-                        break
-        if not date_match:
+        matches = list(re.finditer(r'\b(\d{1,2})/(\d{1,2})/(\d{4})\b', title))
+        for label in soup.select('dt'):
+            if label.get_text(' ', strip=True).rstrip(':').lower() == 'date':
+                value = label.find_next_sibling('dd')
+                match = re.search(r'\b(\d{1,2})/(\d{1,2})/(\d{4})\b', value.get_text() if value else '')
+                if match:
+                    matches.append(match)
+                elif value and value.get_text(' ', strip=True):
+                    raise SourceError('Box score has an unsupported labeled game date.')
+        if not matches:
             raise SourceError('Box score has no reliable game date.')
-        source_date = dt.date(int(date_match.group(3)), int(date_match.group(1)), int(date_match.group(2)))
+        dates = {dt.date(int(match.group(3)), int(match.group(1)), int(match.group(2))) for match in matches}
+        if len(dates) != 1:
+            raise SourceError(f'Box score title and labeled game dates disagree: {sorted(dates)}.')
+        source_date = next(iter(dates))
         if source_date != game_date:
             raise SourceError(f'Box score date {source_date} differs from calendar date {game_date}.')
     output = {'hitting': {}, 'pitching': {}, 'totals': {}}
@@ -520,6 +524,8 @@ def parse_boxscore(html, *, teams, game_date=None, sport=None):
         heading = caption or table.find_previous(['h1', 'h2', 'h3', 'h4', 'h5'])
         if heading is None:
             raise SourceError('Stat table has no team label.')
+        if re.search(r'\b(?:composite|season|cumulative)\b', heading.get_text(' ', strip=True), re.I):
+            continue
         team = _team_label(heading.get_text(' ', strip=True), teams)
         if team in output[kind]:
             raise SourceError(f'Duplicate {kind} table for {team}.')
@@ -529,6 +535,17 @@ def parse_boxscore(html, *, teams, game_date=None, sport=None):
         total_values = None
         for row in table.select('tbody tr, tfoot tr'):
             cells = row.find_all(['td', 'th'], recursive=False)
+            if (kind == 'pitching' and len(cells) == 2 and name_index == 0 and len(headers) > 2
+                    and headers[1] == 'IP' and re.fullmatch(r'Totals?:?', cells[0].get_text(' ', strip=True), re.I)):
+                nested = cells[1].find_all(['td', 'th'], recursive=False)
+                own_text = ''.join(str(value) for value in cells[1].find_all(string=True, recursive=False)).strip()
+                if (not own_text and len(nested) == len(headers) - 2
+                        and [cell.get('data-label', '').upper() for cell in nested] == headers[2:]):
+                    # Some official school pages emit an unclosed empty IP
+                    # total cell containing its following labeled siblings.
+                    # Expand only this verified layout and keep IP blank.
+                    empty_ip = BeautifulSoup('<td></td>', 'html.parser').td
+                    cells = [cells[0], empty_ip, *nested]
             if len(cells) != len(headers):
                 if not row.get_text(' ', strip=True):
                     continue

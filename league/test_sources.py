@@ -10,7 +10,7 @@ from unittest.mock import patch
 from league.ingestion import prepare_game_logs, store_game, store_schedule
 from league.catalog_discovery import discover_roster_source, parse_standings, standings_for_season
 from league.management.commands.backtest_sources import replay_manifest
-from league.management.commands.sync_rosters import store_roster
+from league.management.commands.sync_rosters import store_roster, roster_difference
 from league.models import Conference, HittingGameLog, PitchingGameLog, Player, RealGame, RealTeam, ScheduledGame
 from league.sources import SourceError, canonical_url, capture_source, match_name, parse_boxscore, parse_calendar_json, parse_outs, parse_position, parse_roster, read_capture
 
@@ -164,3 +164,10 @@ class CatalogImportTests(TestCase):
     def test_program_abbreviations_are_distinct_per_sport(self):
         softball = RealTeam.objects.create(name=self.away.name, abbreviation=self.away.abbreviation, sport='softball')
         self.assertNotEqual(softball.pk, self.away.pk)
+
+    def test_complete_roster_reports_unverified_rows_without_deleting_history(self):
+        source = [{'first_name': 'Jane', 'last_name': 'Doe', 'position': 'P', 'season': 2026,
+                   'class_year': 'JR', 'source_id': '42', 'source_url': 'https://example.org/42', 'photo_url': ''}]
+        result = store_roster(self.away, source, complete_source=True)
+        self.assertEqual([row['id'] for row in result['unverified_database_players']], [self.player.pk])
+        self.assertTrue(Player.objects.filter(pk=self.player.pk).exists())

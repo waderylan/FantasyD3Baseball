@@ -8,6 +8,26 @@ from django.core.management.base import BaseCommand, CommandError
 from league.ingestion import date_argument, discover_games, prepare_game_logs, resolve_team, selected_conferences, store_game, store_schedule, validate_game_totals
 from league.models import ConferenceMembership
 from league.sources import SourceError, fetch_source, parse_boxscore
+from league.source_recovery import recover_boxscore
+
+
+def read_game(game, options):
+    if not game['box_score_url']:
+        raise SourceError('Finished fixture has no box score URL.')
+    aliases = {}
+    for side in ('away', 'home'):
+        name = game[side + '_team_name']
+        values = list((game.get(side + '_source') or {}).get('aliases', []))
+        try:
+            team = resolve_team(name, sport=options['sport'])
+            values.extend([team.abbreviation, *team.aliases])
+        except SourceError:
+            pass
+        aliases[name] = values
+    parsed = parse_boxscore(fetch_source(game['box_score_url'], capture_dir=options['capture_dir'], refresh=options['refresh']),
+                             teams=aliases, game_date=game['date'], sport=options['sport'])
+    validate_game_totals(parsed, game)
+    return parsed
 
 
 class Command(BaseCommand):
@@ -69,20 +89,16 @@ class Command(BaseCommand):
                 item = {'conference': conference.slug, 'event': game['source_event_id'],
                         'url': game['box_score_url'], 'date': game['date'].isoformat()}
                 try:
-                    if not game['box_score_url']:
-                        raise SourceError('Finished fixture has no box score URL.')
-                    aliases = {}
-                    for side in ('away', 'home'):
-                        name = game[side + '_team_name']
-                        values = list((game.get(side + '_source') or {}).get('aliases', []))
-                        try:
-                            team = resolve_team(name, sport=options['sport'])
-                            values.extend([team.abbreviation, *team.aliases])
-                        except SourceError:
-                            pass
-                        aliases[name] = values
-                    parsed = parse_boxscore(fetch_source(game['box_score_url'], capture_dir=options['capture_dir'], refresh=options['refresh']), teams=aliases, game_date=game['date'], sport=options['sport'])
-                    validate_game_totals(parsed, game)
+                    try:
+                        parsed = read_game(game, options)
+                    except SourceError as original_error:
+                        recovery = recover_boxscore(game, capture_dir=options['capture_dir'])
+                        if not recovery:
+                            raise
+                        item.update(original_url=game['box_score_url'], original_error=str(original_error),
+                                    recovery=recovery['provenance'], url=recovery['box_score_url'])
+                        game = {**game, 'box_score_url': recovery['box_score_url']}
+                        parsed = read_game(game, options)
                     prepared = prepare_game_logs(parsed, game_date=game['date'], sport=options['sport'], imported_teams=imported_teams)
                     result = store_game(game, prepared, force=options['force'], dry_run=options['dry_run'])
                     item.update(status='ok', omitted_teams=prepared['omitted_teams'], **result)

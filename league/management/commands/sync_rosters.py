@@ -11,7 +11,21 @@ from league.catalog_sources import ROSTER_POSITION_CORRECTIONS
 from league.sources import SourceError, fetch_source, normalize_name, parse_roster
 
 
-def store_roster(team, records):
+def roster_difference(team, records):
+    """Report database rows absent from a complete official roster; never delete them."""
+    seasons = {record['season'] for record in records}
+    if len(seasons) != 1:
+        raise SourceError('Complete roster comparison requires exactly one season.')
+    source_ids = {record['source_id'] for record in records if record['source_id']}
+    names = {(normalize_name(record['first_name']), normalize_name(record['last_name'])) for record in records}
+    return [{'id': player.pk, 'first_name': player.first_name, 'last_name': player.last_name,
+             'source_id': player.source_id, 'source_url': player.source_url}
+            for player in Player.objects.filter(real_team=team, season=next(iter(seasons)))
+            if (player.source_id and player.source_id not in source_ids)
+            or (not player.source_id and (normalize_name(player.first_name), normalize_name(player.last_name)) not in names)]
+
+
+def store_roster(team, records, *, complete_source=False):
     """Atomically upsert one validated team roster; preserve absent/historical players."""
     created = updated = 0
     with transaction.atomic():
@@ -22,6 +36,8 @@ def store_roster(team, records):
             if player is None:
                 matches = [item for item in candidates if normalize_name(item.first_name) == normalize_name(record['first_name'])
                            and normalize_name(item.last_name) == normalize_name(record['last_name'])]
+                if record['source_id'] and complete_source:
+                    matches = [item for item in matches if not item.source_id]
                 if len(matches) > 1:
                     raise SourceError(f'Ambiguous existing roster identity: {record["first_name"]} {record["last_name"]}.')
                 player = matches[0] if matches else None
@@ -40,7 +56,10 @@ def store_roster(team, records):
                 player.full_clean()
                 player.save(update_fields=list(record))
                 updated += 1
-    return {'created': created, 'updated': updated}
+    result = {'created': created, 'updated': updated}
+    if complete_source:
+        result['unverified_database_players'] = roster_difference(team, records)
+    return result
 
 
 class Command(BaseCommand):
@@ -82,8 +101,12 @@ class Command(BaseCommand):
                                        position_overrides={key: value['position'] for key, value in corrections.items()})
                 if corrections:
                     item['position_corrections'] = corrections
-                result = {} if options['dry_run'] else store_roster(team, records)
+                result = {'unverified_database_players': roster_difference(team, records)} if options['dry_run'] else store_roster(team, records, complete_source=True)
                 item.update(status='ok', players=len(records), **result)
+                if result.get('unverified_database_players'):
+                    item['status'] = 'unverified'
+                    report['failures'] += 1
+                    self.stderr.write(f'{team.abbreviation}: {len(result["unverified_database_players"])} database players are absent from the official roster; review the report.')
                 self.stdout.write(f'{team.abbreviation}: {len(records)} players validated.')
             except (SourceError, ValueError, ValidationError) as exc:
                 item.update(status='error', error=str(exc))
@@ -93,4 +116,4 @@ class Command(BaseCommand):
         if options['report']:
             Path(options['report']).write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
         if report['failures']:
-            raise CommandError(f'{report["failures"]} roster sources failed; successful team imports were retained. See report for coverage.')
+            raise CommandError(f'{report["failures"]} roster sources or database comparisons need review. See the report for exact player identities.')

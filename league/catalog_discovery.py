@@ -8,7 +8,7 @@ from bs4 import BeautifulSoup
 from django.db import transaction
 
 from league.ingestion import discover_games, resolve_team
-from league.management.commands.sync_rosters import store_roster
+from league.management.commands.sync_rosters import store_roster, roster_difference
 from league.models import ConferenceMembership, RealTeam
 from league.sources import SourceError, canonical_url, fetch_source, normalize_name, parse_roster
 
@@ -144,6 +144,13 @@ def discover_conference(conference, *, season, sport, capture_dir=None, refresh=
             roster = discover_roster_source(athletics_url=athletics_url, existing_url=existing.roster_url if existing else '',
                                              season=season, sport=sport, capture_dir=capture_dir,
                                              position_overrides={key: value['position'] for key, value in corrections.items()}, refresh=refresh)
+            if existing:
+                records = parse_roster(fetch_source(roster['url'], capture_dir=capture_dir), source_url=roster['url'], season=season, sport=sport,
+                                       position_overrides={key: value['position'] for key, value in corrections.items()})
+                roster['unverified_database_players'] = roster_difference(existing, records)
+                item['roster'] = roster
+                if roster['unverified_database_players']:
+                    raise SourceError(f'Existing player records absent from the official roster: {roster["unverified_database_players"]}')
             item.update(status='ready', team_id=existing.pk if existing else None, name=name,
                         abbreviation=existing.abbreviation if existing else 'X' + hashlib.sha256((sport + name).encode()).hexdigest()[:8].upper(),
                         aliases=list(dict.fromkeys([member['label'], *metadata.get('aliases', []), *(existing.aliases if existing else [])])),
