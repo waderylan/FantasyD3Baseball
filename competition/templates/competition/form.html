@@ -1,0 +1,6 @@
+{% extends 'competition/base.html' %}
+{% block content %}
+<h1>{{ title }}</h1>
+<div class="panel form-panel"><form method="post">{% csrf_token %}{{ form.as_p }}<button>{{ button }}</button></form></div>
+{% if not user.is_authenticated %}<p><a href="{% url 'competition:login' %}">Log in</a></p>{% endif %}
+{% endblock %}

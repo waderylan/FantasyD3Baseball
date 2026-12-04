@@ -1,0 +1,364 @@
+"""Member HTTP endpoints. Resolve a league and membership before any fantasy query."""
+import datetime
+from functools import wraps
+
+from django.contrib import messages
+from django.contrib.auth import login
+from django.contrib.auth.decorators import login_required
+from django.core.exceptions import PermissionDenied, ValidationError
+from django.core.paginator import Paginator
+from django.db.models import Q
+from django.http import Http404
+from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
+from django.utils import timezone
+from django.views.decorators.http import require_POST
+
+from league.models import Coach, Player, RealGame, ScheduledGame, SLOT_CHOICES, SLOT_LIMITS
+from . import forms, services, scoring
+from .models import League, Team, Invitation, Draft, Week, Matchup, RosterEntry, Activity, Trade, StatDispute
+
+
+def member(view):
+    @login_required
+    @wraps(view)
+    def wrapped(request, league_id, *args, **kwargs):
+        league = get_object_or_404(League, pk=league_id)
+        team = league.teams.filter(owner=request.user).first()
+        if team is None and league.commissioner_id != request.user.pk:
+            raise Http404('League not found.')
+        request.league, request.team = league, team
+        return view(request, league, *args, **kwargs)
+    return wrapped
+
+
+def context(request, **kwargs):
+    return {'league': request.league, 'my_team': request.team,
+            'is_commissioner': request.league.commissioner_id == request.user.pk,
+            'position_choices': ['C', 'IF', 'OF', 'P'], 'slot_types': SLOT_CHOICES, **kwargs}
+
+
+def render_league(request, template, **kwargs):
+    return render(request, f'competition/{template}.html', context(request, **kwargs))
+
+
+def error_message(request, exc):
+    messages.error(request, ' '.join(exc.messages))
+
+
+def commissioner(request, league):
+    if league.commissioner_id != request.user.pk:
+        raise PermissionDenied
+
+
+def available(league):
+    occupied = RosterEntry.objects.filter(league=league, released_at__isnull=True).values('player_id')
+    return services.eligible_players(league).exclude(pk__in=occupied).select_related('real_team')
+
+
+def filtered_players(request, qs):
+    search = request.GET.get('q', '').strip()[:100]
+    for word in search.split():
+        qs = qs.filter(Q(first_name__icontains=word) | Q(last_name__icontains=word))
+    if request.GET.get('position') in {'C', 'IF', 'OF', 'P'}:
+        qs = qs.filter(position=request.GET['position'])
+    if request.GET.get('school', '').isdigit():
+        qs = qs.filter(real_team_id=int(request.GET['school']))
+    return qs
+
+
+@login_required
+def leagues(request):
+    items = League.objects.filter(Q(teams__owner=request.user) | Q(commissioner=request.user)).distinct()
+    return render(request, 'competition/leagues.html', {'leagues': items})
+
+
+def register(request):
+    if request.user.is_authenticated:
+        return redirect('competition:leagues')
+    form = forms.RegisterForm(request.POST or None)
+    if request.method == 'POST' and form.is_valid():
+        user = form.save()
+        login(request, user)
+        return redirect('competition:leagues')
+    return render(request, 'competition/form.html', {'form': form, 'title': 'Create account', 'button': 'Create account'})
+
+
+@login_required
+def league_create(request):
+    form = forms.LeagueForm(request.POST or None)
+    if request.method == 'POST' and form.is_valid():
+        data = form.cleaned_data.copy()
+        data['conference_ids'] = list(data.pop('conferences').values_list('pk', flat=True))
+        try:
+            league = services.create_league(actor=request.user, **data)
+            return redirect('competition:overview', league_id=league.pk)
+        except ValidationError as exc:
+            form.add_error(None, exc)
+    return render(request, 'competition/form.html', {'form': form, 'title': 'Create league', 'button': 'Create league'})
+
+
+@login_required
+def join(request, token):
+    invitation = get_object_or_404(Invitation.objects.select_related('league'), token=token)
+    form = forms.JoinForm(request.POST or None)
+    if request.method == 'POST' and form.is_valid():
+        try:
+            team = services.join_league(token, actor=request.user, **form.cleaned_data)
+            return redirect('competition:overview', league_id=team.league_id)
+        except ValidationError as exc:
+            form.add_error(None, exc)
+    response = render(request, 'competition/form.html', {'form': form, 'title': f'Join {invitation.league.name}', 'button': 'Join league'})
+    response['Referrer-Policy'] = 'no-referrer'
+    return response
+
+
+@member
+def overview(request, league):
+    today = timezone.localdate()
+    week = league.weeks.filter(start_date__lte=today, end_date__gte=today).first()
+    upcoming = league.weeks.filter(end_date__gte=today).first()
+    return render_league(request, 'overview', teams=league.teams.select_related('owner'), current_week=week,
+                         upcoming_week=upcoming, activities=Activity.objects.filter(league=league)[:8],
+                         draft=Draft.objects.filter(league=league).first())
+
+
+@member
+def players(request, league):
+    qs = services.eligible_players(league).select_related('real_team')
+    if request.GET.get('available'):
+        qs = available(league)
+    qs = filtered_players(request, qs)
+    page = Paginator(qs.order_by('last_name', 'first_name', 'pk'), 40).get_page(request.GET.get('page'))
+    ownership = {r.player_id: r.team for r in RosterEntry.objects.filter(league=league, released_at__isnull=True, player_id__in=[p.pk for p in page]).select_related('team')}
+    rows = [{'player': p, 'team': ownership.get(p.pk), 'points': scoring.player_points(p, league)} for p in page]
+    query = request.GET.copy()
+    query.pop('page', None)
+    return render_league(request, 'players', rows=rows, page=page, query=query.urlencode(),
+                         schools=services.eligible_players(league).values('real_team_id', 'real_team__name').distinct().order_by('real_team__name'))
+
+
+@member
+def player_detail(request, league, player_id):
+    player = get_object_or_404(services.eligible_players(league).select_related('real_team'), pk=player_id)
+    logs = player.hitting_logs.filter(game__date__year=league.season).select_related('game__away_team', 'game__home_team')
+    pitching = player.pitching_logs.filter(game__date__year=league.season).select_related('game__away_team', 'game__home_team')
+    owner = RosterEntry.objects.filter(league=league, player=player, released_at__isnull=True).select_related('team').first()
+    return render_league(request, 'player', player=player, hitting=logs, pitching=pitching, ownership=owner,
+                         points=scoring.player_points(player, league))
+
+
+@member
+@require_POST
+def player_action(request, league, player_id, action):
+    player = get_object_or_404(services.eligible_players(league), pk=player_id)
+    if request.team is None:
+        raise PermissionDenied
+    try:
+        if action == 'add':
+            services.add_player(request.team, player, actor=request.user)
+            messages.success(request, f'{player.first_name} {player.last_name} added.')
+        elif action == 'drop':
+            services.drop_player(request.team, player, actor=request.user)
+            messages.success(request, f'{player.first_name} {player.last_name} dropped.')
+        elif action == 'move':
+            try:
+                slot_number = int(request.POST.get('slot_number', ''))
+            except ValueError:
+                raise ValidationError('Select a lineup slot.')
+            services.move_player(request.team, player, request.POST.get('slot_type', ''), slot_number, actor=request.user)
+            messages.success(request, 'Lineup saved.')
+        else:
+            raise Http404
+    except ValidationError as exc:
+        error_message(request, exc)
+    return redirect('competition:roster', league_id=league.pk, team_id=request.team.pk)
+
+
+@member
+def roster(request, league, team_id):
+    team = get_object_or_404(league.teams, pk=team_id)
+    entries = list(team.roster.filter(released_at__isnull=True).select_related('player__real_team'))
+    slot_order = {key: n for n, (key, _) in enumerate(SLOT_CHOICES)}
+    entries.sort(key=lambda r: (slot_order.get(r.slot_type, 99), r.slot_number))
+    rows = [{'entry': r, 'points': scoring.player_points(r.player, league)} for r in entries]
+    slots = [{'type': key, 'number': n, 'label': f'{key}{n}'} for key, count in SLOT_LIMITS.items() for n in range(1, count + 1)]
+    return render_league(request, 'roster', team=team, rows=rows, slots=slots)
+
+
+@member
+def draft_room(request, league):
+    draft = Draft.objects.filter(league=league).first()
+    page = Paginator(filtered_players(request, available(league)).order_by('last_name', 'first_name', 'pk'), 40).get_page(request.GET.get('page'))
+    on_clock = league.teams.filter(pk=draft.on_clock_team_id).first() if draft else None
+    query = request.GET.copy()
+    query.pop('page', None)
+    return render_league(request, 'draft', draft=draft, page=page, query=query.urlencode(),
+                         picks=draft.picks.select_related('player', 'team').order_by('-number') if draft else [],
+                         on_clock=on_clock, teams=league.teams.all(), start_form=forms.DraftStartForm(initial={'rounds': league.roster_size}))
+
+
+@member
+@require_POST
+def draft_action(request, league, action):
+    try:
+        if action == 'start':
+            form = forms.DraftStartForm(request.POST)
+            if not form.is_valid():
+                raise ValidationError([str(e) for errors in form.errors.values() for e in errors])
+            services.start_draft(league, actor=request.user, **form.cleaned_data)
+        elif action == 'pick':
+            player = get_object_or_404(services.eligible_players(league), pk=request.POST.get('player_id', '0'))
+            try:
+                expected = int(request.POST.get('expected_pick', ''))
+            except ValueError:
+                raise ValidationError('Refresh the draft before making a pick.')
+            services.make_pick(league, player, actor=request.user, expected_pick=expected)
+        elif action == 'pause':
+            services.pause_draft(league, actor=request.user)
+        elif action == 'resume':
+            services.resume_draft(league, actor=request.user)
+        else:
+            raise Http404
+    except ValidationError as exc:
+        error_message(request, exc)
+    return redirect('competition:draft', league_id=league.pk)
+
+
+@member
+def schedule(request, league):
+    weeks = league.weeks.prefetch_related('matchups__home', 'matchups__away')
+    return render_league(request, 'schedule', weeks=weeks)
+
+
+@member
+def matchup(request, league, matchup_id):
+    game = get_object_or_404(Matchup.objects.select_related('week', 'home', 'away'), pk=matchup_id, week__league=league)
+    return render_league(request, 'matchup', matchup=game, home_points=scoring.team_week_points(game.home, game.week),
+                         away_points=scoring.team_week_points(game.away, game.week) if game.away else None)
+
+
+@member
+def standings_view(request, league):
+    return render_league(request, 'standings', rows=scoring.standings(league))
+
+
+@member
+def games(request, league):
+    real_teams = services.eligible_players(league).values('real_team_id')
+    qs = RealGame.objects.filter(Q(home_team_id__in=real_teams) | Q(away_team_id__in=real_teams), date__year=league.season).select_related('home_team', 'away_team')
+    upcoming = ScheduledGame.objects.filter(conference__in=league.conferences.all(), date__year=league.season).order_by('date', 'game_time')
+    return render_league(request, 'games', page=Paginator(qs, 50).get_page(request.GET.get('page')), upcoming=upcoming[:100])
+
+
+@member
+def activity(request, league):
+    qs = Activity.objects.filter(league=league).select_related('team', 'actor').order_by('-created_at', '-pk')
+    return render_league(request, 'activity', page=Paginator(qs, 50).get_page(request.GET.get('page')))
+
+
+@member
+def settings_view(request, league):
+    commissioner(request, league)
+    action = request.POST.get('action') if request.method == 'POST' else None
+    invite_form = forms.InviteForm(request.POST if action == 'invite' else None)
+    schedule_form = forms.ScheduleForm(request.POST if action == 'schedule' else None)
+    scoring_form = forms.ScoringForm(request.POST if action == 'scoring' else None, scoring=league.scoring)
+    conference_form = forms.ConferenceForm(request.POST if action == 'conferences' else None, initial={'conferences': league.conferences.all()})
+    try:
+        if action == 'invite' and invite_form.is_valid():
+            services.create_invitation(league, actor=request.user, **invite_form.cleaned_data)
+            messages.success(request, 'Invitation created. Copy the link below.')
+            return redirect('competition:settings', league_id=league.pk)
+        if action == 'schedule' and schedule_form.is_valid():
+            services.generate_schedule(league, actor=request.user, **schedule_form.cleaned_data)
+            messages.success(request, 'Schedule created.')
+            return redirect('competition:schedule', league_id=league.pk)
+        if action == 'scoring' and scoring_form.is_valid():
+            services.update_scoring(league, {key: str(value) for key, value in scoring_form.cleaned_data.items()}, actor=request.user)
+            messages.success(request, 'Scoring saved.')
+            return redirect('competition:settings', league_id=league.pk)
+        if action == 'conferences' and conference_form.is_valid():
+            services.update_conferences(league, list(conference_form.cleaned_data['conferences'].values_list('pk', flat=True)), actor=request.user)
+            messages.success(request, 'Player pool saved.')
+            return redirect('competition:settings', league_id=league.pk)
+        if action == 'freeze':
+            week = get_object_or_404(league.weeks, pk=request.POST.get('week_id', '0'))
+            services.freeze_week(week, actor=request.user)
+            messages.success(request, 'Lineups locked for this week.')
+            return redirect('competition:settings', league_id=league.pk)
+    except ValidationError as exc:
+        error_message(request, exc)
+    invitations = [{'invitation': inv, 'url': request.build_absolute_uri(reverse('competition:join', args=[inv.token]))}
+                   for inv in Invitation.objects.filter(league=league).order_by('-pk')[:20]]
+    return render_league(request, 'settings', invite_form=invite_form, schedule_form=schedule_form,
+                         scoring_form=scoring_form, conference_form=conference_form, invitations=invitations, weeks=league.weeks.all())
+
+
+@member
+@require_POST
+def revoke_invitation(request, league, invitation_id):
+    commissioner(request, league)
+    invitation = get_object_or_404(Invitation, pk=invitation_id, league=league)
+    services.revoke_invitation(invitation, actor=request.user)
+    messages.success(request, 'Invitation revoked.')
+    return redirect('competition:settings', league_id=league.pk)
+
+
+@member
+def trades(request, league):
+    if request.team is None:
+        raise PermissionDenied
+    form = forms.TradeForm(request.POST or None, team=request.team)
+    if request.method == 'POST' and form.is_valid():
+        receiver = get_object_or_404(league.teams, pk=form.cleaned_data['receiver'])
+        try:
+            services.propose_trade(request.team, receiver, form.cleaned_data['give'], form.cleaned_data['receive'], actor=request.user)
+            messages.success(request, 'Trade proposed.')
+            return redirect('competition:trades', league_id=league.pk)
+        except ValidationError as exc:
+            form.add_error(None, exc)
+    return render_league(request, 'trades', form=form, trades=Trade.objects.filter(league=league).select_related('sender', 'receiver').prefetch_related('items__player'))
+
+
+@member
+@require_POST
+def trade_action(request, league, trade_id, action):
+    trade = get_object_or_404(Trade, pk=trade_id, league=league)
+    try:
+        services.respond_trade(trade, action, actor=request.user)
+        messages.success(request, 'Trade updated.')
+    except ValidationError as exc:
+        error_message(request, exc)
+    return redirect('competition:trades', league_id=league.pk)
+
+
+@member
+def disputes(request, league):
+    if request.team is None:
+        raise PermissionDenied
+    kind = request.GET.get('kind', 'hitting')
+    if kind not in {'hitting', 'pitching'}:
+        kind = 'hitting'
+    form = forms.DisputeForm(request.POST or None, league=league, kind=kind, initial={'player': request.GET.get('player'), 'game': request.GET.get('game')})
+    if request.method == 'POST':
+        action = request.POST.get('action', 'submit')
+        try:
+            if action in {'approve', 'deny', 'cancel'}:
+                dispute = get_object_or_404(StatDispute, league=league, pk=request.POST.get('dispute_id', '0'))
+                if action == 'cancel':
+                    services.cancel_dispute(dispute, actor=request.user)
+                else:
+                    services.review_dispute(dispute, action == 'approve', actor=request.user, note=request.POST.get('note', ''))
+                messages.success(request, 'Dispute updated.')
+                return redirect('competition:disputes', league_id=league.pk)
+            if action == 'submit' and form.is_valid():
+                services.submit_dispute(request.team, form.cleaned_data['player'], form.cleaned_data['game'], kind, form.stat_data(), actor=request.user, message=form.cleaned_data['message'])
+                messages.success(request, 'Stat dispute submitted.')
+                return redirect('competition:disputes', league_id=league.pk)
+        except ValidationError as exc:
+            if action == 'submit':
+                form.add_error(None, exc)
+            else:
+                error_message(request, exc)
+    return render_league(request, 'disputes', form=form, kind=kind, disputes=StatDispute.objects.filter(league=league).select_related('player', 'game__away_team', 'game__home_team', 'team'))

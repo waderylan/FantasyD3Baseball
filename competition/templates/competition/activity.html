@@ -1,0 +1,2 @@
+{% extends 'competition/base.html' %}
+{% block content %}<h1>Activity</h1><div class="panel"><ul class="activity-list">{% for item in page %}<li>{{ item.description }}<time>{{ item.created_at|date:'M j, Y, g:i A' }}</time></li>{% empty %}<li>No activity yet.</li>{% endfor %}</ul></div>{% include 'competition/pagination.html' %}{% endblock %}
