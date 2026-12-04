@@ -83,6 +83,15 @@ uv run python manage.py scrape_schedule --season 2026 --sport baseball --confere
 uv run python manage.py scrape_stats --season 2026 --sport baseball --conference liberty --start-date 2026-03-01 --end-date 2026-03-31 --capture-dir .local/sources --report .local/stats.json
 ```
 
+The schedule scraper runs independently of box-score collection. Select multiple conferences by repeating `--conference`, or collect every configured source:
+
+```text
+uv run python manage.py scrape_schedule --season 2026 --sport baseball --conference all --refresh --capture-dir .local/sources --report .local/all-baseball-schedules.json
+uv run python manage.py scrape_schedule --season 2026 --sport softball --conference all --refresh --capture-dir .local/sources --report .local/all-softball-schedules.json
+```
+
+Schedule refreshes preserve source IDs, local dates, UTC start times, neutral-site orientation, and status history. Missing events become removed only within a complete validated conference/sport/date window. Quarantined records block removals. See [schedule scraping and validation](docs/validation/SCHEDULE_SCRAPER.md).
+
 Use `--sport softball` for a separate run. Repeat `--conference` to select multiple sources. Browser rendering is a fallback for official roster pages that require JavaScript; install a browser on the machine running those commands:
 
 ```text
