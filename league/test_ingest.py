@@ -80,6 +80,39 @@ class IngestTests(TestCase):
         self.assertEqual(self.post(payload).status_code, 200)
         self.assertEqual(RealGame.objects.count(), 1)
 
+    def test_reversed_fixture_cannot_create_a_second_game_or_bypass_batch_identity(self):
+        payload = self.payload()
+        reversed_game = copy.deepcopy(payload['games'][0])
+        reversed_game.update(home_team='AWY', away_team='HOM', source_url='https://mirror.example.org/box/123')
+        payload['games'].append(reversed_game)
+        self.assertRejected(payload)
+        self.assertEqual(self.post(self.payload()).status_code, 200)
+        self.assertEqual(self.post({'games': [reversed_game]}).status_code, 400)
+        self.assertEqual(RealGame.objects.count(), 1)
+
+    def test_source_id_disambiguates_same_named_players_and_survives_name_changes(self):
+        self.player.source_id = 'official-123'
+        self.player.save(update_fields=['source_id'])
+        Player.objects.create(real_team=self.home, season=2026, first_name=self.player.first_name,
+            last_name=self.player.last_name, position='IF', source_id='official-456')
+        payload = self.payload()
+        self.assertRejected(payload)
+        log = payload['games'][0]['hitting_logs'][0]
+        log.update(player_source_id='official-123', player_first_name='Published nickname')
+        self.assertEqual(self.post(payload).status_code, 200)
+        self.assertEqual(HittingGameLog.objects.get().player_id, self.player.pk)
+        output = io.StringIO()
+        call_command('export_stats', start_date='2026-03-01', end_date='2026-03-31', stdout=output)
+        exported = json.loads(output.getvalue())['games'][0]['hitting_logs'][0]
+        self.assertEqual(exported['player_source_id'], 'official-123')
+
+    def test_supplied_source_id_never_falls_back_to_name_or_another_sport(self):
+        self.player.source_id = 'right-id'
+        self.player.save(update_fields=['source_id'])
+        payload = self.payload()
+        payload['games'][0]['hitting_logs'][0]['player_source_id'] = 'wrong-id'
+        self.assertRejected(payload)
+
     def test_source_url_cannot_move_game_or_merge_doubleheader(self):
         self.assertEqual(self.post(self.payload()).status_code, 200)
         payload = self.payload()

@@ -22,6 +22,7 @@ def _parse_date(value):
 
 def _player_log(log, fields):
     return {'player_first_name': log.player.first_name, 'player_last_name': log.player.last_name,
+            'player_source_id': log.player.source_id,
             'player_team': log.player.real_team.abbreviation, 'player_season': log.player.season,
             **{field: getattr(log, field) for field in fields}}
 

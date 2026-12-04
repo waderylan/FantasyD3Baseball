@@ -107,7 +107,10 @@ def _player(data, game_date, participants, label, sport):
     season = _integer(data.get('player_season', game_date.year), f'{label}.player_season', 1900, 2200)
     if season != game_date.year:
         _error(f'{label}: player season must match game year.')
+    source_id = _text(data.get('player_source_id', ''), f'{label}.player_source_id', 100, optional=True)
     try:
+        if source_id:
+            return Player.objects.get(source_id=source_id, real_team=team, season=season)
         return Player.objects.get(first_name__iexact=first, last_name__iexact=last, real_team=team, season=season)
     except Player.DoesNotExist:
         _error(f'{label}: player {first} {last} ({team.abbreviation}, {season}) not found. Import its roster first.')
@@ -213,9 +216,11 @@ def ingest(request):
     try:
         with transaction.atomic():
             games = [_validated_game(game, f'games[{i}]') for i, game in enumerate(raw)]
+            participants = {data[key].pk for data in games for key in ('home_team', 'away_team')}
+            list(RealTeam.objects.select_for_update().filter(pk__in=participants).order_by('pk'))
             seen, urls, affected = set(), set(), set()
             for data in games:
-                identity = (data['date'], data['home_team'].pk, data['away_team'].pk, data['game_number'])
+                identity = (data['date'], tuple(sorted((data['home_team'].pk, data['away_team'].pk))), data['game_number'])
                 if identity in seen or (data['source_url'] and data['source_url'] in urls):
                     _error('Duplicate game identity or source URL in request.')
                 seen.add(identity)
@@ -223,6 +228,9 @@ def ingest(request):
                     urls.add(data['source_url'])
                 lookup = {field: data[field] for field in ('date', 'home_team', 'away_team', 'game_number')}
                 game = RealGame.objects.select_for_update().filter(**lookup).first()
+                if game is None and RealGame.objects.filter(date=data['date'], game_number=data['game_number'],
+                        home_team=data['away_team'], away_team=data['home_team']).exists():
+                    _error('A game already has these participants, date and game number with reversed home/away. Reconcile its source identity first.')
                 by_url = RealGame.objects.select_for_update().filter(source_url=data['source_url']).first() if data['source_url'] else None
                 if by_url and (game is None or by_url.pk != game.pk):
                     _error('Source URL already identifies a different game. Correct the date, teams, or game number.')
