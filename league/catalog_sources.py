@@ -124,6 +124,7 @@ PLAYER_NAME_ALIASES = {
     },
     ('EMER', 'softball', 2026): {
         'calsheehan': {'source_id': '3765', 'source_url': 'https://emersonlions.com/sports/softball/roster/caleigh-sheehan/3765'},
+        'tessaburroso': {'source_id': '3767', 'source_url': 'https://emersonlions.com/sports/softball/roster/tessa-burosso/3767'},
     },
     ('JHU', 'baseball', 2026): {
         'mikebaturin': {'source_id': '21448', 'source_url': 'https://hopkinssports.com/sports/baseball/roster/michael-baturin/21448'},

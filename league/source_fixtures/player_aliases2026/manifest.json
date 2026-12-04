@@ -161,6 +161,14 @@
     "https://emersonlions.com/sports/softball/stats/2026": {
       "metadata": "d408e490c25dde348755e7a1741a3ca0bc362f91cca5461c0b8c62320ac58d30-a944d5da34cf896a.source.json",
       "final_url": "https://emersonlions.com/sports/softball/stats/2026"
+    },
+    "https://newmacsports.com/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRzAbc1hlm930FbzW7JCSsA%2BqKJNLkokrB2WdIgolo0AI0XMkhKLd9bnz3LS8Z3UbxH0CHHLanoz1mrqgIVesFmksUo0VRQmJCSMMtQ66MlXEWLZC6mf4%2BU8B3n7M4jAgb&path=softball": {
+      "metadata": "a3c35ef473dc486e996ba260fced55cec79c08f5e43889d45f7706cbc15b523d-e1fea6cd359276dc.source.json",
+      "final_url": "https://newmacsports.com/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRzAbc1hlm930FbzW7JCSsA%2BqKJNLkokrB2WdIgolo0AI0XMkhKLd9bnz3LS8Z3UbxH0CHHLanoz1mrqgIVesFmksUo0VRQmJCSMMtQ66MlXEWLZC6mf4%2BU8B3n7M4jAgb&path=softball"
+    },
+    "https://emersonlions.com/sports/softball/stats/2026/wisconsin-lutheran-college/boxscore/4310": {
+      "metadata": "8428ed3777f451a58011037d8f9ab2277726a3182bbe0aa359185dba2cd73043-91cc3dffc0856b2c.source.json",
+      "final_url": "https://emersonlions.com/sports/softball/stats/2026/wisconsin-lutheran-college/boxscore/4310"
     }
   },
   "cases": [
@@ -711,6 +719,39 @@
         "Cal Sheehan",
         "Sheehan, Caleigh"
       ]
+    },
+    {
+      "team": "EMER",
+      "sport": "softball",
+      "first_name": "Tessa",
+      "last_name": "Burosso",
+      "source_id": "3767",
+      "source_url": "https://emersonlions.com/sports/softball/roster/tessa-burosso/3767",
+      "aliases": [
+        {
+          "first_name": "Tessa",
+          "last_name": "Burroso"
+        }
+      ],
+      "proof_urls": [
+        "https://newmacsports.com/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRzAbc1hlm930FbzW7JCSsA%2BqKJNLkokrB2WdIgolo0AI0XMkhKLd9bnz3LS8Z3UbxH0CHHLanoz1mrqgIVesFmksUo0VRQmJCSMMtQ66MlXEWLZC6mf4%2BU8B3n7M4jAgb&path=softball",
+        "https://emersonlions.com/sports/softball/stats/2026/wisconsin-lutheran-college/boxscore/4310",
+        "https://emersonlions.com/sports/softball/stats/2026"
+      ],
+      "proof_text": [
+        "Tessa Burroso",
+        "Burosso, Tessa"
+      ],
+      "paired_game_proof": {
+        "raw_url": "https://newmacsports.com/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRzAbc1hlm930FbzW7JCSsA%2BqKJNLkokrB2WdIgolo0AI0XMkhKLd9bnz3LS8Z3UbxH0CHHLanoz1mrqgIVesFmksUo0VRQmJCSMMtQ66MlXEWLZC6mf4%2BU8B3n7M4jAgb&path=softball",
+        "linked_url": "https://emersonlions.com/sports/softball/stats/2026/wisconsin-lutheran-college/boxscore/4310",
+        "date": "2026-03-08",
+        "runs": [
+          3,
+          4
+        ],
+        "raw_name": "Tessa Burroso"
+      }
     }
   ],
   "sports": [
