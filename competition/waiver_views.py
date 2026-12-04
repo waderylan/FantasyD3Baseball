@@ -35,7 +35,7 @@ def waiver_page(request, league):
     selected = None
     form = None
     if request.GET.get('player'):
-        if not request.GET['player'].isascii() or not request.GET['player'].isdigit():
+        if len(request.GET['player']) > 18 or not request.GET['player'].isascii() or not request.GET['player'].isdigit():
             raise Http404
         selected = get_object_or_404(services.eligible_players(league), pk=request.GET['player'])
         if request.team and round and round.closes_at > timezone.now():
