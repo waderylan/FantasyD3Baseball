@@ -1,0 +1,415 @@
+{
+  "season": 2026,
+  "sport": "baseball",
+  "cases": [
+    {
+      "event": "liberty:baseball:68186",
+      "game": {
+        "source_event_id": "liberty:baseball:68186",
+        "date": "2026-03-01",
+        "away_team_name": "Plattsburgh",
+        "home_team_name": "Vassar College",
+        "game_time": "2:00 P.M.",
+        "away_score": 3,
+        "home_score": 2,
+        "status": "FINAL",
+        "box_score_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPra3l5WODlNo8k6QancyFDAunn7%2FC6aoZKrahI7ekub%2B6WIgt%2FyChiKz0UV7xZzGen8R2MBdCAuUjLDN8OGUcZkZbhvnprD4nSBzYJCAenJI%3D&path=baseball",
+        "game_number": 2,
+        "sport": "baseball",
+        "away_source": {
+          "aliases": [],
+          "logo_url": "",
+          "athletics_url": "http://gocardinalsports.com/"
+        },
+        "home_source": {
+          "aliases": [
+            "Vassar",
+            "VSSR",
+            "VAS"
+          ],
+          "logo_url": "https://libertyleagueathletics.com/images/logos/x18.png",
+          "athletics_url": "http://www.vassarathletics.com"
+        }
+      },
+      "teams": {
+        "Plattsburgh": [],
+        "Vassar College": [
+          "Vassar",
+          "VSSR",
+          "VAS"
+        ]
+      },
+      "capture": "2bdf524346aeb84ad3da7de4c2d7458407248eb1b342c0a3443c803f6a21a0ea.source.json",
+      "expected": [
+        {
+          "team": "Vassar College",
+          "ab": 1,
+          "runs": 0,
+          "hits": 0,
+          "doubles": 0,
+          "triples": 0,
+          "hr": 0,
+          "rbi": 0,
+          "bb": 2,
+          "so": 1,
+          "sb": 0,
+          "cs": 1,
+          "hbp": 1,
+          "first_name": "Jack",
+          "last_name": "Johnson"
+        },
+        {
+          "team": "Vassar College",
+          "ab": 2,
+          "runs": 0,
+          "hits": 0,
+          "doubles": 0,
+          "triples": 0,
+          "hr": 0,
+          "rbi": 0,
+          "bb": 1,
+          "so": 0,
+          "sb": 0,
+          "cs": 0,
+          "hbp": 1,
+          "first_name": "Eric",
+          "last_name": "Wallick"
+        }
+      ]
+    },
+    {
+      "event": "liberty:baseball:67851",
+      "game": {
+        "source_event_id": "liberty:baseball:67851",
+        "date": "2026-03-09",
+        "away_team_name": "Wheaton (Mass.)",
+        "home_team_name": "Rochester Institute of Technology",
+        "game_time": "11:00 A.M.",
+        "away_score": 4,
+        "home_score": 3,
+        "status": "FINAL",
+        "box_score_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUP%2FRdIPt2SZdkAkpoeTctyA%2Fvf9fjRI9q5pyIV9k9RIoHzutA%2FCRlvynwfNByiHT1eiosvidwoI1Ppju9zFHBH8OjdtCG4YA%2B71xIug9QgYqnuaKnwIWu6uRodw7%2Fy1FfA&path=baseball",
+        "game_number": 1,
+        "sport": "baseball",
+        "away_source": {
+          "aliases": [],
+          "logo_url": "",
+          "athletics_url": "https://wheatoncollegelyons.com/"
+        },
+        "home_source": {
+          "aliases": [
+            "RIT"
+          ],
+          "logo_url": "https://libertyleagueathletics.com/images/logos/q20.png",
+          "athletics_url": "http://ritathletics.com/"
+        }
+      },
+      "teams": {
+        "Wheaton (Mass.)": [],
+        "Rochester Institute of Technology": [
+          "RIT"
+        ]
+      },
+      "capture": "45591ba20d24667ae80e89827d868a1f543a6f82ecf5dea3e647b2913df74ec7.source.json",
+      "expected": [
+        {
+          "team": "Rochester Institute of Technology",
+          "ab": 3,
+          "runs": 0,
+          "hits": 0,
+          "doubles": 0,
+          "triples": 0,
+          "hr": 0,
+          "rbi": 0,
+          "bb": 1,
+          "so": 1,
+          "sb": 1,
+          "cs": 0,
+          "hbp": 0,
+          "first_name": "Evan",
+          "last_name": "Kurtz"
+        }
+      ]
+    },
+    {
+      "event": "liberty:baseball:67906",
+      "game": {
+        "source_event_id": "liberty:baseball:67906",
+        "date": "2026-03-12",
+        "away_team_name": "Dickinson",
+        "home_team_name": "University of Rochester",
+        "game_time": "9:30 A.M.",
+        "away_score": 6,
+        "home_score": 9,
+        "status": "FINAL",
+        "box_score_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPC%2BsQleZi8JkXEdg01fPnPPVXaFLa%2FDUappgLx6QlRE7pbLFUGSfWBhg1hOwGrhPjby%2BiHtepY%2F0LaOh9AFFrZo5eRBSTgepxLIls38H0K1cCOOtIOJCekalLrXzuFmjg&path=baseball",
+        "game_number": 1,
+        "sport": "baseball",
+        "away_source": {
+          "aliases": [],
+          "logo_url": "",
+          "athletics_url": "http://www.dickinsonathletics.com"
+        },
+        "home_source": {
+          "aliases": [
+            "Rochester",
+            "RCHSTR",
+            "ROC"
+          ],
+          "logo_url": "https://libertyleagueathletics.com/images/logos/200x200 Spirit R (2).png",
+          "athletics_url": "http://www.uofrathletics.com/"
+        }
+      },
+      "teams": {
+        "Dickinson": [],
+        "University of Rochester": [
+          "Rochester",
+          "RCHSTR",
+          "ROC"
+        ]
+      },
+      "capture": "a401968e30087b581f15982507222cfb9468434e650365560042a7e44d8ad49e.source.json",
+      "expected": [
+        {
+          "team": "University of Rochester",
+          "ab": 0,
+          "runs": 0,
+          "hits": 0,
+          "doubles": 0,
+          "triples": 0,
+          "hr": 0,
+          "rbi": 0,
+          "bb": 0,
+          "so": 0,
+          "sb": 0,
+          "cs": 0,
+          "hbp": 1,
+          "first_name": "Daniel",
+          "last_name": "Gudin"
+        }
+      ]
+    },
+    {
+      "event": "liberty:baseball:67905",
+      "game": {
+        "source_event_id": "liberty:baseball:67905",
+        "date": "2026-03-13",
+        "away_team_name": "Washington and Jefferson",
+        "home_team_name": "University of Rochester",
+        "game_time": "9:00 A.M.",
+        "away_score": 7,
+        "home_score": 4,
+        "status": "FINAL",
+        "box_score_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPC%2BsQleZi8JkXEdg01fPnPPVXaFLa%2FDUappgLx6QlRE7pbLFUGSfWBhg1hOwGrhPjfV9jNjpgck4tYL8yNwB2IQdJiQKvjw7U1Ygrs9O6o5zcxDQHxaZifw6pLNjACakP&path=baseball",
+        "game_number": 1,
+        "sport": "baseball",
+        "away_source": {
+          "aliases": [],
+          "logo_url": "",
+          "athletics_url": "http://gopresidents.com/"
+        },
+        "home_source": {
+          "aliases": [
+            "Rochester",
+            "RCHSTR",
+            "ROC"
+          ],
+          "logo_url": "https://libertyleagueathletics.com/images/logos/200x200 Spirit R (2).png",
+          "athletics_url": "http://www.uofrathletics.com/"
+        }
+      },
+      "teams": {
+        "Washington and Jefferson": [],
+        "University of Rochester": [
+          "Rochester",
+          "RCHSTR",
+          "ROC"
+        ]
+      },
+      "capture": "b2b1c33f2fd49b589d4f693d029698a527d40ba606761cbe1325b99753e90207.source.json",
+      "expected": [
+        {
+          "team": "University of Rochester",
+          "ab": 4,
+          "runs": 2,
+          "hits": 0,
+          "doubles": 0,
+          "triples": 0,
+          "hr": 0,
+          "rbi": 0,
+          "bb": 0,
+          "so": 0,
+          "sb": 0,
+          "cs": 0,
+          "hbp": 1,
+          "first_name": "Carlos",
+          "last_name": "Barajas"
+        }
+      ]
+    },
+    {
+      "event": "liberty:baseball:67990",
+      "game": {
+        "source_event_id": "liberty:baseball:67990",
+        "date": "2026-03-20",
+        "away_team_name": "Bard College",
+        "home_team_name": "Skidmore College",
+        "game_time": "12:00 P.M.",
+        "away_score": 5,
+        "home_score": 16,
+        "status": "FINAL",
+        "box_score_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPs3%2BlXX2%2FLXhnC1PmiN1CJ5hO9Hp2Y432pEw7T0HpTwGgy8ggHoYwy5ez3CKwndA3QDeLOm9ivqvEng9DfuY4Qjx1YXIA3JIwLxGhcfIk%2FYA%3D&path=baseball",
+        "game_number": 1,
+        "sport": "baseball",
+        "away_source": {
+          "aliases": [
+            "Bard",
+            "BARD",
+            "BRD"
+          ],
+          "logo_url": "https://libertyleagueathletics.com/images/logos/sidearm_bard_logo.png",
+          "athletics_url": "https://bardathletics.com/"
+        },
+        "home_source": {
+          "aliases": [
+            "Skidmore",
+            "SKDMR",
+            "SKD"
+          ],
+          "logo_url": "https://libertyleagueathletics.com/images/logos/SkidmoreLogo200x200.png",
+          "athletics_url": "http://www.skidmoreathletics.com"
+        }
+      },
+      "teams": {
+        "Bard College": [
+          "Bard",
+          "BARD",
+          "BRD"
+        ],
+        "Skidmore College": [
+          "Skidmore",
+          "SKDMR",
+          "SKD"
+        ]
+      },
+      "capture": "09aaf92734fcf2d0d5aae03c983c5aebd9227de175c9afe757adc22054084818.source.json",
+      "expected": [
+        {
+          "team": "Skidmore College",
+          "ab": 2,
+          "runs": 2,
+          "hits": 0,
+          "doubles": 0,
+          "triples": 0,
+          "hr": 0,
+          "rbi": 0,
+          "bb": 3,
+          "so": 0,
+          "sb": 0,
+          "cs": 0,
+          "hbp": 0,
+          "first_name": "Jack",
+          "last_name": "Collins"
+        },
+        {
+          "team": "Skidmore College",
+          "ab": 3,
+          "runs": 2,
+          "hits": 1,
+          "doubles": 0,
+          "triples": 0,
+          "hr": 1,
+          "rbi": 1,
+          "bb": 1,
+          "so": 1,
+          "sb": 0,
+          "cs": 0,
+          "hbp": 0,
+          "first_name": "Quinn",
+          "last_name": "McDonald"
+        },
+        {
+          "team": "Skidmore College",
+          "ab": 0,
+          "runs": 0,
+          "hits": 0,
+          "doubles": 0,
+          "triples": 0,
+          "hr": 0,
+          "rbi": 0,
+          "bb": 0,
+          "so": 0,
+          "sb": 0,
+          "cs": 0,
+          "hbp": 0,
+          "first_name": "Quinn",
+          "last_name": "Hocom"
+        }
+      ]
+    },
+    {
+      "event": "liberty:baseball:68049",
+      "game": {
+        "source_event_id": "liberty:baseball:68049",
+        "date": "2026-03-20",
+        "away_team_name": "Rensselaer Polytechnic Institute",
+        "home_team_name": "Vassar College",
+        "game_time": "2:30 P.M.",
+        "away_score": 9,
+        "home_score": 5,
+        "status": "FINAL",
+        "box_score_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPra3l5WODlNo8k6QancyFDAunn7%2FC6aoZKrahI7ekub%2B6WIgt%2FyChiKz0UV7xZzGep5ysZR6spJbJ44yczjguTn7ije8CnvHVL9jRU6%2F1wRY%3D&path=baseball",
+        "game_number": 1,
+        "sport": "baseball",
+        "away_source": {
+          "aliases": [
+            "RPI"
+          ],
+          "logo_url": "https://libertyleagueathletics.com/images/logos/q16.png",
+          "athletics_url": "http://www.rpiathletics.com"
+        },
+        "home_source": {
+          "aliases": [
+            "Vassar",
+            "VSSR",
+            "VAS"
+          ],
+          "logo_url": "https://libertyleagueathletics.com/images/logos/x18.png",
+          "athletics_url": "http://www.vassarathletics.com"
+        }
+      },
+      "teams": {
+        "Rensselaer Polytechnic Institute": [
+          "RPI",
+          "Rensselaer"
+        ],
+        "Vassar College": [
+          "Vassar",
+          "VSSR",
+          "VAS"
+        ]
+      },
+      "capture": "8d525158f897682b6305dbeb8186b5a9a720e02226e1c895ad4c1ee0d73b9729.source.json",
+      "expected": [
+        {
+          "team": "Vassar College",
+          "ab": 2,
+          "runs": 0,
+          "hits": 0,
+          "doubles": 0,
+          "triples": 0,
+          "hr": 0,
+          "rbi": 1,
+          "bb": 0,
+          "so": 0,
+          "sb": 0,
+          "cs": 0,
+          "hbp": 0,
+          "first_name": "Kieran",
+          "last_name": "McGrath"
+        }
+      ]
+    }
+  ],
+  "calendar_capture": "4be585113c381943ce6509e9819e502ca9a4d216e3f3a393e18c96e5bffe4e77.source.json"
+}

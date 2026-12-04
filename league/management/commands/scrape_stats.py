@@ -5,7 +5,7 @@ from pathlib import Path
 
 from django.core.management.base import BaseCommand, CommandError
 
-from league.ingestion import date_argument, discover_games, prepare_game_logs, resolve_team, selected_conferences, store_game, store_schedule, validate_game_totals
+from league.ingestion import TeamIdentityConflict, date_argument, discover_games, prepare_game_logs, resolve_team, selected_conferences, store_game, store_schedule, validate_game_totals
 from league.models import ConferenceMembership
 from league.sources import SourceError, fetch_source, parse_boxscore
 from league.source_recovery import recover_boxscore
@@ -21,6 +21,8 @@ def read_game(game, options):
         try:
             team = resolve_team(name, sport=options['sport'], athletics_url=(game.get(side + '_source') or {}).get('athletics_url'))
             values.extend([team.abbreviation, *team.aliases])
+        except TeamIdentityConflict:
+            raise
         except SourceError:
             pass
         aliases[name] = values

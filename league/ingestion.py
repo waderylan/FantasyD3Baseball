@@ -9,6 +9,10 @@ from league.models import Conference, HittingGameLog, PitchingGameLog, Player, R
 from league.sources import SourceError, calendar_api_url, canonical_url, fetch_source, match_name, normalize_name, parse_calendar_json
 
 
+class TeamIdentityConflict(SourceError):
+    """Official source fields disagree about an established school identity."""
+
+
 def resolve_team(name, *, sport, create_opponent=False, athletics_url=None):
     # Display names vary by publisher. An official athletics origin identifies
     # the configured program before a previously imported opponent alias can.
@@ -17,9 +21,14 @@ def resolve_team(name, *, sport, create_opponent=False, athletics_url=None):
         matches = [team for team in RealTeam.objects.filter(sport=sport).exclude(roster_url='')
                    if (urlsplit(team.roster_url).hostname or '').lower().removeprefix('www.') == host]
         if len(matches) == 1:
+            key = normalize_name(name)
+            named = [team for team in RealTeam.objects.filter(sport=sport).exclude(roster_url='')
+                     if key in {normalize_name(value) for value in [team.name, team.abbreviation, *team.aliases]}]
+            if len(named) == 1 and named[0].pk != matches[0].pk:
+                raise TeamIdentityConflict(f'Official school name {name!r} conflicts with athletics host {host!r}.')
             return matches[0]
         if len(matches) > 1:
-            raise SourceError(f'Multiple {sport} programs use official athletics host {host!r}. Reconcile the catalog.')
+            raise TeamIdentityConflict(f'Multiple {sport} programs use official athletics host {host!r}. Reconcile the catalog.')
     direct = RealTeam.objects.filter(sport=sport, name__iexact=name).first()
     if direct is not None:
         return direct
@@ -130,6 +139,8 @@ def prepare_game_logs(parsed, *, game_date, sport, imported_teams=None, team_sou
         for team_name, records in parsed[kind].items():
             try:
                 team = resolve_team(team_name, sport=sport, athletics_url=(team_sources or {}).get(team_name, {}).get('athletics_url'))
+            except TeamIdentityConflict:
+                raise
             except SourceError:
                 if imported_teams is None:
                     raise
