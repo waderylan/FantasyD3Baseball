@@ -120,14 +120,26 @@ def iter_boxscore_recoveries(game, *, capture_dir=None, refresh=False, maximum=2
         raise SourceError('Recovery permits one or two official school alternatives.')
     if game.get('sport') not in {'baseball', 'softball'} or any(game.get(side + '_score') is None for side in ('away', 'home')):
         return
+    scopes = {}
+    for side in ('home', 'away'):
+        urls = _school_urls(game, side)
+        source_host = (game.get(side + '_source') or {}).get('athletics_url')
+        allowed = school_source_hosts(source_host) if source_host else None
+        if not source_host and urls:
+            # A generic publisher alias can name two campuses. Neither the
+            # other school's schedule nor a coincident score chooses one.
+            groups = [school_source_hosts(url) for url in urls]
+            allowed = set.intersection(*groups)
+            if not allowed:
+                return
+        scopes[side] = (urls, allowed)
     failed_url = canonical_url(game['box_score_url']) if game.get('box_score_url') else ''
     seen, emitted = {failed_url}, 0
     for side, other_side in (('home', 'away'), ('away', 'home')):
         metadata = game.get(other_side + '_source') or {}
         opponent_keys = _school_keys([game[other_side + '_team_name'], *metadata.get('aliases', [])])
-        source_host = (game.get(side + '_source') or {}).get('athletics_url')
-        allowed = school_source_hosts(source_host) if source_host else None
-        for schedule_url in _school_urls(game, side):
+        urls, allowed = scopes[side]
+        for schedule_url in urls:
             try:
                 require_source_host(schedule_url, allowed)
                 rows = parse_school_schedule(fetch_source(schedule_url, capture_dir=capture_dir, refresh=refresh,

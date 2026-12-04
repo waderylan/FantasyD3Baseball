@@ -2,6 +2,7 @@
 from itertools import islice
 
 from league.ingestion import TeamIdentityConflict
+from league.published_totals import TotalsAuditError
 from league.sources import SourceError, canonical_url, require_source_host, school_source_hosts
 
 
@@ -77,8 +78,8 @@ def prepare_source_game(game, options, *, imported_teams, reader, preparer, reco
                 result = attempt({**game, 'box_score_url': url}, {**options, 'expected_hosts': hosts})
             except TeamIdentityConflict:
                 raise
-            except SourceError as exc:
-                attempt_trace.update(error=str(exc), phase=trace.get('phase'))
+            except (SourceError, TotalsAuditError) as exc:
+                attempt_trace.update(error=str(exc), error_class=type(exc).__name__, phase=trace.get('phase'))
                 last_error = exc
             else:
                 attempt_trace['status'] = 'ok'
