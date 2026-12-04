@@ -1,0 +1,62 @@
+# Operating procedures
+
+## Roles
+
+| Role | Scope |
+| --- | --- |
+| Manager | Their own team and private preparation data in joined leagues |
+| League commissioner | Their league's rules, invitations, fantasy teams/rosters, draft, schedule, corrections, and audited recovery controls |
+| Meta commissioner | All-league inspection and recovery; real-world source configuration, rosters, statistics, and account administration |
+
+Public signup creates ordinary accounts. Creating a league grants commissioner authority only in that league. It never grants staff or superuser status. Provision the meta commissioner with `createsuperuser`; shared source edit permissions cannot be delegated by assigning ordinary staff model permissions.
+
+## Commissioner tools
+
+Use **Commissioner** for invitations, scoring, conference selection, schedule generation, and lineup locks. Choose conferences before drafting or assigning players. Finish inviting teams before creating a schedule; a generated schedule closes joining so no member is left unscheduled.
+
+Use **Manage teams** for roster access, team names, manager replacement, and weekly lineup corrections. Reassign a manager to preserve a team's existing results. Team deletion is limited to setup before a draft or schedule exists.
+
+Use **League controls** for feature switches, roster locks, naming, commissioner transfer, archive, and reset. Archive preserves viewing while blocking changes. A reset requires the exact league name and an audit reason; it preserves members, source facts, and the audit trail.
+
+For a league without a draft, use the team selector on **Players** to assign available players, then choose **Start without a draft** in league controls. Starting play requires at least two teams and a reason. An existing draft must be completed through its draft controls.
+
+Use **Data issues** to report a missing athlete, source link, position, photo, or logo. Reports are visible within the submitting league and in the meta review queue. Resolution records a source reference and explanation; submitting or resolving a report never silently edits shared facts.
+
+Draft tools support commissioner picks, pause/resume, a reasoned undo, and optional autopick. Commissioners can approve or veto pending trades with an audit reason. Local stat disputes cover incorrect or missing player lines for an imported real game; source-wide corrections belong to meta maintenance.
+
+Disabling coaches freezes started weeks, then releases current coach roster entries. Historical coach snapshots retain their points. Future lineups have no coach until the feature is enabled and a coach is acquired again.
+
+## Meta commissioner
+
+Open `/site-admin/` to search and inspect leagues. Inspection does not grant manager access to another person's private draft queue. Site actions can suspend/restore changes, archive/reopen a league, or recover commissioner ownership to an active member. Every action requires a reason.
+
+`/admin/` permits meta-only account and shared catalog maintenance. Fantasy model views are read-only; use league operations for changes so authorization, history, and audit rules are enforced.
+
+## Catalog automation
+
+Use [catalog-maintenance](../skills/catalog-maintenance/SKILL.md). Start with a verified backup and a read-only audit. Review failed sources, identity ambiguity, pending positions, membership changes, and roster differences before applying updates. Successful sources may be retained even when another source fails; use the report to establish coverage.
+
+All member identity and season checks are reproducible code. Recovery uses official school biographies or fresh browser-rendered public pages. Unavailable positions can be retained explicitly as pending with the opt-in flag; unverified positions are not draft eligibility.
+
+## Demo maintenance
+
+```text
+uv run python manage.py seed_demo
+uv run python manage.py seed_demo --reset --league-id ID --seed 2026
+```
+
+Repeat `--league-id` to reset both sample leagues. The seed controls reproducible simulated drafting. Reset refuses non-demo IDs and preserves public demo league URLs.
+
+## Backup and restore
+
+```text
+uv run python manage.py backup_catalog --output .local/backup-unique-name.sqlite3
+```
+
+Keep backups private: they contain accounts and private league data. Stop all application/ingestion writers before restoring a complete verified backup to the configured database path. Restore the matching application revision and run integrity checks. Do not reverse irreversible normalization migrations.
+
+For isolated source backtests, set `FANTASY_DATABASE_PATH` to a separate database before migrating/seeding/importing. An empty database needs source configuration and rosters before game imports. Do not point validation runs at the hosted database.
+
+## Tests
+
+Use `--settings=fantasy_baseball.test_settings`; it supplies non-production keys, an isolated test database, fast password hashing, and logging that does not pollute runtime files. Captured source replay needs no live network. Browser recovery needs the optional development dependency group and an installed Chromium/Chrome/Edge browser.

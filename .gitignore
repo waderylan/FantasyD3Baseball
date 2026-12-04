@@ -50,3 +50,5 @@ _unicode_check.txt
 
 .local/
 !CLAUDE.md
+
+!.env.example

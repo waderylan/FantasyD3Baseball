@@ -13,7 +13,7 @@ Run the audit for another season using the same source checks:
 
 ```text
 uv run python manage.py audit_roster_sources --season 2026 --capture-dir .local/roster-audit --report .local/roster-audit.json --allow-unknown-positions --fixture-dir league/source_fixtures/roster_audit2026
-uv run python manage.py test league.test_roster_recovery
+uv run python manage.py test league.test_roster_recovery --settings=fantasy_baseball.test_settings
 ```
 
-The audit exits with an error when a roster is blocked or contains pending positions. Review the JSON report before any separate import. Omit `--allow-unknown-positions` to require every athlete's position. Public browser rendering requires the optional development dependencies (`uv sync --extra dev`) and an installed Playwright Chromium, Edge, or Chrome browser.
+The audit exits with an error when a roster is blocked or contains pending positions. Review the JSON report before any separate import. Omit `--allow-unknown-positions` to require every athlete's position. Public browser rendering requires the optional development dependencies (`uv sync --group dev`) and an installed Playwright Chromium, Edge, or Chrome browser.
