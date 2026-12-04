@@ -96,7 +96,7 @@ def submit_claim(team, player, *, actor, bid=0, drop_player=None):
     if type(bid) is not int or bid < 0 or bid > account.remaining or (round.mode == 'rolling' and bid != 0):
         raise ValidationError('Enter a whole-credit bid within your remaining budget; rolling claims use zero.')
     _validate_claim(team, player, drop_player)
-    existing = round.claims.filter(team=team, player=player).first()
+    existing = round.claims.filter(team=team, player=player, submitted_by=actor).first()
     if existing:
         if existing.submitted_by_id != actor.pk or existing.status not in {'pending', 'cancelled'}:
             raise ValidationError('This claim belongs to an earlier owner or has already been resolved.')

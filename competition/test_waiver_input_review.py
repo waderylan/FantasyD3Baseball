@@ -7,7 +7,7 @@ from django.urls import reverse
 from django.utils import timezone
 
 from league.models import Conference, Player, RealTeam
-from . import services, waivers
+from . import operations, services, waivers
 from .models import League, LeaguePolicy, Team
 from .operations_models import default_features
 
@@ -50,3 +50,15 @@ class WaiverInputReviewTests(TestCase):
             self.assertNotContains(response, '>73<')
             action = reverse('competition:waiver_claim_action', args=[self.league.pk, self.claim.pk, 'cancel'])
             self.assertEqual(self.client.post(action).status_code, 404)
+
+    def test_replacement_manager_can_submit_same_target_without_inheriting_old_bid(self):
+        operations.reassign_team(self.team, self.new, actor=self.owner, reason='Replace manager')
+        self.claim.refresh_from_db()
+        self.assertEqual(self.claim.status, 'cancelled')
+        replacement = waivers.submit_claim(self.team, self.player, actor=self.new, bid=12)
+        self.assertNotEqual(replacement.pk, self.claim.pk)
+        self.assertEqual((self.claim.bid, replacement.bid), (73, 12))
+        self.client.force_login(self.new)
+        response = self.client.get(self.url)
+        self.assertEqual([item.pk for item in response.context['page']], [replacement.pk])
+        self.assertNotContains(response, '>73<')

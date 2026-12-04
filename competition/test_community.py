@@ -107,6 +107,15 @@ class CommunityTests(TestCase):
             notifications.inbox_for(self.league, self.friend)
         self.assertFalse(notifications.inbox_for(self.league, self.outsider).exists())
 
+    def test_new_on_clock_manager_gets_turn_alert_and_private_queue_is_cleared(self):
+        from . import operations
+        from .preparation import DraftQueueItem
+        DraftQueueItem.objects.create(team=self.home, player=self.players[0], rank=1)
+        services.start_draft(self.league, actor=self.owner, rounds=1)
+        operations.reassign_team(self.home, self.outsider, actor=self.owner, reason='New manager')
+        self.assertFalse(DraftQueueItem.objects.filter(team=self.home).exists())
+        self.assertTrue(notifications.inbox_for(self.league, self.outsider).filter(kind='draft').exists())
+
     def test_announcements_require_commissioner_and_keep_audit_and_preferences(self):
         with self.assertRaises(PermissionDenied):
             notifications.announce(self.league, actor=self.friend, title='Not allowed', body='text')

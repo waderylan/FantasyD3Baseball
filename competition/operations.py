@@ -159,6 +159,18 @@ def reassign_team(team, owner, *, actor, reason):
     before = {'team_id': team.pk, 'owner_id': team.owner_id}
     team.owner = owner
     team.save(update_fields=['owner'])
+    if before['owner_id'] != owner.pk:
+        from .waiver_models import WaiverClaim
+        from .preparation import DraftQueueItem
+        WaiverClaim.objects.filter(league=league, team=team, status='pending').update(
+            status='cancelled', reason='Team manager changed.', resolved_at=timezone.now())
+        DraftQueueItem.objects.filter(team=team).delete()
+        from .notifications import draft_turn, trade_event
+        draft = Draft.objects.filter(league=league, status='live').first()
+        if draft and draft.on_clock_team_id == team.pk:
+            draft_turn(draft)
+        for trade in Trade.objects.filter(league=league, receiver=team, status='pending'):
+            trade_event(trade)
     _audit(league, actor, 'team_reassigned', reason, before, {'team_id': team.pk, 'owner_id': owner.pk})
     return team
 

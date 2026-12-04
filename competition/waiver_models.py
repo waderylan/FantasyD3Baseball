@@ -52,7 +52,7 @@ class WaiverClaim(models.Model):
 
     class Meta:
         ordering = ['rank', 'pk']
-        constraints = [models.UniqueConstraint(fields=['round', 'team', 'player'], name='waiver_one_claim_per_player'),
+        constraints = [models.UniqueConstraint(fields=['round', 'team', 'player', 'submitted_by'], name='waiver_one_claim_per_manager'),
                        models.UniqueConstraint(fields=['round', 'team', 'rank'], name='waiver_unique_claim_rank'),
                        models.CheckConstraint(condition=Q(rank__gte=1), name='waiver_positive_claim_rank')]
 
