@@ -289,3 +289,6 @@ class CoachLineup(models.Model):
 
     class Meta:
         constraints = [models.UniqueConstraint(fields=['team', 'week'], name='competition_unique_coach_snapshot')]
+
+
+from .operations_models import LeaguePolicy, SiteAudit  # noqa: E402,F401
