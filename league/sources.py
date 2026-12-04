@@ -588,6 +588,14 @@ def _attribute_pitching_home_runs(soup, output, teams, explicit_hr):
         match = match_name(given, surname, pitchers)
         if match is not None:
             return match
+        # Some Statcrew play feeds print an initial followed by a comma and
+        # surname ("K, Collins"). Resolve only within the complete game's
+        # pitching staff, with the same ambiguity checks as other initials.
+        comma_initial = re.fullmatch(r"([A-Za-z])\.?\s*,\s*([A-Za-z][A-Za-z'’ -]+)", name)
+        if comma_initial:
+            match = match_name(comma_initial[1], comma_initial[2], pitchers)
+            if match is not None:
+                return match
         # The pitching table can contain a fixed-width abbreviated name while
         # the play text contains its full form. Check that direction as well.
         target = {'first_name': given, 'last_name': surname}

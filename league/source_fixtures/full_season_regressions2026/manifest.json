@@ -1,0 +1,18 @@
+{
+  "cases": [
+    {
+      "event": "centennial:baseball:92472",
+      "date": "2026-03-28",
+      "teams": {
+        "Franklin & Marshall": [],
+        "Johns Hopkins": []
+      },
+      "capture": "dac050a3cc5fafb832c3660b69c43b6c7ef74a2df3e196e831b78b2a5a2f44d3-f967223e87a7592a.source.json",
+      "expected_pitcher": {
+        "team": "Johns Hopkins",
+        "first_name": "Kieren",
+        "last_name": "Collins"
+      }
+    }
+  ]
+}
