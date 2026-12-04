@@ -145,6 +145,22 @@
     "https://muhlenbergsports.com/roster.aspx?path=baseball&season=2026": {
       "metadata": "2038ded65f8470270cb6f4a22473fbabbb5d53b13bbbeeba2a55d129d1f76d21-531d7c3a979ef54f.source.json",
       "final_url": "https://muhlenbergsports.com/roster.aspx?path=baseball&season=2026"
+    },
+    "https://babsonathletics.com/sports/softball/stats/2026": {
+      "metadata": "72b2f092a549e2d63ad56cc83c2ac9777831872c68b9f1c76e52707057d8e1a5-6ae7e9b73528483a.source.json",
+      "final_url": "https://babsonathletics.com/sports/softball/stats/2026"
+    },
+    "https://athletics.wpi.edu/sports/softball/stats/2026": {
+      "metadata": "8387031a6b963656e5108495891a15d321290df0add1cc344e1f7203be6808e8-a2eb8d885c2ee6f7.source.json",
+      "final_url": "https://athletics.wpi.edu/sports/softball/stats/2026"
+    },
+    "https://springfieldcollegepride.com/sports/softball/stats/2026": {
+      "metadata": "7cd0a4981af9f0eed8c5451ab7d0ce98e7268d0c0ce3d58b4049eb1c503a4285-f1eac4090e973a87.source.json",
+      "final_url": "https://springfieldcollegepride.com/sports/softball/stats/2026"
+    },
+    "https://emersonlions.com/sports/softball/stats/2026": {
+      "metadata": "d408e490c25dde348755e7a1741a3ca0bc362f91cca5461c0b8c62320ac58d30-a944d5da34cf896a.source.json",
+      "final_url": "https://emersonlions.com/sports/softball/stats/2026"
     }
   },
   "cases": [
@@ -611,6 +627,90 @@
         "Dan Beagle III"
       ],
       "proof_image_name": "Dan Beagle III"
+    },
+    {
+      "team": "BAB",
+      "sport": "softball",
+      "first_name": "Lexi",
+      "last_name": "Sealey",
+      "source_id": "9505",
+      "source_url": "https://babsonathletics.com/sports/softball/roster/lexi-sealey/9505",
+      "aliases": [
+        {
+          "first_name": "Lexi",
+          "last_name": "Sealy"
+        }
+      ],
+      "proof_urls": [
+        "https://babsonathletics.com/sports/softball/stats/2026"
+      ],
+      "proof_text": [
+        "Lexi Sealy",
+        "Sealey, Lexi"
+      ]
+    },
+    {
+      "team": "WPI",
+      "sport": "softball",
+      "first_name": "Liz",
+      "last_name": "Jordan",
+      "source_id": "11531",
+      "source_url": "https://athletics.wpi.edu/sports/softball/roster/liz-jordan/11531",
+      "aliases": [
+        {
+          "first_name": "Elizabeth",
+          "last_name": "Jordan"
+        }
+      ],
+      "proof_urls": [
+        "https://athletics.wpi.edu/sports/softball/stats/2026"
+      ],
+      "proof_text": [
+        "Elizabeth Jordan",
+        "Jordan, Liz"
+      ]
+    },
+    {
+      "team": "SPR",
+      "sport": "softball",
+      "first_name": "Madi",
+      "last_name": "Testo",
+      "source_id": "13393",
+      "source_url": "https://springfieldcollegepride.com/sports/softball/roster/madi-testo/13393",
+      "aliases": [
+        {
+          "first_name": "Madison",
+          "last_name": "Testo"
+        }
+      ],
+      "proof_urls": [
+        "https://springfieldcollegepride.com/sports/softball/stats/2026"
+      ],
+      "proof_text": [
+        "Madison Testo",
+        "Testo, Madi"
+      ]
+    },
+    {
+      "team": "EMER",
+      "sport": "softball",
+      "first_name": "Caleigh",
+      "last_name": "Sheehan",
+      "source_id": "3765",
+      "source_url": "https://emersonlions.com/sports/softball/roster/caleigh-sheehan/3765",
+      "aliases": [
+        {
+          "first_name": "Cal",
+          "last_name": "Sheehan"
+        }
+      ],
+      "proof_urls": [
+        "https://emersonlions.com/sports/softball/stats/2026"
+      ],
+      "proof_text": [
+        "Cal Sheehan",
+        "Sheehan, Caleigh"
+      ]
     }
   ],
   "sports": [

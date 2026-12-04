@@ -113,6 +113,18 @@ PLAYER_NAME_ALIASES = {
     ('MUHL', 'baseball', 2026): {
         'danbeagleiii': {'source_id': '9261', 'source_url': 'https://muhlenbergsports.com/sports/baseball/roster/daniel-beagle/9261'},
     },
+    ('BAB', 'softball', 2026): {
+        'lexisealy': {'source_id': '9505', 'source_url': 'https://babsonathletics.com/sports/softball/roster/lexi-sealey/9505'},
+    },
+    ('WPI', 'softball', 2026): {
+        'elizabethjordan': {'source_id': '11531', 'source_url': 'https://athletics.wpi.edu/sports/softball/roster/liz-jordan/11531'},
+    },
+    ('SPR', 'softball', 2026): {
+        'madisontesto': {'source_id': '13393', 'source_url': 'https://springfieldcollegepride.com/sports/softball/roster/madi-testo/13393'},
+    },
+    ('EMER', 'softball', 2026): {
+        'calsheehan': {'source_id': '3765', 'source_url': 'https://emersonlions.com/sports/softball/roster/caleigh-sheehan/3765'},
+    },
     ('JHU', 'baseball', 2026): {
         'mikebaturin': {'source_id': '21448', 'source_url': 'https://hopkinssports.com/sports/baseball/roster/michael-baturin/21448'},
     },
