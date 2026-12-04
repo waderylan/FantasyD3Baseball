@@ -34,10 +34,11 @@
 ## Evidence and independent checks
 
 - [Sample manifest](../../league/source_fixtures/game_coverage2026/manifest.json) records every sampled event, date, final scores, exact team aliases, requested and recovered URLs, parser outcome, import-preparation outcome, and recovery evidence.
-- The fixture directory retains 150 public official responses, including all 100 sampled box scores, recovery schedules and originals, calendar pages, and full-year calendar API payloads. Capture metadata retains source URL, retrieval time, content type, and SHA-256. Responses are compressed with deterministic gzip.
+- The fixture directory retains 166 public official responses, including all 100 sampled box scores, recovery schedules and originals, all 20 calendar pages, and all 20 full-year calendar API payloads. Capture metadata retains source URL, retrieval time, content type, and SHA-256. Responses are compressed with deterministic gzip.
 - `league.test_game_coverage` checks exactly five captures from every feed, all observed parser outcomes, both opponent/date guards, and both calendar final scores. Its separate totals reader extracts publisher totals directly from the HTML, parses integer statistics and innings into outs independently, and compares them with player aggregates. It does not use the adapter's returned totals or number-parsing helpers.
 - The independent totals comparison covers columns actually published in each table. It does not independently establish every statistic derived from batting notes or play-by-play, or compare season totals against a separately published cumulative source.
-- Validation: `uv run python manage.py test league.test_game_coverage --settings=fantasy_baseball.test_settings --verbosity 2` passed 5 tests in 37.437 seconds. These tests require no network or database setup.
+- Validation: `uv run python manage.py test league.test_game_coverage --settings=fantasy_baseball.test_settings --verbosity 1` passed 6 tests in 38.223 seconds. These tests require no network or database setup.
+- A second empty database and an empty HTTP cache restored only from the two checked-in manifests reproduced all 191 successful rosters, 5,816 players, and the same 28/22 baseball and 32/18 softball validation counts with network access disabled. The first restoration omitted older calendar cache indexes; explicit page/API captures and a regression check now cover every feed.
 - Successful dry-run games preserve explicit omitted opponent teams. Opponents outside the selected conference's season membership are excluded from imported player lines, even when another conference in this audit has a roster for them.
 
 ## Reproduce locally

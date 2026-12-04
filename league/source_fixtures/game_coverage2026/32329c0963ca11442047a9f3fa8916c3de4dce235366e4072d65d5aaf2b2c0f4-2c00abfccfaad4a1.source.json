@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://centennial.org/calendar.aspx?path=baseball",
+  "fetched_at": "2026-12-04T18:07:21.581381+00:00",
+  "sha256": "32329c0963ca11442047a9f3fa8916c3de4dce235366e4072d65d5aaf2b2c0f4",
+  "file": "32329c0963ca11442047a9f3fa8916c3de4dce235366e4072d65d5aaf2b2c0f4.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "metadata_file": "32329c0963ca11442047a9f3fa8916c3de4dce235366e4072d65d5aaf2b2c0f4-2c00abfccfaad4a1.source.json"
+}

@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://nescac.com/calendar.aspx?path=baseball",
+  "fetched_at": "2026-12-04T18:07:27.557931+00:00",
+  "sha256": "cb30c0f38e1b54639d6bd0c0385a087f671dd12572b7119d2a2d6413dfc630d9",
+  "file": "cb30c0f38e1b54639d6bd0c0385a087f671dd12572b7119d2a2d6413dfc630d9.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "metadata_file": "cb30c0f38e1b54639d6bd0c0385a087f671dd12572b7119d2a2d6413dfc630d9-142631c63072649e.source.json"
+}

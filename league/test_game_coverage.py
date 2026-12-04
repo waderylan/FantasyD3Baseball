@@ -88,6 +88,17 @@ class ConferenceGameCoverageTests(SimpleTestCase):
         self.assertEqual(set(counts.values()), {5})
         self.assertEqual(len(self.manifest['discovery']), 20)
 
+    def test_all_twenty_discovery_feeds_include_verified_page_and_api_inputs(self):
+        captures = self.manifest['captures']
+        for feed in self.manifest['discovery']:
+            with self.subTest(conference=feed['conference'], sport=feed['sport']):
+                page, _ = read_capture(FIXTURES / captures[feed['calendar_url']]['metadata'])
+                self.assertIn(b'/services/responsive-calendar.ashx', page)
+                payload, _ = read_capture(FIXTURES / captures[feed['calendar_api_url']]['metadata'])
+                events = json.loads(payload)
+                self.assertIsInstance(events, list)
+                self.assertGreater(len(events), 0)
+
     def test_all_sampled_boxes_replay_the_observed_parser_outcome(self):
         for case in self.manifest['cases']:
             with self.subTest(event=case['event']):

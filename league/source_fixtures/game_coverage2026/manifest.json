@@ -7,6 +7,14 @@
   ],
   "limit_per_feed": 5,
   "captures": {
+    "https://centennial.org/calendar.aspx?path=baseball": {
+      "metadata": "32329c0963ca11442047a9f3fa8916c3de4dce235366e4072d65d5aaf2b2c0f4-2c00abfccfaad4a1.source.json",
+      "final_url": "https://centennial.org/calendar.aspx?path=baseball"
+    },
+    "https://centennial.org/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01": {
+      "metadata": "1bfcd58f65aaae570ba280ea66cf214186b3796f3ad6ce46416ac124f9b131cc-068e7b5f6d09b76b.source.json",
+      "final_url": "https://centennial.org/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01"
+    },
     "https://centennial.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUP9IU7OfcrbmxpL4T6n7f6icvK38ERBL09MbNwONZoO6Xv1ru0jBjK%2Fv8I9EeyVT9ATrHh6P%2FcUPR3jlejrqP6ca6O1VgfglIS3XFC2jztqrxMWKHPS%2BJO1M0h7MZW%2Fnmm&path=baseball": {
       "metadata": "6befcbf61e719842dfc5269e9fd718099b09989c1a5fac1237e222392704fdb0-715cb2a9a51aad9d.source.json",
       "final_url": "https://centennial.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUP9IU7OfcrbmxpL4T6n7f6icvK38ERBL09MbNwONZoO6Xv1ru0jBjK%2Fv8I9EeyVT9ATrHh6P%2FcUPR3jlejrqP6ca6O1VgfglIS3XFC2jztqrxMWKHPS%2BJO1M0h7MZW%2Fnmm&path=baseball"
@@ -26,6 +34,14 @@
     "https://centennial.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUP9IU7OfcrbmxpL4T6n7f6icvK38ERBL09MbNwONZoO6Xv1ru0jBjK%2Fv8I9EeyVT9AOxYIetskqiWwQol9EmpNG46Iiwdgx9TyAtqvtBRTQ%2BcgrlXf%2B3ClnTFH9JiJvafg&path=baseball": {
       "metadata": "64fd42a54c1bd47e63726fcf0e4fce5610ba8a551f766f018b742689c1922482-8e8c60b2a4ca9222.source.json",
       "final_url": "https://centennial.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUP9IU7OfcrbmxpL4T6n7f6icvK38ERBL09MbNwONZoO6Xv1ru0jBjK%2Fv8I9EeyVT9AOxYIetskqiWwQol9EmpNG46Iiwdgx9TyAtqvtBRTQ%2BcgrlXf%2B3ClnTFH9JiJvafg&path=baseball"
+    },
+    "https://cciw.org/calendar.aspx?path=baseball": {
+      "metadata": "988bdc0c8a7d439af9dd7f793b4453529c151ff5575d1f2542838425b5370957-2104ca804d803910.source.json",
+      "final_url": "https://cciw.org/calendar.aspx?path=baseball"
+    },
+    "https://cciw.org/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=20&start=2026-01-01": {
+      "metadata": "bec600c5fc5d1f04108799bb503e9ec25f9c61db95b0ccafa08f32680cb6f176-34b03b67fffdf7a4.source.json",
+      "final_url": "https://cciw.org/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=20&start=2026-01-01"
     },
     "https://cciw.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPU2iqzJuGrvibprNxltHfhjPahUI8ZkVc7v5QScD%2F%2Bi8y8TWu9yyX2ZlUodrOXnY6tKGygkYswK1iREVmF5Z6JdhwJtLKKTt5Hk3eYKA3XLTluyX6WmHL6xakspjGIiiz&path=baseball": {
       "metadata": "540519c585fb96debfb8e29c0f69100c36b15553000275ab4aa8f1e8f79fe2d5-0220a8d6482bbd23.source.json",
@@ -55,6 +71,14 @@
       "metadata": "efbf52196ee2b62334bc47c806529545a19543821171559c3ab5ae52271a5f58-f22f074952dc8ef2.source.json",
       "final_url": "https://cciw.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPkFpj8ecbHAjq6fICukyA7OUtJDR3JkbQ2QHnUspoOBnl24qySlBB4vcaZZ3COzxYohp0f1g6nde7qZmraKJ3xYBAnWZ0lL5hNlYx47d9dwLJ%2FQsQGK9TSBsh7lSrOE6kM5Txj7bfQCz9PBrbnrCYUQ%3D%3D&path=baseball"
     },
+    "https://empire8.com/calendar.aspx?path=baseball": {
+      "metadata": "e00b24e5dcede5a32245a31693010dc6f8f5db85a87d8849ac0d1db1b9b364c2-1c235280cf756132.source.json",
+      "final_url": "https://empire8.com/calendar.aspx?path=baseball"
+    },
+    "https://empire8.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01": {
+      "metadata": "9c75d8ff3e413592d39bb9c7721e95384197309a942c73bf39f6480de4e7fe5c-b69a10e2db53c089.source.json",
+      "final_url": "https://empire8.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01"
+    },
     "https://empire8.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPxSVPlhcF7lBb2QyBsuA8UCG6z%2F%2F6bYdBDHiCZJwvNgzwkwMVMYn9E9yDcvMtLBt5GE2coVBUeLuHnvgf7dk3voEh1BNfW5aq1Q4TjpFyJEgEq2RU3rpoxuFSmYECLplg&path=baseball": {
       "metadata": "c7dec1ed8a7409bea4d86dc63e1bad415469ef762ca91d7850fdc51aee873559-bd0292259b5b223b.source.json",
       "final_url": "https://empire8.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPxSVPlhcF7lBb2QyBsuA8UCG6z%2F%2F6bYdBDHiCZJwvNgzwkwMVMYn9E9yDcvMtLBt5GE2coVBUeLuHnvgf7dk3voEh1BNfW5aq1Q4TjpFyJEgEq2RU3rpoxuFSmYECLplg&path=baseball"
@@ -75,6 +99,14 @@
       "metadata": "76a01604bccfb4f78402f7a56f3cdb019912f8293fa76b259e006083247103e9-e6d762a0d90c0892.source.json",
       "final_url": "https://empire8.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPU2iqzJuGrvibprNxltHfhmiwtzVsSB9BQV3h2oaGX1bteWPG18ZoT9IqSLrnh%2FMJ1%2F8Uv7%2BrOYLGrgvlIVT4lXoEktbDNj3Bn1J9V8yToOg%3D&path=baseball"
     },
+    "https://libertyleagueathletics.com/calendar.aspx?path=baseball": {
+      "metadata": "a988cc50ac2a9e81520e30caedde47c2ddbe620f46bda60e4d47d01b53511b15-98af5d9b7a14e698.source.json",
+      "final_url": "https://libertyleagueathletics.com/calendar.aspx?path=baseball"
+    },
+    "https://libertyleagueathletics.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01": {
+      "metadata": "4be585113c381943ce6509e9819e502ca9a4d216e3f3a393e18c96e5bffe4e77-1ad1f211ad225cbf.source.json",
+      "final_url": "https://libertyleagueathletics.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01"
+    },
     "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPoyf2LnYAFOM6%2FadL87PNISAiXSmYhOuLeKARVGRX3B0w1%2Bp5nfM3uytOHrE0hSfU3DdsBOr0YdzGGFCyu0NmDyqxmjeIlmwpd6BEmQM%2BvxHOnT2je7N4v4mv962Czt%2FR&path=baseball": {
       "metadata": "fd34cfb74ae10e906a0fb3a176cd76bd47ffce05332adfa6e96f3b4f4c80c277-1fb79fdf159194ec.source.json",
       "final_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPoyf2LnYAFOM6%2FadL87PNISAiXSmYhOuLeKARVGRX3B0w1%2Bp5nfM3uytOHrE0hSfU3DdsBOr0YdzGGFCyu0NmDyqxmjeIlmwpd6BEmQM%2BvxHOnT2je7N4v4mv962Czt%2FR&path=baseball"
@@ -94,6 +126,14 @@
     "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPoyf2LnYAFOM6%2FadL87PNISAiXSmYhOuLeKARVGRX3B0w1%2Bp5nfM3uytOHrE0hSfUXKUaEjQMelYtNFkdiXorNuWYJWvDcOkrdX%2FKV27EQNMuc2wit8r7PfDZP1PcdPyS&path=baseball": {
       "metadata": "c96c1b40eb551d0832a776e6cb3ab7129b68f5d28b39d522a365a6f0076bdf9c-d84c454446a56de9.source.json",
       "final_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPoyf2LnYAFOM6%2FadL87PNISAiXSmYhOuLeKARVGRX3B0w1%2Bp5nfM3uytOHrE0hSfUXKUaEjQMelYtNFkdiXorNuWYJWvDcOkrdX%2FKV27EQNMuc2wit8r7PfDZP1PcdPyS&path=baseball"
+    },
+    "https://littleeast.com/calendar.aspx?path=baseball": {
+      "metadata": "1cd043b20b8cf59eecd2e29781f3b5131190d56ec888c7eae60e95fbf9e96060-082b9b2f6630ede6.source.json",
+      "final_url": "https://littleeast.com/calendar.aspx?path=baseball"
+    },
+    "https://littleeast.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01": {
+      "metadata": "26facca250b2f482fbfe0a484e09df0de90baebae46d5a9db9b78445e1b27487-f17c13d77b986238.source.json",
+      "final_url": "https://littleeast.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01"
     },
     "https://littleeast.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPtrkJai4yqdSFT6NCHPJI7bJy5qu%2BNT5rTwbh7alJjnteIe6zciY0iR2jzntxVI5S%2FfaEa6Ihk39iOZCFlSKYYGPohsvNW5o%2B7GIwx2iTD3Q1icI7cjF6rlw2vpjO3usP&path=baseball": {
       "metadata": "63195ef881bdeb29ec5fae25d61eadbe3c8e8a1aea7af0e7c05245776cbaaaa9-1d3f4cf43fba58e4.source.json",
@@ -131,6 +171,14 @@
       "metadata": "6f6f293e04f6067e771998317b943b553d57b7959777d5af0ea4bb923bf3c686-96a0a144646ddb32.source.json",
       "final_url": "https://littleeast.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPI2BrjJHd%2B9Qz8gKC16kdWKtfzL4tqr5NUXZ5EoORC9%2BNHq0DR21MXrH1ElwtkjCUb36x5h1s%2Ffn1THhWbHHyhMk4kTQOu1dmCDnbQ%2FOKL%2FhB5YHKAZ5IlZavK40RsiOF&path=baseball"
     },
+    "https://nescac.com/calendar.aspx?path=baseball": {
+      "metadata": "cb30c0f38e1b54639d6bd0c0385a087f671dd12572b7119d2a2d6413dfc630d9-142631c63072649e.source.json",
+      "final_url": "https://nescac.com/calendar.aspx?path=baseball"
+    },
+    "https://nescac.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01": {
+      "metadata": "57302e26a91c8003fdb0a4f521d0954ad6e20d451132aaf6ea6eca1295d58902-c45854ae034c4727.source.json",
+      "final_url": "https://nescac.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01"
+    },
     "https://nescac.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPNdIjBYcjWsXpYyNgk83jBHv1Y4qzoNoGXIZswHN5GVUHek3NSbsZF79U%2BTvgk2i8kKZhSP1%2BH63ofAvsiMhypGkBOll%2Fybce1OFW2Fs814PjPPVDki2wbA%2FHf9ATcnpZ&path=baseball": {
       "metadata": "f9a20241f9667a38fc4a741980f3bcefd75106cd78a5d2c6678a0282b6c84adb-51f25966b7d7f134.source.json",
       "final_url": "https://nescac.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPNdIjBYcjWsXpYyNgk83jBHv1Y4qzoNoGXIZswHN5GVUHek3NSbsZF79U%2BTvgk2i8kKZhSP1%2BH63ofAvsiMhypGkBOll%2Fybce1OFW2Fs814PjPPVDki2wbA%2FHf9ATcnpZ&path=baseball"
@@ -163,6 +211,14 @@
       "metadata": "22628d7b038a6e81b39c0617b0fb2867f383288792baa8fc23e6909bda371636-3403131b1018f97d.source.json",
       "final_url": "https://nescac.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPU2iqzJuGrvibprNxltHfhq%2FKxOJw%2FiLNYiNLQXhh1P6HY9v2ztT7yYmFMfGKM0%2BpZPR0MU1p39eC8s0jSh1YypnjHLDd89fEiCTrSYerPopOmbIx%2Fpg%2B310FJw2Zvuwm&path=baseball"
     },
+    "https://newmacsports.com/calendar.aspx?path=baseball": {
+      "metadata": "4e5a5b129b82dfe4608345b9d61d816ed365f923fa97108584590cfdd656a6ab-0c89548429671808.source.json",
+      "final_url": "https://newmacsports.com/calendar.aspx?path=baseball"
+    },
+    "https://newmacsports.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01": {
+      "metadata": "d4c40128d388679982d317cc13f25651d7f8a2715eda3f935e7dc7e2720c0fc1-420c4adb20cc1f55.source.json",
+      "final_url": "https://newmacsports.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01"
+    },
     "https://newmacsports.com/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBR7ppFKzUnRsPqOxn329u0DNmtgX6BUR1jls6PhjJgj%2BisuQITRX6gC7jQTIvRCn0OA4gZWc4Fl0W4tZPgc%2FJg6laGJCb5fRYI0HqAPziJSx4%3D&path=baseball": {
       "metadata": "49a041a3c31dff1f2e36c178bcca4d0d567fab460c1b057cfbaa0a1c89d00543-f11c987f82561026.source.json",
       "final_url": "https://newmacsports.com/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBR7ppFKzUnRsPqOxn329u0DNmtgX6BUR1jls6PhjJgj%2BisuQITRX6gC7jQTIvRCn0OA4gZWc4Fl0W4tZPgc%2FJg6laGJCb5fRYI0HqAPziJSx4%3D&path=baseball"
@@ -183,6 +239,14 @@
       "metadata": "385435dd2a71a75db2d3526189f2bd705d77ee802afdc99eb2587f45a74644c4-e0ced9dc92b213d9.source.json",
       "final_url": "https://newmacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPV7mtx%2BT1%2FhOz3E2YtC%2FVlFQWXNXaOVb9cwRKdYt%2Bxw5Oj%2B50bIi2dnbTIki7TsAk7l4fkz7uk27fixzL%2FePczscxDC1QN8ykAPSAxVes%2Bnc%3D&path=baseball"
     },
+    "https://njacsports.com/calendar.aspx?path=baseball": {
+      "metadata": "f15a8c8cd89ceec785732b8cc864d4dad41e291716ce832c9532cabab1413519-b1d356ddef0a4559.source.json",
+      "final_url": "https://njacsports.com/calendar.aspx?path=baseball"
+    },
+    "https://njacsports.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=102&start=2026-01-01": {
+      "metadata": "69615b0e83d8f0f3acf2c06b1324a559a8195dda352ba761317900ffa2c1e1eb-90dba5d09cc45417.source.json",
+      "final_url": "https://njacsports.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=102&start=2026-01-01"
+    },
     "https://njacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPCT7EP1SBPMya%2B9WuMDP3D5YbudZHW94B8Z9WPVaOEE4HBlqQYp7UdOREg558gNFOXL3u1lUUSSR0SEs42QrKSZUhdSaT%2B0fmDRFgsTVP52XmZ2kcAlhqee6pBcgTmDmA&path=baseball": {
       "metadata": "3da6fbde315d8fb7193a29d6a84e9d271d161b0f904e9b40e421f3a2cab1ea96-4527dd1b08788b1a.source.json",
       "final_url": "https://njacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPCT7EP1SBPMya%2B9WuMDP3D5YbudZHW94B8Z9WPVaOEE4HBlqQYp7UdOREg558gNFOXL3u1lUUSSR0SEs42QrKSZUhdSaT%2B0fmDRFgsTVP52XmZ2kcAlhqee6pBcgTmDmA&path=baseball"
@@ -202,6 +266,14 @@
     "https://njacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPJQFGSSU%2FEJg4gpMoaadsoklHDL13SHWtalz4g0kbA9iPpPYhnQuQyTGPsUrPSxR7gN7hPuwbfUkZqkcuNn9kDuJrr23%2FiTP87FyopIQI2iDhtAmQQ%2FNokyHxAt4mLWnDSMkyROb98v5nsXgwjpKgDw%3D%3D&path=baseball": {
       "metadata": "487b75bc5ac506701f454235b72b1953367fbcf26101857689818d838f15c672-b35d42daaa92cf05.source.json",
       "final_url": "https://njacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPJQFGSSU%2FEJg4gpMoaadsoklHDL13SHWtalz4g0kbA9iPpPYhnQuQyTGPsUrPSxR7gN7hPuwbfUkZqkcuNn9kDuJrr23%2FiTP87FyopIQI2iDhtAmQQ%2FNokyHxAt4mLWnDSMkyROb98v5nsXgwjpKgDw%3D%3D&path=baseball"
+    },
+    "https://odaconline.com/calendar.aspx?path=baseball": {
+      "metadata": "a2b91de6a4d36a1aadb6bb195d00d2280e4e605320c863b93a9162b6d9a2773b-7371c4a5c772c545.source.json",
+      "final_url": "https://odaconline.com/calendar.aspx?path=baseball"
+    },
+    "https://odaconline.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01": {
+      "metadata": "2ef0a627f5b6859f1f6a4d43d231fc7531ec437cbccecab979615e29e36be283-bd99597c4ecb9524.source.json",
+      "final_url": "https://odaconline.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01"
     },
     "http://www.cnusports.com/sports/baseball/stats/2026/eastern-mennonite-university/boxscore/17164": {
       "metadata": "643b8c1b2ced4d73eae894a796492c52a724a8c13613f1ddabb43a9e05e8b354-1bd945e166a8a802.source.json",
@@ -239,6 +311,14 @@
       "metadata": "68b891d2083ca114a181dd3378b97d3da409c9f24fb6eeca64fc0f684629c8b9-8bbdca13b2e36c80.source.json",
       "final_url": "https://odaconline.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPEdQLjC9FvRqE9pk8amy6butMHF620N%2FtycQr3TWBeGes8jkf%2Bkb4vZLJCdPhsw5WCCWHKF8BpjmjmfqQjKgKxsj0iGJkTZiXycX65iURxY0%3D&path=baseball"
     },
+    "https://wiacsports.com/calendar.aspx?path=baseball": {
+      "metadata": "aafd6f2bd69fdf164600730b50e3bb1dff2679131e28d4bf5449c9c4f0d64ae2-886799e43f1ba8a2.source.json",
+      "final_url": "https://wiacsports.com/calendar.aspx?path=baseball"
+    },
+    "https://wiacsports.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01": {
+      "metadata": "bed1d9df7d220493cff984cc8ff8e7e9f2bbc905a6a6d073d9114c9f835063bd-6aeb988b67feaf16.source.json",
+      "final_url": "https://wiacsports.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01"
+    },
     "https://wiacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPfGHQZletpKWw%2FA3lTMldQi9pekKXlVGzp6OVoN41M73S3UM%2FANzpSCLv6m5fEtIOFlg%2BigCvtRV%2FvkZNEUbyUgWXTu5VbnX488gHEL9RDtg%3D&path=baseball": {
       "metadata": "11d963ab4bd4badeade40492d80fd0f342357f08020d8299e5952e577a7b867d-47f10eb3113cec4a.source.json",
       "final_url": "https://wiacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPfGHQZletpKWw%2FA3lTMldQi9pekKXlVGzp6OVoN41M73S3UM%2FANzpSCLv6m5fEtIOFlg%2BigCvtRV%2FvkZNEUbyUgWXTu5VbnX488gHEL9RDtg%3D&path=baseball"
@@ -267,6 +347,14 @@
       "metadata": "68bf2062e595e22ead605852b387ba86ee5b3a5a3542d983fb3217b4908b69ec-54667903f4158a58.source.json",
       "final_url": "https://wiacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPU2iqzJuGrvibprNxltHfhugRV21AnEL5eBaTqfbg6avfbDjwEn%2FoNLiIM%2BNBmTb6jHv1FSbEanCAUvD0g5RsQ4Ack%2BTNqEpR%2Be3V7OJVXl9sryEWlEBDlxNdSeTAbAue58VlEjPaSIvv5gb7mO1XuA%3D%3D&path=baseball"
     },
+    "https://centennial.org/calendar.aspx?path=softball": {
+      "metadata": "aa0acd66126fe0ae93143000281cf7574bfb725420d2cd764fc71bdf7985a40a-e471a94872e975f2.source.json",
+      "final_url": "https://centennial.org/calendar.aspx?path=softball"
+    },
+    "https://centennial.org/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=14&start=2026-01-01": {
+      "metadata": "bc747ef7e479da1346a9fa9a7ce141222396816ccec7fc62cdbb5a43c5c6a16a-90ca30387b00d50b.source.json",
+      "final_url": "https://centennial.org/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=14&start=2026-01-01"
+    },
     "https://centennial.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPeTp5wNKcYHrtF2Yu9NP5c69Q63UbFgtEOJvUvZcecISj7Uyh%2FlvesY71Q3nfeorRkkCYpdm2z%2Fm%2Fb4PVS6mw2YMSeXLw9XBskWtACzO1I%2FX8tVmMV3in6QLdfysV5yLjAhvTRa4i7xdAw0r9sWV5ng%3D%3D&path=softball": {
       "metadata": "ff57b8478e5f26ce51d5f31f7e4cb120aa65e1b84a22d64b1a2cb41fc7c1039f-a7619bc66a208141.source.json",
       "final_url": "https://centennial.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPeTp5wNKcYHrtF2Yu9NP5c69Q63UbFgtEOJvUvZcecISj7Uyh%2FlvesY71Q3nfeorRkkCYpdm2z%2Fm%2Fb4PVS6mw2YMSeXLw9XBskWtACzO1I%2FX8tVmMV3in6QLdfysV5yLjAhvTRa4i7xdAw0r9sWV5ng%3D%3D&path=softball"
@@ -294,6 +382,14 @@
     "http://umweagles.com/sports/softball/schedule/2026?grid=true": {
       "metadata": "7a0b5e867046921826f6a293cde6ec2cd915f68d29d779f8a0d72a64d3f4ba96-6709d67ea3422f5b.source.json",
       "final_url": "https://umweagles.com/sports/softball/schedule/2026?grid=true"
+    },
+    "https://cciw.org/calendar.aspx?path=softball": {
+      "metadata": "6941ac62329019fc4c2e82bdaa2c995929d01bfa3396faedec948068f4100979-ffe60c445b6f83be.source.json",
+      "final_url": "https://cciw.org/calendar.aspx?path=softball"
+    },
+    "https://cciw.org/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=22&start=2026-01-01": {
+      "metadata": "e53523768bbbc56290dfc3ffd79e8d1f3c6b7d7b31b44626e1a4c9a2439fc91f-3c129bebb62d832d.source.json",
+      "final_url": "https://cciw.org/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=22&start=2026-01-01"
     },
     "http://illinoiscollegeathletics.com/sports/softball/stats/2026/illinois-wesleyan-university/boxscore/6437": {
       "metadata": "72ba51fc1a500508ea1acd5bd0270279ead4a99ee37a1f4e3499626ed01dfbe2-8489c3229f55d087.source.json",
@@ -335,6 +431,14 @@
       "metadata": "743d833666fd1a3a98a09ecc75b2124a69a53d027310296b46d1850384b827ac-b77c78da643648c8.source.json",
       "final_url": "https://gopios.com/sports/softball/schedule/2026?grid=true"
     },
+    "https://empire8.com/calendar.aspx?path=softball": {
+      "metadata": "b6cd962696ddd45dc6159d43f3e0a0fb641f03616213f22da62d9f2d04e0ffff-07f46458d34bb2b8.source.json",
+      "final_url": "https://empire8.com/calendar.aspx?path=softball"
+    },
+    "https://empire8.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=14&start=2026-01-01": {
+      "metadata": "be451247ffcfea4cb7e3d5abe5ff2346c2d7827ab4bc5018bd2763da00d62aeb-f0ae487d394eba77.source.json",
+      "final_url": "https://empire8.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=14&start=2026-01-01"
+    },
     "https://empire8.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPU2iqzJuGrvibprNxltHfhmiwtzVsSB9BQV3h2oaGX1ZRoTi9qdBHcoC1GsPjTDD%2Bd4XVgXhQKEcWteTzhwcOonEd6%2BTcPzsY10zRRWf4NTmpAukvIrMPF2j4ZWsuOb7g&path=softball": {
       "metadata": "90d98d449349133ab0138ea1cb7d2e39a9e49cceb42a86c36a9cb258a511eb13-ec813327bc55713b.source.json",
       "final_url": "https://empire8.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPU2iqzJuGrvibprNxltHfhmiwtzVsSB9BQV3h2oaGX1ZRoTi9qdBHcoC1GsPjTDD%2Bd4XVgXhQKEcWteTzhwcOonEd6%2BTcPzsY10zRRWf4NTmpAukvIrMPF2j4ZWsuOb7g&path=softball"
@@ -354,6 +458,14 @@
     "https://empire8.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPU2iqzJuGrvibprNxltHfhpfsdeU9WrJtiMZlqpbdjYyJecYunZg9KjTi4oehn%2B33zkJiBkWf5Gt9EQNjrnfrUPCgS6Gf2wk%2F82HmJLicEPV1QaFVAZCAUbuZm5je%2FaAX&path=softball": {
       "metadata": "3e4dfdfa4a0a2bdd04cf90b899d6ec2df1e4da3a6b4f82d7936c18ede3f3344f-0300702fe9edb018.source.json",
       "final_url": "https://empire8.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPU2iqzJuGrvibprNxltHfhpfsdeU9WrJtiMZlqpbdjYyJecYunZg9KjTi4oehn%2B33zkJiBkWf5Gt9EQNjrnfrUPCgS6Gf2wk%2F82HmJLicEPV1QaFVAZCAUbuZm5je%2FaAX&path=softball"
+    },
+    "https://libertyleagueathletics.com/calendar.aspx?path=softball": {
+      "metadata": "44ea76bb953cd07aa06b99525c33711314ec7567b8e2aab42071b91192cb19ca-7da2420aa3f9a654.source.json",
+      "final_url": "https://libertyleagueathletics.com/calendar.aspx?path=softball"
+    },
+    "https://libertyleagueathletics.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=10&start=2026-01-01": {
+      "metadata": "e7819dc32e899b7d9588184f267f60f4ad20ed17addad843ead4f0fe94b63c28-e5f175e7d2f6784b.source.json",
+      "final_url": "https://libertyleagueathletics.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=10&start=2026-01-01"
     },
     "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPbk54xYMAaA%2FUdDsMKd4EmNdTXfUobWCrQlqMste5aghNRcwMX7DQv4fkEF1l04pgPvgTamVJL6CLfbMvdQdNW3tVPVA3q%2FeNorEceblvUk7TcnhY0PtR%2Fvbvr6V4DgI8&path=softball": {
       "metadata": "36d655ea9bbfd85a1bf2f91ee5e67f1723c2e6f25fb99b1f62b67122f6defe49-d802c471b39b2df9.source.json",
@@ -375,6 +487,14 @@
       "metadata": "01c8cac52bdbc1adb7c5b2dcf9d57f8ce7ee7660c7c3f65d34d8d0ddb7a67a35-d512f2718ec639c2.source.json",
       "final_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPG1%2BkKGu3tdF61xWXq2aK8iJj%2BqipGJF5yQ6pOV4QY%2FzTyW7rGwOrfTG3j2vTOIqDHuhFt9kJ0hz6GgjRn3c44ojWW2hYUp15cnl3CNRm8lYPfkLjuAKc6fLzEsRriAxL&path=softball"
     },
+    "https://littleeast.com/calendar.aspx?path=softball": {
+      "metadata": "cd9d9850421ed1c0ef8c8a13aef1f2562e136b80a9f1dc1b9c83fb017405d7b1-2299df6f54cfb82c.source.json",
+      "final_url": "https://littleeast.com/calendar.aspx?path=softball"
+    },
+    "https://littleeast.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=12&start=2026-01-01": {
+      "metadata": "09b7a92925b511dca2ca6b566c8bfd54185c628bd041418c45b1041c19c981d9-f8b4e0b2725beb40.source.json",
+      "final_url": "https://littleeast.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=12&start=2026-01-01"
+    },
     "https://littleeast.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUP%2Fb%2FAp%2FNRFEpKN4bsgxRgCyBOcedCUptiIFpQgGghRkS8%2F%2FQQnAj2LcO3hHMOcCvIXA9iA5qD2szG%2BL3rozz%2B1W%2Beqk7i64503rZtwqxxvPCia7cL0z6%2FVmmSP8eZ3SnV&path=softball": {
       "metadata": "b6dbe4b1953b65296e5f9ddbda35bbf6e5cba84261637185c92ffb4cccd251c5-e9ccba45815c29b8.source.json",
       "final_url": "https://littleeast.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUP%2Fb%2FAp%2FNRFEpKN4bsgxRgCyBOcedCUptiIFpQgGghRkS8%2F%2FQQnAj2LcO3hHMOcCvIXA9iA5qD2szG%2BL3rozz%2B1W%2Beqk7i64503rZtwqxxvPCia7cL0z6%2FVmmSP8eZ3SnV&path=softball"
@@ -394,6 +514,14 @@
     "https://littleeast.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUP%2Fb%2FAp%2FNRFEpKN4bsgxRgCyBOcedCUptiIFpQgGghRkS8%2F%2FQQnAj2LcO3hHMOcCvINYMpw01KLeMHfgRL4GHfxkkScVMHPkSEei72qUdpQ5ybPuyF9fz3ux6cY57O4ykK&path=softball": {
       "metadata": "548d43b7e36797373c926d99d56e610b081c251c9c15a0c79e011133c882faf5-8f987a5177688617.source.json",
       "final_url": "https://littleeast.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUP%2Fb%2FAp%2FNRFEpKN4bsgxRgCyBOcedCUptiIFpQgGghRkS8%2F%2FQQnAj2LcO3hHMOcCvINYMpw01KLeMHfgRL4GHfxkkScVMHPkSEei72qUdpQ5ybPuyF9fz3ux6cY57O4ykK&path=softball"
+    },
+    "https://nescac.com/calendar.aspx?path=softball": {
+      "metadata": "bdc3849843ab68f3805c7bff236f349dded19e053d36538363c26730f2134170-a37c64b10f953b2a.source.json",
+      "final_url": "https://nescac.com/calendar.aspx?path=softball"
+    },
+    "https://nescac.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=13&start=2026-01-01": {
+      "metadata": "cc263ed26ea63241f448e694b8c91d79587f5dcb1749864f5d49333ec58b754f-b426852ce03b2f59.source.json",
+      "final_url": "https://nescac.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=13&start=2026-01-01"
     },
     "https://nescac.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPM4K1S0eYjOAb9OrXy174l0bZS8%2BhbHIZXGEOrviZwJUY8ekeXcY%2FmWSY%2Bh3mfbH2Oa2JXrAv1PnkoEGkhcM8nY%2Fgdcx%2BreQQ2My%2BYXTSyvM%3D&path=softball": {
       "metadata": "fca3085d94f800c4273b2f6539f0fadc50bbff0ec45a8f6023576046a6ee847f-2936c1db563c130b.source.json",
@@ -415,6 +543,14 @@
       "metadata": "406f50adc2ec1dbf6a1d28703264be1c77d4ecf394953bc2b63aa13a741c9d1c-e22065ada437acaf.source.json",
       "final_url": "https://nescac.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPNfp4llUO2sSDIOiOzv1uQ%2FBii00qkz1ainpwPCYcI%2F68upRUd08Tg6VkO3YeHCZJiHRSBEMelt6mPa8afzUiCwlK9RJlbLiidOBG3m%2F%2BeASs8Vr25IZQQmJOaIz66g4g&path=softball"
     },
+    "https://newmacsports.com/calendar.aspx?path=softball": {
+      "metadata": "cad841b0665fbd2304a8bd8d7001f474a460fd663fa2f1dd4306547083a3cd0b-eb18365bd9ba0d4d.source.json",
+      "final_url": "https://newmacsports.com/calendar.aspx?path=softball"
+    },
+    "https://newmacsports.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=13&start=2026-01-01": {
+      "metadata": "f9747dff2644c92686f456786f75e40580c6b78c6e17ca75c24b82db78d03ffb-bc8eb3c4d4da6177.source.json",
+      "final_url": "https://newmacsports.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=13&start=2026-01-01"
+    },
     "https://newmacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPdl5QUgStYlPMHiIAcZvArdUbxKZWPBZLa7ZvLGUFaCujngMOekitavkeNjxnDwM1h%2FIxe21J58ZpuL1P3UNKTl%2BF10jWeKOBeKg2rwReiKGuEAqKsHjj2wI8ePQCVukX&path=softball": {
       "metadata": "6ea3b77a1656e2538cd6e409b9f88b30c73888e912d0283a3a9c9273c1199456-73afbe88c28b9cc7.source.json",
       "final_url": "https://newmacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPdl5QUgStYlPMHiIAcZvArdUbxKZWPBZLa7ZvLGUFaCujngMOekitavkeNjxnDwM1h%2FIxe21J58ZpuL1P3UNKTl%2BF10jWeKOBeKg2rwReiKGuEAqKsHjj2wI8ePQCVukX&path=softball"
@@ -434,6 +570,14 @@
     "https://newmacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPdl5QUgStYlPMHiIAcZvArdUbxKZWPBZLa7ZvLGUFaCujngMOekitavkeNjxnDwM1liGC3R8PdAXTFGZoMT2bnabTkBmxeaEjGG%2FfPjydkUjfcnAZL44Sf7bUah0aeuIL&path=softball": {
       "metadata": "879059aab3a2a07a1cd328011c2450f9f2f29500f2f92b2f8eb3a39a5ec3c4ed-620c03ad9acd07c0.source.json",
       "final_url": "https://newmacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPdl5QUgStYlPMHiIAcZvArdUbxKZWPBZLa7ZvLGUFaCujngMOekitavkeNjxnDwM1liGC3R8PdAXTFGZoMT2bnabTkBmxeaEjGG%2FfPjydkUjfcnAZL44Sf7bUah0aeuIL&path=softball"
+    },
+    "https://njacsports.com/calendar.aspx?path=softball": {
+      "metadata": "9724a4d088cd9bbe2462a2ed3f14044b6a881df2626b3424f0d3d6a0357fccd2-616f6d61a5f62e67.source.json",
+      "final_url": "https://njacsports.com/calendar.aspx?path=softball"
+    },
+    "https://njacsports.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=115&start=2026-01-01": {
+      "metadata": "1a1aab771e740eb5f12a387b3edb58c0ac46766d365e12ac1130be277cf93ad2-ec6c349c73abdd9d.source.json",
+      "final_url": "https://njacsports.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=115&start=2026-01-01"
     },
     "https://njacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPLIltQIpIkX2FinI2lKdZ4420gtcfDNw2EaYE5ro0us6s1d5krqyIpGh3JnXndrJRYVjMI%2B6uwU%2F8JGEYik%2Fw15KbJlqbeMlPMOUnjhdUnuI%3D&path=softball": {
       "metadata": "c21485c4f1e140de35dc882c3673510a8013f25509f9a4adda901949ab9e15b9-b1a50b92f856a8a3.source.json",
@@ -455,6 +599,14 @@
       "metadata": "1b67fb55ddd0ee6dc9d57f23856aaa488aaeb25f123c8fdbe726ae644c95dc0c-34b5340ffa695093.source.json",
       "final_url": "https://njacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPLIltQIpIkX2FinI2lKdZ4420gtcfDNw2EaYE5ro0us6s1d5krqyIpGh3JnXndrJRfA31BhX3A7cqXRAyGFGIv1qFkUB9lDoVQ6tIGMGFU7Y%3D&path=softball"
     },
+    "https://odaconline.com/calendar.aspx?path=softball": {
+      "metadata": "aac2370738bf0ca0b9b29b0d4235eea5daa0fc2cb51c5ae26951f7e9b3acff32-0cf522ac62e95493.source.json",
+      "final_url": "https://odaconline.com/calendar.aspx?path=softball"
+    },
+    "https://odaconline.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=15&start=2026-01-01": {
+      "metadata": "552534291467c510d16466258a99f57246cdfd08f180e17cb6b4c0b4e5ff2ef6-2c0600c95ba0ee2a.source.json",
+      "final_url": "https://odaconline.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=15&start=2026-01-01"
+    },
     "https://odaconline.com/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRrvZYU4QQ%2B86ayeJik54HW%2FBbn%2BQ1yq33imJ6wHaOpupLifL8G3SB%2FGFWKEKfbdxAi%2Fj2Rsk%2FPV2tksdXpNN4EZQ8hKHk4gkQdtssba%2FqhplNXr3RZWAL5tgR3ucLXwI%2F&path=softball": {
       "metadata": "28e0bed0f076728a33d044a82a78dc86feb4c01c8ad2fb6e75cea7553ba6a5d6-a615fc813f8a6f4a.source.json",
       "final_url": "https://odaconline.com/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRrvZYU4QQ%2B86ayeJik54HW%2FBbn%2BQ1yq33imJ6wHaOpupLifL8G3SB%2FGFWKEKfbdxAi%2Fj2Rsk%2FPV2tksdXpNN4EZQ8hKHk4gkQdtssba%2FqhplNXr3RZWAL5tgR3ucLXwI%2F&path=softball"
@@ -474,6 +626,14 @@
     "https://odaconline.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPFBkPNWfvoFHvM1r4a4TStnPdaR91lKVpcu%2FVmF8HtZ1jHj%2BS6X8w1hKyH5JLZnDS12fJ226Sg1Jk2fE7hNty9KkcUbBBW6mIS34Bdzw5PqwtDwroo6TxEqwS3DexHnjU&path=softball": {
       "metadata": "b10612d1a2bdd4c89c17a79f551e0846b33b5615dd612faee54d791aae581d42-9a9c64a78f999aa6.source.json",
       "final_url": "https://odaconline.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPFBkPNWfvoFHvM1r4a4TStnPdaR91lKVpcu%2FVmF8HtZ1jHj%2BS6X8w1hKyH5JLZnDS12fJ226Sg1Jk2fE7hNty9KkcUbBBW6mIS34Bdzw5PqwtDwroo6TxEqwS3DexHnjU&path=softball"
+    },
+    "https://wiacsports.com/calendar.aspx?path=softball": {
+      "metadata": "bf57453afe25e92cf6e76392550153f1604dcd3e4d7c47613151d89bc05afe74-9211f5bac56a7ecb.source.json",
+      "final_url": "https://wiacsports.com/calendar.aspx?path=softball"
+    },
+    "https://wiacsports.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=11&start=2026-01-01": {
+      "metadata": "48a97599d0a09225f4f4290b5eac42599374f5c423c0d12020c28fb84a17584f-f1994db1025994ad.source.json",
+      "final_url": "https://wiacsports.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=11&start=2026-01-01"
     },
     "https://wiacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPU2iqzJuGrvibprNxltHfhugRV21AnEL5eBaTqfbg6at%2FT%2BRxK%2BL4fDt2TnJjVBbo4kj7qK6LPZvzYxwTx7UwHSuFwC2FwFz09p4CbLwSZTQHP%2Fw0rhV%2Fy%2FF%2FDfioPPxplxnrLKhgIw9k68i%2BEhRkdg%3D%3D&path=softball": {
       "metadata": "34eb4e627dac507bb94236c67502cdc6b054fc66468eb13e1b2e77fc7ca6b261-7d2101fec83eef9d.source.json",
@@ -510,102 +670,6 @@
     "https://letsgopioneers.com/sports/softball/schedule/2026?grid=true": {
       "metadata": "e7e75573e835ed339bbd4fa0354584e416375a031b47e99f53af8dda83a04cd5-f48912fbe61da847.source.json",
       "final_url": "https://letsgopioneers.com/sports/softball/schedule/2026?grid=true"
-    },
-    "https://empire8.com/calendar.aspx?path=softball": {
-      "metadata": "b6cd962696ddd45dc6159d43f3e0a0fb641f03616213f22da62d9f2d04e0ffff-07f46458d34bb2b8.source.json",
-      "final_url": "https://empire8.com/calendar.aspx?path=softball"
-    },
-    "https://littleeast.com/calendar.aspx?path=baseball": {
-      "metadata": "1cd043b20b8cf59eecd2e29781f3b5131190d56ec888c7eae60e95fbf9e96060-082b9b2f6630ede6.source.json",
-      "final_url": "https://littleeast.com/calendar.aspx?path=baseball"
-    },
-    "https://odaconline.com/calendar.aspx?path=softball": {
-      "metadata": "aac2370738bf0ca0b9b29b0d4235eea5daa0fc2cb51c5ae26951f7e9b3acff32-0cf522ac62e95493.source.json",
-      "final_url": "https://odaconline.com/calendar.aspx?path=softball"
-    },
-    "https://empire8.com/calendar.aspx?path=baseball": {
-      "metadata": "e00b24e5dcede5a32245a31693010dc6f8f5db85a87d8849ac0d1db1b9b364c2-1c235280cf756132.source.json",
-      "final_url": "https://empire8.com/calendar.aspx?path=baseball"
-    },
-    "https://cciw.org/calendar.aspx?path=baseball": {
-      "metadata": "988bdc0c8a7d439af9dd7f793b4453529c151ff5575d1f2542838425b5370957-2104ca804d803910.source.json",
-      "final_url": "https://cciw.org/calendar.aspx?path=baseball"
-    },
-    "https://littleeast.com/calendar.aspx?path=softball": {
-      "metadata": "cd9d9850421ed1c0ef8c8a13aef1f2562e136b80a9f1dc1b9c83fb017405d7b1-2299df6f54cfb82c.source.json",
-      "final_url": "https://littleeast.com/calendar.aspx?path=softball"
-    },
-    "https://odaconline.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=15&start=2026-01-01": {
-      "metadata": "552534291467c510d16466258a99f57246cdfd08f180e17cb6b4c0b4e5ff2ef6-2c0600c95ba0ee2a.source.json",
-      "final_url": "https://odaconline.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=15&start=2026-01-01"
-    },
-    "https://cciw.org/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=20&start=2026-01-01": {
-      "metadata": "bec600c5fc5d1f04108799bb503e9ec25f9c61db95b0ccafa08f32680cb6f176-34b03b67fffdf7a4.source.json",
-      "final_url": "https://cciw.org/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=20&start=2026-01-01"
-    },
-    "https://cciw.org/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=22&start=2026-01-01": {
-      "metadata": "e53523768bbbc56290dfc3ffd79e8d1f3c6b7d7b31b44626e1a4c9a2439fc91f-3c129bebb62d832d.source.json",
-      "final_url": "https://cciw.org/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=22&start=2026-01-01"
-    },
-    "https://njacsports.com/calendar.aspx?path=softball": {
-      "metadata": "9724a4d088cd9bbe2462a2ed3f14044b6a881df2626b3424f0d3d6a0357fccd2-616f6d61a5f62e67.source.json",
-      "final_url": "https://njacsports.com/calendar.aspx?path=softball"
-    },
-    "https://wiacsports.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01": {
-      "metadata": "bed1d9df7d220493cff984cc8ff8e7e9f2bbc905a6a6d073d9114c9f835063bd-6aeb988b67feaf16.source.json",
-      "final_url": "https://wiacsports.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01"
-    },
-    "https://odaconline.com/calendar.aspx?path=baseball": {
-      "metadata": "a2b91de6a4d36a1aadb6bb195d00d2280e4e605320c863b93a9162b6d9a2773b-7371c4a5c772c545.source.json",
-      "final_url": "https://odaconline.com/calendar.aspx?path=baseball"
-    },
-    "https://wiacsports.com/calendar.aspx?path=baseball": {
-      "metadata": "aafd6f2bd69fdf164600730b50e3bb1dff2679131e28d4bf5449c9c4f0d64ae2-886799e43f1ba8a2.source.json",
-      "final_url": "https://wiacsports.com/calendar.aspx?path=baseball"
-    },
-    "https://njacsports.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=102&start=2026-01-01": {
-      "metadata": "69615b0e83d8f0f3acf2c06b1324a559a8195dda352ba761317900ffa2c1e1eb-90dba5d09cc45417.source.json",
-      "final_url": "https://njacsports.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=102&start=2026-01-01"
-    },
-    "https://wiacsports.com/calendar.aspx?path=softball": {
-      "metadata": "bf57453afe25e92cf6e76392550153f1604dcd3e4d7c47613151d89bc05afe74-9211f5bac56a7ecb.source.json",
-      "final_url": "https://wiacsports.com/calendar.aspx?path=softball"
-    },
-    "https://njacsports.com/calendar.aspx?path=baseball": {
-      "metadata": "f15a8c8cd89ceec785732b8cc864d4dad41e291716ce832c9532cabab1413519-b1d356ddef0a4559.source.json",
-      "final_url": "https://njacsports.com/calendar.aspx?path=baseball"
-    },
-    "https://empire8.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01": {
-      "metadata": "9c75d8ff3e413592d39bb9c7721e95384197309a942c73bf39f6480de4e7fe5c-b69a10e2db53c089.source.json",
-      "final_url": "https://empire8.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01"
-    },
-    "https://odaconline.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01": {
-      "metadata": "2ef0a627f5b6859f1f6a4d43d231fc7531ec437cbccecab979615e29e36be283-bd99597c4ecb9524.source.json",
-      "final_url": "https://odaconline.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01"
-    },
-    "https://njacsports.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=115&start=2026-01-01": {
-      "metadata": "1a1aab771e740eb5f12a387b3edb58c0ac46766d365e12ac1130be277cf93ad2-ec6c349c73abdd9d.source.json",
-      "final_url": "https://njacsports.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=115&start=2026-01-01"
-    },
-    "https://empire8.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=14&start=2026-01-01": {
-      "metadata": "be451247ffcfea4cb7e3d5abe5ff2346c2d7827ab4bc5018bd2763da00d62aeb-f0ae487d394eba77.source.json",
-      "final_url": "https://empire8.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=14&start=2026-01-01"
-    },
-    "https://littleeast.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01": {
-      "metadata": "26facca250b2f482fbfe0a484e09df0de90baebae46d5a9db9b78445e1b27487-f17c13d77b986238.source.json",
-      "final_url": "https://littleeast.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01"
-    },
-    "https://wiacsports.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=11&start=2026-01-01": {
-      "metadata": "48a97599d0a09225f4f4290b5eac42599374f5c423c0d12020c28fb84a17584f-f1994db1025994ad.source.json",
-      "final_url": "https://wiacsports.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=11&start=2026-01-01"
-    },
-    "https://littleeast.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=12&start=2026-01-01": {
-      "metadata": "09b7a92925b511dca2ca6b566c8bfd54185c628bd041418c45b1041c19c981d9-f8b4e0b2725beb40.source.json",
-      "final_url": "https://littleeast.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=12&start=2026-01-01"
-    },
-    "https://cciw.org/calendar.aspx?path=softball": {
-      "metadata": "6941ac62329019fc4c2e82bdaa2c995929d01bfa3396faedec948068f4100979-ffe60c445b6f83be.source.json",
-      "final_url": "https://cciw.org/calendar.aspx?path=softball"
     }
   },
   "cases": [
@@ -3681,6 +3745,8 @@
     {
       "conference": "centennial",
       "sport": "baseball",
+      "calendar_url": "https://centennial.org/calendar.aspx?path=baseball",
+      "calendar_api_url": "https://centennial.org/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01",
       "scheduled": 339,
       "finished": 307,
       "with_boxscore": 307
@@ -3688,6 +3754,8 @@
     {
       "conference": "cciw",
       "sport": "baseball",
+      "calendar_url": "https://cciw.org/calendar.aspx?path=baseball",
+      "calendar_api_url": "https://cciw.org/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=20&start=2026-01-01",
       "scheduled": 278,
       "finished": 273,
       "with_boxscore": 272
@@ -3695,6 +3763,8 @@
     {
       "conference": "empire8",
       "sport": "baseball",
+      "calendar_url": "https://empire8.com/calendar.aspx?path=baseball",
+      "calendar_api_url": "https://empire8.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01",
       "scheduled": 273,
       "finished": 240,
       "with_boxscore": 237
@@ -3702,6 +3772,8 @@
     {
       "conference": "liberty",
       "sport": "baseball",
+      "calendar_url": "https://libertyleagueathletics.com/calendar.aspx?path=baseball",
+      "calendar_api_url": "https://libertyleagueathletics.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01",
       "scheduled": 345,
       "finished": 296,
       "with_boxscore": 295
@@ -3709,6 +3781,8 @@
     {
       "conference": "littleeast",
       "sport": "baseball",
+      "calendar_url": "https://littleeast.com/calendar.aspx?path=baseball",
+      "calendar_api_url": "https://littleeast.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01",
       "scheduled": 306,
       "finished": 274,
       "with_boxscore": 274
@@ -3716,6 +3790,8 @@
     {
       "conference": "nescac",
       "sport": "baseball",
+      "calendar_url": "https://nescac.com/calendar.aspx?path=baseball",
+      "calendar_api_url": "https://nescac.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01",
       "scheduled": 288,
       "finished": 271,
       "with_boxscore": 271
@@ -3723,6 +3799,8 @@
     {
       "conference": "newmac",
       "sport": "baseball",
+      "calendar_url": "https://newmacsports.com/calendar.aspx?path=baseball",
+      "calendar_api_url": "https://newmacsports.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01",
       "scheduled": 295,
       "finished": 268,
       "with_boxscore": 268
@@ -3730,6 +3808,8 @@
     {
       "conference": "njac",
       "sport": "baseball",
+      "calendar_url": "https://njacsports.com/calendar.aspx?path=baseball",
+      "calendar_api_url": "https://njacsports.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=102&start=2026-01-01",
       "scheduled": 315,
       "finished": 314,
       "with_boxscore": 314
@@ -3737,6 +3817,8 @@
     {
       "conference": "odac",
       "sport": "baseball",
+      "calendar_url": "https://odaconline.com/calendar.aspx?path=baseball",
+      "calendar_api_url": "https://odaconline.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01",
       "scheduled": 371,
       "finished": 338,
       "with_boxscore": 338
@@ -3744,6 +3826,8 @@
     {
       "conference": "wiac",
       "sport": "baseball",
+      "calendar_url": "https://wiacsports.com/calendar.aspx?path=baseball",
+      "calendar_api_url": "https://wiacsports.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01",
       "scheduled": 219,
       "finished": 219,
       "with_boxscore": 218
@@ -3751,6 +3835,8 @@
     {
       "conference": "centennial",
       "sport": "softball",
+      "calendar_url": "https://centennial.org/calendar.aspx?path=softball",
+      "calendar_api_url": "https://centennial.org/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=14&start=2026-01-01",
       "scheduled": 309,
       "finished": 279,
       "with_boxscore": 279
@@ -3758,6 +3844,8 @@
     {
       "conference": "cciw",
       "sport": "softball",
+      "calendar_url": "https://cciw.org/calendar.aspx?path=softball",
+      "calendar_api_url": "https://cciw.org/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=22&start=2026-01-01",
       "scheduled": 292,
       "finished": 284,
       "with_boxscore": 279
@@ -3765,6 +3853,8 @@
     {
       "conference": "empire8",
       "sport": "softball",
+      "calendar_url": "https://empire8.com/calendar.aspx?path=softball",
+      "calendar_api_url": "https://empire8.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=14&start=2026-01-01",
       "scheduled": 332,
       "finished": 310,
       "with_boxscore": 310
@@ -3772,6 +3862,8 @@
     {
       "conference": "liberty",
       "sport": "softball",
+      "calendar_url": "https://libertyleagueathletics.com/calendar.aspx?path=softball",
+      "calendar_api_url": "https://libertyleagueathletics.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=10&start=2026-01-01",
       "scheduled": 268,
       "finished": 237,
       "with_boxscore": 237
@@ -3779,6 +3871,8 @@
     {
       "conference": "littleeast",
       "sport": "softball",
+      "calendar_url": "https://littleeast.com/calendar.aspx?path=softball",
+      "calendar_api_url": "https://littleeast.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=12&start=2026-01-01",
       "scheduled": 314,
       "finished": 270,
       "with_boxscore": 270
@@ -3786,6 +3880,8 @@
     {
       "conference": "nescac",
       "sport": "softball",
+      "calendar_url": "https://nescac.com/calendar.aspx?path=softball",
+      "calendar_api_url": "https://nescac.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=13&start=2026-01-01",
       "scheduled": 307,
       "finished": 293,
       "with_boxscore": 293
@@ -3793,6 +3889,8 @@
     {
       "conference": "newmac",
       "sport": "softball",
+      "calendar_url": "https://newmacsports.com/calendar.aspx?path=softball",
+      "calendar_api_url": "https://newmacsports.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=13&start=2026-01-01",
       "scheduled": 334,
       "finished": 306,
       "with_boxscore": 306
@@ -3800,6 +3898,8 @@
     {
       "conference": "njac",
       "sport": "softball",
+      "calendar_url": "https://njacsports.com/calendar.aspx?path=softball",
+      "calendar_api_url": "https://njacsports.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=115&start=2026-01-01",
       "scheduled": 305,
       "finished": 305,
       "with_boxscore": 305
@@ -3807,6 +3907,8 @@
     {
       "conference": "odac",
       "sport": "softball",
+      "calendar_url": "https://odaconline.com/calendar.aspx?path=softball",
+      "calendar_api_url": "https://odaconline.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=15&start=2026-01-01",
       "scheduled": 343,
       "finished": 335,
       "with_boxscore": 335
@@ -3814,6 +3916,8 @@
     {
       "conference": "wiac",
       "sport": "softball",
+      "calendar_url": "https://wiacsports.com/calendar.aspx?path=softball",
+      "calendar_api_url": "https://wiacsports.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=11&start=2026-01-01",
       "scheduled": 265,
       "finished": 265,
       "with_boxscore": 265
