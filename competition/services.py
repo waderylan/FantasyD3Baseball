@@ -484,6 +484,8 @@ def start_draft(league, *, actor, rounds=None, order=None):
     draft = Draft.objects.create(league=league, status='live', rounds=rounds, order=order, started_at=timezone.now())
     league.status = 'drafting'
     league.save(update_fields=['status'])
+    from .draft_clock import sync_turn
+    sync_turn(league, draft, action='start')
     _activity(league, actor, 'draft_started', f'The commissioner started a {rounds}-round snake draft.')
     return draft
 
@@ -503,6 +505,14 @@ def make_pick(league, player, *, actor, slot_type=None, expected_pick=None):
     team = league.teams.get(pk=draft.on_clock_team_id)
     if actor.pk not in (team.owner_id, league.commissioner_id):
         raise PermissionDenied('Another team is on the clock.')
+    return _commit_pick(league, draft, player, actor=actor, slot_type=slot_type)
+
+
+def _commit_pick(league, draft, player, *, actor, slot_type=None):
+    """Trusted internal write; caller holds the league lock and authorizes the pick."""
+    if league.status != 'drafting' or draft.status != 'live':
+        raise ValidationError('The draft is not accepting picks.')
+    team = league.teams.get(pk=draft.on_clock_team_id)
     if draft.picks.filter(player=player).exists():
         raise ValidationError('This player has already been drafted.')
     entry = _acquire(team, player, slot_type)
@@ -515,6 +525,8 @@ def make_pick(league, player, *, actor, slot_type=None, expected_pick=None):
         league.status = 'active'
         league.save(update_fields=['status'])
     draft.save(update_fields=['current_pick', 'status'])
+    from .draft_clock import sync_turn
+    sync_turn(league, draft, action='pick')
     _activity(league, actor, 'draft_pick', f'Pick {pick.number}: {team.name} selected {player.first_name} {player.last_name}.', team)
     return pick
 
@@ -537,6 +549,8 @@ def _set_draft_status(league, actor, expected, target):
         raise ValidationError('The draft cannot make that change now.')
     draft.status = target
     draft.save(update_fields=['status'])
+    from .draft_clock import sync_turn
+    sync_turn(league, draft, action='pause' if target == 'paused' else 'resume')
     _activity(league, actor, 'draft_status', f'The draft is {target}.')
     return draft
 

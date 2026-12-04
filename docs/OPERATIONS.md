@@ -28,6 +28,19 @@ Use **Data issues** to report a missing athlete, source link, position, photo, o
 
 Draft tools support commissioner picks, pause/resume, a reasoned undo, and optional autopick. Commissioners can approve or veto pending trades with an audit reason. Local stat disputes cover incorrect or missing player lines for an imported real game; source-wide corrections belong to meta maintenance.
 
+### Draft pick timer
+
+Enable **Draft clock** in **League controls**, then use **Pick timer settings** in the draft room. Set 15-3600 seconds per pick, or 0 to turn the timer off. Saving a new duration resets the current turn to that duration. Pausing preserves the remaining time; resuming restores it. Undo pauses the draft and gives the restored turn a full timer. A new manual or automatic pick starts the next timer.
+
+The draft room shows the deadline and a countdown. Viewing or refreshing a page never makes a pick. An expired turn waits for the operator's processor, so a delayed processor does not imply that a player has already been selected. Run one processing pass locally with:
+
+```text
+uv run python manage.py tick_drafts
+uv run python manage.py tick_drafts --league 5 --iterations 60 --interval 1
+```
+
+The second command polls one league for a bounded number of iterations. Run the processor only while timers should advance; no hosted worker is configured. Each observed turn can produce at most one pick, even if processors overlap or a manager submits a pick at the same time. Timeout picks use the on-clock team's private queue, then recorded season points and names, while preserving enough eligible players to finish the draft. A disabled queue is ignored. Commissioner autopick permission is separate from the configured timer. Demo, archived, suspended, and disabled-clock leagues cannot receive timeout picks. Automatic picks have a system audit record without attributing the action to a user.
+
 Disabling coaches freezes started weeks, then releases current coach roster entries. Historical coach snapshots retain their points. Future lineups have no coach until the feature is enabled and a coach is acquired again.
 
 ## Meta commissioner

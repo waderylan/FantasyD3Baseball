@@ -264,12 +264,13 @@ def roster(request, league, team_id):
 
 @member
 def draft_room(request, league):
+    from .draft_clock_views import clock_context
     draft = Draft.objects.filter(league=league).first()
     page = Paginator(filtered_players(request, available(league)).order_by('last_name', 'first_name', 'pk'), 40).get_page(request.GET.get('page'))
     on_clock = league.teams.filter(pk=draft.on_clock_team_id).first() if draft else None
     query = request.GET.copy()
     query.pop('page', None)
-    return render_league(request, 'draft', draft=draft, page=page, query=query.urlencode(),
+    return render_league(request, 'draft', **clock_context(league), draft=draft, page=page, query=query.urlencode(),
                          picks=draft.picks.select_related('player', 'team').order_by('-number') if draft else [],
                          on_clock=on_clock, teams=league.teams.all(), start_form=forms.DraftStartForm(initial={'rounds': league.roster_size}))
 

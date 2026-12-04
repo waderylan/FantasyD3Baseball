@@ -1,5 +1,6 @@
 {% extends 'competition/base.html' %}
 {% block content %}<div class="heading"><h1>Draft</h1><a class="btn secondary" href="{% url 'competition:draft' league.id %}">Refresh</a></div>
+{% include 'competition/partials/draft_clock.html' %}
 {% if not draft or draft.status == 'pending' %}
 <p>A snake draft reverses the team order each round. Picks fill the roster; each player can belong to one team in this league.</p>
 <div class="panel"><h2>Teams</h2><ol>{% for team in teams %}<li>{{ team.name }} <small>(ID {{ team.id }})</small></li>{% endfor %}</ol></div>

@@ -77,6 +77,11 @@ def update_policy(league, *, actor, roster_locked, features, reason):
         before['released_coach_entries'] = released_coaches
     policy.roster_locked, policy.features = roster_locked, features
     policy.save(update_fields=['roster_locked', 'features'])
+    if before['features'].get('draft_clock', False) != features.get('draft_clock', False):
+        from .draft_clock import sync_turn
+        draft = Draft.objects.filter(league=league).first()
+        if draft:
+            sync_turn(league, draft, action='configure')
     _audit(league, actor, 'league_options', reason, before, {'roster_locked': roster_locked, 'features': features})
     return policy
 
@@ -196,6 +201,8 @@ def undo_pick(league, *, actor, expected_pick, reason):
     league.status = 'drafting'
     league.save(update_fields=['status'])
     pick.delete()
+    from .draft_clock import sync_turn
+    sync_turn(league, draft, action='undo')
     _audit(league, actor, 'draft_undo', reason, before, {'current_pick': draft.current_pick, 'status': draft.status})
     return draft
 

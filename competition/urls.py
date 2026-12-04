@@ -54,3 +54,6 @@ urlpatterns += community_patterns
 
 from .landing_urls import urlpatterns as landing_patterns
 urlpatterns = landing_patterns + urlpatterns
+
+from .draft_clock_urls import urlpatterns as clock_patterns
+urlpatterns += clock_patterns

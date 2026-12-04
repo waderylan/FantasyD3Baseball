@@ -127,17 +127,7 @@ def autopick(league, *, actor, expected_pick, reason):
     if type(expected_pick) is not int or expected_pick != draft.current_pick:
         raise ValidationError('The draft has advanced. Refresh the draft room before picking.')
     team = league.teams.get(pk=draft.on_clock_team_id)
-    available = list(_available(league))
-    candidates = {player.pk: player for player in available}
-    queue_ids = []
-    if feature_enabled(league, 'draft_queue'):
-        queue_ids = list(DraftQueueItem.objects.filter(team=team, team__league=league, player_id__in=candidates).values_list('player_id', flat=True))
-    totals = scoring.player_point_totals(available, league)
-    fallback = sorted(available, key=lambda player: (-totals[player.pk], player.last_name.casefold(), player.first_name.casefold(), player.pk))
-    ordered = [(candidates[pk], 'private queue') for pk in queue_ids]
-    queued_ids = set(queue_ids)
-    ordered.extend((player, 'recorded season points, then name') for player in fallback if player.pk not in queued_ids)
-    for player, method in ordered:
+    for player, method in autopick_candidates(league, team):
         try:
             # make_pick opens a savepoint: a rejected candidate leaves no roster,
             # pick, revision, or activity changes behind before the next candidate.
@@ -151,3 +141,18 @@ def autopick(league, *, actor, expected_pick, reason):
                                  after={'pick': pick.number, 'team_id': team.pk, 'player_id': player.pk, 'method': method})
         return pick
     raise ValidationError('No available player can be drafted without preventing the draft from finishing.')
+
+
+def autopick_candidates(league, team):
+    """Trusted draft operations share queue order and deterministic ranking."""
+    available = list(_available(league))
+    candidates = {player.pk: player for player in available}
+    queue_ids = []
+    if feature_enabled(league, 'draft_queue'):
+        queue_ids = list(DraftQueueItem.objects.filter(team=team, team__league=league, player_id__in=candidates).values_list('player_id', flat=True))
+    totals = scoring.player_point_totals(available, league)
+    fallback = sorted(available, key=lambda player: (-totals[player.pk], player.last_name.casefold(), player.first_name.casefold(), player.pk))
+    ordered = [(candidates[pk], 'private queue') for pk in queue_ids]
+    queued_ids = set(queue_ids)
+    ordered.extend((player, 'recorded season points, then name') for player in fallback if player.pk not in queued_ids)
+    return ordered
