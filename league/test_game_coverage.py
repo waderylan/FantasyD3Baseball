@@ -7,63 +7,12 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 from django.test import SimpleTestCase
 
+from league.published_totals import published_totals
 from league.ingestion import validate_game_totals
 from league.sources import SourceError, parse_boxscore, parse_calendar_json, read_capture
 
 
 FIXTURES = Path(__file__).parent / 'source_fixtures' / 'game_coverage2026'
-FIELDS = {
-    'hitting': {'AB': 'ab', 'R': 'runs', 'H': 'hits', 'RBI': 'rbi', 'BB': 'bb', 'SO': 'so',
-                '2B': 'doubles', '3B': 'triples', 'HR': 'hr', 'HBP': 'hbp', 'SB': 'sb', 'CS': 'cs'},
-    'pitching': {'IP': 'outs', 'H': 'hits', 'R': 'runs', 'ER': 'er', 'BB': 'bb', 'SO': 'so', 'HR': 'hr'},
-}
-
-
-def published_totals(content):
-    """Read only publisher totals cells; do not use adapter totals or helpers."""
-    output = {'hitting': [], 'pitching': []}
-    for table in BeautifulSoup(content, 'html.parser').find_all('table'):
-        if table.caption and re.search(r'composite|season|cumulative', table.caption.get_text(), re.I):
-            continue
-        heading = table.find('thead')
-        if heading is None:
-            continue
-        rows = heading.find_all('tr')
-        if not rows:
-            continue
-        headers = [cell.get_text(' ', strip=True).upper() for cell in rows[-1].find_all('th')]
-        if {'AB', 'R', 'H', 'RBI', 'BB', 'SO'} <= set(headers):
-            kind = 'hitting'
-        elif {'IP', 'H', 'R', 'ER', 'BB', 'SO'} <= set(headers):
-            kind = 'pitching'
-        else:
-            continue
-        totals_rows = [row for row in table.find_all('tr')
-                       if any(re.fullmatch(r'Totals?:?', cell.get_text(' ', strip=True), re.I)
-                              for cell in row.find_all(['td', 'th'], recursive=False))]
-        if len(totals_rows) != 1:
-            raise AssertionError('Expected one independently labeled totals row.')
-        cells = totals_rows[0].find_all(['td', 'th'], recursive=False)
-        if len(cells) != len(headers):
-            raise AssertionError('Independent totals cells do not align with headers.')
-        totals = {}
-        for column, field in FIELDS[kind].items():
-            if column not in headers:
-                continue
-            value = cells[headers.index(column)].get_text(' ', strip=True)
-            if column == 'IP':
-                if not value:
-                    continue
-                match = re.fullmatch(r'(\d+)(?:\.([012]))?', value)
-                if not match:
-                    raise AssertionError('Invalid published innings total.')
-                totals[field] = int(match[1]) * 3 + int(match[2] or 0)
-            else:
-                if not re.fullmatch(r'\d+', value):
-                    raise AssertionError('Invalid published integer total.')
-                totals[field] = int(value)
-        output[kind].append(totals)
-    return output
 
 
 class ConferenceGameCoverageTests(SimpleTestCase):

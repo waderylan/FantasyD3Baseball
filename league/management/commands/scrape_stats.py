@@ -11,7 +11,9 @@ from league.sources import SourceError, fetch_source, parse_boxscore
 from league.source_recovery import recover_boxscore
 
 
-def read_game(game, options):
+def read_game(game, options, *, phase=None, content_sink=None):
+    mark = phase or (lambda value: None)
+    mark('source_identity')
     if not game['box_score_url']:
         raise SourceError('Finished fixture has no box score URL.')
     aliases = {}
@@ -26,8 +28,13 @@ def read_game(game, options):
         except SourceError:
             pass
         aliases[name] = values
-    parsed = parse_boxscore(fetch_source(game['box_score_url'], capture_dir=options['capture_dir'], refresh=options['refresh']),
-                             teams=aliases, game_date=game['date'], sport=options['sport'])
+    mark('fetch')
+    content = fetch_source(game['box_score_url'], capture_dir=options['capture_dir'], refresh=options['refresh'])
+    if content_sink:
+        content_sink(content)
+    mark('parse')
+    parsed = parse_boxscore(content, teams=aliases, game_date=game['date'], sport=options['sport'])
+    mark('calendar_scores')
     validate_game_totals(parsed, game)
     return parsed
 
@@ -96,6 +103,8 @@ class Command(BaseCommand):
                 try:
                     try:
                         parsed = read_game(game, options)
+                    except TeamIdentityConflict:
+                        raise
                     except SourceError as original_error:
                         recovery = recover_boxscore(game, capture_dir=options['capture_dir'], refresh=options['refresh'])
                         if not recovery:
