@@ -162,7 +162,7 @@ class DraftClockTests(TestCase):
         self.expire()
         self.client.force_login(self.owner)
         response = self.client.get(reverse('competition:draft', args=[self.league.pk]))
-        self.assertContains(response, 'draft processor next runs')
+        self.assertContains(response, 'automatic pick is pending')
         self.assertFalse(DraftPick.objects.exists())
         url = reverse('competition:draft_clock_settings', args=[self.league.pk])
         self.assertEqual(self.client.get(url).status_code, 405)
