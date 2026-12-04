@@ -5,7 +5,7 @@ from pathlib import Path
 
 from django.core.management.base import BaseCommand, CommandError
 
-from league.ingestion import TeamIdentityConflict, date_argument, discover_games, prepare_game_logs, resolve_team, selected_conferences, store_game, store_schedule, validate_game_totals
+from league.ingestion import TeamIdentityConflict, date_argument, discover_games, prepare_game_logs, resolve_team, schedule_snapshot_plan, selected_conferences, store_game, store_schedule, validate_game_totals
 from league.models import ConferenceMembership
 from league.sources import SourceError, fetch_source, parse_boxscore
 from league.source_recovery import recover_boxscore
@@ -75,13 +75,11 @@ class Command(BaseCommand):
             try:
                 source_errors = []
                 games = discover_games(conference, sport=options['sport'], start=start, end=end, capture_dir=options['capture_dir'], refresh=options['refresh'], source_errors=source_errors)
+                snapshot_options = {'sport': options['sport'], 'start': start, 'end': end, 'source_errors': source_errors}
+                schedule_result = schedule_snapshot_plan(conference, games, **snapshot_options) if options['dry_run'] else store_schedule(conference, games, complete=True, **snapshot_options)
                 report['failures'] += len(source_errors)
-                schedule_result = {}
-                if not options['dry_run']:
-                    schedule_result = store_schedule(conference, games, sport=options['sport'], start=start, end=end,
-                                                     complete=True, source_errors=source_errors)
-                    if schedule_result.get('removals_blocked') and not source_errors:
-                        report['failures'] += 1
+                if schedule_result.get('removals_blocked') and not source_errors:
+                    report['failures'] += 1
                 finished = [game for game in games if game['status'] == 'FINAL']
                 report['discovery'].append({'conference': conference.slug, 'scheduled': len(games),
                                              'finished': len(finished), 'with_boxscore': sum(bool(game['box_score_url']) for game in finished),
@@ -104,6 +102,13 @@ class Command(BaseCommand):
             for game in finished:
                 item = {'conference': conference.slug, 'event': game['source_event_id'],
                         'url': game['box_score_url'], 'date': game['date'].isoformat()}
+                if game['source_event_id'] in schedule_result['quarantined_events']:
+                    error = next(error for error in source_errors if error.get('event') == game['source_event_id'])
+                    item.update(status='error', phase='schedule_identity', error=error['error'])
+                    report['games'].append(item)
+                    if options['report']:
+                        Path(options['report']).write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
+                    continue
                 try:
                     try:
                         parsed = read_game(game, options)

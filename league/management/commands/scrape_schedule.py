@@ -43,12 +43,13 @@ class Command(BaseCommand):
                 snapshot_options = {'sport': sport, 'start': start, 'end': end, 'source_errors': source_errors,
                                     'allow_empty': options['allow_empty_snapshot']}
                 result = schedule_snapshot_plan(conference, games, **snapshot_options) if options['dry_run'] else store_schedule(conference, games, complete=True, **snapshot_options)
-                item.update(status='needs_review' if source_errors else 'ok', games=len(games), source_errors=source_errors, **result)
+                validated = len(games) - len(result['quarantined_events'])
+                item.update(status='needs_review' if source_errors else 'ok', games=len(games), validated_games=validated, source_errors=source_errors, **result)
                 report['failures'] += len(source_errors)
                 if result.get('removals_blocked') and not source_errors:
                     report['failures'] += 1
                     item['status'] = 'needs_review'
-                self.stdout.write(f'{conference.name} {sport}: {len(games)} games validated.')
+                self.stdout.write(f'{conference.name} {sport}: {validated} games validated; {len(result["quarantined_events"])} identity conflicts quarantined.')
             except SourceError as exc:
                 item.update(status='error', error=str(exc))
                 report['failures'] += 1

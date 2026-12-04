@@ -104,12 +104,53 @@ def validate_game_totals(parsed, game):
                 raise SourceError(f'{team} box-score runs {runs} differ from calendar final score {score}.')
 
 
-def schedule_snapshot_plan(conference, games, *, sport, start, end, source_errors=None, allow_empty=False):
+def _schedule_teams(game):
+    teams = {}
+    for side in ('away', 'home'):
+        if side in game.get('unresolved_sides', []):
+            continue
+        metadata = game.get(side + '_source') or {}
+        try:
+            teams[side] = resolve_team(game[side + '_team_name'], sport=game['sport'], athletics_url=metadata.get('athletics_url'))
+        except TeamIdentityConflict:
+            raise
+        except SourceError:
+            # Unknown external opponents remain explicit publisher identities.
+            continue
+    return teams
+
+
+def _schedule_conflict(game, exc, source_errors):
+    if source_errors is None:
+        raise exc
+    if not isinstance(source_errors, list):
+        raise SourceError('Schedule source errors must be collected in a mutable list.')
+    error = {'source_id': game['source_event_id'], 'event': game['source_event_id'],
+             'date': game['date'].isoformat(), 'source_url': game.get('source_url', ''),
+             'phase': 'schedule_identity', 'error': str(exc)}
+    if error not in source_errors:
+        source_errors.append(error)
+
+
+def _schedule_removal_plan(conference, games, *, sport, start, end, source_errors=None, allow_empty=False):
     seen = [game['source_event_id'] for game in games]
     stale = ScheduledGame.objects.filter(conference=conference, sport=sport, date__range=(start, end)).exclude(source_event_id__in=seen).exclude(status='REMOVED')
     count = stale.count()
     blocked = 'quarantined_source_records' if source_errors else 'empty_snapshot_requires_explicit_allow_empty' if not games and count and not allow_empty else ''
     return {'would_remove': count, 'removals_blocked': blocked}
+
+
+def schedule_snapshot_plan(conference, games, *, sport, start, end, source_errors=None, allow_empty=False):
+    games = list(games)
+    quarantined = []
+    for game in games:
+        try:
+            _schedule_teams(game)
+        except TeamIdentityConflict as exc:
+            _schedule_conflict(game, exc, source_errors)
+            quarantined.append(game['source_event_id'])
+    return {**_schedule_removal_plan(conference, games, sport=sport, start=start, end=end,
+        source_errors=source_errors, allow_empty=allow_empty), 'quarantined_events': quarantined}
 
 
 @transaction.atomic
@@ -119,6 +160,7 @@ def store_schedule(conference, games, *, sport=None, start=None, end=None, compl
                      or not isinstance(end, dt.date) or start > end or start.year != end.year):
         raise SourceError('A complete schedule snapshot requires an explicit sport and ordered single-season date window.')
     created = updated = 0
+    quarantined = []
     seen = set()
     for game in games:
         event_id = game['source_event_id']
@@ -134,6 +176,15 @@ def store_schedule(conference, games, *, sport=None, start=None, end=None, compl
         existing = ScheduledGame.objects.filter(source_event_id=event_id).first()
         if existing and (existing.conference_id != conference.pk or existing.sport != game['sport'] or existing.date.year != game['date'].year):
             raise SourceError(f'Schedule event {event_id} conflicts with an existing conference, sport, or season.')
+        try:
+            teams = _schedule_teams(game)
+        except TeamIdentityConflict as exc:
+            _schedule_conflict(game, exc, source_errors)
+            quarantined.append(event_id)
+            if existing and isinstance(existing.source_details, dict) and 'display_fixture_key' in existing.source_details:
+                existing.source_details = {key: value for key, value in existing.source_details.items() if key != 'display_fixture_key'}
+                existing.save(update_fields=['source_details'])
+            continue
         fields = {key: value for key, value in game.items() if key not in ('away_source', 'home_source', 'unresolved_sides', 'duplicate_source_event_ids')}
         if game.get('duplicate_source_event_ids'):
             fields['source_details'] = {**fields.get('source_details', {}), 'duplicate_source_event_ids': game['duplicate_source_event_ids']}
@@ -141,18 +192,8 @@ def store_schedule(conference, games, *, sport=None, start=None, end=None, compl
         scheduled, is_new = ScheduledGame.objects.update_or_create(
             source_event_id=event_id, defaults={**fields, 'conference': conference},
         )
-        for side in ('away', 'home'):
-            if side in game.get('unresolved_sides', []):
-                continue
+        for side, team in teams.items():
             metadata = game.get(side + '_source') or {}
-            try:
-                team = resolve_team(game[side + '_team_name'], sport=game['sport'], athletics_url=metadata.get('athletics_url'))
-            except TeamIdentityConflict:
-                raise
-            except SourceError:
-                # Schedules retain publisher names. An unvalidated opponent
-                # must not create or contaminate the shared program catalog.
-                continue
             team.aliases = list(dict.fromkeys([*team.aliases, *metadata.get('aliases', [])]))
             if metadata.get('logo_url'):
                 team.logo_url = metadata['logo_url']
@@ -162,13 +203,14 @@ def store_schedule(conference, games, *, sport=None, start=None, end=None, compl
     removed = 0
     blocked = ''
     if complete:
-        plan = schedule_snapshot_plan(conference, games, sport=sport, start=start, end=end, source_errors=source_errors, allow_empty=allow_empty)
+        plan = _schedule_removal_plan(conference, games, sport=sport, start=start, end=end, source_errors=source_errors, allow_empty=allow_empty)
         stale = ScheduledGame.objects.filter(conference=conference, sport=sport, date__range=(start, end)).exclude(source_event_id__in=seen).exclude(status='REMOVED')
         blocked = plan['removals_blocked']
         if not blocked:
             from django.utils import timezone
             removed = stale.update(status='REMOVED', last_updated=timezone.now())
-    return {'created': created, 'updated': updated, 'removed': removed, 'removals_blocked': blocked}
+    return {'created': created, 'updated': updated, 'removed': removed, 'removals_blocked': blocked,
+            'quarantined_events': quarantined}
 
 
 def prepare_game_logs(parsed, *, game_date, sport, imported_teams=None, team_sources=None):

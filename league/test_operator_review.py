@@ -15,9 +15,9 @@ from django.test import TestCase
 
 from competition.models import League, RosterEntry, Team
 from .management.commands.audit_game_sources import Ledger, audit_fingerprint, can_resume, encode, source_capture
-from .ingestion import TeamIdentityConflict, store_schedule
+from .ingestion import TeamIdentityConflict, schedule_snapshot_plan, store_schedule
 from .models import Conference, Player, RealTeam, ScheduledGame
-from .sources import SourceError, canonical_url, capture_source
+from .sources import SourceError, canonical_url, capture_source, parse_calendar_json, read_capture
 
 
 class CatalogTransferReviewTests(TestCase):
@@ -171,7 +171,26 @@ class AuditCheckpointReviewTests(TestCase):
 
 
 class ScheduleSnapshotConflictTests(TestCase):
-    def test_known_school_host_conflict_aborts_upserts_and_omission_removals(self):
+    def test_actual_liberty_wheaton_host_conflict_preserves_the_rest_of_the_feed(self):
+        root = Path(__file__).parent / 'source_fixtures' / 'game_coverage2026'
+        manifest = json.loads((root / 'manifest.json').read_text())
+        feed = next(feed for feed in manifest['discovery'] if feed['conference'] == 'liberty' and feed['sport'] == 'baseball')
+        body, _ = read_capture(root / manifest['captures'][feed['calendar_api_url']]['metadata'])
+        games = parse_calendar_json(body, conference_slug='liberty', source_url=feed['calendar_url'], sport='baseball',
+            start=dt.date(2026, 1, 1), end=dt.date(2026, 12, 31))
+        conference = Conference.objects.create(name='Liberty', slug='liberty')
+        RealTeam.objects.create(name='Wheaton College (Mass.)', abbreviation='WHEATONMA', aliases=['Wheaton (Mass.)'],
+            roster_url='https://wheatoncollegelyons.com/sports/baseball/roster/2026')
+        RealTeam.objects.create(name='Wesleyan University', abbreviation='WES', roster_url='https://athletics.wesleyan.edu/sports/baseball/roster/2026')
+        errors = []
+        result = store_schedule(conference, games, complete=True, sport='baseball', start=dt.date(2026, 1, 1),
+            end=dt.date(2026, 12, 31), source_errors=errors)
+        self.assertIn('liberty:baseball:67921', result['quarantined_events'])
+        self.assertGreater(result['created'], 300)
+        self.assertFalse(ScheduledGame.objects.filter(source_event_id='liberty:baseball:67921').exists())
+        self.assertEqual(result['removals_blocked'], 'quarantined_source_records')
+
+    def scenario(self):
         conference = Conference.objects.create(name='Snapshot review', slug='snapshot-review')
         first = RealTeam.objects.create(name='First College', abbreviation='FIRST', roster_url='https://first.example.edu/roster')
         RealTeam.objects.create(name='Second College', abbreviation='SECOND', roster_url='https://second.example.edu/roster')
@@ -181,8 +200,79 @@ class ScheduleSnapshotConflictTests(TestCase):
         game = {'source_event_id': 'snapshot-review:baseball:new', 'sport': 'baseball', 'date': day,
             'home_team_name': first.name, 'away_team_name': 'External Opponent', 'status': 'UPCOMING',
             'home_source': {'athletics_url': 'https://second.example.edu'}}
+        return conference, day, stale, game
+
+    def test_known_school_host_conflict_aborts_upserts_and_omission_removals(self):
+        conference, day, stale, game = self.scenario()
+        healthy = {**game, 'source_event_id': 'snapshot-review:baseball:healthy', 'home_source': {'athletics_url': 'https://first.example.edu'}}
         with self.assertRaises(TeamIdentityConflict):
-            store_schedule(conference, [game], complete=True, sport='baseball', start=day, end=day)
+            store_schedule(conference, [healthy, game], complete=True, sport='baseball', start=day, end=day)
         stale.refresh_from_db()
         self.assertEqual(stale.status, 'UPCOMING')
         self.assertEqual(ScheduledGame.objects.count(), 1)
+
+    def test_collected_conflict_updates_healthy_rows_and_blocks_all_removals(self):
+        conference, day, stale, game = self.scenario()
+        bad = ScheduledGame.objects.create(conference=conference, source_event_id=game['source_event_id'], sport='baseball',
+            date=day, home_team_name='First College', away_team_name='External Opponent', status='FINAL', home_score=3, away_score=1,
+            source_details={'display_fixture_key': 'v1:' + 'a' * 64, 'preserved': 'yes'})
+        healthy = {**game, 'source_event_id': 'snapshot-review:baseball:healthy', 'home_source': {'athletics_url': 'https://first.example.edu'}}
+        errors = []
+        result = store_schedule(conference, [game, healthy], complete=True, sport='baseball', start=day, end=day, source_errors=errors)
+        self.assertEqual((result['created'], result['removed'], len(errors)), (1, 0, 1))
+        self.assertEqual(result['removals_blocked'], 'quarantined_source_records')
+        self.assertEqual(result['quarantined_events'], [game['source_event_id']])
+        bad.refresh_from_db()
+        stale.refresh_from_db()
+        self.assertEqual(bad.status, 'FINAL')
+        self.assertEqual(bad.source_details, {'preserved': 'yes'})
+        self.assertEqual(stale.status, 'UPCOMING')
+
+    def test_dry_run_collects_the_same_conflict_without_changing_rows(self):
+        conference, day, _, game = self.scenario()
+        before = list(ScheduledGame.objects.values())
+        errors = []
+        result = schedule_snapshot_plan(conference, [game], sport='baseball', start=day, end=day, source_errors=errors)
+        self.assertEqual((result['quarantined_events'], len(errors)), ([game['source_event_id']], 1))
+        self.assertEqual(result['removals_blocked'], 'quarantined_source_records')
+        self.assertEqual(before, list(ScheduledGame.objects.values()))
+
+    def test_schedule_command_reports_the_conflict_and_commits_the_healthy_game(self):
+        conference, day, stale, game = self.scenario()
+        healthy = {**game, 'source_event_id': 'snapshot-review:baseball:healthy', 'home_source': {'athletics_url': 'https://first.example.edu'}}
+        with TemporaryDirectory() as directory, patch('league.management.commands.scrape_schedule.discover_games', return_value=[game, healthy]):
+            filename = Path(directory) / 'schedule.json'
+            with self.assertRaises(CommandError):
+                call_command('scrape_schedule', conference=[conference.slug], season=2026, sport='baseball',
+                    start_date=day.isoformat(), end_date=day.isoformat(), report=str(filename), stdout=io.StringIO())
+            report = json.loads(filename.read_text())
+        self.assertEqual(report['failures'], 1)
+        self.assertEqual((report['sources'][0]['validated_games'], report['sources'][0]['quarantined_events']), (1, [game['source_event_id']]))
+        self.assertTrue(ScheduledGame.objects.filter(source_event_id=healthy['source_event_id']).exists())
+        stale.refresh_from_db()
+        self.assertEqual(stale.status, 'UPCOMING')
+
+    def test_stats_command_still_checks_healthy_boxes_after_schedule_conflict(self):
+        conference, day, stale, game = self.scenario()
+        game.update(status='FINAL', home_score=3, away_score=1, box_score_url='https://first.example.edu/bad-box')
+        healthy = {**game, 'source_event_id': 'snapshot-review:baseball:healthy', 'box_score_url': 'https://first.example.edu/good-box',
+                   'home_source': {'athletics_url': 'https://first.example.edu'}}
+        with TemporaryDirectory() as directory, \
+                patch('league.management.commands.scrape_stats.discover_games', return_value=[game, healthy]), \
+                patch('league.management.commands.scrape_stats.read_game', return_value={}) as reader, \
+                patch('league.management.commands.scrape_stats.prepare_game_logs', return_value={'hitting': [], 'pitching': [], 'omitted_teams': []}), \
+                patch('league.management.commands.scrape_stats.store_game', return_value={'skipped': 0, 'lines': 0}) as stored:
+            filename = Path(directory) / 'stats.json'
+            with self.assertRaises(CommandError):
+                call_command('scrape_stats', conference=[conference.slug], season=2026, sport='baseball',
+                    start_date=day.isoformat(), end_date=day.isoformat(), report=str(filename), stdout=io.StringIO(), stderr=io.StringIO())
+            report = json.loads(filename.read_text())
+        self.assertEqual(report['failures'], 1)
+        self.assertEqual(reader.call_count, 1)
+        self.assertEqual(stored.call_count, 1)
+        self.assertEqual(reader.call_args.args[0]['source_event_id'], healthy['source_event_id'])
+        outcomes = {row['event']: row for row in report['games']}
+        self.assertEqual(outcomes[healthy['source_event_id']]['status'], 'ok')
+        self.assertEqual((outcomes[game['source_event_id']]['status'], outcomes[game['source_event_id']]['phase']), ('error', 'schedule_identity'))
+        stale.refresh_from_db()
+        self.assertEqual(stale.status, 'UPCOMING')
