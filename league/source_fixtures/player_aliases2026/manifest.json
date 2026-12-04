@@ -193,6 +193,10 @@
     "https://athletics.ithaca.edu/sports/softball/stats/2026": {
       "metadata": "17dbd58d8187cba0c47e1ea9600cf3e06d2ba4f79606c135c0f199b22bdde7bf-e832149545cbf74e.source.json",
       "final_url": "https://athletics.ithaca.edu/sports/softball/stats/2026"
+    },
+    "https://rmcathletics.com/sports/baseball/stats/2026": {
+      "metadata": "3bd6693ef67aadb7ff65aebeddf7e0da3537eb787c781f0daa7ddcf2f45c92e2-2b18d97e19c89eee.source.json",
+      "final_url": "https://rmcathletics.com/sports/baseball/stats/2026"
     }
   },
   "cases": [
@@ -1009,6 +1013,63 @@
         "label": "INNINGS PITCHED",
         "value": "8.0",
         "name": "Maddie Collins"
+      }
+    },
+    {
+      "team": "CCICARROLL",
+      "sport": "softball",
+      "first_name": "Mady",
+      "last_name": "Eckl",
+      "source_id": "17003",
+      "source_url": "https://gopios.com/sports/softball/roster/mady-eckl/17003",
+      "aliases": [
+        {
+          "first_name": "Madelyn",
+          "last_name": "Eckl"
+        }
+      ],
+      "proof_urls": [
+        "https://gopios.com/sports/softball/stats/2026"
+      ],
+      "proof_text": [
+        "Madelyn Eckl",
+        "Eckl, Mady"
+      ],
+      "proof_high_stat": {
+        "label": "TRIPLES ALLOWED",
+        "value": "1",
+        "name": "Madelyn Eckl"
+      }
+    },
+    {
+      "team": "ODARMC",
+      "sport": "baseball",
+      "first_name": "Peter",
+      "last_name": "Philips",
+      "source_id": "15415",
+      "source_url": "https://rmcathletics.com/sports/baseball/roster/peter-philips/15415",
+      "aliases": [
+        {
+          "first_name": "Peter",
+          "last_name": "Phillips"
+        },
+        {
+          "first_name": "P.",
+          "last_name": "Phillips"
+        }
+      ],
+      "proof_urls": [
+        "https://rmcathletics.com/sports/baseball/stats/2026"
+      ],
+      "proof_text": [
+        "Peter Phillips",
+        "P. Phillips",
+        "Philips, Peter"
+      ],
+      "proof_high_stat": {
+        "label": "INNINGS PITCHED",
+        "value": "8.2",
+        "name": "Peter Phillips"
       }
     }
   ],

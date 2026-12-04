@@ -136,6 +136,7 @@ PLAYER_NAME_ALIASES = {
         'tessaburroso': {'source_id': '3767', 'source_url': 'https://emersonlions.com/sports/softball/roster/tessa-burosso/3767'},
     },
     ('CCICARROLL', 'softball', 2026): {
+        'madelyneckl': {'source_id': '17003', 'source_url': 'https://gopios.com/sports/softball/roster/mady-eckl/17003'},
         'jennavieveandler': {'source_id': '16958', 'source_url': 'https://gopios.com/sports/softball/roster/jenna-andler/16958'},
         'abigailcurtis': {'source_id': '16961', 'source_url': 'https://gopios.com/sports/softball/roster/abby-curtis/16961'},
         'valerieosthoff': {'source_id': '16967', 'source_url': 'https://gopios.com/sports/softball/roster/val-osthoff/16967'},
@@ -155,6 +156,10 @@ PLAYER_NAME_ALIASES = {
     },
     ('IC', 'softball', 2026): {
         'maddiecollins': {'source_id': '24804', 'source_url': 'https://athletics.ithaca.edu/sports/softball/roster/madison-collins/24804'},
+    },
+    ('ODARMC', 'baseball', 2026): {
+        'peterphillips': {'source_id': '15415', 'source_url': 'https://rmcathletics.com/sports/baseball/roster/peter-philips/15415'},
+        'pphillips': {'source_id': '15415', 'source_url': 'https://rmcathletics.com/sports/baseball/roster/peter-philips/15415'},
     },
     ('JHU', 'baseball', 2026): {
         'mikebaturin': {'source_id': '21448', 'source_url': 'https://hopkinssports.com/sports/baseball/roster/michael-baturin/21448'},
