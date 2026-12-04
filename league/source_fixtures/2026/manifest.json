@@ -23,9 +23,9 @@
       "end": "2026-12-31",
       "capture": "4be585113c381943ce6509e9819e502ca9a4d216e3f3a393e18c96e5bffe4e77.source.json",
       "expected": {
-        "games": 345,
-        "finished": 296,
-        "box_scores": 295,
+        "games": 344,
+        "finished": 295,
+        "box_scores": 294,
         "doubleheader_games": 81,
         "source_errors": 0
       }
@@ -483,7 +483,7 @@
         "games": 288,
         "finished": 271,
         "box_scores": 271,
-        "doubleheader_games": 58,
+        "doubleheader_games": 60,
         "source_errors": 0
       }
     },
@@ -917,7 +917,7 @@
         "games": 339,
         "finished": 307,
         "box_scores": 307,
-        "doubleheader_games": 65,
+        "doubleheader_games": 68,
         "source_errors": 0
       }
     },
@@ -2126,7 +2126,7 @@
         "games": 307,
         "finished": 293,
         "box_scores": 295,
-        "doubleheader_games": 92,
+        "doubleheader_games": 95,
         "source_errors": 0
       }
     },
@@ -2553,7 +2553,7 @@
         "games": 309,
         "finished": 279,
         "box_scores": 279,
-        "doubleheader_games": 95,
+        "doubleheader_games": 101,
         "source_errors": 0
       }
     },
@@ -2956,7 +2956,7 @@
         "games": 333,
         "finished": 305,
         "box_scores": 305,
-        "doubleheader_games": 105,
+        "doubleheader_games": 106,
         "source_errors": 1
       }
     },

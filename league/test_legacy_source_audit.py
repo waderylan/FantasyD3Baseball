@@ -18,6 +18,29 @@ MANIFEST = json.loads((ROOT / 'manifest.json').read_text())
 
 
 class LegacyStatisticsEvidenceTests(SimpleTestCase):
+    def test_actual_purchase_doubleheader_ignores_trailing_school_whitespace(self):
+        raw, metadata = read_capture(ROOT / MANIFEST['calendar_capture'])
+        games = parse_calendar_json(raw, conference_slug='liberty', source_url='https://libertyleagueathletics.com',
+                                    start=dt.date(2026, 1, 1), end=dt.date(2026, 12, 31))
+        by_id = {game['source_event_id']: game for game in games}
+        self.assertEqual(by_id['liberty:baseball:68133']['game_number'], 1)
+        self.assertEqual(by_id['liberty:baseball:68134']['game_number'], 2)
+        first = by_id['liberty:baseball:68133']
+        second = by_id['liberty:baseball:68134']
+        self.assertEqual(first['away_team_name'], second['away_team_name'])
+        rockford = by_id['liberty:baseball:68122']
+        self.assertEqual(rockford['duplicate_source_event_ids'], ['liberty:baseball:68985'])
+        self.assertNotIn('liberty:baseball:68985', by_id)
+
+    def test_doubleheader_reused_source_url_with_different_time_is_not_merged(self):
+        event = {'id': 1, 'date': '2026-03-01T12:00:00', 'time': '12:00 PM', 'location_indicator': 'H',
+                 'school': {'title': 'School'}, 'opponent': {'title': 'Opponent'},
+                 'result': {'team_score': '3', 'opponent_score': '2', 'boxscore': {'url': '/same-box'}}}
+        second = {**event, 'id': 2, 'time': '3:00 PM'}
+        games = parse_calendar_json(json.dumps([event, second]), conference_slug='test', source_url='https://example.org',
+                                    start=dt.date(2026, 1, 1), end=dt.date(2026, 12, 31))
+        self.assertEqual([game['game_number'] for game in games], [1, 2])
+
     def test_six_official_games_replay_all_nine_corrected_batting_lines(self):
         count = 0
         for case in MANIFEST['cases']:

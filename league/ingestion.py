@@ -108,7 +108,7 @@ def store_schedule(conference, games):
         event_id = game['source_event_id']
         if any(not isinstance(game.get(side + '_team_name'), str) or not game[side + '_team_name'].strip() for side in ('away', 'home')):
             raise SourceError(f'Schedule event {event_id} has an invalid participant identity.')
-        fields = {key: value for key, value in game.items() if key not in ('away_source', 'home_source', 'unresolved_sides')}
+        fields = {key: value for key, value in game.items() if key not in ('away_source', 'home_source', 'unresolved_sides', 'duplicate_source_event_ids')}
         scheduled, is_new = ScheduledGame.objects.update_or_create(
             source_event_id=event_id, defaults={**fields, 'conference': conference},
         )

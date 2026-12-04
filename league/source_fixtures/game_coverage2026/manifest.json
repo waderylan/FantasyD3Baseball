@@ -4461,7 +4461,8 @@
       "calendar_api_url": "https://libertyleagueathletics.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01",
       "scheduled": 345,
       "finished": 296,
-      "with_boxscore": 295
+      "with_boxscore": 295,
+      "duplicate_events": 1
     },
     {
       "conference": "littleeast",

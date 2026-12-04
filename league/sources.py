@@ -310,9 +310,24 @@ def parse_calendar_json(content, *, conference_slug, source_url, start, end, spo
             errors.append({'source_id': event.get('id') if isinstance(event, dict) else None,
                            'date': event.get('date') if isinstance(event, dict) else None,
                            'record_index': index, 'source_url': source_url, 'error': str(failure)})
+    # Separate event IDs occasionally repeat one completed fixture. Exact
+    # scores, participants, time and URL establish that duplicate; retain its
+    # source IDs without inventing a second doubleheader game.
+    identical = {}
+    for key, game in list(deduped.items()):
+        if game['status'] != 'FINAL' or not game['box_score_url'] or _time_key(game['game_time']) == dt.time.max:
+            continue
+        fingerprint = (game['date'], normalize_name(game['home_team_name']), normalize_name(game['away_team_name']),
+                       _time_key(game['game_time']), game['home_score'], game['away_score'], game['box_score_url'])
+        if fingerprint in identical:
+            kept = identical[fingerprint]
+            kept['duplicate_source_event_ids'] = list(dict.fromkeys([*kept.get('duplicate_source_event_ids', []), key]))
+            del deduped[key]
+        else:
+            identical[fingerprint] = game
     groups = {}
     for game in sorted(deduped.values(), key=lambda item: (item['date'], _time_key(item['game_time']), item['source_event_id'])):
-        group = (game['date'], game['home_team_name'], game['away_team_name'])
+        group = (game['date'], normalize_name(game['home_team_name']), normalize_name(game['away_team_name']))
         groups[group] = groups.get(group, 0) + 1
         game['game_number'] = groups[group]
     return list(deduped.values())
@@ -354,6 +369,8 @@ def _calendar_event(event, *, conference_slug, source_url, start, end, sport):
                 raise SourceError(f'Finished calendar event {event_id} is missing its {side} participant identity.')
             names[side] = 'TBA'
             unresolved.append(side)
+        else:
+            names[side] = ' '.join(name.split())
     away_name, home_name = names['away'], names['home']
     if not unresolved and normalize_name(away_name) == normalize_name(home_name):
         raise SourceError('Calendar game has identical opponents.')

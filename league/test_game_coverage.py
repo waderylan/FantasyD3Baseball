@@ -111,8 +111,10 @@ class ConferenceGameCoverageTests(SimpleTestCase):
                 games = parse_calendar_json(content, **options, errors=errors)
                 missing = expected.get(feed['conference'], set()) if feed['sport'] == 'softball' else set()
                 self.assertEqual({error['source_id'] for error in errors}, missing)
-                self.assertEqual(len(games), feed['scheduled'] - len(missing))
-                self.assertEqual(sum(game['status'] == 'FINAL' for game in games), feed['finished'] - len(missing))
+                duplicates = feed.get('duplicate_events', 0)
+                self.assertEqual(sum(len(game.get('duplicate_source_event_ids', [])) for game in games), duplicates)
+                self.assertEqual(len(games), feed['scheduled'] - len(missing) - duplicates)
+                self.assertEqual(sum(game['status'] == 'FINAL' for game in games), feed['finished'] - len(missing) - duplicates)
                 for game in games:
                     self.assertTrue(game['away_team_name'])
                     self.assertTrue(game['home_team_name'])
