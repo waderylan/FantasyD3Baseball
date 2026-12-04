@@ -1,0 +1,317 @@
+{
+  "season": 2026,
+  "sport": "softball",
+  "game": {
+    "source_event_id": "cciw:softball:88022",
+    "date": "2026-03-08",
+    "away_team_name": "Washington (Md.)",
+    "home_team_name": "Carroll University",
+    "game_time": "11:30 A.M.",
+    "away_score": 11,
+    "home_score": 7,
+    "status": "FINAL",
+    "box_score_url": "https://cciw.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPOlE9uYNj%2FUuuwnJ3sm9elDC7wTfwLDqKiXp%2F0v9v7Trt1BODuLhGoW2o%2FwwlEsoPCqsQo3oZrW7B%2BU%2B8733%2Fef35yZD6MUJhX3EK8WbqoLalfT8aTeSyr5DJTDCCXwDyPZ3AY6wkD7HxR0ySPSZH2A%3D%3D&path=softball",
+    "game_number": 1,
+    "sport": "softball",
+    "source_url": "https://cciw.org/calendar.aspx?path=softball",
+    "source_timezone": "CT",
+    "start_time_utc": "2026-03-08T16:30:00Z",
+    "source_details": {
+      "event_id": "88022",
+      "event_status": "O",
+      "result_status": "L",
+      "result_text": "L 7-11",
+      "local_datetime": "2026-03-08T11:30:00",
+      "utc_datetime": "2026-03-08T16:30:00",
+      "location_indicator": "N",
+      "neutral_hometeam": null,
+      "tba": false,
+      "all_day": false,
+      "display_fixture_key": "v1:8a5d50d8cf81a0cf9b26c034b7daef8e7bde815087d8fafb116cdbf33d6d01db"
+    },
+    "away_source": {
+      "aliases": [],
+      "logo_url": "",
+      "athletics_url": "http://washingtoncollegesports.com/"
+    },
+    "home_source": {
+      "aliases": [
+        "Carroll",
+        "CARROLL"
+      ],
+      "logo_url": "https://cciw.org/images/logos/carroll_logo.png",
+      "athletics_url": "http://gopios.com/"
+    }
+  },
+  "alternate_url": "https://gopios.com/sports/softball/stats/2026/washington-college-md-/boxscore/16852",
+  "schedule_url": "https://gopios.com/sports/softball/schedule/2026?grid=true",
+  "team": {
+    "name": "Carroll University",
+    "abbreviation": "CCICARROLL",
+    "sport": "softball",
+    "roster_url": "https://gopios.com/sports/softball/roster/{season}",
+    "aliases": [
+      "Carroll University",
+      "CCICARROLL",
+      "Carroll",
+      "CARROLL"
+    ]
+  },
+  "players": [
+    {
+      "first_name": "Jenna",
+      "last_name": "Andler",
+      "source_id": "16958",
+      "source_url": "https://gopios.com/sports/softball/roster/jenna-andler/16958",
+      "season": 2026,
+      "position": "C"
+    },
+    {
+      "first_name": "Claire",
+      "last_name": "Baker",
+      "source_id": "16997",
+      "source_url": "https://gopios.com/sports/softball/roster/claire-baker/16997",
+      "season": 2026,
+      "position": "P"
+    },
+    {
+      "first_name": "Kennedy",
+      "last_name": "Beck",
+      "source_id": "17002",
+      "source_url": "https://gopios.com/sports/softball/roster/kennedy-beck/17002",
+      "season": 2026,
+      "position": "C"
+    },
+    {
+      "first_name": "Brenna",
+      "last_name": "Borkowski",
+      "source_id": "17000",
+      "source_url": "https://gopios.com/sports/softball/roster/brenna-borkowski/17000",
+      "season": 2026,
+      "position": "OF"
+    },
+    {
+      "first_name": "Adeline",
+      "last_name": "Bretz",
+      "source_id": "16996",
+      "source_url": "https://gopios.com/sports/softball/roster/adeline-bretz/16996",
+      "season": 2026,
+      "position": "P"
+    },
+    {
+      "first_name": "Gianna",
+      "last_name": "Buske",
+      "source_id": "16960",
+      "source_url": "https://gopios.com/sports/softball/roster/gianna-buske/16960",
+      "season": 2026,
+      "position": "OF"
+    },
+    {
+      "first_name": "Li'i",
+      "last_name": "Chong",
+      "source_id": "16993",
+      "source_url": "https://gopios.com/sports/softball/roster/li-i-chong/16993",
+      "season": 2026,
+      "position": "IF"
+    },
+    {
+      "first_name": "Abby",
+      "last_name": "Curtis",
+      "source_id": "16961",
+      "source_url": "https://gopios.com/sports/softball/roster/abby-curtis/16961",
+      "season": 2026,
+      "position": "OF"
+    },
+    {
+      "first_name": "Mady",
+      "last_name": "Eckl",
+      "source_id": "17003",
+      "source_url": "https://gopios.com/sports/softball/roster/mady-eckl/17003",
+      "season": 2026,
+      "position": "P"
+    },
+    {
+      "first_name": "Sophia",
+      "last_name": "Garza",
+      "source_id": "16988",
+      "source_url": "https://gopios.com/sports/softball/roster/sophia-garza/16988",
+      "season": 2026,
+      "position": "IF"
+    },
+    {
+      "first_name": "Allie",
+      "last_name": "Gatz",
+      "source_id": "16999",
+      "source_url": "https://gopios.com/sports/softball/roster/allie-gatz/16999",
+      "season": 2026,
+      "position": "IF"
+    },
+    {
+      "first_name": "Sophia",
+      "last_name": "Graber",
+      "source_id": "16998",
+      "source_url": "https://gopios.com/sports/softball/roster/sophia-graber/16998",
+      "season": 2026,
+      "position": "C"
+    },
+    {
+      "first_name": "Makayla",
+      "last_name": "Grantz",
+      "source_id": "16995",
+      "source_url": "https://gopios.com/sports/softball/roster/makayla-grantz/16995",
+      "season": 2026,
+      "position": "P"
+    },
+    {
+      "first_name": "Madison",
+      "last_name": "Hoagland",
+      "source_id": "16964",
+      "source_url": "https://gopios.com/sports/softball/roster/madison-hoagland/16964",
+      "season": 2026,
+      "position": "IF"
+    },
+    {
+      "first_name": "Kayla",
+      "last_name": "Holmes",
+      "source_id": "16965",
+      "source_url": "https://gopios.com/sports/softball/roster/kayla-holmes/16965",
+      "season": 2026,
+      "position": "IF"
+    },
+    {
+      "first_name": "Julia",
+      "last_name": "Hupp",
+      "source_id": "17004",
+      "source_url": "https://gopios.com/sports/softball/roster/julia-hupp/17004",
+      "season": 2026,
+      "position": "UNK"
+    },
+    {
+      "first_name": "Aurora",
+      "last_name": "Lagerhausen",
+      "source_id": "16989",
+      "source_url": "https://gopios.com/sports/softball/roster/aurora-lagerhausen/16989",
+      "season": 2026,
+      "position": "P"
+    },
+    {
+      "first_name": "Addison",
+      "last_name": "Leck",
+      "source_id": "16966",
+      "source_url": "https://gopios.com/sports/softball/roster/addison-leck/16966",
+      "season": 2026,
+      "position": "OF"
+    },
+    {
+      "first_name": "Lexie",
+      "last_name": "Meerstein",
+      "source_id": "16994",
+      "source_url": "https://gopios.com/sports/softball/roster/lexie-meerstein/16994",
+      "season": 2026,
+      "position": "P"
+    },
+    {
+      "first_name": "Grace",
+      "last_name": "O'Connor",
+      "source_id": "16991",
+      "source_url": "https://gopios.com/sports/softball/roster/grace-o-connor/16991",
+      "season": 2026,
+      "position": "C"
+    },
+    {
+      "first_name": "Val",
+      "last_name": "Osthoff",
+      "source_id": "16967",
+      "source_url": "https://gopios.com/sports/softball/roster/val-osthoff/16967",
+      "season": 2026,
+      "position": "IF"
+    },
+    {
+      "first_name": "Kaylee",
+      "last_name": "Rutzen",
+      "source_id": "16959",
+      "source_url": "https://gopios.com/sports/softball/roster/kaylee-rutzen/16959",
+      "season": 2026,
+      "position": "OF"
+    },
+    {
+      "first_name": "Mya",
+      "last_name": "Schneider",
+      "source_id": "16968",
+      "source_url": "https://gopios.com/sports/softball/roster/mya-schneider/16968",
+      "season": 2026,
+      "position": "P"
+    },
+    {
+      "first_name": "Emma",
+      "last_name": "Shaw",
+      "source_id": "16990",
+      "source_url": "https://gopios.com/sports/softball/roster/emma-shaw/16990",
+      "season": 2026,
+      "position": "IF"
+    },
+    {
+      "first_name": "Emma",
+      "last_name": "Smith",
+      "source_id": "16992",
+      "source_url": "https://gopios.com/sports/softball/roster/emma-smith/16992",
+      "season": 2026,
+      "position": "IF"
+    },
+    {
+      "first_name": "Ali",
+      "last_name": "Sondergaard",
+      "source_id": "17001",
+      "source_url": "https://gopios.com/sports/softball/roster/ali-sondergaard/17001",
+      "season": 2026,
+      "position": "IF"
+    },
+    {
+      "first_name": "Kali",
+      "last_name": "Stanchina",
+      "source_id": "16969",
+      "source_url": "https://gopios.com/sports/softball/roster/kali-stanchina/16969",
+      "season": 2026,
+      "position": "IF"
+    },
+    {
+      "first_name": "Makayla",
+      "last_name": "Wall",
+      "source_id": "16970",
+      "source_url": "https://gopios.com/sports/softball/roster/makayla-wall/16970",
+      "season": 2026,
+      "position": "P"
+    }
+  ],
+  "expected_prepared_lines": 17,
+  "exact_linked_identities": [
+    {
+      "raw": "Kaylee Baker",
+      "canonical": "Kaylee Rutzen",
+      "source_id": "16959"
+    },
+    {
+      "raw": "Auli'i Chong",
+      "canonical": "Li'i Chong",
+      "source_id": "16993"
+    }
+  ],
+  "persistence_status": "unresolved_existing_fixture_conflict",
+  "persistence_error": "Alternate box score calendars disagree or lack a unique verified fixture identity; game not combined.",
+  "captures": {
+    "https://cciw.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPOlE9uYNj%2FUuuwnJ3sm9elDC7wTfwLDqKiXp%2F0v9v7Trt1BODuLhGoW2o%2FwwlEsoPCqsQo3oZrW7B%2BU%2B8733%2Fef35yZD6MUJhX3EK8WbqoLalfT8aTeSyr5DJTDCCXwDyPZ3AY6wkD7HxR0ySPSZH2A%3D%3D&path=softball": {
+      "metadata": "fbab1cbc0e1078097a1de98246eaeac79838c6505b359acb9fc14f9fc9879f30-c163efde53f6d3db.source.json",
+      "final_url": "https://cciw.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPOlE9uYNj%2FUuuwnJ3sm9elDC7wTfwLDqKiXp%2F0v9v7Trt1BODuLhGoW2o%2FwwlEsoPCqsQo3oZrW7B%2BU%2B8733%2Fef35yZD6MUJhX3EK8WbqoLalfT8aTeSyr5DJTDCCXwDyPZ3AY6wkD7HxR0ySPSZH2A%3D%3D&path=softball"
+    },
+    "https://gopios.com/sports/softball/schedule/2026?grid=true": {
+      "metadata": "743d833666fd1a3a98a09ecc75b2124a69a53d027310296b46d1850384b827ac-b77c78da643648c8.source.json",
+      "final_url": "https://gopios.com/sports/softball/schedule/2026?grid=true"
+    },
+    "https://gopios.com/sports/softball/stats/2026/washington-college-md-/boxscore/16852": {
+      "metadata": "025dd21c9d9a7115c9617fa0e7fd7e52795445e11971ba0e259ff9ba8eac9769-8e6860002afc711b.source.json",
+      "final_url": "https://gopios.com/sports/softball/stats/2026/washington-college-md-/boxscore/16852"
+    }
+  },
+  "collector_phase": "persistence",
+  "original_error": "Unmatched players; game not imported: CCICARROLL Kaylee Baker; CCICARROLL Auli'i Chong"
+}

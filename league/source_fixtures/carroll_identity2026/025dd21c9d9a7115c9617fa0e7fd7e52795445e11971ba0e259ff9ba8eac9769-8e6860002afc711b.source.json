@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "url": "https://gopios.com/sports/softball/stats/2026/washington-college-md-/boxscore/16852",
+  "fetched_at": "2026-12-04T22:13:58.596787+00:00",
+  "sha256": "025dd21c9d9a7115c9617fa0e7fd7e52795445e11971ba0e259ff9ba8eac9769",
+  "content_type": "text/html; charset=utf-8",
+  "file": "025dd21c9d9a7115c9617fa0e7fd7e52795445e11971ba0e259ff9ba8eac9769.html.gz",
+  "metadata_file": "025dd21c9d9a7115c9617fa0e7fd7e52795445e11971ba0e259ff9ba8eac9769-8e6860002afc711b.source.json",
+  "requested_url": "https://gopios.com/sports/softball/stats/2026/washington-college-md-/boxscore/16852"
+}
