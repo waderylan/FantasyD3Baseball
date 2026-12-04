@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "url": "https://springfieldcollegepride.com/sports/softball/schedule/2026?grid=true",
+  "fetched_at": "2026-12-04T19:56:23.018160+00:00",
+  "sha256": "0ed0e0af539f21f910486b5df437acf958dcb3a1c6790eddc4abb40d847503f6",
+  "file": "0ed0e0af539f21f910486b5df437acf958dcb3a1c6790eddc4abb40d847503f6.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "metadata_file": "0ed0e0af539f21f910486b5df437acf958dcb3a1c6790eddc4abb40d847503f6-eb4eff83ce58314e-bfba9c52b0a8543d.source.json",
+  "requested_url": "https://springfieldcollegepride.com/sports/softball/schedule/2026?grid=true",
+  "transport": "http"
+}

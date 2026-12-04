@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "url": "https://littleeast.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01",
+  "fetched_at": "2026-12-04T19:00:19.071030+00:00",
+  "sha256": "26facca250b2f482fbfe0a484e09df0de90baebae46d5a9db9b78445e1b27487",
+  "file": "26facca250b2f482fbfe0a484e09df0de90baebae46d5a9db9b78445e1b27487.json.gz",
+  "content_type": "application/json; charset=utf-8",
+  "metadata_file": "26facca250b2f482fbfe0a484e09df0de90baebae46d5a9db9b78445e1b27487-f17c13d77b986238-2fad32e4d0b72f91.source.json",
+  "requested_url": "https://littleeast.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01",
+  "transport": "http"
+}

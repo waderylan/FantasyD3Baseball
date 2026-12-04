@@ -125,7 +125,7 @@ def _fixture(game, sport):
 
 
 def _stat_actions(group, target, prepared, expected_teams, imported_teams):
-    before, updates, deletes, conflicts = {}, [], [], []
+    before, updates, deletes, conflicts, creates = {}, [], [], [], []
     ids = [game.pk for game in group]
     for kind, model in STAT_MODELS.items():
         label = model._meta.label_lower
@@ -135,6 +135,9 @@ def _stat_actions(group, target, prepared, expected_teams, imported_teams):
         grouped = defaultdict(list)
         for row in rows:
             grouped[row.player_id].append(row)
+        for player_id, payload in official.items():
+            if player_id not in grouped:
+                creates.append({'model': label, 'fields': {'player_id': player_id, 'game_id': target.pk, **payload}})
         for player_id, lines in grouped.items():
             lines.sort(key=lambda row: (row.game_id != target.pk, row.pk))
             keeper = lines[0]
@@ -162,7 +165,7 @@ def _stat_actions(group, target, prepared, expected_teams, imported_teams):
             deletes.extend({'model': label, 'id': row.pk, 'kept_id': keeper.pk,
                             'reason': 'Duplicate source identity; canonical line verified against official parsed statistics.'}
                            for row in lines[1:])
-    return before, updates, deletes, conflicts
+    return before, updates, deletes, conflicts, creates
 
 
 def _reference_actions(group, target):
@@ -198,7 +201,7 @@ def _reference_actions(group, target):
     return before, updates, deletes, conflicts
 
 
-def plan_fixture(game, group, *, sport, imported_teams, capture_dir, calendar_evidence):
+def plan_fixture(game, group, *, sport, imported_teams, capture_dir, calendar_evidence, reserved_alias_ids=()):
     """Build one complete correction without changing any database object."""
     original_game = game
     game, review = reviewed_source_identity(game, capture_dir)
@@ -215,7 +218,7 @@ def plan_fixture(game, group, *, sport, imported_teams, capture_dir, calendar_ev
     other = list(RealGame.objects.filter(date=expected['date'], game_number=expected['game_number']).filter(
         Q(home_team_id=expected['home_team_id'], away_team_id=expected['away_team_id'])
         | Q(home_team_id=expected['away_team_id'], away_team_id=expected['home_team_id'])
-    ).exclude(pk__in=[old.pk for old in group]).order_by('pk'))
+    ).exclude(pk__in=[old.pk for old in group]).exclude(pk__in=reserved_alias_ids).order_by('pk'))
     fields = {key: value for key, value in expected.items() if getattr(target, key) != value}
     if target.source_url != url:
         fields['source_url'] = url
@@ -240,12 +243,24 @@ def plan_fixture(game, group, *, sport, imported_teams, capture_dir, calendar_ev
     for candidate in aliases.values():
         alias_evidence = capture_evidence(candidate.source_url, capture_dir)
         alias_game = {**game, 'box_score_url': candidate.source_url}
+        replacement = (game.get('source_details') or {}).get('reviewed_fixture_replacement')
+        if replacement and canonical_url(candidate.source_url) == replacement['legacy_url']:
+            alias_game = {**alias_game, **replacement['original'],
+                'source_details': {key: value for key, value in game['source_details'].items()
+                                   if key != 'reviewed_fixture_replacement'}}
         alias_parsed = read_game(alias_game, {'sport': sport, 'capture_dir': capture_dir, 'refresh': False})
         alias_prepared = prepare_game_logs(alias_parsed, game_date=game['date'], sport=sport, imported_teams=imported_teams,
             team_sources={game[side + '_team_name']: game.get(side + '_source') or {} for side in ('away', 'home')})
         alias_fingerprint = {kind: {player.pk: stats for player, stats in alias_prepared[kind]} for kind in STAT_MODELS}
         if alias_fingerprint != fingerprint:
-            policy = reviewed_mirror_policy(game, evidence, alias_evidence, prepared, alias_prepared)
+            replacement = (game.get('source_details') or {}).get('reviewed_fixture_replacement')
+            if replacement and canonical_url(candidate.source_url) == replacement['legacy_url']:
+                if (evidence['sha256'] != replacement['canonical_sha256']
+                        or alias_evidence['sha256'] != replacement['legacy_sha256'] or prepared['omitted_teams']):
+                    raise SourceError('Reviewed fixture replacement requires unchanged evidence and complete school rosters.')
+                policy = {**replacement, 'field_differences': 'Complete original and replacement player rows archived in this audit.'}
+            else:
+                policy = reviewed_mirror_policy(game, evidence, alias_evidence, prepared, alias_prepared)
             if policy is None:
                 raise SourceError(f'Possible duplicate fixture {candidate.pk} has differing official statistics; preserve both identities.')
             resolved_conflicts.append(policy)
@@ -261,7 +276,7 @@ def plan_fixture(game, group, *, sport, imported_teams, capture_dir, calendar_ev
     winner = expected['home_team_id'] if home_score > away_score else expected['away_team_id'] if away_score > home_score else None
     if target.winner_id != winner:
         fields['winner_id'] = winner
-    stats_before, stat_updates, stat_deletes, conflicts = _stat_actions(
+    stats_before, stat_updates, stat_deletes, conflicts, creates = _stat_actions(
         group, target, prepared, {expected['home_team_id'], expected['away_team_id']}, imported_teams)
     refs_before, ref_updates, ref_deletes, ref_conflicts = _reference_actions(group, target)
     conflicts.extend(ref_conflicts)
@@ -270,6 +285,7 @@ def plan_fixture(game, group, *, sport, imported_teams, capture_dir, calendar_ev
             'fields': snapshot_fields(fields), 'games_before': [snapshot(old) for old in group],
             'statistics_before': stats_before, 'references_before': refs_before,
             'updates': stat_updates + ref_updates, 'deletes': stat_deletes + ref_deletes,
+            'creates': creates,
             'verified_fixture': snapshot_fields({**expected, 'home_score': home_score, 'away_score': away_score}),
             'calendar_fixture': snapshot_fields(original_game), 'source_evidence': source_evidence,
             'reviewed_source_exception': review,
@@ -304,7 +320,10 @@ def build_game_plan(*, season, sport, conferences, capture_dir, start=None, end=
     processed = {}
     reviewed_aliases = {}
     reviews = json.loads(REVIEW_MANIFEST.read_text(encoding='utf-8'))
-    for alias in reviews.get('aliases', []):
+    from league.calendar_reviews import reviewed_aliases as calendar_aliases, reviewed_replacements
+    reserved_alias_ids = set()
+    reviewed_evidence = {}
+    for alias in [*reviews.get('aliases', []), *calendar_aliases(), *reviewed_replacements()]:
         if (alias['season'], alias['sport']) != (season, sport) or alias['conference'] not in plan['conferences']:
             continue
         old_url, new_url = canonical_url(alias['legacy_url']), canonical_url(alias['canonical_url'])
@@ -314,7 +333,22 @@ def build_game_plan(*, season, sport, conferences, capture_dir, start=None, end=
             for prefix, url in [('legacy', old_url), ('canonical', new_url)]:
                 if capture_evidence(url, capture_dir)['sha256'] != alias[prefix + '_sha256']:
                     raise SourceError('Reviewed source alias capture changed; preserve both fixtures for renewed review.')
+            if alias.get('school_schedule_url'):
+                from league.calendar_reviews import REVIEW_MANIFEST as calendar_manifest
+                captures = json.loads(calendar_manifest.read_text(encoding='utf-8'))['captures']
+                urls = [alias['school_schedule_url'], *alias['school_game_urls']]
+                if alias.get('corroborating_schedule_url'):
+                    urls.append(alias['corroborating_schedule_url'])
+                verified = []
+                for source_url in urls:
+                    expected = next(row for row in captures if row['url'] == source_url)
+                    evidence = capture_evidence(source_url, capture_dir)
+                    if evidence['sha256'] != expected['sha256']:
+                        raise SourceError('Reviewed native school evidence changed; preserve fixture for renewed review.')
+                    verified.append({**evidence, 'role': alias['reason']})
+                reviewed_evidence[new_url] = verified
             groups[new_url] = [*groups.get(new_url, []), *groups[old_url]]
+            reserved_alias_ids.update(old.pk for old in groups[old_url])
             reviewed_aliases[old_url] = new_url
         except (SourceError, OSError, ValueError, KeyError) as exc:
             plan['pending_sources'].append({'event': alias['event'], 'url': old_url, 'error': str(exc)})
@@ -346,7 +380,8 @@ def build_game_plan(*, season, sport, conferences, capture_dir, start=None, end=
                 continue
             try:
                 change = plan_fixture(game, group, sport=sport, imported_teams=imported,
-                                      capture_dir=capture_dir, calendar_evidence=calendar)
+                                      capture_dir=capture_dir, calendar_evidence=[*calendar, *reviewed_evidence.get(url, [])],
+                                      reserved_alias_ids=reserved_alias_ids)
                 if change is None:
                     continue
                 if url in processed:
@@ -413,6 +448,8 @@ def apply_game_reconciliation(*, actor, **scope):
                 apps.get_model(action['model']).objects.filter(pk=action['id']).delete()
             for action in change['updates']:
                 apps.get_model(action['model']).objects.filter(pk=action['id']).update(**action['fields'])
+            for action in change['creates']:
+                apps.get_model(action['model']).objects.create(**action['fields'])
             for old in RealGame.objects.filter(pk__in=change['remove']):
                 if any(relation.related_model.objects.filter(**{relation.field.attname: old.pk}).exists()
                        for relation in RealGame._meta.related_objects):

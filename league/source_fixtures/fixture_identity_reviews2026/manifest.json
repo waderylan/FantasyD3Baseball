@@ -1,0 +1,894 @@
+{
+  "schema": 1,
+  "aliases": [
+    {
+      "season": 2026,
+      "sport": "baseball",
+      "conference": "littleeast",
+      "event": "littleeast:baseball:61092",
+      "legacy_event": "littleeast:baseball:62275",
+      "legacy_url": "https://littleeast.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPO4BxCr0XsczqA9v1AsepLUpmnMvIqmt8yQxvEHwPZTxZP6ZYZrU7QuTF2jCUzxzcryaAinqbxLB66aZVl1yBYWKpuChdcgbMdNM9ikIBZGc%3D&path=baseball",
+      "canonical_url": "https://littleeast.com/boxscore.aspx?id=JcLFfL9RUu0H5ystoOMbjQy54U2krPTgVAfwgg0Yz7xvHzx7FnpI7aGxOvkkcK6ULY3KVdy78FPfRKPzywJFxzJKuInZghaZXdrU7vgL9aQffWAGAMbRuTqqONWtKhume%2FsXMa%2BquBZ%2FviellhKkOSDSX3hFg7JRO98av9EJtnM%3D&path=baseball",
+      "legacy_sha256": "93c278531276c0aae00d50384e0ec22160bcdf2a3df46faa9cc82844a910bfae",
+      "canonical_sha256": "1d56134d56c148c750fe9e25cd1f4f2413c042c02a5b6efc890902bde955fcc5",
+      "canonical_facts": {
+        "date": "2026-03-07",
+        "sport": "baseball",
+        "away_team_name": "Keene State College",
+        "home_team_name": "Cal Lutheran",
+        "away_score": 0,
+        "home_score": 15,
+        "box_score_url": "https://littleeast.com/boxscore.aspx?id=JcLFfL9RUu0H5ystoOMbjQy54U2krPTgVAfwgg0Yz7xvHzx7FnpI7aGxOvkkcK6ULY3KVdy78FPfRKPzywJFxzJKuInZghaZXdrU7vgL9aQffWAGAMbRuTqqONWtKhume%2FsXMa%2BquBZ%2FviellhKkOSDSX3hFg7JRO98av9EJtnM%3D&path=baseball",
+        "start_time_utc": "2026-03-07T19:00:00Z",
+        "status": "FINAL",
+        "away_source_host": "http://www.keeneowls.com",
+        "home_source_host": "http://www.clusports.com/"
+      },
+      "legacy_facts": {
+        "date": "2026-03-07",
+        "sport": "baseball",
+        "away_team_name": "Keene State College",
+        "home_team_name": "Cal Lutheran",
+        "away_score": 0,
+        "home_score": 15,
+        "box_score_url": "https://littleeast.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPO4BxCr0XsczqA9v1AsepLUpmnMvIqmt8yQxvEHwPZTxZP6ZYZrU7QuTF2jCUzxzcryaAinqbxLB66aZVl1yBYWKpuChdcgbMdNM9ikIBZGc%3D&path=baseball",
+        "start_time_utc": "2026-03-07T19:00:00Z",
+        "status": "FINAL",
+        "away_source_host": "http://www.keeneowls.com",
+        "home_source_host": "http://www.clusports.com/"
+      },
+      "reason": "Official Keene State season schedule publishes exactly two March 7 Cal Lutheran games: 2 pm 0-15 (school box 13998, explicit Game_1 PDF) and 5 pm 4-5 (box 13999, explicit Game_2 PDF). Both 2 pm conference records reproduce all Keene player lines from school box 13998. Their opponent scoring revision does not identify a third game.",
+      "school_schedule_url": "https://keeneowls.com/sports/baseball/schedule/2026?grid=true",
+      "school_game_urls": [
+        "https://keeneowls.com/sports/baseball/stats/2026/cal-lutheran/boxscore/13998",
+        "https://keeneowls.com/sports/baseball/stats/2026/cal-lutheran/boxscore/13999"
+      ]
+    },
+    {
+      "season": 2026,
+      "sport": "baseball",
+      "conference": "newmac",
+      "event": "newmac:baseball:74708",
+      "legacy_event": "newmac:baseball:76719",
+      "legacy_url": "https://newmacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPU2iqzJuGrvibprNxltHfhgUNJJLa4PIJTBZuNCLOiaJvk254HcPvOoTo%2BKYr2Sr%2FUlR%2FyGfLnf%2BkujYsD7vWWX0faA02slBk8zasYNBgS0qHHOm%2B5z1fJXE1voR6FunR&path=baseball",
+      "canonical_url": "https://newmacsports.com/boxscore.aspx?id=JcLFfL9RUu0H5ystoOMbjbe68gFesOwHdq8SMAP7gALGxobVK2CItZDrpbuZsD40B%2F%2F1jPh7FzQoILtYJQSoCVZN9R7lvDGvG7nMKzv60xHoA%2BAOKlmPvhBPZULoJ%2FurSKqHU40xiDACgOXrauWGI3m2%2F4QjWnllYKBh%2BPp4Qwc%3D&path=baseball",
+      "legacy_sha256": "8e8ba7609d5861ea428a8d0e0b9836eb4ce89b762638cb90561661ed420ead68",
+      "canonical_sha256": "3b5f3574f26004f2337fd604cbadf3d8de69783fa9d536d7310da87e73cbf4fd",
+      "canonical_facts": {
+        "date": "2026-04-16",
+        "sport": "baseball",
+        "away_team_name": "WPI",
+        "home_team_name": "Roger Williams",
+        "away_score": 18,
+        "home_score": 12,
+        "box_score_url": "https://newmacsports.com/boxscore.aspx?id=JcLFfL9RUu0H5ystoOMbjbe68gFesOwHdq8SMAP7gALGxobVK2CItZDrpbuZsD40B%2F%2F1jPh7FzQoILtYJQSoCVZN9R7lvDGvG7nMKzv60xHoA%2BAOKlmPvhBPZULoJ%2FurSKqHU40xiDACgOXrauWGI3m2%2F4QjWnllYKBh%2BPp4Qwc%3D&path=baseball",
+        "start_time_utc": "2026-04-16T19:30:00Z",
+        "status": "FINAL",
+        "away_source_host": "https://athletics.wpi.edu",
+        "home_source_host": "http://www.rwuhawks.com/"
+      },
+      "legacy_facts": {
+        "date": "2026-04-16",
+        "sport": "baseball",
+        "away_team_name": "WPI",
+        "home_team_name": "Roger Williams",
+        "away_score": 18,
+        "home_score": 12,
+        "box_score_url": "https://newmacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPU2iqzJuGrvibprNxltHfhgUNJJLa4PIJTBZuNCLOiaJvk254HcPvOoTo%2BKYr2Sr%2FUlR%2FyGfLnf%2BkujYsD7vWWX0faA02slBk8zasYNBgS0qHHOm%2B5z1fJXE1voR6FunR&path=baseball",
+        "start_time_utc": "2026-04-16T19:30:00Z",
+        "status": "FINAL",
+        "away_source_host": "https://athletics.wpi.edu",
+        "home_source_host": "http://www.rwuhawks.com/"
+      },
+      "reason": "Official WPI season schedule publishes exactly one April 16 Roger Williams game: 3:30 pm, 18-12 in eight innings, native school box 16695. Both conference records reproduce its complete WPI player lines.",
+      "school_schedule_url": "https://athletics.wpi.edu/sports/baseball/schedule/2026?grid=true",
+      "school_game_urls": [
+        "https://athletics.wpi.edu/sports/baseball/stats/2026/roger-williams/boxscore/16695"
+      ]
+    },
+    {
+      "season": 2026,
+      "sport": "softball",
+      "conference": "littleeast",
+      "event": "littleeast:softball:62287",
+      "legacy_event": "littleeast:softball:62325",
+      "legacy_url": "https://littleeast.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPZNVJwTilxSypSf8JT7A%2BNY3xamdxIK78X%2Fq2kdPwRtAHosfQHVzSHOjTJsyW%2BZaD0ME%2BivTCGc3zBX4DernQhevD%2BBuu5Ng85565AJwFuNiTpyJv%2FvJqkPcu%2BBvBsyPQ&path=softball",
+      "canonical_url": "https://littleeast.com/boxscore.aspx?id=JcLFfL9RUu0H5ystoOMbjQy54U2krPTgVAfwgg0Yz7xvHzx7FnpI7aGxOvkkcK6UQG7eBebQaIgtAqMiNc8nUWD%2BUJuWIcrArMVIaF2JFif91NvWZLXcuEc3M17fbXYZz7e0ZjV9W6SgIghYSv%2BOFJNEcr2nA1XyiPs%2FQ%2FkCqJk%3D&path=softball",
+      "legacy_sha256": "4cc9dd3d61eda06ed1338fe9bc8e5afb75d237e2b4c77151f956b30fccf6519e",
+      "canonical_sha256": "2f7ff6177c688373a44a4c4f40c35e22313ea336bca29e120c9c0ea39b9d1a76",
+      "canonical_facts": {
+        "date": "2026-05-07",
+        "sport": "softball",
+        "away_team_name": "Rhode Island College",
+        "home_team_name": "Eastern Connecticut State University",
+        "away_score": 5,
+        "home_score": 3,
+        "box_score_url": "https://littleeast.com/boxscore.aspx?id=JcLFfL9RUu0H5ystoOMbjQy54U2krPTgVAfwgg0Yz7xvHzx7FnpI7aGxOvkkcK6UQG7eBebQaIgtAqMiNc8nUWD%2BUJuWIcrArMVIaF2JFif91NvWZLXcuEc3M17fbXYZz7e0ZjV9W6SgIghYSv%2BOFJNEcr2nA1XyiPs%2FQ%2FkCqJk%3D&path=softball",
+        "start_time_utc": "2026-05-07T14:00:00Z",
+        "status": "FINAL",
+        "away_source_host": "http://goanchormen.com/",
+        "home_source_host": "http://gowarriorathletics.com"
+      },
+      "legacy_facts": {
+        "date": "2026-05-07",
+        "sport": "softball",
+        "away_team_name": "Rhode Island College",
+        "home_team_name": "Eastern Connecticut State University",
+        "away_score": 5,
+        "home_score": 3,
+        "box_score_url": "https://littleeast.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPZNVJwTilxSypSf8JT7A%2BNY3xamdxIK78X%2Fq2kdPwRtAHosfQHVzSHOjTJsyW%2BZaD0ME%2BivTCGc3zBX4DernQhevD%2BBuu5Ng85565AJwFuNiTpyJv%2FvJqkPcu%2BBvBsyPQ&path=softball",
+        "start_time_utc": "2026-05-07T14:00:00Z",
+        "status": "FINAL",
+        "away_source_host": "http://goanchormen.com/",
+        "home_source_host": "http://gowarriorathletics.com"
+      },
+      "reason": "Official Eastern Connecticut and Rhode Island College schedules each publish one May 7 head-to-head game: 10 am, RIC 5-3, native Eastern Connecticut box 7826. Both conference records reproduce that fixture; the later Eastern Connecticut game is against Plymouth State.",
+      "school_schedule_url": "https://gowarriorathletics.com/sports/softball/schedule/2026?grid=true",
+      "school_game_urls": [
+        "https://gowarriorathletics.com/sports/softball/stats/2026/rhode-island-col-/boxscore/7826"
+      ]
+    },
+    {
+      "season": 2026,
+      "sport": "softball",
+      "conference": "littleeast",
+      "event": "littleeast:softball:61998",
+      "legacy_event": "littleeast:softball:62320",
+      "legacy_url": "https://littleeast.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPtrkJai4yqdSFT6NCHPJI7bJy5qu%2BNT5rTwbh7alJjntwHtMJVO%2BH7VNev0ONX7VAqGx83rFZShUMQadP5b%2BbbtPE7J0ZEs%2BsY3r0u537E5pOdJrhlqYs8IWqi4fvNnaY&path=softball",
+      "canonical_url": "https://littleeast.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPtrkJai4yqdSFT6NCHPJI7bJy5qu%2BNT5rTwbh7alJjntwHtMJVO%2BH7VNev0ONX7VAf3YP%2BCJaa09hM0V5G7khFYR35U6fzyC4oiy3DUsUIeGhq8OwmybmByTUO7dV94Hj&path=softball",
+      "legacy_sha256": "72697b82bde7355f0bbaebb02c4cea63e9420d803a876887b0a59022c3c0de09",
+      "canonical_sha256": "4a0cd25d388b59b0f842cd3e054818c14ac0ad52b1735573670ace22233d7a70",
+      "canonical_facts": {
+        "date": "2026-03-12",
+        "sport": "softball",
+        "away_team_name": "Gwynedd Mercy University",
+        "home_team_name": "Vermont State University Castleton",
+        "away_score": 8,
+        "home_score": 12,
+        "box_score_url": "https://littleeast.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPtrkJai4yqdSFT6NCHPJI7bJy5qu%2BNT5rTwbh7alJjntwHtMJVO%2BH7VNev0ONX7VAf3YP%2BCJaa09hM0V5G7khFYR35U6fzyC4oiy3DUsUIeGhq8OwmybmByTUO7dV94Hj&path=softball",
+        "start_time_utc": "2026-03-12T17:00:00Z",
+        "status": "FINAL",
+        "away_source_host": "http://gwyneddathletics.com",
+        "home_source_host": "https://www.castletonsports.com/"
+      },
+      "legacy_facts": {
+        "date": "2026-03-12",
+        "sport": "softball",
+        "away_team_name": "Gwynedd Mercy University",
+        "home_team_name": "Vermont State University Castleton",
+        "away_score": 8,
+        "home_score": 12,
+        "box_score_url": "https://littleeast.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPtrkJai4yqdSFT6NCHPJI7bJy5qu%2BNT5rTwbh7alJjntwHtMJVO%2BH7VNev0ONX7VAqGx83rFZShUMQadP5b%2BbbtPE7J0ZEs%2BsY3r0u537E5pOdJrhlqYs8IWqi4fvNnaY&path=softball",
+        "start_time_utc": "2026-03-12T17:00:00Z",
+        "status": "FINAL",
+        "away_source_host": "http://gwyneddathletics.com",
+        "home_source_host": "https://www.castletonsports.com/"
+      },
+      "reason": "Official Castleton season schedule and native school box 12777 publish exactly one March 12 Gwynedd Mercy game at 1 pm, Castleton winning 12-8. Both conference records repeat its complete player statistics. The later 3 pm fixture is against Immaculata, not another Gwynedd Mercy game.",
+      "school_schedule_url": "https://castletonsports.com/sports/softball/schedule/2026?grid=true",
+      "school_game_urls": [
+        "https://castletonsports.com/sports/softball/stats/2026/gwynedd-mercy-university/boxscore/12777"
+      ]
+    }
+  ],
+  "captures": [
+    {
+      "metadata": "1d56134d56c148c750fe9e25cd1f4f2413c042c02a5b6efc890902bde955fcc5-28df0c4471f78640-654d707e8fbabb92.source.json",
+      "url": "https://littleeast.com/boxscore.aspx?id=JcLFfL9RUu0H5ystoOMbjQy54U2krPTgVAfwgg0Yz7xvHzx7FnpI7aGxOvkkcK6ULY3KVdy78FPfRKPzywJFxzJKuInZghaZXdrU7vgL9aQffWAGAMbRuTqqONWtKhume%2FsXMa%2BquBZ%2FviellhKkOSDSX3hFg7JRO98av9EJtnM%3D&path=baseball",
+      "sha256": "1d56134d56c148c750fe9e25cd1f4f2413c042c02a5b6efc890902bde955fcc5"
+    },
+    {
+      "metadata": "bb8829a277469a66999de641b4feb29ec4ee2dcb3a61530758a47b297cbecfc4-441e533bace06d60-e8cf273f021bdd77.source.json",
+      "url": "https://littleeast.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPO4BxCr0XsczqA9v1AsepLUpmnMvIqmt8yQxvEHwPZTxZP6ZYZrU7QuTF2jCUzxzcg98x%2BaKiy4GivqZF5ue8o8Stxs6RVmUzAzxrdwaGaII%3D&path=baseball",
+      "sha256": "bb8829a277469a66999de641b4feb29ec4ee2dcb3a61530758a47b297cbecfc4"
+    },
+    {
+      "metadata": "93c278531276c0aae00d50384e0ec22160bcdf2a3df46faa9cc82844a910bfae-ffeca0050402f924-5f89575a55a22945.source.json",
+      "url": "https://littleeast.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPO4BxCr0XsczqA9v1AsepLUpmnMvIqmt8yQxvEHwPZTxZP6ZYZrU7QuTF2jCUzxzcryaAinqbxLB66aZVl1yBYWKpuChdcgbMdNM9ikIBZGc%3D&path=baseball",
+      "sha256": "93c278531276c0aae00d50384e0ec22160bcdf2a3df46faa9cc82844a910bfae"
+    },
+    {
+      "metadata": "e2db4db848c4011eeb4ed33b41fdbedd103e48b2cf6e909677bf2370126886d1-a0a71de5ea961e52.source.json",
+      "url": "https://keeneowls.com/sports/baseball/schedule/2026?grid=true",
+      "sha256": "e2db4db848c4011eeb4ed33b41fdbedd103e48b2cf6e909677bf2370126886d1"
+    },
+    {
+      "metadata": "922826b79677aee721e74306bc2141cb1db18b1913ffd7c4443aab5ac14cc2fe-997a34849aab6618.source.json",
+      "url": "https://keeneowls.com/sports/baseball/stats/2026/cal-lutheran/boxscore/13999",
+      "sha256": "922826b79677aee721e74306bc2141cb1db18b1913ffd7c4443aab5ac14cc2fe"
+    },
+    {
+      "metadata": "9a1726f1f0d1854b4832f90ef2b7dd9e6e90dcfdfd6ef0e0135f3acf03995380-627508b0d8625d9e.source.json",
+      "url": "https://keeneowls.com/sports/baseball/stats/2026/cal-lutheran/boxscore/13998",
+      "sha256": "9a1726f1f0d1854b4832f90ef2b7dd9e6e90dcfdfd6ef0e0135f3acf03995380"
+    },
+    {
+      "metadata": "1cd043b20b8cf59eecd2e29781f3b5131190d56ec888c7eae60e95fbf9e96060-082b9b2f6630ede6-e553d38735b2693c.source.json",
+      "url": "https://littleeast.com/calendar.aspx?path=baseball",
+      "sha256": "1cd043b20b8cf59eecd2e29781f3b5131190d56ec888c7eae60e95fbf9e96060"
+    },
+    {
+      "metadata": "26facca250b2f482fbfe0a484e09df0de90baebae46d5a9db9b78445e1b27487-f17c13d77b986238-2fad32e4d0b72f91.source.json",
+      "url": "https://littleeast.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01",
+      "sha256": "26facca250b2f482fbfe0a484e09df0de90baebae46d5a9db9b78445e1b27487"
+    },
+    {
+      "metadata": "3b5f3574f26004f2337fd604cbadf3d8de69783fa9d536d7310da87e73cbf4fd-abf4566b598c8e40-661c56c76231111b.source.json",
+      "url": "https://newmacsports.com/boxscore.aspx?id=JcLFfL9RUu0H5ystoOMbjbe68gFesOwHdq8SMAP7gALGxobVK2CItZDrpbuZsD40B%2F%2F1jPh7FzQoILtYJQSoCVZN9R7lvDGvG7nMKzv60xHoA%2BAOKlmPvhBPZULoJ%2FurSKqHU40xiDACgOXrauWGI3m2%2F4QjWnllYKBh%2BPp4Qwc%3D&path=baseball",
+      "sha256": "3b5f3574f26004f2337fd604cbadf3d8de69783fa9d536d7310da87e73cbf4fd"
+    },
+    {
+      "metadata": "8e8ba7609d5861ea428a8d0e0b9836eb4ce89b762638cb90561661ed420ead68-43797013f1a80ea3-d3eaa211dfeef943.source.json",
+      "url": "https://newmacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPU2iqzJuGrvibprNxltHfhgUNJJLa4PIJTBZuNCLOiaJvk254HcPvOoTo%2BKYr2Sr%2FUlR%2FyGfLnf%2BkujYsD7vWWX0faA02slBk8zasYNBgS0qHHOm%2B5z1fJXE1voR6FunR&path=baseball",
+      "sha256": "8e8ba7609d5861ea428a8d0e0b9836eb4ce89b762638cb90561661ed420ead68"
+    },
+    {
+      "metadata": "4e5a5b129b82dfe4608345b9d61d816ed365f923fa97108584590cfdd656a6ab-0c89548429671808-d59cab93efb9d7fc.source.json",
+      "url": "https://newmacsports.com/calendar.aspx?path=baseball",
+      "sha256": "4e5a5b129b82dfe4608345b9d61d816ed365f923fa97108584590cfdd656a6ab"
+    },
+    {
+      "metadata": "d4c40128d388679982d317cc13f25651d7f8a2715eda3f935e7dc7e2720c0fc1-420c4adb20cc1f55-df6c376cac664b5e.source.json",
+      "url": "https://newmacsports.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01",
+      "sha256": "d4c40128d388679982d317cc13f25651d7f8a2715eda3f935e7dc7e2720c0fc1"
+    },
+    {
+      "metadata": "e2129cf26ec9103d7b046f38d1ea9d474dce46c7fae91f8540fe56c015354384-11a76f766705c3e0-85fc91cf8aedb994.source.json",
+      "url": "https://athletics.wpi.edu/sports/baseball/schedule/2026?grid=true",
+      "sha256": "e2129cf26ec9103d7b046f38d1ea9d474dce46c7fae91f8540fe56c015354384"
+    },
+    {
+      "metadata": "80ff6c257551f14f33b369b91e5143fd34b9a5c451bd276be0da8c119bf7e7b3-c32ad662270e1ceb-e51b308b2625463c.source.json",
+      "url": "https://goanchormen.com/sports/softball/schedule/2026?grid=true",
+      "sha256": "80ff6c257551f14f33b369b91e5143fd34b9a5c451bd276be0da8c119bf7e7b3"
+    },
+    {
+      "metadata": "db31b7f94acd7df716a08bb1084869919b42280217ad8eb185326de1b0b79c74-63ce158b9cffa8da.source.json",
+      "url": "https://athletics.wpi.edu/sports/baseball/stats/2026/roger-williams/boxscore/16695",
+      "sha256": "db31b7f94acd7df716a08bb1084869919b42280217ad8eb185326de1b0b79c74"
+    },
+    {
+      "metadata": "2f7ff6177c688373a44a4c4f40c35e22313ea336bca29e120c9c0ea39b9d1a76-c79d59ae0ffbdcdf-7a2121b58673995a.source.json",
+      "url": "https://littleeast.com/boxscore.aspx?id=JcLFfL9RUu0H5ystoOMbjQy54U2krPTgVAfwgg0Yz7xvHzx7FnpI7aGxOvkkcK6UQG7eBebQaIgtAqMiNc8nUWD%2BUJuWIcrArMVIaF2JFif91NvWZLXcuEc3M17fbXYZz7e0ZjV9W6SgIghYSv%2BOFJNEcr2nA1XyiPs%2FQ%2FkCqJk%3D&path=softball",
+      "sha256": "2f7ff6177c688373a44a4c4f40c35e22313ea336bca29e120c9c0ea39b9d1a76"
+    },
+    {
+      "metadata": "4cc9dd3d61eda06ed1338fe9bc8e5afb75d237e2b4c77151f956b30fccf6519e-f40f3ff482a399d1-dc68f13a043ae5e8.source.json",
+      "url": "https://littleeast.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPZNVJwTilxSypSf8JT7A%2BNY3xamdxIK78X%2Fq2kdPwRtAHosfQHVzSHOjTJsyW%2BZaD0ME%2BivTCGc3zBX4DernQhevD%2BBuu5Ng85565AJwFuNiTpyJv%2FvJqkPcu%2BBvBsyPQ&path=softball",
+      "sha256": "4cc9dd3d61eda06ed1338fe9bc8e5afb75d237e2b4c77151f956b30fccf6519e"
+    },
+    {
+      "metadata": "cd9d9850421ed1c0ef8c8a13aef1f2562e136b80a9f1dc1b9c83fb017405d7b1-2299df6f54cfb82c-b2096625b256e88b.source.json",
+      "url": "https://littleeast.com/calendar.aspx?path=softball",
+      "sha256": "cd9d9850421ed1c0ef8c8a13aef1f2562e136b80a9f1dc1b9c83fb017405d7b1"
+    },
+    {
+      "metadata": "09b7a92925b511dca2ca6b566c8bfd54185c628bd041418c45b1041c19c981d9-f8b4e0b2725beb40-e3831ded586136fd.source.json",
+      "url": "https://littleeast.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=12&start=2026-01-01",
+      "sha256": "09b7a92925b511dca2ca6b566c8bfd54185c628bd041418c45b1041c19c981d9"
+    },
+    {
+      "metadata": "54027fcf196ac53aa97b6bebc287f20241f5c7879c32a8b11fd8cd1674559ae8-600a13b73367f0a0-8c2df91fa065dfee.source.json",
+      "url": "https://gowarriorathletics.com/sports/softball/schedule/2026?grid=true",
+      "sha256": "54027fcf196ac53aa97b6bebc287f20241f5c7879c32a8b11fd8cd1674559ae8"
+    },
+    {
+      "metadata": "5912657633375c40c7fee199ed763b420d64a6e2f9d22062b5a937ab19a9b440-7a21fa3458de6459.source.json",
+      "url": "https://gowarriorathletics.com/sports/softball/stats/2026/rhode-island-col-/boxscore/7826",
+      "sha256": "5912657633375c40c7fee199ed763b420d64a6e2f9d22062b5a937ab19a9b440"
+    },
+    {
+      "metadata": "4a0cd25d388b59b0f842cd3e054818c14ac0ad52b1735573670ace22233d7a70-437402d28c94dbe2-04dbe2fc26acc2be.source.json",
+      "url": "https://littleeast.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPtrkJai4yqdSFT6NCHPJI7bJy5qu%2BNT5rTwbh7alJjntwHtMJVO%2BH7VNev0ONX7VAf3YP%2BCJaa09hM0V5G7khFYR35U6fzyC4oiy3DUsUIeGhq8OwmybmByTUO7dV94Hj&path=softball",
+      "sha256": "4a0cd25d388b59b0f842cd3e054818c14ac0ad52b1735573670ace22233d7a70"
+    },
+    {
+      "metadata": "72697b82bde7355f0bbaebb02c4cea63e9420d803a876887b0a59022c3c0de09-a5a6276668c3e5db-7d87da78f960e07d.source.json",
+      "url": "https://littleeast.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPtrkJai4yqdSFT6NCHPJI7bJy5qu%2BNT5rTwbh7alJjntwHtMJVO%2BH7VNev0ONX7VAqGx83rFZShUMQadP5b%2BbbtPE7J0ZEs%2BsY3r0u537E5pOdJrhlqYs8IWqi4fvNnaY&path=softball",
+      "sha256": "72697b82bde7355f0bbaebb02c4cea63e9420d803a876887b0a59022c3c0de09"
+    },
+    {
+      "metadata": "dfca2581a0cf4cb88b604b2f082d7815d4e9bb570b9968831f62f2024d175fb7-153c662e4598b08a-ca9f26fe0ce583fe.source.json",
+      "url": "https://newmacsports.com/boxscore.aspx?id=JcLFfL9RUu0H5ystoOMbjbe68gFesOwHdq8SMAP7gALGxobVK2CItZDrpbuZsD40B%2F%2F1jPh7FzQoILtYJQSoCaUfqOldDe4jb%2BLZL30DenLaSEz%2Bh3bNG1DeJw3hIDk6uXVqg%2Fd8kGB0YDnAcsN5QKiw5aAg898ayPE9iVIWjaEuKyR0UxDaI5AD2Rimdmw5&path=softball",
+      "sha256": "dfca2581a0cf4cb88b604b2f082d7815d4e9bb570b9968831f62f2024d175fb7"
+    },
+    {
+      "metadata": "2f39102111815cc42390f3af5c456579b61bbe2d0aefa579d163b0968cf60969-7f7e02a409921a14-d9bc593f0b4a9099.source.json",
+      "url": "https://newmacsports.com/boxscore.aspx?id=JcLFfL9RUu0H5ystoOMbjbe68gFesOwHdq8SMAP7gALGxobVK2CItZDrpbuZsD40B%2F%2F1jPh7FzQoILtYJQSoCaUfqOldDe4jb%2BLZL30DenLaSEz%2Bh3bNG1DeJw3hIDk64iTgZTa45WI42i%2BLDD3H3%2Bdxi5WICUKzIilZm10K%2FK4%3D&path=softball",
+      "sha256": "2f39102111815cc42390f3af5c456579b61bbe2d0aefa579d163b0968cf60969"
+    },
+    {
+      "metadata": "cad841b0665fbd2304a8bd8d7001f474a460fd663fa2f1dd4306547083a3cd0b-eb18365bd9ba0d4d-09c0fe7916285735.source.json",
+      "url": "https://newmacsports.com/calendar.aspx?path=softball",
+      "sha256": "cad841b0665fbd2304a8bd8d7001f474a460fd663fa2f1dd4306547083a3cd0b"
+    },
+    {
+      "metadata": "f9747dff2644c92686f456786f75e40580c6b78c6e17ca75c24b82db78d03ffb-bc8eb3c4d4da6177-ecf1ea66dd35412d.source.json",
+      "url": "https://newmacsports.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=13&start=2026-01-01",
+      "sha256": "f9747dff2644c92686f456786f75e40580c6b78c6e17ca75c24b82db78d03ffb"
+    },
+    {
+      "metadata": "cd192d0d75051a1c90b142d47b589677a1014db5a79f1cc7d7a2236a73d551f4-440b85c102db557b-860ffe81b943c8d7.source.json",
+      "url": "https://castletonsports.com/sports/softball/schedule/2026?grid=true",
+      "sha256": "cd192d0d75051a1c90b142d47b589677a1014db5a79f1cc7d7a2236a73d551f4"
+    },
+    {
+      "metadata": "7dd81d33533b7e137ca1882d558de6a2145ad280823d1179d06220b6fadcc7cc-5f48cbfd1732eea0-c0fb18adc652c9f5.source.json",
+      "url": "https://emersonlions.com/sports/softball/schedule/2026?grid=true",
+      "sha256": "7dd81d33533b7e137ca1882d558de6a2145ad280823d1179d06220b6fadcc7cc"
+    },
+    {
+      "metadata": "0ed0e0af539f21f910486b5df437acf958dcb3a1c6790eddc4abb40d847503f6-cf0d3b4d6394a497-bfba9c52b0a8543d.source.json",
+      "url": "https://springfieldcollegepride.com/sports/softball/schedule/2026?grid=true",
+      "sha256": "0ed0e0af539f21f910486b5df437acf958dcb3a1c6790eddc4abb40d847503f6"
+    },
+    {
+      "metadata": "2672a79f2a251b3ced450c5aba5b4a7dcdeb53e1c9b8321e3df173f81c61e06d-1c0d53d9312b8ab3.source.json",
+      "url": "https://emersonlions.com/sports/softball/stats/2026/springfield-college/boxscore/4295",
+      "sha256": "2672a79f2a251b3ced450c5aba5b4a7dcdeb53e1c9b8321e3df173f81c61e06d"
+    },
+    {
+      "metadata": "aee52c7241f2e931da681eef4878991c326fe6c66343713320af74f92db045db-6c1566d1ed74807d.source.json",
+      "url": "https://emersonlions.com/sports/softball/stats/2026/springfield-college/boxscore/4296",
+      "sha256": "aee52c7241f2e931da681eef4878991c326fe6c66343713320af74f92db045db"
+    },
+    {
+      "metadata": "6084a408127aa545169ff7e5f8dec463aad8ca42bb4643348ba3dfa382e4b7da-e9e3219423011acd.source.json",
+      "url": "https://castletonsports.com/sports/softball/stats/2026/gwynedd-mercy-university/boxscore/12777",
+      "sha256": "6084a408127aa545169ff7e5f8dec463aad8ca42bb4643348ba3dfa382e4b7da"
+    }
+  ],
+  "contexts": [
+    {
+      "game": {
+        "away_score": 0,
+        "away_source": {
+          "aliases": [
+            "Keene State",
+            "keene"
+          ],
+          "athletics_url": "http://www.keeneowls.com",
+          "logo_url": "https://littleeast.com/images/2025/1/9/member_keene_state.png"
+        },
+        "away_team_name": "Keene State College",
+        "box_score_url": "https://littleeast.com/boxscore.aspx?id=JcLFfL9RUu0H5ystoOMbjQy54U2krPTgVAfwgg0Yz7xvHzx7FnpI7aGxOvkkcK6ULY3KVdy78FPfRKPzywJFxzJKuInZghaZXdrU7vgL9aQffWAGAMbRuTqqONWtKhume%2FsXMa%2BquBZ%2FviellhKkOSDSX3hFg7JRO98av9EJtnM%3D&path=baseball",
+        "date": "2026-03-07",
+        "game_number": 1,
+        "game_time": "2:00 P.M.",
+        "home_score": 15,
+        "home_source": {
+          "aliases": [],
+          "athletics_url": "http://www.clusports.com/",
+          "logo_url": ""
+        },
+        "home_team_name": "Cal Lutheran",
+        "source_details": {
+          "all_day": false,
+          "display_fixture_key": "v1:4e41342f7059d07f53d5843d2ce66a615babb7fb9f896a747fb3812620f7eebe",
+          "event_id": "61092",
+          "event_status": "O",
+          "local_datetime": "2026-03-07T14:00:00",
+          "location_indicator": "A",
+          "neutral_hometeam": null,
+          "result_status": "L",
+          "result_text": "L 0-15",
+          "tba": false,
+          "utc_datetime": "2026-03-07T19:00:00"
+        },
+        "source_event_id": "littleeast:baseball:61092",
+        "source_timezone": "ET",
+        "source_url": "https://littleeast.com/calendar.aspx?path=baseball",
+        "sport": "baseball",
+        "start_time_utc": "2026-03-07T19:00:00Z",
+        "status": "FINAL"
+      },
+      "capture": "1d56134d56c148c750fe9e25cd1f4f2413c042c02a5b6efc890902bde955fcc5-28df0c4471f78640-654d707e8fbabb92.source.json"
+    },
+    {
+      "game": {
+        "away_score": 4,
+        "away_source": {
+          "aliases": [
+            "Keene State",
+            "keene"
+          ],
+          "athletics_url": "http://www.keeneowls.com",
+          "logo_url": "https://littleeast.com/images/2025/1/9/member_keene_state.png"
+        },
+        "away_team_name": "Keene State College",
+        "box_score_url": "https://littleeast.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPO4BxCr0XsczqA9v1AsepLUpmnMvIqmt8yQxvEHwPZTxZP6ZYZrU7QuTF2jCUzxzcg98x%2BaKiy4GivqZF5ue8o8Stxs6RVmUzAzxrdwaGaII%3D&path=baseball",
+        "date": "2026-03-07",
+        "game_number": 3,
+        "game_time": "5:00 P.M.",
+        "home_score": 5,
+        "home_source": {
+          "aliases": [],
+          "athletics_url": "http://www.clusports.com/",
+          "logo_url": ""
+        },
+        "home_team_name": "Cal Lutheran",
+        "source_details": {
+          "all_day": false,
+          "display_fixture_key": "v1:82484db776c8a8a1f4e9a26c6c5331c89303d4a8c6df282401fd5aa35adc1880",
+          "event_id": "61093",
+          "event_status": "O",
+          "local_datetime": "2026-03-07T17:00:00",
+          "location_indicator": "A",
+          "neutral_hometeam": null,
+          "result_status": "L",
+          "result_text": "L 4-5",
+          "tba": false,
+          "utc_datetime": "2026-03-07T22:00:00"
+        },
+        "source_event_id": "littleeast:baseball:61093",
+        "source_timezone": "ET",
+        "source_url": "https://littleeast.com/calendar.aspx?path=baseball",
+        "sport": "baseball",
+        "start_time_utc": "2026-03-07T22:00:00Z",
+        "status": "FINAL"
+      },
+      "capture": "bb8829a277469a66999de641b4feb29ec4ee2dcb3a61530758a47b297cbecfc4-441e533bace06d60-e8cf273f021bdd77.source.json"
+    },
+    {
+      "game": {
+        "away_score": 0,
+        "away_source": {
+          "aliases": [
+            "Keene State",
+            "keene"
+          ],
+          "athletics_url": "http://www.keeneowls.com",
+          "logo_url": "https://littleeast.com/images/2025/1/9/member_keene_state.png"
+        },
+        "away_team_name": "Keene State College",
+        "box_score_url": "https://littleeast.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPO4BxCr0XsczqA9v1AsepLUpmnMvIqmt8yQxvEHwPZTxZP6ZYZrU7QuTF2jCUzxzcryaAinqbxLB66aZVl1yBYWKpuChdcgbMdNM9ikIBZGc%3D&path=baseball",
+        "date": "2026-03-07",
+        "game_number": 2,
+        "game_time": "2:00 P.M.",
+        "home_score": 15,
+        "home_source": {
+          "aliases": [],
+          "athletics_url": "http://www.clusports.com/",
+          "logo_url": ""
+        },
+        "home_team_name": "Cal Lutheran",
+        "source_details": {
+          "all_day": false,
+          "display_fixture_key": "v1:792590fe151c5c8307cbbb55078a96bdb942bb6cbf5f1d8d9eeec9b6934b82d1",
+          "event_id": "62275",
+          "event_status": "O",
+          "local_datetime": "2026-03-07T14:00:00",
+          "location_indicator": "A",
+          "neutral_hometeam": null,
+          "result_status": "L",
+          "result_text": "L 0-15",
+          "tba": false,
+          "utc_datetime": "2026-03-07T19:00:00"
+        },
+        "source_event_id": "littleeast:baseball:62275",
+        "source_timezone": "ET",
+        "source_url": "https://littleeast.com/calendar.aspx?path=baseball",
+        "sport": "baseball",
+        "start_time_utc": "2026-03-07T19:00:00Z",
+        "status": "FINAL"
+      },
+      "capture": "93c278531276c0aae00d50384e0ec22160bcdf2a3df46faa9cc82844a910bfae-ffeca0050402f924-5f89575a55a22945.source.json"
+    },
+    {
+      "game": {
+        "away_score": 18,
+        "away_source": {
+          "aliases": [
+            "WPI"
+          ],
+          "athletics_url": "https://athletics.wpi.edu",
+          "logo_url": "https://newmacsports.com/images/2023/7/10/WPI_Sidearm.jpg"
+        },
+        "away_team_name": "WPI",
+        "box_score_url": "https://newmacsports.com/boxscore.aspx?id=JcLFfL9RUu0H5ystoOMbjbe68gFesOwHdq8SMAP7gALGxobVK2CItZDrpbuZsD40B%2F%2F1jPh7FzQoILtYJQSoCVZN9R7lvDGvG7nMKzv60xHoA%2BAOKlmPvhBPZULoJ%2FurSKqHU40xiDACgOXrauWGI3m2%2F4QjWnllYKBh%2BPp4Qwc%3D&path=baseball",
+        "date": "2026-04-16",
+        "game_number": 1,
+        "game_time": "3:30 P.M.",
+        "home_score": 12,
+        "home_source": {
+          "aliases": [],
+          "athletics_url": "http://www.rwuhawks.com/",
+          "logo_url": ""
+        },
+        "home_team_name": "Roger Williams",
+        "source_details": {
+          "all_day": false,
+          "display_fixture_key": "v1:8694e72a22e36f6fa46af4f5a96848252a9f7d96eb83b18a9bc16d7db8858e0a",
+          "event_id": "74708",
+          "event_status": "O",
+          "local_datetime": "2026-04-16T15:30:00",
+          "location_indicator": "A",
+          "neutral_hometeam": null,
+          "result_status": "W",
+          "result_text": "W 18-12 (8 Innings)",
+          "tba": false,
+          "utc_datetime": "2026-04-16T19:30:00"
+        },
+        "source_event_id": "newmac:baseball:74708",
+        "source_timezone": "ET",
+        "source_url": "https://newmacsports.com/calendar.aspx?path=baseball",
+        "sport": "baseball",
+        "start_time_utc": "2026-04-16T19:30:00Z",
+        "status": "FINAL"
+      },
+      "capture": "3b5f3574f26004f2337fd604cbadf3d8de69783fa9d536d7310da87e73cbf4fd-abf4566b598c8e40-661c56c76231111b.source.json"
+    },
+    {
+      "game": {
+        "away_score": 18,
+        "away_source": {
+          "aliases": [
+            "WPI"
+          ],
+          "athletics_url": "https://athletics.wpi.edu",
+          "logo_url": "https://newmacsports.com/images/2023/7/10/WPI_Sidearm.jpg"
+        },
+        "away_team_name": "WPI",
+        "box_score_url": "https://newmacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPU2iqzJuGrvibprNxltHfhgUNJJLa4PIJTBZuNCLOiaJvk254HcPvOoTo%2BKYr2Sr%2FUlR%2FyGfLnf%2BkujYsD7vWWX0faA02slBk8zasYNBgS0qHHOm%2B5z1fJXE1voR6FunR&path=baseball",
+        "date": "2026-04-16",
+        "game_number": 2,
+        "game_time": "3:30 P.M.",
+        "home_score": 12,
+        "home_source": {
+          "aliases": [],
+          "athletics_url": "http://www.rwuhawks.com/",
+          "logo_url": ""
+        },
+        "home_team_name": "Roger Williams",
+        "source_details": {
+          "all_day": false,
+          "display_fixture_key": "v1:c98eed0640233d92e65c5dd81a1d9bb5aba017ca7b723e9d0fb1e89d770032ec",
+          "event_id": "76719",
+          "event_status": "O",
+          "local_datetime": "2026-04-16T15:30:00",
+          "location_indicator": "A",
+          "neutral_hometeam": null,
+          "result_status": "W",
+          "result_text": "W 18-12 (8 Innings)",
+          "tba": false,
+          "utc_datetime": "2026-04-16T19:30:00"
+        },
+        "source_event_id": "newmac:baseball:76719",
+        "source_timezone": "ET",
+        "source_url": "https://newmacsports.com/calendar.aspx?path=baseball",
+        "sport": "baseball",
+        "start_time_utc": "2026-04-16T19:30:00Z",
+        "status": "FINAL"
+      },
+      "capture": "8e8ba7609d5861ea428a8d0e0b9836eb4ce89b762638cb90561661ed420ead68-43797013f1a80ea3-d3eaa211dfeef943.source.json"
+    },
+    {
+      "game": {
+        "away_score": 5,
+        "away_source": {
+          "aliases": [
+            "Rhode Island College",
+            "RIC"
+          ],
+          "athletics_url": "http://goanchormen.com/",
+          "logo_url": "https://littleeast.com/images/2025/1/9/member_rhodeisland.png"
+        },
+        "away_team_name": "Rhode Island College",
+        "box_score_url": "https://littleeast.com/boxscore.aspx?id=JcLFfL9RUu0H5ystoOMbjQy54U2krPTgVAfwgg0Yz7xvHzx7FnpI7aGxOvkkcK6UQG7eBebQaIgtAqMiNc8nUWD%2BUJuWIcrArMVIaF2JFif91NvWZLXcuEc3M17fbXYZz7e0ZjV9W6SgIghYSv%2BOFJNEcr2nA1XyiPs%2FQ%2FkCqJk%3D&path=softball",
+        "date": "2026-05-07",
+        "game_number": 1,
+        "game_time": "10:00 A.M.",
+        "home_score": 3,
+        "home_source": {
+          "aliases": [
+            "Eastern Connecticut",
+            "ECSU"
+          ],
+          "athletics_url": "http://gowarriorathletics.com",
+          "logo_url": "https://littleeast.com/images/2026/4/14/EasternConnecticutStateUniv_E_Initial_Mark.png"
+        },
+        "home_team_name": "Eastern Connecticut State University",
+        "source_details": {
+          "all_day": false,
+          "display_fixture_key": "v1:4f28068f6f2890569da4e8945088e420de4c63821dfafbd8c527ea3a0e936609",
+          "event_id": "62289",
+          "event_status": "O",
+          "local_datetime": "2026-05-07T10:00:00",
+          "location_indicator": "N",
+          "neutral_hometeam": true,
+          "result_status": "L",
+          "result_text": "L 3-5 (11 Innings)",
+          "tba": false,
+          "utc_datetime": "2026-05-07T14:00:00"
+        },
+        "source_event_id": "littleeast:softball:62287",
+        "source_timezone": "",
+        "source_url": "https://littleeast.com/calendar.aspx?path=softball",
+        "sport": "softball",
+        "start_time_utc": "2026-05-07T14:00:00Z",
+        "status": "FINAL"
+      },
+      "capture": "2f7ff6177c688373a44a4c4f40c35e22313ea336bca29e120c9c0ea39b9d1a76-c79d59ae0ffbdcdf-7a2121b58673995a.source.json"
+    },
+    {
+      "game": {
+        "away_score": 5,
+        "away_source": {
+          "aliases": [
+            "Rhode Island College",
+            "RIC"
+          ],
+          "athletics_url": "http://goanchormen.com/",
+          "logo_url": "https://littleeast.com/images/2025/1/9/member_rhodeisland.png"
+        },
+        "away_team_name": "Rhode Island College",
+        "box_score_url": "https://littleeast.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPZNVJwTilxSypSf8JT7A%2BNY3xamdxIK78X%2Fq2kdPwRtAHosfQHVzSHOjTJsyW%2BZaD0ME%2BivTCGc3zBX4DernQhevD%2BBuu5Ng85565AJwFuNiTpyJv%2FvJqkPcu%2BBvBsyPQ&path=softball",
+        "date": "2026-05-07",
+        "game_number": 2,
+        "game_time": "10:00 A.M.",
+        "home_score": 3,
+        "home_source": {
+          "aliases": [
+            "Eastern Connecticut",
+            "ECSU"
+          ],
+          "athletics_url": "http://gowarriorathletics.com",
+          "logo_url": "https://littleeast.com/images/2026/4/14/EasternConnecticutStateUniv_E_Initial_Mark.png"
+        },
+        "home_team_name": "Eastern Connecticut State University",
+        "source_details": {
+          "all_day": false,
+          "display_fixture_key": "v1:4aedf230aa309464d66a5223eb0511da81ede75563cedd19056624e4522ea3ae",
+          "event_id": "62325",
+          "event_status": "O",
+          "local_datetime": "2026-05-07T10:00:00",
+          "location_indicator": "N",
+          "neutral_hometeam": true,
+          "result_status": "L",
+          "result_text": "L 3-5 (11 inn.)",
+          "tba": false,
+          "utc_datetime": "2026-05-07T14:00:00"
+        },
+        "source_event_id": "littleeast:softball:62325",
+        "source_timezone": "ET",
+        "source_url": "https://littleeast.com/calendar.aspx?path=softball",
+        "sport": "softball",
+        "start_time_utc": "2026-05-07T14:00:00Z",
+        "status": "FINAL"
+      },
+      "capture": "4cc9dd3d61eda06ed1338fe9bc8e5afb75d237e2b4c77151f956b30fccf6519e-f40f3ff482a399d1-dc68f13a043ae5e8.source.json"
+    },
+    {
+      "game": {
+        "away_score": 8,
+        "away_source": {
+          "aliases": [],
+          "athletics_url": "http://gwyneddathletics.com",
+          "logo_url": ""
+        },
+        "away_team_name": "Gwynedd Mercy University",
+        "box_score_url": "https://littleeast.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPtrkJai4yqdSFT6NCHPJI7bJy5qu%2BNT5rTwbh7alJjntwHtMJVO%2BH7VNev0ONX7VAf3YP%2BCJaa09hM0V5G7khFYR35U6fzyC4oiy3DUsUIeGhq8OwmybmByTUO7dV94Hj&path=softball",
+        "date": "2026-03-12",
+        "game_number": 1,
+        "game_time": "1:00 P.M.",
+        "home_score": 12,
+        "home_source": {
+          "aliases": [
+            "VTSU Castleton",
+            "castleton",
+            "Castleton",
+            "Vermont State Castleton"
+          ],
+          "athletics_url": "https://www.castletonsports.com/",
+          "logo_url": "https://littleeast.com/images/logos/Castleton.png"
+        },
+        "home_team_name": "Vermont State University Castleton",
+        "source_details": {
+          "all_day": false,
+          "display_fixture_key": "v1:771aa0641e75f4f1ffce5891ec8fc714f6e80d9b3ff888604e6891823fd8a6ca",
+          "event_id": "61998",
+          "event_status": "O",
+          "local_datetime": "2026-03-12T13:00:00",
+          "location_indicator": "N",
+          "neutral_hometeam": true,
+          "result_status": "W",
+          "result_text": "W 12-8",
+          "tba": false,
+          "utc_datetime": "2026-03-12T17:00:00"
+        },
+        "source_event_id": "littleeast:softball:61998",
+        "source_timezone": "ET",
+        "source_url": "https://littleeast.com/calendar.aspx?path=softball",
+        "sport": "softball",
+        "start_time_utc": "2026-03-12T17:00:00Z",
+        "status": "FINAL"
+      },
+      "capture": "4a0cd25d388b59b0f842cd3e054818c14ac0ad52b1735573670ace22233d7a70-437402d28c94dbe2-04dbe2fc26acc2be.source.json"
+    },
+    {
+      "game": {
+        "away_score": 8,
+        "away_source": {
+          "aliases": [],
+          "athletics_url": "http://gwyneddathletics.com",
+          "logo_url": ""
+        },
+        "away_team_name": "Gwynedd Mercy University",
+        "box_score_url": "https://littleeast.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPtrkJai4yqdSFT6NCHPJI7bJy5qu%2BNT5rTwbh7alJjntwHtMJVO%2BH7VNev0ONX7VAqGx83rFZShUMQadP5b%2BbbtPE7J0ZEs%2BsY3r0u537E5pOdJrhlqYs8IWqi4fvNnaY&path=softball",
+        "date": "2026-03-12",
+        "game_number": 2,
+        "game_time": "1:00 P.M.",
+        "home_score": 12,
+        "home_source": {
+          "aliases": [
+            "VTSU Castleton",
+            "castleton",
+            "Castleton",
+            "Vermont State Castleton"
+          ],
+          "athletics_url": "https://www.castletonsports.com/",
+          "logo_url": "https://littleeast.com/images/logos/Castleton.png"
+        },
+        "home_team_name": "Vermont State University Castleton",
+        "source_details": {
+          "all_day": false,
+          "display_fixture_key": "v1:881ccc677a51777b978d1fb53e2db5a38e16a2d8efd854d9e69665fc2e2f2986",
+          "event_id": "62320",
+          "event_status": "O",
+          "local_datetime": "2026-03-12T13:00:00",
+          "location_indicator": "N",
+          "neutral_hometeam": true,
+          "result_status": "W",
+          "result_text": "W 12-8",
+          "tba": false,
+          "utc_datetime": "2026-03-12T17:00:00"
+        },
+        "source_event_id": "littleeast:softball:62320",
+        "source_timezone": "ET",
+        "source_url": "https://littleeast.com/calendar.aspx?path=softball",
+        "sport": "softball",
+        "start_time_utc": "2026-03-12T17:00:00Z",
+        "status": "FINAL"
+      },
+      "capture": "72697b82bde7355f0bbaebb02c4cea63e9420d803a876887b0a59022c3c0de09-a5a6276668c3e5db-7d87da78f960e07d.source.json"
+    },
+    {
+      "game": {
+        "away_score": 10,
+        "away_source": {
+          "aliases": [
+            "Springfield",
+            "Springfield College",
+            "springfield"
+          ],
+          "athletics_url": "http://springfieldcollegepride.com",
+          "logo_url": "https://newmacsports.com/images/logos/Springfield.png"
+        },
+        "away_team_name": "Springfield College",
+        "box_score_url": "https://newmacsports.com/boxscore.aspx?id=JcLFfL9RUu0H5ystoOMbjbe68gFesOwHdq8SMAP7gALGxobVK2CItZDrpbuZsD40B%2F%2F1jPh7FzQoILtYJQSoCaUfqOldDe4jb%2BLZL30DenLaSEz%2Bh3bNG1DeJw3hIDk6uXVqg%2Fd8kGB0YDnAcsN5QKiw5aAg898ayPE9iVIWjaEuKyR0UxDaI5AD2Rimdmw5&path=softball",
+        "date": "2026-04-18",
+        "game_number": 1,
+        "game_time": "1:00 P.M.",
+        "home_score": 0,
+        "home_source": {
+          "aliases": [
+            "Emerson",
+            "Emerson College",
+            "emerson"
+          ],
+          "athletics_url": "https://emersonlions.com/",
+          "logo_url": "https://newmacsports.com/images/logos/header_bg.png"
+        },
+        "home_team_name": "Emerson College",
+        "source_details": {
+          "all_day": false,
+          "display_fixture_key": "v1:f827555b038efe1a63821c82725e813536109de51f7aafb6f93192d9496e0ce7",
+          "event_id": "75019",
+          "event_status": "O",
+          "local_datetime": "2026-04-18T13:00:00",
+          "location_indicator": "H",
+          "neutral_hometeam": null,
+          "result_status": "L",
+          "result_text": "L 0-10 (5-innings)",
+          "tba": false,
+          "utc_datetime": "2026-04-18T17:00:00"
+        },
+        "source_event_id": "newmac:softball:75019",
+        "source_timezone": "ET",
+        "source_url": "https://newmacsports.com/calendar.aspx?path=softball",
+        "sport": "softball",
+        "start_time_utc": "2026-04-18T17:00:00Z",
+        "status": "FINAL"
+      },
+      "capture": "dfca2581a0cf4cb88b604b2f082d7815d4e9bb570b9968831f62f2024d175fb7-153c662e4598b08a-ca9f26fe0ce583fe.source.json"
+    },
+    {
+      "game": {
+        "away_score": 10,
+        "away_source": {
+          "aliases": [
+            "Springfield",
+            "Springfield College",
+            "springfield"
+          ],
+          "athletics_url": "http://springfieldcollegepride.com",
+          "logo_url": "https://newmacsports.com/images/logos/Springfield.png"
+        },
+        "away_team_name": "Springfield College",
+        "box_score_url": "https://newmacsports.com/boxscore.aspx?id=JcLFfL9RUu0H5ystoOMbjbe68gFesOwHdq8SMAP7gALGxobVK2CItZDrpbuZsD40B%2F%2F1jPh7FzQoILtYJQSoCaUfqOldDe4jb%2BLZL30DenLaSEz%2Bh3bNG1DeJw3hIDk64iTgZTa45WI42i%2BLDD3H3%2Bdxi5WICUKzIilZm10K%2FK4%3D&path=softball",
+        "date": "2026-04-18",
+        "game_number": 2,
+        "game_time": "3:30 P.M.",
+        "home_score": 0,
+        "home_source": {
+          "aliases": [
+            "Emerson",
+            "Emerson College",
+            "emerson"
+          ],
+          "athletics_url": "https://emersonlions.com/",
+          "logo_url": "https://newmacsports.com/images/logos/header_bg.png"
+        },
+        "home_team_name": "Emerson College",
+        "source_details": {
+          "all_day": false,
+          "display_fixture_key": "v1:bc0241a753f07ca4fbc37d09ff7a73bb83fe34af6290675c5f30ef4adaab4c1d",
+          "event_id": "75020",
+          "event_status": "O",
+          "local_datetime": "2026-04-18T15:30:00",
+          "location_indicator": "H",
+          "neutral_hometeam": null,
+          "result_status": "L",
+          "result_text": "L 0-10 (8-innings)",
+          "tba": false,
+          "utc_datetime": "2026-04-18T19:30:00"
+        },
+        "source_event_id": "newmac:softball:75020",
+        "source_timezone": "ET",
+        "source_url": "https://newmacsports.com/calendar.aspx?path=softball",
+        "sport": "softball",
+        "start_time_utc": "2026-04-18T19:30:00Z",
+        "status": "FINAL"
+      },
+      "capture": "2f39102111815cc42390f3af5c456579b61bbe2d0aefa579d163b0968cf60969-7f7e02a409921a14-d9bc593f0b4a9099.source.json"
+    }
+  ],
+  "replacements": [
+    {
+      "season": 2026,
+      "sport": "softball",
+      "conference": "newmac",
+      "event": "newmac:softball:75020",
+      "legacy_event": "newmac:softball:75020",
+      "legacy_url": "https://newmacsports.com/boxscore.aspx?id=JcLFfL9RUu0H5ystoOMbjbe68gFesOwHdq8SMAP7gALGxobVK2CItZDrpbuZsD40B%2F%2F1jPh7FzQoILtYJQSoCaUfqOldDe4jb%2BLZL30DenLaSEz%2Bh3bNG1DeJw3hIDk64iTgZTa45WI42i%2BLDD3H3%2Bdxi5WICUKzIilZm10K%2FK4%3D&path=softball",
+      "canonical_url": "https://emersonlions.com/sports/softball/stats/2026/springfield-college/boxscore/4296",
+      "legacy_sha256": "2f39102111815cc42390f3af5c456579b61bbe2d0aefa579d163b0968cf60969",
+      "canonical_sha256": "aee52c7241f2e931da681eef4878991c326fe6c66343713320af74f92db045db",
+      "legacy_facts": {
+        "date": "2026-04-18",
+        "sport": "softball",
+        "away_team_name": "Springfield College",
+        "home_team_name": "Emerson College",
+        "away_score": 10,
+        "home_score": 0,
+        "box_score_url": "https://newmacsports.com/boxscore.aspx?id=JcLFfL9RUu0H5ystoOMbjbe68gFesOwHdq8SMAP7gALGxobVK2CItZDrpbuZsD40B%2F%2F1jPh7FzQoILtYJQSoCaUfqOldDe4jb%2BLZL30DenLaSEz%2Bh3bNG1DeJw3hIDk64iTgZTa45WI42i%2BLDD3H3%2Bdxi5WICUKzIilZm10K%2FK4%3D&path=softball",
+        "start_time_utc": "2026-04-18T19:30:00Z",
+        "status": "FINAL",
+        "away_source_host": "http://springfieldcollegepride.com",
+        "home_source_host": "https://emersonlions.com/"
+      },
+      "updates": {
+        "box_score_url": "https://emersonlions.com/sports/softball/stats/2026/springfield-college/boxscore/4296",
+        "away_score": 3,
+        "home_score": 2
+      },
+      "school_schedule_url": "https://emersonlions.com/sports/softball/schedule/2026?grid=true",
+      "school_game_urls": [
+        "https://emersonlions.com/sports/softball/stats/2026/springfield-college/boxscore/4295",
+        "https://emersonlions.com/sports/softball/stats/2026/springfield-college/boxscore/4296"
+      ],
+      "corroborating_schedule_url": "https://springfieldcollegepride.com/sports/softball/schedule/2026?grid=true",
+      "reason": "Both official Emerson and Springfield season schedules publish distinct April 18 games: G1 Springfield 10-0 at 1 pm, and G2 Springfield 3-2 in eight innings (native Emerson box 4296; Springfield 14844). Conference event 75020 repeats G1 score and payload at a later start. Replace only this exact reviewed event from the fully validated native G2 source; retain both games and every original fact in the audit."
+    }
+  ]
+}

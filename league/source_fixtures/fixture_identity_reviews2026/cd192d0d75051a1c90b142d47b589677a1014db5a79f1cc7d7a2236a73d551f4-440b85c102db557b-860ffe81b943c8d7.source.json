@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "url": "https://castletonsports.com/sports/softball/schedule/2026?grid=true",
+  "fetched_at": "2026-12-04T20:40:20.791224+00:00",
+  "sha256": "cd192d0d75051a1c90b142d47b589677a1014db5a79f1cc7d7a2236a73d551f4",
+  "file": "cd192d0d75051a1c90b142d47b589677a1014db5a79f1cc7d7a2236a73d551f4.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "metadata_file": "cd192d0d75051a1c90b142d47b589677a1014db5a79f1cc7d7a2236a73d551f4-440b85c102db557b-860ffe81b943c8d7.source.json",
+  "requested_url": "https://www.castletonsports.com/sports/softball/schedule/2026?grid=true",
+  "transport": "http"
+}

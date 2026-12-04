@@ -108,7 +108,7 @@ class GameReconciliationTests(TestCase):
         self.apply()
         self.assertFalse(RealGame.objects.filter(pk=self.legacy.pk).exists())
         self.assertTrue(RealGame.objects.filter(pk=self.canonical.pk).exists())
-        self.assertEqual(HittingGameLog.objects.count(), 1)
+        self.assertEqual(HittingGameLog.objects.count(), len(PARSED['hitting'][self.real.name]))
         self.fresh_log.refresh_from_db()
         self.assertEqual(self.fresh_log.triples, self.expected['triples'])
         audit = SiteAudit.objects.get(action='catalog_game_reconciled')

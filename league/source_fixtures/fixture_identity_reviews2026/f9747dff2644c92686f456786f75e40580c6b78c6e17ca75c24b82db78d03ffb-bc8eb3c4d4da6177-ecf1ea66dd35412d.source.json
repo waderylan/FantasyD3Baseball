@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "url": "https://newmacsports.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=13&start=2026-01-01",
+  "fetched_at": "2026-12-04T18:07:44.132301+00:00",
+  "sha256": "f9747dff2644c92686f456786f75e40580c6b78c6e17ca75c24b82db78d03ffb",
+  "file": "f9747dff2644c92686f456786f75e40580c6b78c6e17ca75c24b82db78d03ffb.json.gz",
+  "content_type": "application/json; charset=utf-8",
+  "requested_url": "https://newmacsports.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=13&start=2026-01-01",
+  "transport": "http",
+  "metadata_file": "f9747dff2644c92686f456786f75e40580c6b78c6e17ca75c24b82db78d03ffb-bc8eb3c4d4da6177-ecf1ea66dd35412d.source.json"
+}

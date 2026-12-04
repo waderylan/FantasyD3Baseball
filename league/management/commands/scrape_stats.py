@@ -34,13 +34,22 @@ def read_game(game, options, *, phase=None, content_sink=None):
     fetch_options = {'capture_dir': options['capture_dir'], 'refresh': options['refresh']}
     if options.get('expected_hosts'):
         fetch_options['expected_hosts'] = options['expected_hosts']
+    replacement = (game.get('source_details') or {}).get('reviewed_fixture_replacement')
+    if replacement:
+        from league.sources import school_source_hosts
+        fetch_options['expected_hosts'] = school_source_hosts(replacement['canonical_url'])
     content = fetch_source(game['box_score_url'], **fetch_options)
     if content_sink:
         content_sink(content)
+    from league.calendar_reviews import validate_reviewed_replacement
+    validate_reviewed_replacement(game, content)
     mark('parse')
     parsed = parse_boxscore(content, teams=aliases, game_date=game['date'], sport=options['sport'])
     mark('calendar_scores')
     validate_game_totals(parsed, game)
+    if (game.get('source_details') or {}).get('reviewed_fixture_replacement'):
+        from league.published_totals import compare_published_totals
+        compare_published_totals(content, parsed)
     return parsed
 
 

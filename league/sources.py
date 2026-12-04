@@ -392,6 +392,8 @@ def parse_calendar_json(content, *, conference_slug, source_url, start, end, spo
             errors.append({'source_id': event.get('id') if isinstance(event, dict) else None,
                            'date': event.get('date') if isinstance(event, dict) else None,
                            'record_index': index, 'source_url': source_url, 'error': str(failure)})
+    from league.calendar_reviews import apply_reviewed_calendar_aliases
+    apply_reviewed_calendar_aliases(deduped)
     # Separate event IDs occasionally repeat one completed fixture. Exact
     # scores, participants, time and URL establish that duplicate; retain its
     # source IDs without inventing a second doubleheader game.

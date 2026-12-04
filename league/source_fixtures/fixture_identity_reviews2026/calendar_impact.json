@@ -1,0 +1,104 @@
+{
+  "frozen_contexts": 5675,
+  "reviewed_final_contexts": 5671,
+  "removed_events": [
+    "littleeast:baseball:62275",
+    "littleeast:softball:62320",
+    "littleeast:softball:62325",
+    "newmac:baseball:76719"
+  ],
+  "added_events": [],
+  "changed_contexts": [
+    {
+      "event": "littleeast:baseball:61093",
+      "fields": {
+        "game_number": {
+          "published_context": 3,
+          "reviewed_context": 2
+        }
+      }
+    },
+    {
+      "event": "newmac:softball:75020",
+      "fields": {
+        "box_score_url": {
+          "published_context": "https://newmacsports.com/boxscore.aspx?id=JcLFfL9RUu0H5ystoOMbjbe68gFesOwHdq8SMAP7gALGxobVK2CItZDrpbuZsD40B%2F%2F1jPh7FzQoILtYJQSoCaUfqOldDe4jb%2BLZL30DenLaSEz%2Bh3bNG1DeJw3hIDk64iTgZTa45WI42i%2BLDD3H3%2Bdxi5WICUKzIilZm10K%2FK4%3D&path=softball",
+          "reviewed_context": "https://emersonlions.com/sports/softball/stats/2026/springfield-college/boxscore/4296"
+        },
+        "away_score": {
+          "published_context": 10,
+          "reviewed_context": 3
+        },
+        "home_score": {
+          "published_context": 0,
+          "reviewed_context": 2
+        }
+      }
+    }
+  ],
+  "source_errors": [
+    {
+      "source_id": 88185,
+      "date": "2026-03-25T13:00:00",
+      "record_index": 116,
+      "source_url": "https://cciw.org/calendar.aspx?path=softball",
+      "error": "Final calendar event 88185 is missing its final scores."
+    },
+    {
+      "source_id": 88186,
+      "date": "2026-03-25T15:00:00",
+      "record_index": 118,
+      "source_url": "https://cciw.org/calendar.aspx?path=softball",
+      "error": "Final calendar event 88186 is missing its final scores."
+    },
+    {
+      "source_id": 61615,
+      "date": "2026-03-14T14:30:00",
+      "record_index": 30,
+      "source_url": "https://littleeast.com/calendar.aspx?path=softball",
+      "error": "Finished calendar event 61615 is missing its away participant identity."
+    },
+    {
+      "source_id": 75111,
+      "date": "2026-03-16T10:00:00",
+      "record_index": 65,
+      "source_url": "https://newmacsports.com/calendar.aspx?path=softball",
+      "error": "Finished calendar event 75111 is missing its home participant identity."
+    },
+    {
+      "source_id": 161303,
+      "date": "2026-03-02T14:00:00",
+      "record_index": 58,
+      "source_url": "https://odaconline.com/calendar.aspx?path=softball",
+      "error": "Finished calendar event 161303 is missing its home participant identity."
+    },
+    {
+      "source_id": 161304,
+      "date": "2026-03-02T16:00:00",
+      "record_index": 59,
+      "source_url": "https://odaconline.com/calendar.aspx?path=softball",
+      "error": "Finished calendar event 161304 is missing its home participant identity."
+    },
+    {
+      "source_id": 161323,
+      "date": "2026-03-06T13:30:00",
+      "record_index": 75,
+      "source_url": "https://odaconline.com/calendar.aspx?path=softball",
+      "error": "Finished calendar event 161323 is missing its home participant identity."
+    },
+    {
+      "source_id": 164339,
+      "date": "2026-05-28T11:00:00",
+      "record_index": 341,
+      "source_url": "https://odaconline.com/calendar.aspx?path=softball",
+      "error": "Finished calendar event 164339 is missing its away participant identity."
+    },
+    {
+      "source_id": 164344,
+      "date": "2026-05-29T13:30:00",
+      "record_index": 342,
+      "source_url": "https://odaconline.com/calendar.aspx?path=softball",
+      "error": "Finished calendar event 164344 is missing its away participant identity."
+    }
+  ]
+}

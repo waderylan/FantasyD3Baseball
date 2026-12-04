@@ -286,6 +286,8 @@ def store_game(game_data, prepared, *, force=False, dry_run=False):
     game = RealGame.objects.select_for_update().filter(source_url=url).first()
     mirror_key = None
     if game is None:
+        from league.game_identity import reject_simultaneous_ordinals
+        reject_simultaneous_ordinals(game_data, away=away, home=home, resolve_team=resolve_team)
         candidates = list(RealGame.objects.select_for_update().filter(date=game_data['date'],
             game_number=game_data['game_number']).filter(Q(away_team=away, home_team=home) | Q(away_team=home, home_team=away)))
         if len(candidates) > 1:

@@ -1,7 +1,9 @@
 """Require current calendar evidence before combining cross-publisher games."""
 import re
 
-from league.models import HittingGameLog, PitchingGameLog, ScheduledGame
+from django.db.models import Q
+
+from league.models import HittingGameLog, PitchingGameLog, RealGame, ScheduledGame
 from league.sources import SourceError, canonical_url
 
 
@@ -54,3 +56,27 @@ def require_matching_overlap(game, prepared):
             expected = {player.pk: {**defaults, **stats} for player, stats in prepared[kind] if player.real_team_id == team_id}
             if actual != expected:
                 raise SourceError(f'Alternate box score conflicts with existing {kind} lines; game not combined or overwritten.')
+
+
+def reject_simultaneous_ordinals(game_data, *, away, home, resolve_team):
+    """Quarantine contradictory DH numbering instead of guessing a duplicate.
+
+    Distinct complete stat lines are not fixture identities. Two independently
+    numbered records at the exact same verified start, schools, and final score
+    require native school evidence before either can be treated as another game.
+    """
+    incoming = ScheduledGame.objects.filter(source_event_id=game_data.get('source_event_id')).first()
+    signature = _signature(incoming, resolve_team=resolve_team, away=away, home=home) if incoming else None
+    scores = tuple(sorted(((away.pk, game_data['away_score']), (home.pk, game_data['home_score']))))
+    if (signature is None or incoming.date != game_data['date'] or incoming.game_number != game_data['game_number']
+            or incoming.sport != game_data['sport'] or signature[-1] != scores):
+        return
+    prior_urls = RealGame.objects.filter(date=game_data['date']).filter(
+        Q(away_team=away, home_team=home) | Q(away_team=home, home_team=away)
+    ).exclude(game_number=game_data['game_number']).values_list('source_url', flat=True)
+    for previous in ScheduledGame.objects.filter(box_score_url__in=prior_urls,
+            start_time_utc=incoming.start_time_utc, sport=incoming.sport, date=incoming.date):
+        prior = _signature(previous, resolve_team=resolve_team, away=away, home=home)
+        if prior and prior[-1] == scores:
+            raise SourceError('Different game numbers share the same verified start, schools and final score; '
+                              'official school fixture evidence is required before importing another game.')

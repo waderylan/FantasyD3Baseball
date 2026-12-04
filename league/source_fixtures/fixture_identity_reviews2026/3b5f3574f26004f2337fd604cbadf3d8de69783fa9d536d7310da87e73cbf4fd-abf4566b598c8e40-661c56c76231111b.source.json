@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "url": "https://newmacsports.com/boxscore.aspx?id=JcLFfL9RUu0H5ystoOMbjbe68gFesOwHdq8SMAP7gALGxobVK2CItZDrpbuZsD40B%2F%2F1jPh7FzQoILtYJQSoCVZN9R7lvDGvG7nMKzv60xHoA%2BAOKlmPvhBPZULoJ%2FurSKqHU40xiDACgOXrauWGI3m2%2F4QjWnllYKBh%2BPp4Qwc%3D&path=baseball",
+  "fetched_at": "2026-12-04T19:53:12.125317+00:00",
+  "sha256": "3b5f3574f26004f2337fd604cbadf3d8de69783fa9d536d7310da87e73cbf4fd",
+  "file": "3b5f3574f26004f2337fd604cbadf3d8de69783fa9d536d7310da87e73cbf4fd.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "metadata_file": "3b5f3574f26004f2337fd604cbadf3d8de69783fa9d536d7310da87e73cbf4fd-abf4566b598c8e40-661c56c76231111b.source.json",
+  "requested_url": "https://newmacsports.com/boxscore.aspx?id=JcLFfL9RUu0H5ystoOMbjbe68gFesOwHdq8SMAP7gALGxobVK2CItZDrpbuZsD40B%2F%2F1jPh7FzQoILtYJQSoCVZN9R7lvDGvG7nMKzv60xHoA%2BAOKlmPvhBPZULoJ%2FurSKqHU40xiDACgOXrauWGI3m2%2F4QjWnllYKBh%2BPp4Qwc%3D&path=baseball",
+  "transport": "http"
+}

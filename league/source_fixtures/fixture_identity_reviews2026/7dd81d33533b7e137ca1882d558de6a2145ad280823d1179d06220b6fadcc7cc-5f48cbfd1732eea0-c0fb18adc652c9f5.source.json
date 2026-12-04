@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "url": "https://emersonlions.com/sports/softball/schedule/2026?grid=true",
+  "fetched_at": "2026-12-04T20:20:58.696465+00:00",
+  "sha256": "7dd81d33533b7e137ca1882d558de6a2145ad280823d1179d06220b6fadcc7cc",
+  "file": "7dd81d33533b7e137ca1882d558de6a2145ad280823d1179d06220b6fadcc7cc.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "metadata_file": "7dd81d33533b7e137ca1882d558de6a2145ad280823d1179d06220b6fadcc7cc-5f48cbfd1732eea0-c0fb18adc652c9f5.source.json",
+  "requested_url": "https://emersonlions.com/sports/softball/schedule/2026?grid=true",
+  "transport": "http"
+}

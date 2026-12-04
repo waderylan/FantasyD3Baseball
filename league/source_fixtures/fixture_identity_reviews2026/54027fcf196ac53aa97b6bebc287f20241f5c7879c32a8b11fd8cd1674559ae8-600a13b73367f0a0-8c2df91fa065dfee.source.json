@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "url": "https://gowarriorathletics.com/sports/softball/schedule/2026?grid=true",
+  "fetched_at": "2026-12-04T20:41:32.380493+00:00",
+  "sha256": "54027fcf196ac53aa97b6bebc287f20241f5c7879c32a8b11fd8cd1674559ae8",
+  "file": "54027fcf196ac53aa97b6bebc287f20241f5c7879c32a8b11fd8cd1674559ae8.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "metadata_file": "54027fcf196ac53aa97b6bebc287f20241f5c7879c32a8b11fd8cd1674559ae8-600a13b73367f0a0-8c2df91fa065dfee.source.json",
+  "requested_url": "https://gowarriorathletics.com/sports/softball/schedule/2026?grid=true",
+  "transport": "http"
+}
