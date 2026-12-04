@@ -22,6 +22,8 @@ Use **Manage teams** for roster access, team names, manager replacement, and wee
 
 Use **League controls** for feature switches, roster locks, naming, commissioner transfer, archive, and reset. Archive preserves viewing while blocking changes. A reset requires the exact league name and an audit reason; it preserves members, source facts, and the audit trail.
 
+**Export league data** includes public league configuration, draft picks, scoring corrections, coach snapshots, playoff results, announcements, trade listings, and waiver priorities. It includes only the requesting commissioner's own claims and balance. Other managers' bids, personal notifications, and draft preparation are excluded. Use a complete private database backup for a restorable site snapshot.
+
 For a league without a draft, use the team selector on **Players** to assign available players, then choose **Start without a draft** in league controls. Starting play requires at least two teams and a reason. An existing draft must be completed through its draft controls.
 
 Use **Data issues** to report a missing athlete, source link, position, photo, or logo. Reports are visible within the submitting league and in the meta review queue. Resolution records a source reference and explanation; submitting or resolving a report never silently edits shared facts.

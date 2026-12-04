@@ -150,6 +150,18 @@ class CommunityTests(TestCase):
         policy.save()
         self.assertIsNone(self.notification())
 
+    def test_postseason_reminders_only_go_to_playing_teams(self):
+        from .playoff_models import PlayoffTournament, PlayoffRound, PlayoffMatch
+        self.active()
+        Team.objects.create(league=self.league, owner=self.outsider, name='Eliminated')
+        week = Week.objects.create(league=self.league, number=4, start_date=datetime.date(2026, 12, 7), end_date=datetime.date(2026, 12, 13))
+        tournament = PlayoffTournament.objects.create(league=self.league, season=2026, size=2)
+        round = PlayoffRound.objects.create(tournament=tournament, number=1, week=week)
+        PlayoffMatch.objects.create(round=round, position=1, home=self.home, away=self.away)
+        now = timezone.make_aware(datetime.datetime(2026, 12, 6, 12))
+        self.assertEqual(notifications.lineup_reminders(self.league, now=now), 2)
+        self.assertFalse(Notification.objects.filter(recipient=self.outsider).exists())
+
     def test_member_cannot_mark_someone_else_read_through_post(self):
         item = self.notification()
         self.client.force_login(self.owner)
@@ -233,3 +245,26 @@ class CommunityTests(TestCase):
         client.force_login(self.owner)
         for name in ('inbox', 'read_notifications', 'trade_block'):
             self.assertEqual(client.post(reverse('competition:' + name, args=[self.league.pk]), {}).status_code, 403)
+
+    def test_commissioner_export_includes_public_feature_state_and_only_own_claims(self):
+        import datetime
+        from . import waivers
+        from .waiver_models import WaiverAccount
+        self.active()
+        self.flags(waivers=True)
+        round = waivers.open_round(self.league, actor=self.owner, mode='faab',
+            closes_at=timezone.now() + datetime.timedelta(hours=1))
+        own = waivers.submit_claim(self.home, self.players[0], actor=self.owner, bid=7)
+        other = waivers.submit_claim(self.away, self.players[1], actor=self.friend, bid=73)
+        WaiverAccount.objects.filter(team=self.away).update(remaining=77)
+        self.client.force_login(self.owner)
+        response = self.client.get(reverse('competition:export', args=[self.league.pk]))
+        data = response.json()
+        self.assertIn('playoffs', data)
+        self.assertEqual(data['waivers']['configuration']['mode'], 'faab')
+        self.assertEqual([row['bid'] for row in data['waivers']['my_claims']], [7])
+        self.assertTrue(all('remaining' not in row for row in data['waivers']['priorities']))
+        self.assertNotIn('notifications', data)
+        self.assertNotIn('draft_queue', data)
+        self.assertIn('private', response['Cache-Control'])
+        self.assertIn('no-store', response['Cache-Control'])

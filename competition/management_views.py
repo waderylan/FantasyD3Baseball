@@ -162,6 +162,8 @@ def export_league(request, league):
             'matchups': list(league.weeks.values('number', 'matchups__home_id', 'matchups__away_id')),
             'lineups': list(Lineup.objects.filter(week__league=league).values('team_id', 'week_id', 'player_id', 'slot_type', 'slot_number')),
             'disputes': list(league.disputes.values('team_id', 'player_id', 'game_id', 'stat_type', 'proposed_data', 'status'))}
+    from .league_export import feature_state
+    data.update(feature_state(league, actor=request.user))
     response = HttpResponse(json.dumps(data, default=str, indent=2), content_type='application/json')
     response['Content-Disposition'] = f'attachment; filename="league-{league.pk}-{league.season}.json"'
     response['Cache-Control'] = 'private, no-store'

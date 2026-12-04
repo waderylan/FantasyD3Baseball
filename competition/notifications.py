@@ -124,7 +124,13 @@ def lineup_reminders(league, *, now=None, hours=24):
         deadline = services._boundary(week)
         if not now < deadline <= until:
             continue
-        for team in league.teams.select_related('owner'):
+        teams = league.teams.select_related('owner')
+        from .playoff_models import PlayoffMatch, PlayoffRound
+        if PlayoffRound.objects.filter(week=week, tournament__league=league).exists():
+            participants = PlayoffMatch.objects.filter(round__week=week, round__tournament__league=league,
+                home__isnull=False, away__isnull=False).exclude(state='bye').values_list('home_id', 'away_id')
+            teams = teams.filter(pk__in={pk for pair in participants for pk in pair})
+        for team in teams:
             key = f'week:{week.pk}:lineup:{deadline.isoformat()}'
             before = Notification.objects.filter(league=league, recipient_id=team.owner_id, event_key=key).exists()
             item = emit(league, team.owner_id, 'lineup', key, 'Lineup lock approaching',
