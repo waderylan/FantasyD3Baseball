@@ -176,7 +176,7 @@ def process_round(round, *, actor):
     config = WaiverSettings.objects.get(league=league)
     accounts = _accounts(league, config)
     services._freeze_started(league)
-    pending = list(round.claims.filter(status='pending').select_related('team__league', 'player', 'drop_player'))
+    pending = list(round.claims.filter(status='pending').select_related('team__league', 'team__owner', 'player', 'drop_player'))
     result = {'succeeded': 0, 'failed': 0, 'already_processed': False}
     while pending:
         pending.sort(key=lambda claim: ((-claim.bid,) if round.mode == 'faab' else ()) +
@@ -187,6 +187,8 @@ def process_round(round, *, actor):
             with transaction.atomic():
                 if claim.team.owner_id != claim.submitted_by_id:
                     raise ValidationError('Team ownership changed after this claim was submitted.')
+                if not claim.team.owner.is_active:
+                    raise ValidationError('The submitting manager account is inactive.')
                 if claim.bid > account.remaining:
                     raise ValidationError('The remaining budget is below this bid.')
                 _validate_claim(claim.team, claim.player, claim.drop_player)
