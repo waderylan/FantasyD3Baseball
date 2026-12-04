@@ -95,6 +95,19 @@ PLAYER_NAME_ALIASES = {
     ('HAV', 'softball', 2026): {
         'kamabode': {'source_id': '10742', 'source_url': 'https://haverfordathletics.com/sports/softball/roster/kamaha-o-bode/10742'},
     },
+    ('CCIWHEATON', 'baseball', 2026): {
+        'seandmyotrowicz': {'source_id': '11788', 'source_url': 'https://athletics.wheaton.edu/sports/baseball/roster/sean-dmytrowicz/11788'},
+    },
+    ('CCIIWU', 'baseball', 2026): {
+        'johnphilliferraro': {'source_id': '21914', 'source_url': 'https://www.iwusports.com/sports/baseball/roster/john-philip-ferraro/21914'},
+    },
+    ('CCICARROLL', 'baseball', 2026): {
+        'gabriellee': {'source_id': '16940', 'source_url': 'https://gopios.com/sports/baseball/roster/gabe-lee/16940'},
+        'joshuabell': {'source_id': '16931', 'source_url': 'https://gopios.com/sports/baseball/roster/josh-bell/16931'},
+    },
+    ('MUHL', 'baseball', 2026): {
+        'danbeagleiii': {'source_id': '9261', 'source_url': 'https://muhlenbergsports.com/sports/baseball/roster/daniel-beagle/9261'},
+    },
     ('JHU', 'baseball', 2026): {
         'mikebaturin': {'source_id': '21448', 'source_url': 'https://hopkinssports.com/sports/baseball/roster/michael-baturin/21448'},
     },

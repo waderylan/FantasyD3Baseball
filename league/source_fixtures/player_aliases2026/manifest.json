@@ -125,6 +125,26 @@
     "https://haverfordathletics.com/sports/softball/stats/2026": {
       "metadata": "6dce8a429e2a32b9ba7f53b8ade79d3c0dda5c32eca405270fa26b129bb6b8da-45f88e8f1f3e586d.source.json",
       "final_url": "https://haverfordathletics.com/sports/softball/stats/2026"
+    },
+    "https://athletics.wheaton.edu/sports/baseball/stats/2026": {
+      "metadata": "27c04e4fd753bad187ea01d459d1b9f437a6961e128d9eed6712604465b3b296-c7af186ddf2d48f8.source.json",
+      "final_url": "https://athletics.wheaton.edu/sports/baseball/stats/2026"
+    },
+    "https://www.iwusports.com/sports/baseball/stats/2026": {
+      "metadata": "7bac9c48c1ffe357cc1f2a2b31347c9a66a23f2dd12061f35482287feb7e93a2-f1b8f3a8548b4678.source.json",
+      "final_url": "https://www.iwusports.com/sports/baseball/stats/2026"
+    },
+    "https://gopios.com/sports/baseball/stats/2026": {
+      "metadata": "58e6a2dcbdaf2bbdadbaab6bbaa70d8cd862ce0700cf088cde425144936ad713-af53ce0aa4151ff0.source.json",
+      "final_url": "https://gopios.com/sports/baseball/stats/2026"
+    },
+    "https://gopios.com/news/2026/4/26/baseball-pioneers-rolls-past-marian-on-senior-day.aspx": {
+      "metadata": "7a2d2ed11fd6ac76dc5557f5312205256bf1789fc0533c4eea5ffa619ffd1e26-6ed7776d2db5ff1f.source.json",
+      "final_url": "https://gopios.com/news/2026/4/26/baseball-pioneers-rolls-past-marian-on-senior-day.aspx"
+    },
+    "https://muhlenbergsports.com/roster.aspx?path=baseball&season=2026": {
+      "metadata": "2038ded65f8470270cb6f4a22473fbabbb5d53b13bbbeeba2a55d129d1f76d21-531d7c3a979ef54f.source.json",
+      "final_url": "https://muhlenbergsports.com/roster.aspx?path=baseball&season=2026"
     }
   },
   "cases": [
@@ -483,6 +503,114 @@
         "Kama Bode",
         "Bode, Kamaha'o"
       ]
+    },
+    {
+      "team": "CCIWHEATON",
+      "sport": "baseball",
+      "first_name": "Sean",
+      "last_name": "Dmytrowicz",
+      "source_id": "11788",
+      "source_url": "https://athletics.wheaton.edu/sports/baseball/roster/sean-dmytrowicz/11788",
+      "aliases": [
+        {
+          "first_name": "Sean",
+          "last_name": "Dmyotrowicz"
+        }
+      ],
+      "proof_urls": [
+        "https://athletics.wheaton.edu/sports/baseball/stats/2026"
+      ],
+      "proof_text": [
+        "Sean Dmyotrowicz",
+        "Dmytrowicz, Sean"
+      ]
+    },
+    {
+      "team": "CCIIWU",
+      "sport": "baseball",
+      "first_name": "John",
+      "last_name": "Philip Ferraro",
+      "source_id": "21914",
+      "source_url": "https://www.iwusports.com/sports/baseball/roster/john-philip-ferraro/21914",
+      "aliases": [
+        {
+          "first_name": "Johnphilli",
+          "last_name": "Ferraro"
+        }
+      ],
+      "proof_urls": [
+        "https://www.iwusports.com/sports/baseball/stats/2026"
+      ],
+      "proof_text": [
+        "John philli Ferraro",
+        "Ferraro, John Philip"
+      ]
+    },
+    {
+      "team": "CCICARROLL",
+      "sport": "baseball",
+      "first_name": "Gabe",
+      "last_name": "Lee",
+      "source_id": "16940",
+      "source_url": "https://gopios.com/sports/baseball/roster/gabe-lee/16940",
+      "aliases": [
+        {
+          "first_name": "Gabriel",
+          "last_name": "Lee"
+        }
+      ],
+      "proof_urls": [
+        "https://gopios.com/sports/baseball/stats/2026",
+        "https://gopios.com/news/2026/4/26/baseball-pioneers-rolls-past-marian-on-senior-day.aspx"
+      ],
+      "proof_text": [
+        "Gabriel Lee",
+        "Lee, Gabe"
+      ]
+    },
+    {
+      "team": "CCICARROLL",
+      "sport": "baseball",
+      "first_name": "Josh",
+      "last_name": "Bell",
+      "source_id": "16931",
+      "source_url": "https://gopios.com/sports/baseball/roster/josh-bell/16931",
+      "aliases": [
+        {
+          "first_name": "Joshua",
+          "last_name": "Bell"
+        }
+      ],
+      "proof_urls": [
+        "https://gopios.com/sports/baseball/stats/2026",
+        "https://gopios.com/news/2026/4/26/baseball-pioneers-rolls-past-marian-on-senior-day.aspx"
+      ],
+      "proof_text": [
+        "Joshua Bell",
+        "Bell, Josh"
+      ]
+    },
+    {
+      "team": "MUHL",
+      "sport": "baseball",
+      "first_name": "Daniel",
+      "last_name": "Beagle",
+      "source_id": "9261",
+      "source_url": "https://muhlenbergsports.com/sports/baseball/roster/daniel-beagle/9261",
+      "aliases": [
+        {
+          "first_name": "Dan",
+          "last_name": "Beagle III"
+        }
+      ],
+      "proof_urls": [
+        "https://muhlenbergsports.com/roster.aspx?path=baseball&season=2026"
+      ],
+      "proof_text": [
+        "Daniel Beagle",
+        "Dan Beagle III"
+      ],
+      "proof_image_name": "Dan Beagle III"
     }
   ],
   "sports": [

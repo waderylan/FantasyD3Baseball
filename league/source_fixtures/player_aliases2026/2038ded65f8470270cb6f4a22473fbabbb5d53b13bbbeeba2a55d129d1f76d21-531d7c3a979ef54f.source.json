@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://muhlenbergsports.com/roster.aspx?path=baseball&season=2026",
+  "fetched_at": "2026-12-04T20:02:00.246486+00:00",
+  "sha256": "2038ded65f8470270cb6f4a22473fbabbb5d53b13bbbeeba2a55d129d1f76d21",
+  "file": "2038ded65f8470270cb6f4a22473fbabbb5d53b13bbbeeba2a55d129d1f76d21.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "metadata_file": "2038ded65f8470270cb6f4a22473fbabbb5d53b13bbbeeba2a55d129d1f76d21-531d7c3a979ef54f.source.json"
+}

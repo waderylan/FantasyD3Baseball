@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://gopios.com/sports/baseball/stats/2026",
+  "fetched_at": "2026-12-04T19:56:53.833466+00:00",
+  "sha256": "58e6a2dcbdaf2bbdadbaab6bbaa70d8cd862ce0700cf088cde425144936ad713",
+  "file": "58e6a2dcbdaf2bbdadbaab6bbaa70d8cd862ce0700cf088cde425144936ad713.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "metadata_file": "58e6a2dcbdaf2bbdadbaab6bbaa70d8cd862ce0700cf088cde425144936ad713-af53ce0aa4151ff0.source.json"
+}

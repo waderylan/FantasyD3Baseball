@@ -24,6 +24,7 @@ class OfficialPlayerAliasEvidenceTests(SimpleTestCase):
                 texts = []
                 headings = []
                 links = []
+                linked_image = False
                 for url in case['proof_urls']:
                     pointer = MANIFEST['captures'][canonical_url(url)]
                     content, _ = read_capture(DIRECTORY / pointer['metadata'])
@@ -31,13 +32,20 @@ class OfficialPlayerAliasEvidenceTests(SimpleTestCase):
                     for tag in soup(['script', 'style']):
                         tag.decompose()
                     texts.append(soup.get_text(' ', strip=True))
+                    texts.extend(image.get('alt', '') for image in soup.select('img[alt]'))
                     headings.extend(tag.get_text(' ', strip=True) for tag in soup.select('title,h1,h2'))
                     links.extend(a['href'] for a in soup.select('a[href]'))
+                    if case.get('proof_image_name'):
+                        linked_image |= any(any('/' + case['source_id'] in a['href'] for a in row.select('a[href]'))
+                                            and any(case['proof_image_name'] in image.get('alt', '') for image in row.select('img[alt]'))
+                                            for row in soup.select('tr'))
                 combined = ' '.join(texts)
                 self.assertTrue(any('2026' in heading and sport in heading.lower() for heading in headings))
                 for text in case['proof_text']:
                     self.assertIn(text, combined)
                 self.assertTrue(any('/' + case['source_id'] in link and '/roster/' in link for link in links), case['source_url'])
+                if case.get('proof_image_name'):
+                    self.assertTrue(linked_image, case['proof_image_name'])
                 for alias in case['aliases']:
                     key = normalize_name(alias['first_name'] + ' ' + alias['last_name'])
                     registered = PLAYER_NAME_ALIASES[(case['team'], sport, 2026)][key]
