@@ -80,21 +80,47 @@ def source_capture(url, cache_dir):
     if not index.exists():
         return None
     pointer = json.loads(index.read_text(encoding='utf-8'))
-    metadata = json.loads((index.parent / pointer['metadata']).read_text(encoding='utf-8'))
+    filename = pointer['metadata']
+    if Path(filename).name != filename:
+        raise SourceError('Invalid source cache metadata path.')
+    _, metadata = read_capture(index.parent / filename)
     return {'requested_url': canonical_url(url), 'metadata': pointer['metadata'], 'url': metadata['url'],
             'sha256': metadata['sha256'], 'file': metadata['file'], 'fetched_at': metadata['fetched_at'],
             'content_type': metadata['content_type']}
 
 
+def can_resume(ledger, key, game, cache_dir):
+    if not ledger.completed(key):
+        return False
+    previous = ledger.latest[key]
+    if previous.get('context_hash') != hashlib.sha256(encode(game).encode()).hexdigest():
+        return False
+    captures = [(game['box_score_url'], previous.get('original_capture') if previous.get('recovered_url') else previous.get('capture'))]
+    if previous.get('recovered_url'):
+        captures.append((previous['recovered_url'], previous.get('capture')))
+    try:
+        for url, expected in captures:
+            actual = source_capture(url, cache_dir)
+            if bool(actual) != bool(expected):
+                return False
+            if actual and any(actual[field] != expected[field] for field in ('sha256', 'url')):
+                return False
+    except (SourceError, OSError, KeyError, ValueError):
+        return False
+    return True
+
+
 def summarize(ledger, *, season, sports, conferences):
-    rows = list(ledger.latest.values())
-    games = [row for row in rows if row['kind'] == 'game']
+    rows = [row for row in ledger.latest.values() if row.get('conference') in conferences and row.get('sport') in sports]
     feeds = [row for row in rows if row['kind'] == 'feed']
+    active = {(feed['conference'], feed['sport'], event) for feed in feeds
+              if feed['status'] == 'ok' for event in feed.get('final_event_ids', [])}
+    games = [row for row in rows if row['kind'] == 'game' and (row['conference'], row['sport'], row['event']) in active]
     expected = sum(row.get('finished', 0) for row in feeds)
     return {'schema': 1, 'season': season, 'sports': sports, 'conferences': conferences,
             'fingerprint': ledger.fingerprint, 'ledger': str(ledger.path),
             'attempted': len(games), 'parsed': sum(row.get('parsed', False) for row in games),
-            'discovered_final_contexts': expected, 'all_discovered_finals_attempted': len(games) == expected,
+            'discovered_final_contexts': expected, 'all_discovered_finals_attempted': not any(row['status'] == 'error' for row in feeds) and len(games) == expected,
             'calendar_scores_validated': sum(row.get('calendar_scores_validated', False) for row in games),
             'independent_totals_validated': sum(row.get('independent_totals_validated', False) for row in games),
             'identity_validated': sum(row.get('identity_validated', False) for row in games),
@@ -153,6 +179,7 @@ class Command(BaseCommand):
                                            capture_dir=options['capture_dir'], refresh=options['refresh'], source_errors=feed['source_errors'])
                     finished = [game for game in games if game['status'] == 'FINAL']
                     feed.update(status='ok', scheduled=len(games), finished=len(finished),
+                                final_event_ids=[game['source_event_id'] for game in finished],
                                 with_boxscore=sum(bool(game['box_score_url']) for game in finished),
                                 duplicate_events=sum(len(game.get('duplicate_source_event_ids', [])) for game in games))
                     page_url = conference.softball_calendar_url if sport == 'softball' else conference.calendar_url
@@ -170,11 +197,12 @@ class Command(BaseCommand):
                 checkpoint()
                 imported = set(ConferenceMembership.objects.filter(conference=conference, season=season, sport=sport).values_list('team_id', flat=True))
                 for game in sorted(finished, key=lambda game: (game['date'], game['source_event_id'])):
-                    key = f'{season}:{game["source_event_id"]}:{game["box_score_url"]}'
-                    if ledger.completed(key) and not options['refresh']:
+                    key = f'{season}:{game["source_event_id"]}'
+                    if not options['refresh'] and can_resume(ledger, key, game, options['capture_dir']):
                         continue
                     row = {'kind': 'game', 'key': key, 'conference': conference.slug, 'sport': sport,
                            'event': game['source_event_id'], 'source_url': game['box_score_url'], 'game': game,
+                           'context_hash': hashlib.sha256(encode(game).encode()).hexdigest(),
                            'parsed': False, 'calendar_scores_validated': False, 'identity_validated': False}
 
                     def phase(value):
