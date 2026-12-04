@@ -1,4 +1,5 @@
 from django.db import models
+from django.core.exceptions import ValidationError
 from .catalog_keys import ConferenceManager, MembershipManager, PlayerManager, RealTeamManager
 
 
@@ -215,15 +216,32 @@ class PitchingGameLog(models.Model):
 
 
 class Coach(models.Model):
-    first_name = models.CharField(max_length=100)
-    last_name = models.CharField(max_length=100)
+    kind = models.CharField(max_length=7, choices=[('person', 'Person'), ('program', 'Coaching staff')], default='person')
+    first_name = models.CharField(max_length=100, blank=True)
+    last_name = models.CharField(max_length=100, blank=True)
     real_team = models.ForeignKey(RealTeam, on_delete=models.CASCADE, related_name='coaches')
 
     class Meta:
         ordering = ['last_name', 'first_name']
+        constraints = [
+            models.UniqueConstraint(fields=['real_team'], condition=models.Q(kind='program'), name='one_program_coaching_slot'),
+            models.CheckConstraint(condition=models.Q(kind__in=['person', 'program']), name='coach_valid_identity_kind'),
+            models.CheckConstraint(condition=models.Q(kind='person') | models.Q(first_name='', last_name=''), name='program_coach_has_no_person_name'),
+        ]
+
+    @property
+    def display_name(self):
+        return 'Coaching staff' if self.kind == 'program' else f'{self.first_name} {self.last_name}'.strip()
+
+    def clean(self):
+        super().clean()
+        if self.kind == 'program' and (self.first_name or self.last_name):
+            raise ValidationError('A school coaching slot does not have a person name.')
+        if self.kind == 'person' and not (self.first_name.strip() and self.last_name.strip()):
+            raise ValidationError('A named coach needs a first and last name.')
 
     def __str__(self):
-        return f"{self.first_name} {self.last_name} ({self.real_team})"
+        return f'{self.display_name} ({self.real_team})'
 
 
 GAME_STATUS_CHOICES = [
