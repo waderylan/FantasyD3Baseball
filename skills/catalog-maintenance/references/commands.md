@@ -50,6 +50,12 @@ uv run python manage.py backtest_season --season 2026 --sport baseball --confere
 
 - `scrape_stats --force` replaces existing logs after validation; use it only for the requested source correction scope. `--url` selects a box score already discovered in the selected calendar window. `--limit` is useful for a smoke check and does not prove full coverage. Full season cumulative audits require the full season to be imported; a date-window update alone cannot satisfy that audit on an empty database.
 
+- Program coaching-staff slots are created automatically during verified catalog setup and discovery. To fill missing slots in an existing verified scope, rerun the idempotent local command. It preserves named historical coaches and performs no HTTP requests:
+
+```powershell
+uv run python manage.py sync_program_coaches --season 2026 --sport all --conference all
+```
+
 - Preview official played-athlete supplements after the normal roster sync. Check source IDs and biography-season mappings; unresolved rows remain explicit. Unknown positions are ineligible for fantasy drafting:
 
 ```powershell
