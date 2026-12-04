@@ -327,7 +327,7 @@ def parse_calendar_json(content, *, conference_slug, source_url, start, end, spo
             identical[fingerprint] = game
     groups = {}
     for game in sorted(deduped.values(), key=lambda item: (item['date'], _time_key(item['game_time']), item['source_event_id'])):
-        group = (game['date'], normalize_name(game['home_team_name']), normalize_name(game['away_team_name']))
+        group = (game['date'], *sorted([normalize_name(game['home_team_name']), normalize_name(game['away_team_name'])]))
         groups[group] = groups.get(group, 0) + 1
         game['game_number'] = groups[group]
     return list(deduped.values())

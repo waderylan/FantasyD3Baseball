@@ -31,6 +31,9 @@ class LegacyStatisticsEvidenceTests(SimpleTestCase):
         rockford = by_id['liberty:baseball:68122']
         self.assertEqual(rockford['duplicate_source_event_ids'], ['liberty:baseball:68985'])
         self.assertNotIn('liberty:baseball:68985', by_id)
+        self.assertEqual(by_id['liberty:baseball:69061']['game_number'], 1)
+        self.assertEqual(by_id['liberty:baseball:69062']['game_number'], 2)
+        self.assertEqual(by_id['liberty:baseball:69061']['away_team_name'], by_id['liberty:baseball:69062']['home_team_name'])
 
     def test_doubleheader_reused_source_url_with_different_time_is_not_merged(self):
         event = {'id': 1, 'date': '2026-03-01T12:00:00', 'time': '12:00 PM', 'location_indicator': 'H',
