@@ -28,6 +28,8 @@ SOURCE_HOST_ALIASES = {
     'johnjayathletics.com': ['John Jay', 'John Jay College'],
     'charlotte.jwuathletics.com': ['Johnson & Wales (Charlotte)', 'Johnson & Wales (N.C.)'],
     'emuroyals.com': ['East. Mennonite', 'Eastern Mennonite'],
+    'unweagles.com': ['Northwestern-St Paul', 'Northwestern (Minn.)'],
+    'cmsathletics.org': ['Claremont-M-S', 'Claremont-Mudd-Scripps'],
 }
 
 # The official Charlotte schedule identifies the North Carolina campus.

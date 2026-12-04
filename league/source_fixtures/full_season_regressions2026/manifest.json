@@ -13,6 +13,65 @@
         "first_name": "Kieren",
         "last_name": "Collins"
       }
+    },
+    {
+      "event": "centennial:baseball:92793",
+      "date": "2026-03-10",
+      "teams": {
+        "Northwestern (Minn.)": [
+          "Northwestern-St Paul",
+          "Northwestern (Minn.)"
+        ],
+        "Washington College (Md.)": [
+          "Washington College",
+          "Washington College (Md.)",
+          "WAS"
+        ]
+      },
+      "capture": "e3558ad478c01d5d05795dbaf2414a47cf6bebc4094504e15f91907d90e7787b-586f343ec7d17864.source.json"
+    },
+    {
+      "event": "centennial:baseball:93785",
+      "date": "2026-03-15",
+      "teams": {
+        "The College at Old Westbury": [],
+        "Ursinus College": [
+          "Ursinus",
+          "Ursinus College",
+          "URS"
+        ]
+      },
+      "capture": "7d625b8b4cff256d32e6535a1ec0d4787cc55827876a2778057c574b8f002437-b722ecf32477574d.source.json"
+    },
+    {
+      "event": "centennial:baseball:94865",
+      "date": "2026-05-22",
+      "teams": {
+        "Claremont-Mudd-Scripps": [
+          "Claremont-M-S",
+          "Claremont-Mudd-Scripps"
+        ],
+        "Johns Hopkins University": [
+          "Johns Hopkins",
+          "Johns Hopkins University",
+          "JHU"
+        ]
+      },
+      "capture": "3d51aabee528c81b4da6c3cb1c36b60f15fc2d616366dd2afc041287c6370cf3-466bb0002bd7271a.source.json"
+    },
+    {
+      "event": "centennial:baseball:92456",
+      "date": "2026-02-28",
+      "teams": {
+        "Clarkson": [],
+        "Franklin & Marshall College": [
+          "Franklin & Marshall",
+          "Franklin & Marshall College",
+          "FM"
+        ]
+      },
+      "capture": "851f848facc83bf415036855c5fc8a728ee82a1c7eeb0abfb9f70c365997688f-fd18fe99522ba028.source.json",
+      "expected_error": "Cannot identify stat table team"
     }
   ]
 }

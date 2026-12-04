@@ -13,6 +13,18 @@ ROOT = Path(__file__).parent / 'source_fixtures' / 'full_season_regressions2026'
 
 
 class FullSeasonFormatTests(SimpleTestCase):
+    def test_official_school_displays_preserve_wrong_opponent_rejection(self):
+        cases = json.loads((ROOT / 'manifest.json').read_text())['cases'][1:]
+        for case in cases:
+            with self.subTest(event=case['event']):
+                raw, metadata = read_capture(ROOT / case['capture'])
+                options = {'teams': case['teams'], 'sport': 'baseball', 'game_date': dt.date.fromisoformat(case['date'])}
+                if case.get('expected_error'):
+                    with self.assertRaisesMessage(SourceError, case['expected_error']):
+                        parse_boxscore(raw, **options)
+                else:
+                    compare_published_totals(raw, parse_boxscore(raw, **options))
+
     def test_comma_separated_pitching_initial_resolves_the_complete_game_staff(self):
         case = json.loads((ROOT / 'manifest.json').read_text())['cases'][0]
         raw, metadata = read_capture(ROOT / case['capture'])

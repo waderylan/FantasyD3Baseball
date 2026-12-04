@@ -509,7 +509,7 @@ def _team_label(label, teams):
             substitutions = {'wash': 'washington', 'jeff': 'jefferson', 'penn': 'pennsylvania',
                              'mt': 'mount', 'wis': 'wisconsin', 'wm': 'william', 'conn': 'connecticut'}
             tokens = re.findall(r'[a-z]+', value)
-            ignored = {'the', 'of', 'and', 'college', 'col', 'university', 'u', 'suny', 'st', 'saint', 'state'}
+            ignored = {'the', 'of', 'at', 'and', 'college', 'col', 'university', 'u', 'suny', 'st', 'saint', 'state'}
             return frozenset(substitutions.get(token, token) for token in tokens if token not in ignored)
         token_key = display_tokens(cleaned)
         if token_key:
