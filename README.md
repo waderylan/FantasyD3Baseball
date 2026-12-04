@@ -42,15 +42,18 @@ The backup command uses SQLite's backup API, checks integrity, and refuses to ov
 - One user account across multiple private or public leagues; single-use and reusable invitation links.
 - Public league listings on the home page and a searchable directory, with commissioner-set team limits.
 - Snake drafts with custom order, pause/resume, commissioner picks, undo, and optional autopick.
+- Configurable draft clocks with queue-based timeout picks and a local processor.
 - Private watchlists and ordered draft queues.
 - Up to 18 players: C, four IF, three OF, DH, five P, and four bench slots. An optional coach slot scores real-team wins.
 - Weekly lineup locks, historical snapshots, adds/drops, compatible slot swaps, and trades.
 - League-specific scoring and stat correction overlays; shared source statistics stay separate.
+- Private ranked waiver claims with rolling priority or season bidding budgets.
+- Personal in-app notifications, commissioner announcements, and member-visible trade blocks.
 - Commissioner roster tools, lineup corrections, scoring exclusions, manager replacement, role transfer, archive/reset, and data export.
 - Meta commissioner inspection, suspension, commissioner recovery, and protected audit records.
 - Public coverage pages, player portraits, school logos, and dedicated read-only demo leagues.
 
-Feature switches are under **Commissioner / League controls**. Watchlists, queues, trades, and coaches are enabled by default; commissioner autopick is disabled by default. Disabling coaches preserves locked weeks and removes coaches from future lineups.
+Feature switches are under **Commissioner / League controls**. Watchlists, queues, trades, coaches, notifications, trade blocks, and playoffs are enabled by default. Waivers, draft clocks, and commissioner autopick require opt-in. Disabling coaches preserves locked weeks and removes coaches from future lineups. Disabling waivers cancels pending claims.
 
 Weekly lineups lock at Monday midnight in `America/New_York`. Roster changes after that boundary affect future scoring weeks. Commissioner corrections explicitly replace a week's recorded lineup and require an audit reason.
 

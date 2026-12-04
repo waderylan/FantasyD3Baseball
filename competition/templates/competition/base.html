@@ -20,6 +20,7 @@
   <a href="{% url 'competition:overview' league.id %}">Overview</a>
   {% if my_team %}<a href="{% url 'competition:roster' league.id my_team.id %}">My roster</a>{% endif %}
   <a href="{% url 'competition:players' league.id %}">Players</a>
+  {% if features.waivers %}<a href="{% url 'competition:waivers' league.id %}">Waivers</a>{% endif %}
   {% if features.coaches %}<a href="{% url 'competition:coaches' league.id %}">Coaches</a>{% endif %}
   <a href="{% url 'competition:draft' league.id %}">Draft</a>
   {% if not demo_mode %}{% if features.watchlist or features.draft_queue %}<a href="{% url 'competition:preparation' league.id %}">Watchlist &amp; draft queue</a>{% endif %}{% endif %}

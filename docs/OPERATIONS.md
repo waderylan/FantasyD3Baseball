@@ -43,6 +43,20 @@ The second command polls one league for a bounded number of iterations. Run the 
 
 Disabling coaches freezes started weeks, then releases current coach roster entries. Historical coach snapshots retain their points. Future lineups have no coach until the feature is enabled and a coach is acquired again.
 
+## Notifications and trade block
+
+Open **Inbox** for personal draft-turn and trade notifications. **Notification settings** can mute each category within that league. Commissioners can post announcements from the inbox; all current members can read the announcement board even if they mute announcement alerts. Reading another manager's inbox is not part of commissioner or site inspection.
+
+Lineup reminders are created by an explicit local processor, without external messages:
+
+```text
+uv run python manage.py send_lineup_reminders --hours 24
+```
+
+Repeated runs deduplicate each team's reminder for a week's actual midnight lock. Notifications created during a failed draft, trade, or announcement transaction roll back with the source operation.
+
+Open **Trade block** to advertise current roster players and positions wanted. Only a team's current manager can edit its listings. Listings disappear when a player leaves that team. **Propose trade** opens the trade form with that player and manager selected; completing the trade still validates both current rosters.
+
 ## Meta commissioner
 
 Open `/site-admin/` to search and inspect leagues. Inspection does not grant manager access to another person's private draft queue. Site actions can suspend/restore changes, archive/reopen a league, or recover commissioner ownership to an active member. Every action requires a reason.
