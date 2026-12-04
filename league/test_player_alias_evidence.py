@@ -20,6 +20,7 @@ class OfficialPlayerAliasEvidenceTests(SimpleTestCase):
     def test_each_alias_has_official_2026_text_and_a_link_to_its_exact_source_id(self):
         for case in MANIFEST['cases']:
             with self.subTest(team=case['team'], source_id=case['source_id']):
+                sport = case.get('sport', 'baseball')
                 texts = []
                 headings = []
                 links = []
@@ -33,13 +34,13 @@ class OfficialPlayerAliasEvidenceTests(SimpleTestCase):
                     headings.extend(tag.get_text(' ', strip=True) for tag in soup.select('title,h1,h2'))
                     links.extend(a['href'] for a in soup.select('a[href]'))
                 combined = ' '.join(texts)
-                self.assertTrue(any('2026' in heading and ('Baseball' in heading or 'baseball' in heading) for heading in headings))
+                self.assertTrue(any('2026' in heading and sport in heading.lower() for heading in headings))
                 for text in case['proof_text']:
                     self.assertIn(text, combined)
                 self.assertTrue(any('/' + case['source_id'] in link and '/roster/' in link for link in links), case['source_url'])
                 for alias in case['aliases']:
                     key = normalize_name(alias['first_name'] + ' ' + alias['last_name'])
-                    registered = PLAYER_NAME_ALIASES[(case['team'], 'baseball', 2026)][key]
+                    registered = PLAYER_NAME_ALIASES[(case['team'], sport, 2026)][key]
                     self.assertEqual(registered['source_id'], case['source_id'])
                     self.assertEqual(registered['source_url'], case['source_url'])
 
@@ -49,7 +50,7 @@ class ExactPlayerAliasScopeTests(TestCase):
     def setUpTestData(cls):
         cls.targets = {}
         for case in MANIFEST['cases']:
-            team, _ = RealTeam.objects.get_or_create(abbreviation=case['team'], sport='baseball', defaults={'name': case['team']})
+            team, _ = RealTeam.objects.get_or_create(abbreviation=case['team'], sport=case.get('sport', 'baseball'), defaults={'name': case['team']})
             player = Player.objects.create(real_team=team, first_name=case['first_name'], last_name=case['last_name'],
                                            source_id=case['source_id'], source_url=case['source_url'], season=2026, position='P')
             cls.targets[(case['team'], case['source_id'])] = player
@@ -62,17 +63,19 @@ class ExactPlayerAliasScopeTests(TestCase):
             player = self.targets[(case['team'], case['source_id'])]
             for alias in case['aliases']:
                 with self.subTest(team=case['team'], alias=alias):
-                    prepared = prepare_game_logs(self.parsed(player.real_team, alias), game_date=dt.date(2026, 3, 1), sport='baseball')
+                    prepared = prepare_game_logs(self.parsed(player.real_team, alias), game_date=dt.date(2026, 3, 1), sport=case.get('sport', 'baseball'))
                     for kind in ('hitting', 'pitching'):
                         self.assertEqual([target.pk for target, _ in prepared[kind]], [player.pk])
 
     def test_aliases_do_not_apply_to_another_team_sport_or_season(self):
         for index, case in enumerate(MANIFEST['cases']):
             alias = case['aliases'][0]
+            source_sport = case.get('sport', 'baseball')
+            other_sport = 'softball' if source_sport == 'baseball' else 'baseball'
             with self.subTest(team=case['team']):
-                for sport, abbreviation, season in [('baseball', 'OTHER' + str(index), 2026),
-                                                     ('softball', case['team'], 2026),
-                                                     ('baseball', case['team'], 2027)]:
+                for sport, abbreviation, season in [(source_sport, 'OTHER' + str(index), 2026),
+                                                     (other_sport, case['team'], 2026),
+                                                     (source_sport, case['team'], 2027)]:
                     team, _ = RealTeam.objects.get_or_create(abbreviation=abbreviation, sport=sport, defaults={'name': abbreviation})
                     Player.objects.create(real_team=team, first_name=case['first_name'], last_name=case['last_name'],
                                           source_id=case['source_id'], source_url=case['source_url'], season=season, position='P')

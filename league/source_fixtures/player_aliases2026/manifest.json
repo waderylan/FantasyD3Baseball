@@ -1,7 +1,6 @@
 {
   "schema": 1,
   "season": 2026,
-  "sport": "baseball",
   "captures": {
     "https://bantamsports.com/sports/baseball/roster/timothy-domizio/14224": {
       "metadata": "ea793b14124dcc02341e31e66653f3a921e94bd5085d63e694a99548225add72-013afca2ecfaad7d.source.json",
@@ -70,6 +69,22 @@
     "https://emuroyals.com/news/2026/4/7/baseball-diamond-royals-drop-odac-heartbreaker-at-washington-lee.aspx": {
       "metadata": "b5451e320b922850093efdb766ab6e5f187be2170e8624cc6931339d2b594438-7459d6faaecd2436.source.json",
       "final_url": "https://emuroyals.com/news/2026/4/7/baseball-diamond-royals-drop-odac-heartbreaker-at-washington-lee.aspx"
+    },
+    "https://bantamsports.com/sports/softball/roster/abigail-alper/14247": {
+      "metadata": "1052d3773af169a5fc3d00ead83c238ee27764b697df10915ac01d1d2a07533a-622b58ab8697617f.source.json",
+      "final_url": "https://bantamsports.com/sports/softball/roster/abigail-alper/14247"
+    },
+    "https://bantamsports.com/sports/softball/stats/2026": {
+      "metadata": "136a8b03bd5e9a13e396780f56f189b2eaf59e05bff04406d38a2303c68efe4a-4a6c34d4e959223c.source.json",
+      "final_url": "https://bantamsports.com/sports/softball/stats/2026"
+    },
+    "https://athletics.amherst.edu/sports/softball/roster/anna-primozic/18220": {
+      "metadata": "3dcb4818ed9131e49169dd429ce323969ec8bd3a958a16b4032a0a3b45b40d3d-ebfb39703d594396.source.json",
+      "final_url": "https://athletics.amherst.edu/sports/softball/roster/anna-primozic/18220"
+    },
+    "https://athletics.amherst.edu/boxscore.aspx?id=14726&path=softball": {
+      "metadata": "13de14278a6815c1839569a6b1b8e16a788c48ba0abd78fa89d891999e1a5ee0-f8907e32c0c44421.source.json",
+      "final_url": "https://athletics.amherst.edu/sports/softball/stats/2026/franklin-and-marshall-college/boxscore/14726"
     }
   },
   "cases": [
@@ -93,7 +108,8 @@
         "https://bantamsports.com/sports/baseball/roster/timothy-domizio/14224",
         "https://bantamsports.com/news/2026/5/4/baseball-timmy-domizio-tabbed-as-nescac-player-of-the-week.aspx",
         "https://bantamsports.com/sports/baseball/stats/2026"
-      ]
+      ],
+      "sport": "baseball"
     },
     {
       "team": "TRICT",
@@ -114,7 +130,8 @@
       "proof_urls": [
         "https://bantamsports.com/sports/baseball/roster/quintin-sotero/14243",
         "https://bantamsports.com/sports/baseball/stats/2026"
-      ]
+      ],
+      "sport": "baseball"
     },
     {
       "team": "BATES",
@@ -135,7 +152,8 @@
       "proof_urls": [
         "https://gobatesbobcats.com/sports/baseball/roster/diego-r-sarabia/17228",
         "https://gobatesbobcats.com/sports/baseball/stats/2026"
-      ]
+      ],
+      "sport": "baseball"
     },
     {
       "team": "MID",
@@ -156,7 +174,8 @@
       "proof_urls": [
         "https://athletics.middlebury.edu/sports/baseball/roster/pablo-spielman-rodriguez/19947",
         "https://athletics.middlebury.edu/sports/baseball/stats/2026"
-      ]
+      ],
+      "sport": "baseball"
     },
     {
       "team": "BAB",
@@ -177,7 +196,8 @@
       "proof_urls": [
         "https://babsonathletics.com/sports/baseball/roster/bobby-christensen/9478",
         "https://babsonathletics.com/news/2026/2/28/baseball-drops-game-two-at-no-1-6-trinity-9-4.aspx"
-      ]
+      ],
+      "sport": "baseball"
     },
     {
       "team": "SALVE",
@@ -201,7 +221,8 @@
       "source_url": "https://salveathletics.com/sports/baseball/roster/luis-ortiz-ramirez/10792",
       "proof_urls": [
         "https://salveathletics.com/sports/baseball/stats/2026"
-      ]
+      ],
+      "sport": "baseball"
     },
     {
       "team": "EMPBRK",
@@ -222,7 +243,8 @@
       "proof_urls": [
         "https://gobrockport.com/sports/baseball/roster/brendan-pajak/16245",
         "https://gobrockport.com/sports/baseball/stats/2026"
-      ]
+      ],
+      "sport": "baseball"
     },
     {
       "team": "TRICT",
@@ -243,7 +265,8 @@
       "proof_text": [
         "Aidan Potholm",
         "Potholm, Aiden"
-      ]
+      ],
+      "sport": "baseball"
     },
     {
       "team": "ODAEMU",
@@ -264,7 +287,56 @@
       "proof_text": [
         "Hady Bruno",
         "Hadikell Bruno"
+      ],
+      "sport": "baseball"
+    },
+    {
+      "team": "TRICT",
+      "sport": "softball",
+      "first_name": "Abigail",
+      "last_name": "Alper",
+      "source_id": "14247",
+      "source_url": "https://bantamsports.com/sports/softball/roster/abigail-alper/14247",
+      "aliases": [
+        {
+          "first_name": "Abby",
+          "last_name": "Alper"
+        }
+      ],
+      "proof_urls": [
+        "https://bantamsports.com/sports/softball/roster/abigail-alper/14247",
+        "https://bantamsports.com/sports/softball/stats/2026"
+      ],
+      "proof_text": [
+        "Abby Alper",
+        "Alper, Abigail"
+      ]
+    },
+    {
+      "team": "AMH",
+      "sport": "softball",
+      "first_name": "Anna",
+      "last_name": "Primozic",
+      "source_id": "18220",
+      "source_url": "https://athletics.amherst.edu/sports/softball/roster/anna-primozic/18220",
+      "aliases": [
+        {
+          "first_name": "Anna",
+          "last_name": "Promozic"
+        }
+      ],
+      "proof_urls": [
+        "https://athletics.amherst.edu/sports/softball/roster/anna-primozic/18220",
+        "https://athletics.amherst.edu/boxscore.aspx?id=14726&path=softball"
+      ],
+      "proof_text": [
+        "Anna Promozic",
+        "Primozic, Anna"
       ]
     }
+  ],
+  "sports": [
+    "baseball",
+    "softball"
   ]
 }

@@ -36,7 +36,7 @@
 - The [sample manifest](../../league/source_fixtures/game_coverage2026/manifest.json) records event IDs, dates, final scores, team aliases, source and recovery URLs, parser outcomes, and complete roster-preparation outcomes.
 - The fixture directory retains 166 public official responses, including every sampled box score, recovery inputs, all 20 calendar pages, and all 20 full-year calendar API payloads. Capture metadata records source URL, retrieval time, content type, and SHA-256. Bodies use deterministic gzip compression.
 - Validation passed **11 tests in 55.223 seconds**, process exit 0: eight game-coverage tests and three player-alias evidence tests. Coverage checks replay all 100 parser outcomes, compare player aggregates against independently read publisher totals for all 94 accepted boxes, verify both calendar scores, preserve date/opponent rejection guards, and pin all seven malformed calendar events. The tests run offline with isolated test data.
-- Alias evidence verifies 10 exact display-name aliases for nine athletes using 17 captured official responses, including team, sport, and season isolation.
+- Alias evidence verifies 12 exact display-name aliases for 11 athletes using 21 captured official responses, including team, sport, and season isolation.
 - The independent totals reader extracts published HTML totals directly and parses integer statistics and pitching outs without the adapter's totals or number-parsing helpers.
 - Six sampled boxes fail source parsing or cross-checks; 13 more fail complete roster identity preparation. All 19 remain rejected. Recognized school aliases and player abbreviations do not authorize guessing missing players or contradictory statistics.
 

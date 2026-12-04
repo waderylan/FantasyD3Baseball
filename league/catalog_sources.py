@@ -74,6 +74,12 @@ PLAYER_NAME_ALIASES = {
     ('ODAEMU', 'baseball', 2026): {
         'hadybruno': {'source_id': '4295', 'source_url': 'https://emuroyals.com/sports/baseball/roster/hadikell-bruno/4295'},
     },
+    ('TRICT', 'softball', 2026): {
+        'abbyalper': {'source_id': '14247', 'source_url': 'https://bantamsports.com/sports/softball/roster/abigail-alper/14247'},
+    },
+    ('AMH', 'softball', 2026): {
+        'annapromozic': {'source_id': '18220', 'source_url': 'https://athletics.amherst.edu/sports/softball/roster/anna-primozic/18220'},
+    },
     ('JHU', 'baseball', 2026): {
         'mikebaturin': {'source_id': '21448', 'source_url': 'https://hopkinssports.com/sports/baseball/roster/michael-baturin/21448'},
     },
