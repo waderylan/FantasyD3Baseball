@@ -64,12 +64,15 @@ class Command(BaseCommand):
                   'games': [], 'discovery': [], 'failures': 0}
         for conference in conferences:
             try:
-                games = discover_games(conference, sport=options['sport'], start=start, end=end, capture_dir=options['capture_dir'], refresh=options['refresh'])
+                source_errors = []
+                games = discover_games(conference, sport=options['sport'], start=start, end=end, capture_dir=options['capture_dir'], refresh=options['refresh'], source_errors=source_errors)
+                report['failures'] += len(source_errors)
                 if not options['dry_run']:
                     store_schedule(conference, games)
                 finished = [game for game in games if game['status'] == 'FINAL']
                 report['discovery'].append({'conference': conference.slug, 'scheduled': len(games),
-                                             'finished': len(finished), 'with_boxscore': sum(bool(game['box_score_url']) for game in finished)})
+                                             'finished': len(finished), 'with_boxscore': sum(bool(game['box_score_url']) for game in finished),
+                                             'source_errors': source_errors})
             except SourceError as exc:
                 report['failures'] += 1
                 report['discovery'].append({'conference': conference.slug, 'error': str(exc)})

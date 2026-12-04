@@ -22,6 +22,25 @@ FIXTURE_ROOT = Path(__file__).parent / 'source_fixtures' / '2026'
 
 
 class CapturedSourceTests(SimpleTestCase):
+    def calendar_event(self, *, event_id, complete=True, opponent='Away College'):
+        return {'id': event_id, 'date': '2026-03-01T12:00:00', 'location_indicator': 'H',
+                'school': {'title': 'Home College'}, 'opponent': {'title': opponent},
+                'sport': {'global_sport_shortname': 'baseball'},
+                'result': {'team_score': '2', 'opponent_score': '1'} if complete else None}
+
+    def test_final_unknown_participant_has_explicit_error_and_valid_siblings_continue(self):
+        good = self.calendar_event(event_id=1)
+        bad = self.calendar_event(event_id=2, opponent=None)
+        options = {'conference_slug': 'test', 'source_url': 'https://example.org/calendar',
+                   'start': dt.date(2026, 1, 1), 'end': dt.date(2026, 12, 31)}
+        with self.assertRaisesMessage(SourceError, 'participant identity'):
+            parse_calendar_json(json.dumps([good, bad]), **options)
+        errors = []
+        games = parse_calendar_json(json.dumps([good, bad]), errors=errors, **options)
+        self.assertEqual(len(games), 1)
+        self.assertEqual(len(errors), 1)
+        self.assertEqual(errors[0]['source_id'], 2)
+
     def test_official_2026_sources_replay_without_network_or_database(self):
         report = replay_manifest(FIXTURE_ROOT / 'manifest.json')
         self.assertEqual(report['failed'], 0, report)
@@ -240,6 +259,16 @@ class CatalogImportTests(TestCase):
         store_schedule(self.conference, [{**base, 'status': 'FINAL', 'away_score': 1, 'home_score': 0}])
         self.assertEqual(ScheduledGame.objects.count(), 2)
         self.assertEqual(ScheduledGame.objects.get(source_event_id='test:baseball:2').status, 'UPCOMING')
+
+    def test_upcoming_tba_never_creates_a_real_program_placeholder(self):
+        event = {'id': 1, 'date': '2026-03-01T12:00:00', 'location_indicator': 'H',
+                 'school': {'title': self.home.name}, 'opponent': {'title': None}, 'result': None}
+        games = parse_calendar_json(json.dumps([event]), conference_slug='test', source_url='https://example.org',
+                                    start=dt.date(2026, 1, 1), end=dt.date(2026, 12, 31))
+        count = RealTeam.objects.count()
+        store_schedule(self.conference, games)
+        self.assertEqual(ScheduledGame.objects.get().away_team_name, 'TBA')
+        self.assertEqual(RealTeam.objects.count(), count)
 
     def test_program_abbreviations_are_distinct_per_sport(self):
         softball = RealTeam.objects.create(name=self.away.name, abbreviation=self.away.abbreviation, sport='softball')

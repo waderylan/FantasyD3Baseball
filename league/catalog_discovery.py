@@ -119,7 +119,8 @@ def discover_roster_source(*, athletics_url, existing_url, season, sport, captur
 def discover_conference(conference, *, season, sport, capture_dir=None, refresh=True, allow_unknown_positions=False):
     from league.catalog_sources import ROSTER_POSITION_CORRECTIONS
     standings_url, members = standings_for_season(conference, season=season, sport=sport, capture_dir=capture_dir, refresh=refresh)
-    games = discover_games(conference, sport=sport, start=dt.date(season, 1, 1), end=dt.date(season, 12, 31), capture_dir=capture_dir, refresh=refresh)
+    calendar_errors = []
+    games = discover_games(conference, sport=sport, start=dt.date(season, 1, 1), end=dt.date(season, 12, 31), capture_dir=capture_dir, refresh=refresh, source_errors=calendar_errors)
     school_metadata = {}
     for game in games:
         for side in ('away', 'home'):
@@ -129,6 +130,7 @@ def discover_conference(conference, *, season, sport, capture_dir=None, refresh=
     report = {'conference': conference.slug, 'season': season, 'sport': sport,
               'standings_url': standings_url, 'members': [], 'removed_team_ids': [], 'failures': 0,
               'allow_unknown_positions': allow_unknown_positions}
+    report['calendar_source_errors'] = calendar_errors
     found_ids = set()
     for member in members:
         item = {**member, 'status': 'error'}

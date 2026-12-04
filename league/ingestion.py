@@ -57,7 +57,7 @@ def selected_conferences(slugs):
     return conferences
 
 
-def discover_games(conference, *, sport, start, end, capture_dir=None, refresh=False):
+def discover_games(conference, *, sport, start, end, capture_dir=None, refresh=False, source_errors=None):
     if conference.adapter != 'sidearm':
         raise SourceError(f'Unsupported source adapter {conference.adapter!r}.')
     calendar_url = conference.softball_calendar_url if sport == 'softball' else conference.calendar_url
@@ -67,7 +67,7 @@ def discover_games(conference, *, sport, start, end, capture_dir=None, refresh=F
     api_url = calendar_api_url(page, calendar_url=calendar_url, start=start, end=end)
     content = fetch_source(api_url, capture_dir=capture_dir, refresh=refresh)
     return parse_calendar_json(content, conference_slug=conference.slug, source_url=calendar_url,
-                               sport=sport, start=start, end=end)
+                               sport=sport, start=start, end=end, errors=source_errors)
 
 
 def validate_game_totals(parsed, game):
@@ -86,11 +86,15 @@ def store_schedule(conference, games):
     created = updated = 0
     for game in games:
         event_id = game['source_event_id']
-        fields = {key: value for key, value in game.items() if key not in ('away_source', 'home_source')}
+        if any(not isinstance(game.get(side + '_team_name'), str) or not game[side + '_team_name'].strip() for side in ('away', 'home')):
+            raise SourceError(f'Schedule event {event_id} has an invalid participant identity.')
+        fields = {key: value for key, value in game.items() if key not in ('away_source', 'home_source', 'unresolved_sides')}
         scheduled, is_new = ScheduledGame.objects.update_or_create(
             source_event_id=event_id, defaults={**fields, 'conference': conference},
         )
         for side in ('away', 'home'):
+            if side in game.get('unresolved_sides', []):
+                continue
             metadata = game.get(side + '_source') or {}
             team = resolve_team(game[side + '_team_name'], sport=game['sport'], create_opponent=True)
             team.aliases = list(dict.fromkeys([*team.aliases, *metadata.get('aliases', [])]))

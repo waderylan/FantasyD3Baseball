@@ -274,7 +274,7 @@ def _number(value, label):
     return int(str(value).strip())
 
 
-def parse_calendar_json(content, *, conference_slug, source_url, start, end, sport='baseball'):
+def parse_calendar_json(content, *, conference_slug, source_url, start, end, sport='baseball', errors=None):
     try:
         payload = json.loads(content)
     except (TypeError, json.JSONDecodeError, UnicodeDecodeError) as exc:
@@ -282,68 +282,104 @@ def parse_calendar_json(content, *, conference_slug, source_url, start, end, spo
     if not isinstance(payload, list):
         raise SourceError('Calendar source must contain a list of games.')
     deduped = {}
-    for event in payload:
-        if not isinstance(event, dict) or (event.get('sport') or {}).get('global_sport_shortname') not in (None, sport):
-            raise SourceError('Calendar contains an unsupported game record.')
+    quarantined = set()
+    for index, event in enumerate(payload):
         try:
-            date = dt.date.fromisoformat(event['date'][:10])
-            school, opponent = event['school'], event['opponent']
-            indicator = event['location_indicator']
-            event_id = _number(event['id'], 'event id')
-            if indicator not in ('H', 'A', 'N'):
-                raise SourceError(f'Unknown location indicator {indicator!r}.')
-            # The source designates school as the home side for neutral fixtures.
-            away, home = (school, opponent) if indicator == 'A' else (opponent, school)
-            away_name, home_name = away['title'], home['title']
-        except (KeyError, TypeError, ValueError) as exc:
-            raise SourceError(f'Invalid calendar game record: {exc}') from exc
-        if not start <= date <= end:
-            continue
-        if normalize_name(away_name) == normalize_name(home_name):
-            raise SourceError('Calendar game has identical opponents.')
-        result = event.get('result') or {}
-        school_score = result.get('team_score')
-        opponent_score = result.get('opponent_score')
-        home_score = away_score = None
-        if school_score not in (None, '') and opponent_score not in (None, ''):
-            school_score = _number(school_score, 'school score')
-            opponent_score = _number(opponent_score, 'opponent score')
-            away_score, home_score = (school_score, opponent_score) if indicator == 'A' else (opponent_score, school_score)
-        status = {'C': 'CANCELLED', 'P': 'POSTPONED'}.get(event.get('status'), 'FINAL' if home_score is not None else 'UPCOMING')
-        box = result.get('boxscore') or {}
-        box_url = canonical_url(urllib.parse.urljoin(source_url, box['url'])) if box.get('url') else ''
-        other_id = event.get('opp_game_id')
-        # Conference calendars list each in-conference game from both schools.
-        # Their paired event IDs identify one fixture without collapsing a DH.
-        identity = min(event_id, _number(other_id, 'opponent event id')) if other_id else event_id
-        key = f'{conference_slug}:{sport}:{identity}'
-        item = {'source_event_id': key, 'date': date, 'away_team_name': away_name,
-                'home_team_name': home_name, 'game_time': event.get('time') or '',
-                'away_score': away_score, 'home_score': home_score, 'status': status,
-                'box_score_url': box_url, 'game_number': 1, 'sport': sport}
-        for side, source_team in [('away', away), ('home', home)]:
-            from league.catalog_sources import SOURCE_HOST_ALIASES
-            athletics_host = (urllib.parse.urlsplit(source_team.get('athletics_website') or '').hostname or '').lower().removeprefix('www.')
-            item[side + '_source'] = {
-                'aliases': list(dict.fromkeys([*(str(source_team[key]) for key in ('short_display', 'schedule_display', 'abbreviation', 'statcrew_team_id') if source_team.get(key)),
-                                               *SOURCE_HOST_ALIASES.get(athletics_host, [])])),
-                'logo_url': urllib.parse.urljoin(source_url, (source_team.get('image') or {}).get('url', '')) if (source_team.get('image') or {}).get('url') else '',
-                'athletics_url': source_team.get('athletics_website') or '',
-            }
-        if key in deduped:
-            old = deduped[key]
-            if (old['date'], old['away_team_name'], old['home_team_name'], old['away_score'], old['home_score']) != (date, away_name, home_name, away_score, home_score):
-                raise SourceError(f'Conflicting paired calendar events: {key}.')
-            if not old['box_score_url']:
-                old['box_score_url'] = box_url
-        else:
-            deduped[key] = item
+            item = _calendar_event(event, conference_slug=conference_slug, source_url=source_url,
+                                    start=start, end=end, sport=sport)
+            if item is None:
+                continue
+            key = item['source_event_id']
+            if key in quarantined:
+                continue
+            if key in deduped:
+                old = deduped[key]
+                identity_fields = ('date', 'away_team_name', 'home_team_name', 'away_score', 'home_score')
+                if any(old[field] != item[field] for field in identity_fields):
+                    del deduped[key]
+                    quarantined.add(key)
+                    raise SourceError(f'Conflicting paired calendar events: {key}.')
+                if not old['box_score_url']:
+                    old['box_score_url'] = item['box_score_url']
+            else:
+                deduped[key] = item
+        except (SourceError, KeyError, TypeError, ValueError) as exc:
+            failure = exc if isinstance(exc, SourceError) else SourceError(f'Invalid calendar game record: {exc}')
+            if errors is None:
+                raise failure from exc
+            errors.append({'source_id': event.get('id') if isinstance(event, dict) else None,
+                           'date': event.get('date') if isinstance(event, dict) else None,
+                           'record_index': index, 'source_url': source_url, 'error': str(failure)})
     groups = {}
     for game in sorted(deduped.values(), key=lambda item: (item['date'], _time_key(item['game_time']), item['source_event_id'])):
         group = (game['date'], game['home_team_name'], game['away_team_name'])
         groups[group] = groups.get(group, 0) + 1
         game['game_number'] = groups[group]
     return list(deduped.values())
+
+
+def _calendar_event(event, *, conference_slug, source_url, start, end, sport):
+    if not isinstance(event, dict) or (event.get('sport') or {}).get('global_sport_shortname') not in (None, sport):
+        raise SourceError('Calendar contains an unsupported game record.')
+    try:
+        date = dt.date.fromisoformat(event['date'][:10])
+        school, opponent = event['school'], event['opponent']
+        indicator = event['location_indicator']
+        event_id = _number(event['id'], 'event id')
+        if indicator not in ('H', 'A', 'N'):
+            raise SourceError(f'Unknown location indicator {indicator!r}.')
+        # The source designates school as the home side for neutral fixtures.
+        away, home = (school, opponent) if indicator == 'A' else (opponent, school)
+        away_name, home_name = away['title'], home['title']
+    except (KeyError, TypeError, ValueError) as exc:
+        raise SourceError(f'Invalid calendar game record: {exc}') from exc
+    if not start <= date <= end:
+        return None
+    result = event.get('result') or {}
+    school_score = result.get('team_score')
+    opponent_score = result.get('opponent_score')
+    home_score = away_score = None
+    if school_score not in (None, '') and opponent_score not in (None, ''):
+        school_score = _number(school_score, 'school score')
+        opponent_score = _number(opponent_score, 'opponent score')
+        away_score, home_score = (school_score, opponent_score) if indicator == 'A' else (opponent_score, school_score)
+    status = {'C': 'CANCELLED', 'P': 'POSTPONED'}.get(event.get('status'), 'FINAL' if home_score is not None else 'UPCOMING')
+    unresolved = []
+    names = {'away': away_name, 'home': home_name}
+    for side, name in names.items():
+        if name is not None and not isinstance(name, str):
+            raise SourceError(f'Calendar {side} participant name is not text.')
+        if not name or not normalize_name(name) or normalize_name(name) in {'tba', 'tbd', 'unknown', 'none', 'tobedetermined', 'tobeannounced'}:
+            if status == 'FINAL':
+                raise SourceError(f'Finished calendar event {event_id} is missing its {side} participant identity.')
+            names[side] = 'TBA'
+            unresolved.append(side)
+    away_name, home_name = names['away'], names['home']
+    if not unresolved and normalize_name(away_name) == normalize_name(home_name):
+        raise SourceError('Calendar game has identical opponents.')
+    box = result.get('boxscore') or {}
+    box_url = canonical_url(urllib.parse.urljoin(source_url, box['url'])) if box.get('url') else ''
+    other_id = event.get('opp_game_id')
+    # Conference calendars list each in-conference game from both schools.
+    # Their paired event IDs identify one fixture without collapsing a DH.
+    identity = min(event_id, _number(other_id, 'opponent event id')) if other_id else event_id
+    key = f'{conference_slug}:{sport}:{identity}'
+    item = {'source_event_id': key, 'date': date, 'away_team_name': away_name,
+            'home_team_name': home_name, 'game_time': event.get('time') or '',
+            'away_score': away_score, 'home_score': home_score, 'status': status,
+            'box_score_url': box_url, 'game_number': 1, 'sport': sport}
+    if unresolved:
+        item['unresolved_sides'] = unresolved
+    for side, source_team in [('away', away), ('home', home)]:
+        from league.catalog_sources import SOURCE_HOST_ALIASES
+        athletics_host = (urllib.parse.urlsplit(source_team.get('athletics_website') or '').hostname or '').lower().removeprefix('www.')
+        item[side + '_source'] = {
+            'aliases': list(dict.fromkeys([*(str(source_team[key]) for key in ('short_display', 'schedule_display', 'abbreviation', 'statcrew_team_id') if source_team.get(key)),
+                                           *SOURCE_HOST_ALIASES.get(athletics_host, [])])),
+            'logo_url': urllib.parse.urljoin(source_url, (source_team.get('image') or {}).get('url', '')) if (source_team.get('image') or {}).get('url') else '',
+            'athletics_url': source_team.get('athletics_website') or '',
+        }
+    return item
 
 
 def _time_key(value):
@@ -376,12 +412,12 @@ def _player_name(cell):
     text = re.sub(r'^(?:p|c|1b|2b|3b|ss|lf|cf|rf|of|dh|ph|pr)(?:/[a-z0-9]+)*\s+', '', text, flags=re.I)
     text = re.sub(r'\s+(?:p|c|1b|2b|3b|ss|lf|cf|rf|of|dh|ph|pr)(?:/[a-z0-9]+)*$', '', text, flags=re.I)
     # Abbreviated visiting-team names: J.COLLINS, M.O'NEILL, LSCHWARTZMAN.
-    match = re.fullmatch(r"([A-Za-z])\.([A-Za-z][A-Za-z'’\-]+)", text)
+    match = re.fullmatch(r"([A-Za-z])\.([A-Za-z][A-Za-z'â€™\-]+)", text)
     if match:
         return match.group(1), match.group(2)
     if re.fullmatch(r"[A-Z][A-Z'\-]{3,}", text):
         return text[0], text[1:]
-    if re.fullmatch(r"[A-Za-z][A-Za-z'’\-]+", text):
+    if re.fullmatch(r"[A-Za-z][A-Za-z'â€™\-]+", text):
         # Preserve surname-only opponent rows for totals validation. Matching
         # against a real roster still fails without a given name or initial.
         return '', text
@@ -432,7 +468,7 @@ def match_name(first, last, candidates):
 
 def _team_label(label, teams):
     cleaned = re.sub(r'\b(?:batting|hitting|pitching|stats|statistics)\b|\d+', ' ', label, flags=re.I)
-    cleaned = re.sub(r'[-–—:]|\s+', ' ', cleaned).strip()
+    cleaned = re.sub(r'[-â€“â€”:]|\s+', ' ', cleaned).strip()
     key = normalize_name(cleaned)
     matches = []
     for name, aliases in teams.items():
@@ -558,7 +594,7 @@ def _attribute_pitching_home_runs(soup, output, teams, explicit_hr):
         if table.caption is None:
             continue
         caption = table.caption.get_text(' ', strip=True)
-        inning = re.fullmatch(r'(.+?)\s*[-–—]\s*(Top|Bottom)\s+of\s+(\d+)(?:st|nd|rd|th)', caption, re.I)
+        inning = re.fullmatch(r'(.+?)\s*[-â€“â€”]\s*(Top|Bottom)\s+of\s+(\d+)(?:st|nd|rd|th)', caption, re.I)
         if not inning:
             continue
         offense = _team_label(inning.group(1), teams)

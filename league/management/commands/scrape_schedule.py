@@ -36,9 +36,11 @@ class Command(BaseCommand):
         for conference in conferences:
             item = {'conference': conference.slug}
             try:
-                games = discover_games(conference, sport=options['sport'], start=start, end=end, capture_dir=options['capture_dir'], refresh=options['refresh'])
+                source_errors = []
+                games = discover_games(conference, sport=options['sport'], start=start, end=end, capture_dir=options['capture_dir'], refresh=options['refresh'], source_errors=source_errors)
                 result = {} if options['dry_run'] else store_schedule(conference, games)
-                item.update(status='ok', games=len(games), **result)
+                item.update(status='needs_review' if source_errors else 'ok', games=len(games), source_errors=source_errors, **result)
+                report['failures'] += len(source_errors)
                 self.stdout.write(f'{conference.name}: {len(games)} games validated.')
             except SourceError as exc:
                 item.update(status='error', error=str(exc))

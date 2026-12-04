@@ -23,12 +23,17 @@ def replay_manifest(path):
                                        position_overrides=case.get('position_overrides'))
                 actual = {'players': len(records), 'photos': sum(bool(record['photo_url']) for record in records)}
             elif case['kind'] == 'calendar':
+                source_errors = []
                 games = parse_calendar_json(content, conference_slug=case['conference'], source_url=metadata['url'],
                                              sport=case.get('sport', 'baseball'), start=dt.date.fromisoformat(case['start']),
-                                             end=dt.date.fromisoformat(case['end']))
+                                             end=dt.date.fromisoformat(case['end']), errors=source_errors)
                 actual = {'games': len(games), 'finished': sum(game['status'] == 'FINAL' for game in games),
                           'box_scores': sum(bool(game['box_score_url']) for game in games),
                           'doubleheader_games': sum(game['game_number'] > 1 for game in games)}
+                if 'source_errors' in case['expected']:
+                    actual['source_errors'] = len(source_errors)
+                elif source_errors:
+                    raise SourceError(f'{len(source_errors)} unexpected calendar source errors: {source_errors}')
             elif case['kind'] == 'boxscore':
                 parsed = parse_boxscore(content, teams=case['teams'], game_date=dt.date.fromisoformat(case['date']) if case.get('date') else None,
                                          sport=case.get('sport'))
