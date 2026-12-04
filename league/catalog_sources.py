@@ -116,6 +116,8 @@ SOFTBALL_EXTRA_TEAMS = {
 def conference_teams(slug, sport):
     if sport == 'baseball':
         return CONFERENCES[slug]['teams']
+    if 'softball_teams' in CONFERENCES[slug]:
+        return CONFERENCES[slug]['softball_teams']
     return [team for team in CONFERENCES[slug]['teams'] if team[1] in SOFTBALL_ABBREVIATIONS[slug]] + SOFTBALL_EXTRA_TEAMS.get(slug, [])
 
 

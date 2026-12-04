@@ -86,7 +86,7 @@ def fetch_source(url, *, capture_dir=None, maximum_bytes=15_000_000, refresh=Fal
         raise SourceError(f'Source exceeds {maximum_bytes} bytes: {url}')
     if capture_dir:
         metadata = capture_source(content, url=final_url, directory=capture_dir, content_type=content_type)
-        cache_index.write_text(json.dumps({'metadata': metadata['sha256'] + '.source.json',
+        cache_index.write_text(json.dumps({'metadata': metadata['metadata_file'],
                                           'requested_url': url, 'final_url': canonical_url(final_url)}) + '\n', encoding='utf-8')
     return content
 
@@ -103,7 +103,14 @@ def capture_source(content, *, url, directory, content_type='text/html', compres
     target.write_bytes(gzip.compress(content, mtime=0) if compress else content)
     metadata = {'schema': 1, 'url': url, 'fetched_at': dt.datetime.now(dt.timezone.utc).isoformat(),
                 'sha256': digest, 'file': filename, 'content_type': content_type}
-    (directory / (digest + '.source.json')).write_text(json.dumps(metadata, indent=2) + '\n', encoding='utf-8')
+    metadata['metadata_file'] = digest + '-' + hashlib.sha256(canonical_url(url).encode()).hexdigest()[:16] + '.source.json'
+    metadata_text = json.dumps(metadata, indent=2) + '\n'
+    (directory / metadata['metadata_file']).write_text(metadata_text, encoding='utf-8')
+    # Keep existing fixture metadata paths readable. A content digest can have
+    # multiple source URLs, so this alias must never overwrite another origin.
+    legacy = directory / (digest + '.source.json')
+    if not legacy.exists() or json.loads(legacy.read_text(encoding='utf-8'))['url'] == url:
+        legacy.write_text(metadata_text, encoding='utf-8')
     return metadata
 
 
@@ -141,7 +148,7 @@ def parse_position(value):
         return 'P'
     if 'C' in tokens or 'CATCHER' in tokens:
         return 'C'
-    if any(token in {'IF', 'INF', 'INFIELD', 'INFIELDER', '1B', '2B', '3B', 'SS', 'DH', 'DP', 'U', 'UT', 'UTIL', 'UTL', 'UTILITY', 'MIF', 'MI', 'CI'} for token in tokens):
+    if any(token in {'IF', 'IN', 'INF', 'INFIELD', 'INFIELDER', '1B', '2B', '3B', 'SS', 'DH', 'DP', 'U', 'UT', 'UTIL', 'UTL', 'UTILITY', 'MIF', 'MI', 'CI', 'CIF'} for token in tokens):
         return 'IF'
     if any(token in {'OF', 'CF', 'RF', 'LF', 'OUTFIELD', 'OUTFIELDER'} for token in tokens):
         return 'OF'

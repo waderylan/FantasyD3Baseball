@@ -5,6 +5,7 @@ import tempfile
 from pathlib import Path
 
 from django.test import SimpleTestCase, TestCase
+from django.core.management import call_command
 from unittest.mock import patch
 
 from league.ingestion import prepare_game_logs, store_game, store_schedule
@@ -30,6 +31,14 @@ class CapturedSourceTests(SimpleTestCase):
             (Path(directory) / metadata['file']).write_bytes(b'changed')
             with self.assertRaisesMessage(SourceError, 'checksum'):
                 read_capture(Path(directory) / (metadata['sha256'] + '.source.json'))
+
+    def test_identical_bodies_keep_separate_source_url_provenance(self):
+        with tempfile.TemporaryDirectory() as directory:
+            first = capture_source(b'[]', url='https://example.org/season/2026', directory=directory, content_type='application/json')
+            second = capture_source(b'[]', url='https://example.org/season/2027', directory=directory, content_type='application/json')
+            self.assertNotEqual(first['metadata_file'], second['metadata_file'])
+            self.assertEqual(read_capture(Path(directory) / first['metadata_file'])[1]['url'], first['url'])
+            self.assertEqual(read_capture(Path(directory) / second['metadata_file'])[1]['url'], second['url'])
 
     def test_source_url_keeps_encoded_identity_and_doubleheader_parameters(self):
         one = canonical_url('https://example.org/box?id=a%2Fb%2Bc&game=1&utm_source=x#stats')
@@ -164,6 +173,14 @@ class CatalogImportTests(TestCase):
     def test_program_abbreviations_are_distinct_per_sport(self):
         softball = RealTeam.objects.create(name=self.away.name, abbreviation=self.away.abbreviation, sport='softball')
         self.assertNotEqual(softball.pk, self.away.pk)
+
+    def test_future_season_source_bootstrap_never_seeds_membership(self):
+        from io import StringIO
+        from league.models import ConferenceMembership
+        count = RealTeam.objects.count()
+        call_command('setup_catalog', season=2027, sources_only=True, stdout=StringIO())
+        self.assertEqual(RealTeam.objects.count(), count)
+        self.assertFalse(ConferenceMembership.objects.exists())
 
     def test_complete_roster_reports_unverified_rows_without_deleting_history(self):
         source = [{'first_name': 'Jane', 'last_name': 'Doe', 'position': 'P', 'season': 2026,

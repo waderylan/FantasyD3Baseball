@@ -12,15 +12,19 @@ class Command(BaseCommand):
     def add_arguments(self, parser):
         parser.add_argument('--season', type=int, required=True)
         parser.add_argument('--sport', choices=['baseball', 'softball', 'all'], default='baseball')
+        parser.add_argument('--sources-only', action='store_true', help='Configure source URLs without asserting annual membership.')
         parser.add_argument('--conference', action='append', choices=list(CONFERENCES))
 
     @transaction.atomic
     def handle(self, *args, **options):
         season = options['season']
-        if season != 2026:
+        if season != 2026 and not options['sources_only']:
             raise CommandError('The bundled membership registry is verified for 2026. Add verified membership for another season in admin.')
         for slug in options['conference'] or CONFERENCES:
             conference, _ = Conference.objects.update_or_create(slug=slug, defaults=conference_defaults(slug))
+            if options['sources_only']:
+                self.stdout.write(f'{conference.name}: official sources configured; no season membership assigned.')
+                continue
             sports = ['baseball', 'softball'] if options['sport'] == 'all' else [options['sport']]
             for sport in sports:
                 self._seed_programs(conference, slug, sport, season)
