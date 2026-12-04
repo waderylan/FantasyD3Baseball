@@ -1,0 +1,67 @@
+{% extends 'competition/public_base.html' %}
+{% block content %}
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-inner">
+    <p class="sport-note">Division III baseball and softball</p>
+    <h1 id="hero-title">Your D3 players.<br>Your fantasy league.</h1>
+    <p class="hero-lede">Draft the college players you follow. Set your lineup, make trades, and compete with friends in weekly matchups.</p>
+    <div class="actions">
+      <a class="button" href="{% url 'competition:register' %}">Create an account</a>
+      <a class="button button-outline" href="/demo/">Explore the demo</a>
+    </div>
+    <p class="hero-note">Choose baseball or softball when you create your league.</p>
+  </div>
+</section>
+
+<section class="catalog-section" aria-labelledby="catalog-title">
+  <div class="wrap">
+    <div class="catalog-panel">
+      <div class="catalog-intro">
+        <div><p class="section-label">The college player catalog</p><h2 id="catalog-title">Start with the schools you follow.</h2></div>
+        <a class="text-link" href="{% url 'competition:coverage' %}">Check your conference</a>
+      </div>
+      <p class="catalog-description">Pick the conferences in your league's player pool. See which rosters and game statistics are available before you draft.</p>
+      <div class="catalog-season">{{ season }} {{ sport_label }}</div>
+      <dl class="catalog-numbers">
+        <div><dt>Conferences in the catalog</dt><dd>{{ catalog.conferences }}</dd></div>
+        <div><dt>Schools with rosters</dt><dd>{{ catalog.roster_teams }}</dd></div>
+        <div><dt>Players imported</dt><dd>{{ catalog.players }}</dd></div>
+        <div><dt>Games with statistics</dt><dd>{{ catalog.games }}</dd></div>
+      </dl>
+      {% if coverage_rows %}
+      <div class="conference-links" aria-label="Conferences in this catalog">
+        {% for row in coverage_rows|slice:':6' %}<a href="{% url 'competition:coverage' %}?sport={{ sport }}&amp;season={{ season }}&amp;conference={{ row.slug|urlencode }}">{{ row.name }}</a>{% endfor %}
+      </div>
+      {% else %}<p class="catalog-empty">No conference rosters are listed for this season yet. Check coverage for other seasons and sports, or explore the demo.</p>{% endif %}
+      <p class="data-note">Counts reflect the imported catalog for this sport and season. Coverage varies by conference.</p>
+    </div>
+  </div>
+</section>
+
+<section class="league-section" aria-labelledby="league-title">
+  <div class="wrap league-layout">
+    <div class="league-copy"><h2 id="league-title">A league for your <br>corner of D3.</h2><p>Follow your conference, your alma mater, or a mix of schools. Your commissioner chooses the player pool and scoring rules.</p></div>
+    <dl class="league-features">
+      <div><dt>Draft together</dt><dd>Build your team with a snake draft. Keep a private watchlist and queue your picks.</dd></div>
+      <div><dt>Manage the week</dt><dd>Set starters and bench players, add free agents, and propose trades.</dd></div>
+      <div><dt>Follow the results</dt><dd>See player game logs, weekly matchup points, and league standings.</dd></div>
+      <div><dt>Choose your rules</dt><dd>Configure scoring and roster size. Invite managers with a private league link.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="how-section" aria-labelledby="how-title">
+  <div class="wrap">
+    <h2 id="how-title">From your first invite to draft day.</h2>
+    <ol class="steps">
+      <li><h3>Create your league</h3><p>Pick a sport, season, and conferences. Set the scoring and name your team.</p></li>
+      <li><h3>Bring your managers</h3><p>Share a league invitation so friends can join with their own accounts.</p></li>
+      <li><h3>Make your picks</h3><p>Review the player pool, prepare your queue, and build your roster in the draft.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="closing-section" aria-labelledby="closing-title">
+  <div class="wrap closing-inner"><div><h2 id="closing-title">Give your D3 season a team of your own.</h2><p>Try the demo to see the league, roster, and draft screens.</p></div><a class="button button-white" href="/demo/">Explore the demo</a></div>
+</section>
+{% endblock %}

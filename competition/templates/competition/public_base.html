@@ -1,0 +1,32 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="same-origin">
+  <title>{% block title %}Fantasy D3 Baseball/Softball{% endblock %}</title>
+  <meta name="description" content="Create a private fantasy league with Division III baseball or softball players. Draft a team, set your lineup, and follow weekly matchups.">
+  <link rel="stylesheet" href="{% static 'competition/landing.css' %}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="public-header">
+  <div class="wrap header-inner">
+    <a class="public-brand" href="{% url 'competition:landing' %}">Fantasy D3 <span>Baseball/Softball</span></a>
+    <nav aria-label="Main navigation">
+      <a class="nav-link" href="{% url 'competition:coverage' %}"{% if request.resolver_match.url_name == 'coverage' %} aria-current="page"{% endif %}>Coverage</a>
+      {% if user.is_authenticated %}<a class="button button-small" href="{% url 'competition:leagues' %}">My leagues</a>{% else %}<a class="button button-small button-outline" href="{% url 'competition:login' %}">Sign in</a>{% endif %}
+    </nav>
+  </div>
+</header>
+<main id="content">{% block content %}{% endblock %}</main>
+<footer class="public-footer">
+  <div class="wrap footer-inner">
+    <span>Fantasy D3 Baseball/Softball</span>
+    <span>Independent fantasy leagues for Division III fans.</span>
+    <a href="{% url 'competition:coverage' %}">Data coverage</a>
+  </div>
+</footer>
+</body>
+</html>

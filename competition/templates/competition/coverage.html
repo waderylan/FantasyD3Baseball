@@ -1,0 +1,32 @@
+{% extends 'competition/public_base.html' %}
+{% block title %}Data coverage · Fantasy D3 Baseball/Softball{% endblock %}
+{% block content %}
+<section class="coverage-page wrap" aria-labelledby="coverage-title">
+  <div class="coverage-heading"><h1 id="coverage-title">Check the player pool.</h1><p>Browse imported Division III rosters and game statistics by sport, season, and conference.</p></div>
+  <form class="coverage-filters" method="get" aria-label="Filter catalog coverage">
+    <div><label for="coverage-sport">Sport</label><select id="coverage-sport" name="sport">{% for value, label in sports %}<option value="{{ value }}"{% if value == sport %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+    <div><label for="coverage-season">Season</label><select id="coverage-season" name="season">{% for value in seasons %}<option value="{{ value }}"{% if value == season %} selected{% endif %}>{{ value }}</option>{% endfor %}</select></div>
+    <div class="conference-filter"><label for="coverage-conference">Conference</label><select id="coverage-conference" name="conference"><option value="">All conferences</option>{% for value, label in conferences %}<option value="{{ value }}"{% if value == conference %} selected{% endif %}>{{ label }}</option>{% endfor %}{% if unknown_conference %}<option value="{{ conference }}" selected>Unavailable conference</option>{% endif %}</select></div>
+    <button class="button" type="submit">Apply filters</button>
+    <a class="filter-reset" href="{% url 'competition:coverage' %}">Reset</a>
+  </form>
+  <h2 class="coverage-subtitle">{{ season }} {{ sport_label }}</h2>
+  <dl class="catalog-numbers coverage-numbers">
+    <div><dt>Conferences</dt><dd>{{ catalog.conferences }}</dd></div>
+    <div><dt>Schools with rosters</dt><dd>{{ catalog.roster_teams }}</dd></div>
+    <div><dt>Players imported</dt><dd>{{ catalog.players }}</dd></div>
+    <div><dt>Games with statistics</dt><dd>{{ catalog.games }}</dd></div>
+  </dl>
+  {% if coverage_rows %}
+  <div class="coverage-table-wrap" role="region" aria-label="Conference coverage" tabindex="0">
+    <table class="coverage-table">
+      <caption>Imported catalog by conference for {{ season }} {{ sport_label|lower }}</caption>
+      <thead><tr><th scope="col">Conference</th><th scope="col" class="number">Schools</th><th scope="col" class="number">With rosters</th><th scope="col" class="number">Players</th><th scope="col" class="number">Games with stats</th><th scope="col">Latest game with stats</th></tr></thead>
+      <tbody>{% for row in coverage_rows %}<tr><th scope="row">{{ row.name }}</th><td class="number">{{ row.teams }}</td><td class="number">{{ row.roster_teams }}</td><td class="number">{{ row.players }}</td><td class="number">{{ row.games }}</td><td>{{ row.latest_game|date:'M j, Y'|default:'None imported' }}</td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+  {% else %}<div class="coverage-empty"><h3>No catalog data matches these filters.</h3><p>Choose another sport, season, or conference. The demo is available even when a live catalog has no data.</p><a href="{% url 'competition:coverage' %}">Reset coverage filters</a></div>{% endif %}
+  <div class="coverage-method"><h2>What these counts mean</h2><p>Schools come from recorded conference memberships for the selected sport and season. “With rosters” counts schools with at least one imported player for that season.</p><p>A game counts only when a batting or pitching game log has been imported. Games involving two conferences appear in each conference's row and count once in the total. The latest game date describes the statistics available here, not the last catalog update.</p><p>These counts describe the shared college catalog. They do not include private fantasy leagues, draft picks, or fantasy rosters. Imported data may be incomplete.</p></div>
+  <div class="coverage-cta"><div><h2>See how a league works.</h2><p>Explore a demo before creating your own league.</p></div><a class="button" href="/demo/">Explore the demo</a></div>
+</section>
+{% endblock %}

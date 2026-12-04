@@ -1,0 +1,6 @@
+{% load identity_media %}{% with image_url=player.photo_url|safe_image_url %}
+<span class="identity{% if large %} identity--large{% endif %}">
+  <span class="identity__media" aria-hidden="true"><span class="identity__initials">{{ player|person_initials }}</span>{% if image_url %}<img src="{{ image_url }}" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer">{% endif %}</span>
+  <span class="identity__copy">{% if player_url %}<a href="{{ player_url }}">{{ player.first_name }} {{ player.last_name }}</a>{% else %}<span>{{ player.first_name }} {{ player.last_name }}</span>{% endif %}{% if show_school %}<small>{{ player.real_team.name }}{% if player.position %} · {{ player.position }}{% endif %}</small>{% endif %}</span>
+</span>
+{% endwith %}

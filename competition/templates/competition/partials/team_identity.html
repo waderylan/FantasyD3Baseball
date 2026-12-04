@@ -1,0 +1,6 @@
+{% load identity_media %}{% with image_url=team.logo_url|safe_image_url %}
+<span class="identity identity--school{% if large %} identity--large{% endif %}">
+  <span class="identity__media" aria-hidden="true"><span class="identity__initials">{{ team|school_initials }}</span>{% if image_url %}<img src="{{ image_url }}" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer">{% endif %}</span>
+  <span class="identity__copy">{% if team_url %}<a href="{{ team_url }}">{{ team.name }}</a>{% else %}<span>{{ team.name }}</span>{% endif %}</span>
+</span>
+{% endwith %}
