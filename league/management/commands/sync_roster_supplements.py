@@ -55,11 +55,12 @@ class Command(BaseCommand):
                 source = discover_stat_identities(team, season=season, capture_dir=options['capture_dir'], refresh=options['refresh'])
                 prepared = supplement_records(team, source['identities'], season=season, capture_dir=options['capture_dir'],
                     refresh=options['refresh'], allow_unknown_positions=options['allow_unknown_positions'])
-                result = {'would_import': len(prepared['records'])} if options['dry_run'] else store_supplements(team, prepared['records'])
                 item.update(status='needs_review' if source['unresolved_rows'] else 'ok', url=source['url'], sha256=source['sha256'],
                     played_identities=len(source['identities']), unresolved_rows=source['unresolved_rows'],
                     source_failures=source['source_failures'], records=prepared['records'], provenance=prepared['provenance'],
-                    alias_candidates=prepared['alias_candidates'], **result)
+                    alias_candidates=prepared['alias_candidates'])
+                result = {'would_import': len(prepared['records'])} if options['dry_run'] else store_supplements(team, prepared['records'])
+                item.update(result)
                 report['failures'] += len(source['unresolved_rows'])
                 self.stdout.write(f'{team.abbreviation} {team.sport}: {len(prepared["records"])} verified supplements prepared.')
             except (SourceError, ValidationError) as exc:

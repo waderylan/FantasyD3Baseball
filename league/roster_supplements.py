@@ -1,6 +1,7 @@
 """Recover played-athlete identities from official season statistics links."""
 import re
 import hashlib
+import json
 from urllib.parse import urljoin, urlsplit
 
 from bs4 import BeautifulSoup
@@ -13,6 +14,43 @@ from league.sources import SourceError, _split_full_name, canonical_url, fetch_s
 
 def host(url):
     return (urlsplit(url).hostname or '').lower().removeprefix('www.')
+
+
+class SupplementIdentityError(SourceError):
+    """An unknown-position opt-in cannot waive contradictory identity evidence."""
+
+
+def biography_season_identity(content, *, source_id, season, sport, player_name):
+    """Read explicit Sidearm season selectors without executing source scripts."""
+    soup = BeautifulSoup(content, 'html.parser')
+    selectors = soup.select('a.sidearm-link-dropdown-link-stats-season[data-params]')
+    if not selectors:
+        return {'source_id': source_id}
+    heading = soup.select_one('h2.sidearm-roster-player-heading .sidearm-roster-player-name')
+    if heading is None or normalize_name(heading.get_text(' ', strip=True)) != normalize_name(player_name):
+        raise SupplementIdentityError('Season selector biography does not match the linked athlete.')
+    requested, linked, observed = set(), False, []
+    for anchor in selectors:
+        try:
+            params = json.loads(anchor['data-params'])
+        except (ValueError, TypeError) as exc:
+            raise SupplementIdentityError('Invalid structured biography season selector.') from exc
+        if not isinstance(params, dict) or params.get('type') != 'stats' or params.get('path') != sport:
+            continue
+        identifier, year = params.get('rp_id'), params.get('year')
+        label = anchor.get_text(' ', strip=True)
+        if type(identifier) is not int or identifier <= 0 or type(year) is not int:
+            raise SupplementIdentityError('Biography season selector has an invalid year or athlete ID.')
+        observed.append({'label': label, 'year': year, 'source_id': str(identifier)})
+        linked |= str(identifier) == str(source_id)
+        if label == str(season):
+            if year != season:
+                raise SupplementIdentityError('Requested biography season label disagrees with its structured year.')
+            requested.add(str(identifier))
+    if not linked or len(requested) != 1:
+        raise SupplementIdentityError('Biography has no unique requested-season identity linked to the original athlete ID.')
+    return {'source_id': requested.pop(), 'linked_source_id': source_id, 'selectors': observed,
+            'biography_sha256': hashlib.sha256(content).hexdigest()}
 
 
 def parse_stat_identities(content, *, source_url, season, sport, athletics_url):
@@ -146,6 +184,17 @@ def supplement_records(team, identities, *, season, capture_dir=None, refresh=Fa
         staff = False
         try:
             bio = fetch_source(identity['source_url'], capture_dir=capture_dir, refresh=refresh, expected_hosts=school_source_hosts(team.roster_url))
+            mapping = biography_season_identity(bio, source_id=identity['source_id'], season=season,
+                sport=team.sport, player_name=f'{identity["first_name"]} {identity["last_name"]}')
+            proof['season_identity'] = mapping
+            record['source_id'] = mapping['source_id']
+            canonical_player = existing.get(record['source_id'])
+            if player and canonical_player and player.pk != canonical_player.pk:
+                raise SupplementIdentityError('Linked and requested-season IDs belong to different existing athletes.')
+            player = canonical_player or player
+            if player and player.position != 'UNK':
+                evidence.append({**proof, 'result': 'retained_existing_season_identity'})
+                continue
             position = biography_position(bio, source_url=identity['source_url'], season=season, sport=team.sport,
                                           player_name=f'{identity["first_name"]} {identity["last_name"]}')
             staff = position['role'] != 'player'
@@ -161,7 +210,7 @@ def supplement_records(team, identities, *, season, capture_dir=None, refresh=Fa
                     proof['photo_error'] = str(exc)
             proof['position_source'] = position
         except SourceError as exc:
-            if staff:
+            if staff or isinstance(exc, SupplementIdentityError):
                 raise
             proof['position_error'] = str(exc)
             if not allow_unknown_positions:
@@ -186,7 +235,9 @@ def store_supplements(team, records):
             same_name = list(Player.objects.filter(real_team=team, season=record['season'],
                                                    first_name__iexact=record['first_name'], last_name__iexact=record['last_name']))
             if len(same_name) > 1 or (same_name and same_name[0].source_id):
-                raise SourceError('Statistics supplement conflicts with an existing athlete identity.')
+                raise SourceError(f'{team.abbreviation} {record["season"]} {record["first_name"]} {record["last_name"]}: '
+                                  f'statistics source ID {record["source_id"]} conflicts with existing IDs '
+                                  f'{[row.source_id for row in same_name]}.')
             player = same_name[0] if same_name else None
         if player is None:
             player = Player(real_team=team, **record)

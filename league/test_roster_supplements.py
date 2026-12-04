@@ -4,6 +4,7 @@ import json
 import tempfile
 from pathlib import Path
 from unittest.mock import patch
+from bs4 import BeautifulSoup
 
 from django.core.exceptions import ValidationError
 from django.core.management import call_command
@@ -11,7 +12,7 @@ from django.core.management.base import CommandError
 from django.test import SimpleTestCase, TestCase
 
 from league.models import Conference, ConferenceMembership, Player, RealTeam
-from league.roster_supplements import parse_stat_identities, store_supplements, supplement_records
+from league.roster_supplements import biography_season_identity, parse_stat_identities, store_supplements, supplement_records
 from league.sources import SourceError, read_capture
 
 
@@ -57,6 +58,35 @@ class StatisticsSupplementTests(TestCase):
         ConferenceMembership.objects.create(conference=self.conference, team=self.team, season=2026, sport='baseball')
         self.identities = parse()['identities']
 
+    def test_actual_next_year_bio_maps_to_explicit_historical_id_without_renaming(self):
+        fixture = Path(__file__).parent / 'source_fixtures' / 'season_identity2026'
+        bio = read_capture(next(fixture.glob('*.source.json')))[0]
+        self.team.roster_url = 'https://emuroyals.com/sports/baseball/roster/2026'
+        player = Player.objects.create(real_team=self.team, season=2026, first_name='Michael',
+                                      last_name='Duncan', position='IF', source_id='4522')
+        identity = {'first_name': 'Michael', 'last_name': 'Duncan', 'source_id': '4783', 'season': 2026,
+                    'source_url': 'https://emuroyals.com/sports/baseball/roster/michael-duncan/4783',
+                    'statistics_url': 'https://emuroyals.com/sports/baseball/stats/2026', 'appearances': 10,
+                    'display_names': [{'first_name': 'Michael', 'last_name': 'Duncan'}]}
+        with patch('league.roster_supplements.fetch_source', return_value=bio):
+            result = supplement_records(self.team, [identity], season=2026, allow_unknown_positions=True)
+        self.assertEqual(result['records'], [])
+        mapping = result['provenance'][0]['season_identity']
+        self.assertEqual((mapping['source_id'], mapping['linked_source_id']), ('4522', '4783'))
+        self.assertEqual(len(mapping['biography_sha256']), 64)
+        self.assertEqual(Player.objects.get().pk, player.pk)
+        self.assertEqual(Player.objects.get().source_id, '4522')
+        # Same-name biographies, another sport and ambiguous requested-year IDs
+        # cannot be accepted through the optional unknown-position path.
+        ambiguous = BeautifulSoup(bio, 'html.parser')
+        for anchor in ambiguous.select('a.sidearm-link-dropdown-link-stats-season[data-params]'):
+            anchor.string = '2026'
+        variants = [bio.replace(b'>Michael</span>', b'>Other</span>'),
+                    bio.replace(b'"path": "baseball"', b'"path": "softball"'), str(ambiguous).encode()]
+        for changed in variants:
+            with self.subTest(), patch('league.roster_supplements.fetch_source', return_value=changed), self.assertRaises(SourceError):
+                supplement_records(self.team, [identity], season=2026, allow_unknown_positions=True)
+
     def test_command_previews_and_imports_actual_missing_source_id_only_with_unknown_opt_in(self):
         for row in self.identities:
             if row['source_id'] != '14234':
@@ -100,3 +130,4 @@ class StatisticsSupplementTests(TestCase):
         with self.assertRaises(ValidationError):
             store_supplements(self.team, [base, {**base, 'source_id': 'second', 'last_name': 'Other', 'position': 'Invalid'}])
         self.assertFalse(Player.objects.exists())
+
