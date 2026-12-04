@@ -1,0 +1,577 @@
+"""Authorized, serialized mutations for one fantasy league.
+
+All public mutations require actor=. Optional expected_pick guards stale draft forms.
+Roster changes update the live lineup for future weeks. Started weeks are frozen
+before changes, and ownership/slot intervals are retained for historical scoring.
+"""
+import datetime
+from decimal import Decimal
+
+from django.core.exceptions import PermissionDenied, ValidationError
+from django.db import IntegrityError, transaction
+from django.db.models import Exists, F, OuterRef, Q
+from django.utils import timezone
+
+from league.models import Coach, Conference, ConferenceMembership, Player
+from .models import (
+    Activity, CoachLineup, CoachRosterEntry, Draft, DraftPick, Invitation, League,
+    Lineup, Matchup, RosterEntry, SLOT_ELIGIBLE, SLOT_LIMITS, StatDispute,
+    StatOverride, Team, Trade, TradeItem, Week, default_scoring, validate_scoring,
+)
+
+
+def _authenticated(actor):
+    if actor is None or not actor.is_authenticated:
+        raise PermissionDenied('Sign in to continue.')
+
+
+def _member(league, actor):
+    _authenticated(actor)
+    if not Team.objects.filter(league=league, owner=actor).exists():
+        raise PermissionDenied('You are not a member of this league.')
+
+
+def _commissioner(league, actor):
+    _authenticated(actor)
+    if league.commissioner_id != actor.pk:
+        raise PermissionDenied('Only the commissioner can do this.')
+
+
+def _team_actor(team, actor):
+    _member(team.league, actor)
+    if team.owner_id != actor.pk and team.league.commissioner_id != actor.pk:
+        raise PermissionDenied('You cannot change this team.')
+
+
+def _lock(league):
+    # SELECT FOR UPDATE is a no-op on SQLite. A write first acquires its database
+    # writer lock; PostgreSQL also serializes this update on the league row.
+    League.objects.filter(pk=league.pk).update(revision=F('revision') + 1)
+    return League.objects.select_for_update().get(pk=league.pk)
+
+
+def _text(value, label, max_length=100):
+    if not isinstance(value, str) or not value.strip() or len(value.strip()) > max_length:
+        raise ValidationError(f'{label} must contain 1–{max_length} characters.')
+    return value.strip()
+
+
+def _conference_ids(conference_ids):
+    try:
+        selected = {int(pk) for pk in conference_ids}
+    except (TypeError, ValueError):
+        raise ValidationError('Select valid conferences.')
+    if not selected or Conference.objects.filter(pk__in=selected).count() != len(selected):
+        raise ValidationError('Select at least one valid conference.')
+    return selected
+
+
+def eligible_players(league):
+    """Catalog players in this league's season and selected conferences."""
+    memberships = ConferenceMembership.objects.filter(team_id=OuterRef('real_team_id'), season=league.season)
+    return Player.objects.filter(season=league.season).annotate(
+        _has_membership=Exists(memberships),
+        _selected_membership=Exists(memberships.filter(conference__in=league.conferences.all())),
+    ).filter(Q(_selected_membership=True) | Q(_has_membership=False, real_team__conference__in=league.conferences.all())).select_related('real_team')
+
+
+def eligible_coaches(league):
+    memberships = ConferenceMembership.objects.filter(team_id=OuterRef('real_team_id'), season=league.season)
+    return Coach.objects.annotate(
+        _has_membership=Exists(memberships),
+        _selected_membership=Exists(memberships.filter(conference__in=league.conferences.all())),
+    ).filter(Q(_selected_membership=True) | Q(_has_membership=False, real_team__conference__in=league.conferences.all())).select_related('real_team')
+
+
+def _activity(league, actor, kind, description, team=None):
+    return Activity.objects.create(league=league, actor=actor, team=team, kind=kind, description=description)
+
+
+@transaction.atomic
+def create_league(*, actor, name, season, conference_ids, team_name, roster_size=18):
+    _authenticated(actor)
+    selected = _conference_ids(conference_ids)
+    league = League(name=_text(name, 'League name'), season=season, commissioner=actor, roster_size=roster_size)
+    league.full_clean()
+    league.save()
+    league.conferences.set(selected)
+    Team.objects.create(league=league, owner=actor, name=_text(team_name, 'Team name'))
+    _activity(league, actor, 'league_created', f'{actor.get_username()} created {league.name}.')
+    return league
+
+
+@transaction.atomic
+def create_invitation(league, *, actor, max_uses=1, days=7):
+    _commissioner(league, actor)
+    league = _lock(league)
+    if league.status != 'setup':
+        raise ValidationError('Invitations are available before the draft starts.')
+    if type(max_uses) is not int or not 1 <= max_uses <= 100 or type(days) is not int or not 1 <= days <= 30:
+        raise ValidationError('Use 1–100 invitations and an expiry of 1–30 days.')
+    return Invitation.objects.create(league=league, created_by=actor, max_uses=max_uses, expires_at=timezone.now() + datetime.timedelta(days=days))
+
+
+@transaction.atomic
+def join_league(token, *, actor, team_name):
+    _authenticated(actor)
+    try:
+        invitation = Invitation.objects.select_related('league').get(token=token)
+    except Invitation.DoesNotExist:
+        raise ValidationError('This invitation is invalid.')
+    league = _lock(invitation.league)
+    invitation.refresh_from_db()
+    if league.status != 'setup' or not invitation.is_valid:
+        raise ValidationError('This invitation has expired or is no longer available.')
+    if Team.objects.filter(league=league, owner=actor).exists():
+        raise ValidationError('You already have a team in this league.')
+    name = _text(team_name, 'Team name')
+    if Team.objects.filter(league=league, name=name).exists():
+        raise ValidationError('That team name is already in use in this league.')
+    team = Team.objects.create(league=league, owner=actor, name=name)
+    invitation.uses += 1
+    invitation.save(update_fields=['uses'])
+    _activity(league, actor, 'team_joined', f'{team.name} joined the league.', team)
+    return team
+
+
+@transaction.atomic
+def revoke_invitation(invitation, *, actor):
+    _commissioner(invitation.league, actor)
+    _lock(invitation.league)
+    invitation.expires_at = timezone.now()
+    invitation.save(update_fields=['expires_at'])
+
+
+@transaction.atomic
+def update_conferences(league, conference_ids, *, actor):
+    _commissioner(league, actor)
+    league = _lock(league)
+    if league.status != 'setup' or league.roster_entries.exists() or league.coach_roster_entries.exists():
+        raise ValidationError('Choose conferences before adding players or starting the draft.')
+    league.conferences.set(_conference_ids(conference_ids))
+    _activity(league, actor, 'conferences_updated', 'The commissioner updated the player conferences.')
+    return league
+
+
+@transaction.atomic
+def update_scoring(league, scoring, *, actor):
+    _commissioner(league, actor)
+    league = _lock(league)
+    validate_scoring(scoring)
+    league.scoring = {key: str(Decimal(str(value))) for key, value in scoring.items()}
+    league.save(update_fields=['scoring'])
+    _activity(league, actor, 'scoring_updated', 'The commissioner updated the scoring rules.')
+    return league
+
+
+def _slot(team, player, slot_type=None, slot_number=None, exclude_player=None):
+    roster = team.roster.filter(released_at__isnull=True)
+    if exclude_player:
+        roster = roster.exclude(player=exclude_player)
+    if roster.count() >= team.league.roster_size:
+        raise ValidationError('This roster is full.')
+    if slot_type is not None and slot_type not in SLOT_LIMITS:
+        raise ValidationError('Select a valid roster slot.')
+    types = [slot_type] if slot_type else [player.position, 'DH', 'BN']
+    for kind in dict.fromkeys(types):
+        if player.position not in SLOT_ELIGIBLE.get(kind, set()):
+            continue
+        occupied = set(roster.filter(slot_type=kind).values_list('slot_number', flat=True))
+        choices = [slot_number] if slot_number is not None else range(1, SLOT_LIMITS[kind] + 1)
+        for number in choices:
+            if type(number) is int and 1 <= number <= SLOT_LIMITS[kind] and number not in occupied:
+                return kind, number
+    raise ValidationError('No eligible slot is available. Move or drop a player first.')
+
+
+def _validate_player(league, player):
+    if not eligible_players(league).filter(pk=player.pk).exists():
+        raise ValidationError('This player is outside the league player pool.')
+
+
+def _boundary(week):
+    return timezone.make_aware(datetime.datetime.combine(week.start_date, datetime.time.min))
+
+
+def _freeze(week):
+    if week.locked_at is not None:
+        return week
+    now = timezone.now()
+    cutoff = min(_boundary(week), now)
+    # Interval history prevents a later pickup, drop, or slot change from changing
+    # a completed week's lineup. Every team gets explicit empty slots too.
+    entries = RosterEntry.objects.filter(league=week.league, acquired_at__lte=cutoff).filter(Q(released_at__isnull=True) | Q(released_at__gt=cutoff))
+    entry_map = {(entry.team_id, entry.slot_type, entry.slot_number): entry.player_id for entry in entries}
+    snapshots = []
+    coaches = CoachRosterEntry.objects.filter(league=week.league, acquired_at__lte=cutoff).filter(Q(released_at__isnull=True) | Q(released_at__gt=cutoff))
+    coach_map = {entry.team_id: entry.coach_id for entry in coaches}
+    for team_id in week.league.teams.values_list('pk', flat=True):
+        for kind, count in SLOT_LIMITS.items():
+            for number in range(1, count + 1):
+                snapshots.append(Lineup(team_id=team_id, week=week, slot_type=kind, slot_number=number, player_id=entry_map.get((team_id, kind, number)), frozen=True))
+        CoachLineup.objects.update_or_create(team_id=team_id, week=week, defaults={'coach_id': coach_map.get(team_id)})
+    Lineup.objects.filter(week=week).delete()
+    Lineup.objects.bulk_create(snapshots)
+    week.locked_at = now
+    week.save(update_fields=['locked_at'])
+    return week
+
+
+def _freeze_started(league):
+    for week in league.weeks.filter(start_date__lte=timezone.localdate(), locked_at__isnull=True):
+        _freeze(week)
+
+
+@transaction.atomic
+def freeze_week(week, *, actor=None):
+    if actor is not None:
+        _commissioner(week.league, actor)
+    _lock(week.league)
+    week.refresh_from_db()
+    if actor is None and week.start_date > timezone.localdate():
+        raise ValidationError('This week has not started.')
+    return _freeze(week)
+
+
+def _acquire(team, player, slot_type=None, slot_number=None):
+    _validate_player(team.league, player)
+    if RosterEntry.objects.filter(league=team.league, player=player, released_at__isnull=True).exists():
+        raise ValidationError('This player is already rostered in this league.')
+    kind, number = _slot(team, player, slot_type, slot_number)
+    return RosterEntry.objects.create(league=team.league, team=team, player=player, slot_type=kind, slot_number=number)
+
+
+@transaction.atomic
+def add_player(team, player, *, actor, slot_type=None):
+    _team_actor(team, actor)
+    league = _lock(team.league)
+    if league.status == 'drafting':
+        raise ValidationError('Use the draft room while the draft is in progress.')
+    _freeze_started(league)
+    entry = _acquire(team, player, slot_type)
+    _activity(league, actor, 'add', f'{team.name} added {player.first_name} {player.last_name}.', team)
+    return entry
+
+
+@transaction.atomic
+def drop_player(team, player, *, actor):
+    _team_actor(team, actor)
+    league = _lock(team.league)
+    if league.status == 'drafting':
+        raise ValidationError('Roster changes are unavailable during the draft.')
+    _freeze_started(league)
+    try:
+        entry = team.roster.get(player=player, released_at__isnull=True)
+    except RosterEntry.DoesNotExist:
+        raise ValidationError('This player is not on this roster.')
+    entry.released_at = timezone.now()
+    entry.save(update_fields=['released_at'])
+    _activity(league, actor, 'drop', f'{team.name} dropped {player.first_name} {player.last_name}.', team)
+
+
+@transaction.atomic
+def move_player(team, player, slot_type, slot_number, *, actor):
+    _team_actor(team, actor)
+    league = _lock(team.league)
+    _freeze_started(league)
+    try:
+        entry = team.roster.get(player=player, released_at__isnull=True)
+    except RosterEntry.DoesNotExist:
+        raise ValidationError('This player is not on this roster.')
+    if entry.slot_type == slot_type and entry.slot_number == slot_number:
+        return entry
+    kind, number = _slot(team, player, slot_type, slot_number, exclude_player=player)
+    moment = timezone.now()
+    entry.released_at = moment
+    entry.save(update_fields=['released_at'])
+    replacement = RosterEntry.objects.create(league=league, team=team, player=player, slot_type=kind, slot_number=number, acquired_at=moment)
+    _activity(league, actor, 'lineup', f'{team.name} moved {player.first_name} {player.last_name} to {replacement.slot_label}.', team)
+    return replacement
+
+
+@transaction.atomic
+def start_draft(league, *, actor, rounds=None, order=None):
+    _commissioner(league, actor)
+    league = _lock(league)
+    if league.status != 'setup' or Draft.objects.filter(league=league).exists():
+        raise ValidationError('This league already started its draft.')
+    team_ids = list(league.teams.order_by('pk').values_list('pk', flat=True))
+    if len(team_ids) < 2:
+        raise ValidationError('At least two teams must join before drafting.')
+    if league.roster_entries.filter(released_at__isnull=True).exists():
+        raise ValidationError('Clear existing rosters before starting the draft.')
+    rounds = league.roster_size if rounds is None else rounds
+    if type(rounds) is not int or not 1 <= rounds <= league.roster_size:
+        raise ValidationError('Draft rounds must fit the league roster size.')
+    order = team_ids if order is None else order
+    if not isinstance(order, list) or any(type(pk) is not int for pk in order) or len(order) != len(team_ids) or set(order) != set(team_ids):
+        raise ValidationError('Draft order must contain each league team exactly once.')
+    if eligible_players(league).count() < rounds * len(team_ids):
+        raise ValidationError('There are not enough players in the selected conferences for this draft.')
+    draft = Draft.objects.create(league=league, status='live', rounds=rounds, order=order, started_at=timezone.now())
+    league.status = 'drafting'
+    league.save(update_fields=['status'])
+    _activity(league, actor, 'draft_started', f'The commissioner started a {rounds}-round snake draft.')
+    return draft
+
+
+@transaction.atomic
+def make_pick(league, player, *, actor, slot_type=None, expected_pick=None):
+    _member(league, actor)
+    league = _lock(league)
+    try:
+        draft = league.draft
+    except Draft.DoesNotExist:
+        raise ValidationError('The draft has not started.')
+    if league.status != 'drafting' or draft.status != 'live':
+        raise ValidationError('The draft is not accepting picks.')
+    if expected_pick is not None and (type(expected_pick) is not int or expected_pick != draft.current_pick):
+        raise ValidationError('The draft has advanced. Refresh the draft room before picking.')
+    team = league.teams.get(pk=draft.on_clock_team_id)
+    if actor.pk not in (team.owner_id, league.commissioner_id):
+        raise PermissionDenied('Another team is on the clock.')
+    if draft.picks.filter(player=player).exists():
+        raise ValidationError('This player has already been drafted.')
+    entry = _acquire(team, player, slot_type)
+    pick = DraftPick.objects.create(draft=draft, number=draft.current_pick, round_number=draft.round_number, team=team, player=player)
+    draft.current_pick += 1
+    if draft.current_pick > draft.rounds * len(draft.order):
+        draft.status = 'complete'
+        league.status = 'active'
+        league.save(update_fields=['status'])
+    draft.save(update_fields=['current_pick', 'status'])
+    _activity(league, actor, 'draft_pick', f'Pick {pick.number}: {team.name} selected {player.first_name} {player.last_name}.', team)
+    return pick
+
+
+@transaction.atomic
+def pause_draft(league, *, actor):
+    return _set_draft_status(league, actor, 'live', 'paused')
+
+
+@transaction.atomic
+def resume_draft(league, *, actor):
+    return _set_draft_status(league, actor, 'paused', 'live')
+
+
+def _set_draft_status(league, actor, expected, target):
+    _commissioner(league, actor)
+    league = _lock(league)
+    draft = Draft.objects.filter(league=league).first()
+    if draft is None or draft.status != expected:
+        raise ValidationError('The draft cannot make that change now.')
+    draft.status = target
+    draft.save(update_fields=['status'])
+    _activity(league, actor, 'draft_status', f'The draft is {target}.')
+    return draft
+
+
+@transaction.atomic
+def generate_schedule(league, start_date, num_weeks, *, actor):
+    _commissioner(league, actor)
+    league = _lock(league)
+    if not isinstance(start_date, datetime.date) or start_date.year != league.season or start_date.weekday() != 0:
+        raise ValidationError('Choose a Monday in the league season.')
+    if type(num_weeks) is not int or not 1 <= num_weeks <= 52:
+        raise ValidationError('Choose 1–52 weeks.')
+    if (start_date + datetime.timedelta(days=7 * num_weeks - 1)).year != league.season:
+        raise ValidationError('The schedule must stay within the league season.')
+    if league.weeks.exists():
+        raise ValidationError('This league already has a schedule.')
+    teams = list(league.teams.order_by('pk'))
+    if len(teams) < 2:
+        raise ValidationError('At least two teams are required for a schedule.')
+    if len(teams) % 2:
+        teams.append(None)
+    for index in range(num_weeks):
+        week_start = start_date + datetime.timedelta(days=7 * index)
+        week = Week.objects.create(league=league, number=index + 1, start_date=week_start, end_date=week_start + datetime.timedelta(days=6))
+        for pair in range(len(teams) // 2):
+            home, away = teams[pair], teams[-1 - pair]
+            if home is None:
+                home, away = away, None
+            elif away is not None and index % 2:
+                home, away = away, home
+            Matchup.objects.create(week=week, home=home, away=away)
+        teams = [teams[0], teams[-1], *teams[1:-1]]
+    _activity(league, actor, 'schedule_created', f'The commissioner created a {num_weeks}-week schedule.')
+    return list(league.weeks.all())
+
+
+@transaction.atomic
+def update_excluded_dates(week, dates, *, actor):
+    _commissioner(week.league, actor)
+    _lock(week.league)
+    try:
+        normalized = sorted({datetime.date.fromisoformat(str(day)).isoformat() for day in dates})
+    except (ValueError, TypeError):
+        raise ValidationError('Provide valid dates.')
+    if any(not week.start_date.isoformat() <= day <= week.end_date.isoformat() for day in normalized):
+        raise ValidationError('Excluded dates must fall within this week.')
+    week.excluded_dates = normalized
+    week.save(update_fields=['excluded_dates'])
+    _activity(week.league, actor, 'excluded_dates', f'The commissioner updated scoring days for Week {week.number}.')
+    return week
+
+
+@transaction.atomic
+def add_coach(team, coach, *, actor):
+    _team_actor(team, actor)
+    league = _lock(team.league)
+    _freeze_started(league)
+    if not eligible_coaches(league).filter(pk=coach.pk).exists():
+        raise ValidationError('This coach is outside the selected conferences.')
+    if CoachRosterEntry.objects.filter(league=league, coach=coach, released_at__isnull=True).exists():
+        raise ValidationError('This coach is already rostered in this league.')
+    if team.coach_roster.filter(released_at__isnull=True).exists():
+        raise ValidationError('This team already has a coach.')
+    entry = CoachRosterEntry.objects.create(league=league, team=team, coach=coach)
+    _activity(league, actor, 'coach_add', f'{team.name} added coach {coach.first_name} {coach.last_name}.', team)
+    return entry
+
+
+@transaction.atomic
+def drop_coach(team, coach, *, actor):
+    _team_actor(team, actor)
+    league = _lock(team.league)
+    _freeze_started(league)
+    entry = team.coach_roster.filter(coach=coach, released_at__isnull=True).first()
+    if not entry:
+        raise ValidationError('This coach is not on this team.')
+    entry.released_at = timezone.now()
+    entry.save(update_fields=['released_at'])
+    _activity(league, actor, 'coach_drop', f'{team.name} dropped coach {coach.first_name} {coach.last_name}.', team)
+
+
+@transaction.atomic
+def propose_trade(sender, receiver, give_player_ids, receive_player_ids, *, actor):
+    _team_actor(sender, actor)
+    league = _lock(sender.league)
+    if receiver.league_id != league.pk or sender.pk == receiver.pk:
+        raise ValidationError('Select another team in this league.')
+    if league.status != 'active':
+        raise ValidationError('Trades are available after the draft.')
+    try:
+        give, receive = list(map(int, give_player_ids)), list(map(int, receive_player_ids))
+    except (TypeError, ValueError):
+        raise ValidationError('Select valid players to trade.')
+    if not give or not receive or len(set(give + receive)) != len(give + receive):
+        raise ValidationError('Select different players from each team.')
+    for team, ids in ((sender, give), (receiver, receive)):
+        if team.roster.filter(released_at__isnull=True, player_id__in=ids).count() != len(ids):
+            raise ValidationError('A selected player is no longer on the expected roster.')
+    trade = Trade.objects.create(league=league, sender=sender, receiver=receiver)
+    TradeItem.objects.bulk_create([TradeItem(trade=trade, player_id=pk, direction='give') for pk in give] + [TradeItem(trade=trade, player_id=pk, direction='receive') for pk in receive])
+    _activity(league, actor, 'trade_proposed', f'{sender.name} proposed a trade with {receiver.name}.', sender)
+    return trade
+
+
+@transaction.atomic
+def respond_trade(trade, action, *, actor):
+    _member(trade.league, actor)
+    league = _lock(trade.league)
+    trade.refresh_from_db()
+    if trade.status != 'pending':
+        raise ValidationError('This trade is no longer pending.')
+    expected_owner = trade.sender.owner_id if action == 'cancel' else trade.receiver.owner_id
+    if actor.pk != expected_owner:
+        raise PermissionDenied('Only the requested team can respond to this trade.')
+    if action not in ('accept', 'deny', 'cancel'):
+        raise ValidationError('Select a valid trade response.')
+    if action == 'accept':
+        if league.status != 'active':
+            raise ValidationError('Trades are available after the draft.')
+        _freeze_started(league)
+        movements = []
+        for item in trade.items.select_related('player'):
+            old, new = (trade.sender, trade.receiver) if item.direction == 'give' else (trade.receiver, trade.sender)
+            entry = old.roster.filter(player=item.player, released_at__isnull=True).first()
+            if entry is None:
+                raise ValidationError('A player is no longer on the expected roster. Cancel this trade.')
+            movements.append((entry, new))
+        moment = timezone.now()
+        # Release the whole exchange before allocation so equal-sized trades
+        # between full rosters remain possible and failure rolls back everything.
+        for entry, new in movements:
+            entry.released_at = moment
+            entry.save(update_fields=['released_at'])
+        for entry, new in movements:
+            _acquire(new, entry.player)
+        trade.status = 'accepted'
+    else:
+        trade.status = {'deny': 'denied', 'cancel': 'cancelled'}[action]
+    trade.save(update_fields=['status'])
+    _activity(league, actor, f'trade_{trade.status}', f'The trade between {trade.sender.name} and {trade.receiver.name} was {trade.status}.')
+    return trade
+
+
+HITTING_FIELDS = {'ab', 'runs', 'hits', 'doubles', 'triples', 'hr', 'rbi', 'bb', 'so', 'sb', 'cs', 'hbp'}
+PITCHING_FIELDS = {'outs', 'hits', 'runs', 'er', 'bb', 'so', 'hr', 'win', 'loss', 'save_game'}
+
+
+def validate_stat_data(stat_type, data):
+    fields = HITTING_FIELDS if stat_type == 'hitting' else PITCHING_FIELDS if stat_type == 'pitching' else None
+    if fields is None or not isinstance(data, dict) or set(data) != fields:
+        raise ValidationError('Provide every statistic for the selected stat type.')
+    booleans = {'win', 'loss', 'save_game'} if stat_type == 'pitching' else set()
+    for key, value in data.items():
+        if key in booleans:
+            if type(value) is not bool:
+                raise ValidationError(f'{key} must be true or false.')
+        elif type(value) is not int or not 0 <= value <= 1000:
+            raise ValidationError(f'{key} must be a whole number from 0 to 1000.')
+    if stat_type == 'hitting' and (data['hits'] > data['ab'] or data['doubles'] + data['triples'] + data['hr'] > data['hits']):
+        raise ValidationError('Hits and extra-base hits exceed their allowed totals.')
+    if stat_type == 'pitching' and (data['er'] > data['runs'] or sum(data[key] for key in booleans) > 1):
+        raise ValidationError('Check earned runs and pitcher decisions.')
+    return data
+
+
+@transaction.atomic
+def submit_dispute(team, player, game, stat_type, proposed_data, *, actor, message=''):
+    _member(team.league, actor)
+    if team.owner_id != actor.pk:
+        raise PermissionDenied('Submit disputes for your own team.')
+    league = _lock(team.league)
+    _validate_player(league, player)
+    if game.date.year != league.season or player.real_team_id not in (game.home_team_id, game.away_team_id):
+        raise ValidationError('Select a game played by this player’s real team in this season.')
+    validate_stat_data(stat_type, proposed_data)
+    if StatDispute.objects.filter(league=league, team=team, player=player, game=game, stat_type=stat_type, status='pending').exists():
+        raise ValidationError('A dispute for these statistics is already pending.')
+    dispute = StatDispute.objects.create(league=league, team=team, player=player, game=game, stat_type=stat_type, proposed_data=proposed_data, message=message[:4000])
+    _activity(league, actor, 'dispute_submitted', f'{team.name} submitted a statistics correction for {player.first_name} {player.last_name}.', team)
+    return dispute
+
+
+@transaction.atomic
+def review_dispute(dispute, approve, *, actor, note=''):
+    _commissioner(dispute.league, actor)
+    league = _lock(dispute.league)
+    dispute.refresh_from_db()
+    if dispute.status != 'pending':
+        raise ValidationError('This dispute has already been reviewed.')
+    if approve:
+        validate_stat_data(dispute.stat_type, dispute.proposed_data)
+        StatOverride.objects.update_or_create(league=league, player=dispute.player, game=dispute.game, stat_type=dispute.stat_type, defaults={'data': dispute.proposed_data})
+    dispute.status = 'approved' if approve else 'denied'
+    dispute.commissioner_note = note[:4000]
+    dispute.reviewed_by = actor
+    dispute.reviewed_at = timezone.now()
+    dispute.save(update_fields=['status', 'commissioner_note', 'reviewed_by', 'reviewed_at'])
+    _activity(league, actor, f'dispute_{dispute.status}', f'The commissioner {dispute.status} a statistics correction for {dispute.player.first_name} {dispute.player.last_name}.', dispute.team)
+    return dispute
+
+
+@transaction.atomic
+def cancel_dispute(dispute, *, actor):
+    _member(dispute.league, actor)
+    _lock(dispute.league)
+    dispute.refresh_from_db()
+    if dispute.team.owner_id != actor.pk:
+        raise PermissionDenied('Only the submitting team can cancel this dispute.')
+    if dispute.status != 'pending':
+        raise ValidationError('This dispute is no longer pending.')
+    dispute.status = 'cancelled'
+    dispute.save(update_fields=['status'])
+    return dispute
