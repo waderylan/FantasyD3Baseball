@@ -8,7 +8,7 @@ from django.db import transaction
 
 from league.models import Player, RealTeam
 from league.roster_recovery import biography_position
-from league.sources import SourceError, _split_full_name, canonical_url, fetch_source, normalize_name
+from league.sources import SourceError, _split_full_name, canonical_url, fetch_source, normalize_name, require_source_host, school_source_hosts
 
 
 def host(url):
@@ -17,8 +17,11 @@ def host(url):
 
 def parse_stat_identities(content, *, source_url, season, sport, athletics_url):
     """Require requested season, played appearances and a same-school bio ID."""
-    if sport not in {'baseball', 'softball'} or not host(athletics_url) or host(source_url) != host(athletics_url):
+    if sport not in {'baseball', 'softball'} or not host(athletics_url):
         raise SourceError('Season statistics must use the configured school athletics host and sport.')
+    source_url = canonical_url(source_url)
+    expected_hosts = school_source_hosts(athletics_url)
+    require_source_host(source_url, expected_hosts)
     soup = BeautifulSoup(content, 'html.parser')
     headings = [tag.get_text(' ', strip=True) for tag in soup.select('title,h1,h2')]
     relevant = [text for text in headings if re.search(rf'\b{sport}\b', text, re.I)
@@ -57,9 +60,14 @@ def parse_stat_identities(content, *, source_url, season, sport, athletics_url):
                 continue
             links = []
             for anchor in row.select('a[href]'):
-                url = canonical_url(urljoin(source_url, anchor['href']))
+                url = urljoin(source_url, anchor['href'])
                 path = re.fullmatch(rf'/sports/{sport}/roster/[^/]+/(\d+)/?', urlsplit(url).path)
-                if path and host(url) == host(athletics_url):
+                if path:
+                    try:
+                        url = canonical_url(url)
+                        require_source_host(url, expected_hosts)
+                    except SourceError:
+                        continue
                     links.append((path[1], url))
             links = list(dict.fromkeys(links))
             name_anchor = name_cell.select_one('a[data-player-id]') or name_cell.select_one('a')
@@ -100,14 +108,17 @@ def discover_stat_identities(team, *, season, capture_dir=None, refresh=False):
     parsed = urlsplit(team.roster_url.format(season=season))
     if parsed.scheme not in {'http', 'https'} or not parsed.hostname:
         raise SourceError('Program has no configured official athletics roster URL.')
-    origin = f'{parsed.scheme}://{parsed.netloc}'
-    candidates = [f'{origin}/sports/{team.sport}/stats/{season}',
-                  f'{origin}/sports/{team.sport}/stats?year={season}',
-                  f'{origin}/sports/{team.sport}/stats']
+    authorities = [parsed.netloc]
+    if parsed.hostname.startswith('www.'):
+        authorities.append(parsed.netloc[4:])
+    authorities.extend(sorted(school_source_hosts(team.roster_url) - {host(team.roster_url)}))
+    candidates = [f'{parsed.scheme}://{authority}/sports/{team.sport}/{suffix}'
+                  for suffix in (f'stats/{season}', f'stats?year={season}', 'stats')
+                  for authority in dict.fromkeys(authorities)]
     failures = []
     for url in candidates:
         try:
-            content = fetch_source(url, capture_dir=capture_dir, refresh=refresh)
+            content = fetch_source(url, capture_dir=capture_dir, refresh=refresh, expected_hosts=school_source_hosts(team.roster_url))
             result = parse_stat_identities(content, source_url=url, season=season, sport=team.sport, athletics_url=team.roster_url)
             return {**result, 'url': url, 'sha256': hashlib.sha256(content).hexdigest(), 'source_failures': failures}
         except SourceError as exc:
@@ -134,7 +145,7 @@ def supplement_records(team, identities, *, season, capture_dir=None, refresh=Fa
                  'biography_url': identity['source_url'], 'appearances': identity['appearances']}
         staff = False
         try:
-            bio = fetch_source(identity['source_url'], capture_dir=capture_dir, refresh=refresh)
+            bio = fetch_source(identity['source_url'], capture_dir=capture_dir, refresh=refresh, expected_hosts=school_source_hosts(team.roster_url))
             position = biography_position(bio, source_url=identity['source_url'], season=season, sport=team.sport,
                                           player_name=f'{identity["first_name"]} {identity["last_name"]}')
             staff = position['role'] != 'player'
@@ -144,7 +155,10 @@ def supplement_records(team, identities, *, season, capture_dir=None, refresh=Fa
             photo = BeautifulSoup(bio, 'html.parser').select_one('.sidearm-roster-player-image img')
             image = (photo.get('data-src') or photo.get('src')) if photo else ''
             if image:
-                record['photo_url'] = canonical_url(urljoin(identity['source_url'], image))
+                try:
+                    record['photo_url'] = canonical_url(urljoin(identity['source_url'], image))
+                except SourceError as exc:
+                    proof['photo_error'] = str(exc)
             proof['position_source'] = position
         except SourceError as exc:
             if staff:

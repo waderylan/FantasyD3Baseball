@@ -13,7 +13,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 from league.sources import (SourceError, _public_url, canonical_url, capture_source,
-                            fetch_source, normalize_name, parse_position, parse_roster)
+                            fetch_source, normalize_name, parse_position, parse_roster, require_source_host, school_source_hosts)
 
 
 STAFF_ROLES = {'student assistant', 'student assistant coach', 'team manager',
@@ -101,9 +101,10 @@ def parse_roster_with_biographies(content, *, source_url, season, sport='basebal
                     pass
                 name = cells[name_index].get_text(' ', strip=True)
                 try:
-                    if not href or urllib.parse.urlsplit(href).hostname != urllib.parse.urlsplit(source_url).hostname:
+                    if not href:
                         raise SourceError('Missing same-school biography link.')
-                    bio = fetch_source(href, capture_dir=capture_dir, refresh=refresh)
+                    require_source_host(href, school_source_hosts(source_url))
+                    bio = fetch_source(href, capture_dir=capture_dir, refresh=refresh, expected_hosts=school_source_hosts(source_url))
                     proof = biography_position(bio, source_url=href, season=season, sport=sport, player_name=name)
                     proof.update(player=name, source_id=source_id, roster_value=position)
                     evidence.append(proof)
@@ -130,7 +131,7 @@ def parse_roster_with_biographies(content, *, source_url, season, sport='basebal
                             **({'allow_unknown_positions': True} if allow_unknown_positions else {}))
 
 
-def fetch_rendered_roster(url, *, season, sport, capture_dir=None):
+def fetch_rendered_roster(url, *, season, sport, capture_dir=None, expected_hosts=None):
     """Render a public roster in a fresh browser; save no authentication state."""
     if os.environ.get('FANTASY_SOURCE_OFFLINE', '').lower() in ('1', 'true', 'yes'):
         raise SourceError('Browser recovery is unavailable; offline source mode blocks network requests.')
@@ -139,6 +140,8 @@ def fetch_rendered_roster(url, *, season, sport, capture_dir=None):
     except ImportError as exc:
         raise SourceError('Browser recovery requires uv sync --group dev.') from exc
     url = canonical_url(url)
+    expected_hosts = expected_hosts if expected_hosts is not None else school_source_hosts(url)
+    require_source_host(url, expected_hosts)
     _public_url(url)
     try:
         with sync_playwright() as playwright:
@@ -161,6 +164,8 @@ def fetch_rendered_roster(url, *, season, sport, capture_dir=None):
                         return
                     host = urllib.parse.urlsplit(requested).netloc
                     try:
+                        if route.request.is_navigation_request() and route.request.frame.parent_frame is None:
+                            require_source_host(requested, expected_hosts)
                         if host not in public_hosts:
                             _public_url(requested)
                             public_hosts.add(host)
@@ -176,8 +181,7 @@ def fetch_rendered_roster(url, *, season, sport, capture_dir=None):
                 page.wait_for_function("""() => document.querySelector('table tbody tr') &&
                     /roster/i.test(document.querySelector('h1')?.textContent || '')""", timeout=20000)
                 final_url = canonical_url(page.url)
-                if urllib.parse.urlsplit(final_url).hostname != urllib.parse.urlsplit(url).hostname:
-                    raise SourceError('Browser roster left the official school host.')
+                require_source_host(final_url, expected_hosts)
                 content = page.content().encode('utf-8')
                 if len(content) > 15000000:
                     raise SourceError('Rendered roster exceeds 15000000 bytes.')
@@ -210,6 +214,7 @@ def recover_roster(team=None, *, season, sport, capture_dir=None, refresh=False,
     if not athletics_url:
         raise SourceError('Roster recovery requires an official school origin.')
     base = canonical_url(athletics_url)
+    expected_hosts = school_source_hosts(base)
     presto_sport = {'baseball': 'bsb', 'softball': 'sball'}[sport]
     candidates = [existing_url, urllib.parse.urljoin(base, f'/sports/{sport}/roster/{season}'),
                   urllib.parse.urljoin(base, f'/sports/{presto_sport}/{season-1}-{str(season)[-2:]}/roster')]
@@ -217,7 +222,7 @@ def recover_roster(team=None, *, season, sport, capture_dir=None, refresh=False,
     for url in dict.fromkeys(candidate for candidate in candidates if candidate):
         proof = []
         try:
-            content = fetch_source(url, capture_dir=capture_dir, refresh=refresh)
+            content = fetch_source(url, capture_dir=capture_dir, refresh=refresh, expected_hosts=expected_hosts)
             try:
                 records = parse_roster_with_biographies(content, source_url=url, season=season, sport=sport,
                                                        capture_dir=capture_dir, refresh=refresh, provenance=proof,
@@ -228,7 +233,7 @@ def recover_roster(team=None, *, season, sport, capture_dir=None, refresh=False,
                 # render a blank-position roster to hide a validation failure.
                 if b'JavaScript is disabled' not in content and b'Incapsula' not in content:
                     raise
-                content = fetch_rendered_roster(url, season=season, sport=sport, capture_dir=capture_dir)
+                content = fetch_rendered_roster(url, season=season, sport=sport, capture_dir=capture_dir, expected_hosts=expected_hosts)
                 records = parse_roster(content, source_url=url, season=season, sport=sport,
                                        position_overrides=position_overrides)
                 proof.append({'source_url': url, 'season': season, 'transport': 'browser-rendered'})

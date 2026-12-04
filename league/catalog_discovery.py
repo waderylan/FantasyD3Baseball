@@ -10,7 +10,7 @@ from django.db import transaction
 from league.ingestion import discover_games, resolve_team
 from league.management.commands.sync_rosters import store_roster, roster_difference
 from league.models import ConferenceMembership, RealTeam
-from league.sources import SourceError, canonical_url, fetch_source, normalize_name, parse_roster
+from league.sources import SourceError, canonical_url, fetch_source, normalize_name, parse_roster, school_source_hosts
 from league.roster_recovery import recover_roster
 
 
@@ -57,6 +57,7 @@ def standings_for_season(conference, *, season, sport, capture_dir=None, refresh
 
 
 def discover_roster_source(*, athletics_url, existing_url, season, sport, capture_dir=None, position_overrides=None, refresh=False, allow_unknown_positions=False, include_records=False):
+    expected_hosts = school_source_hosts(athletics_url or existing_url)
     def result(url, records, provenance):
         summary = {'url': url, 'players': len(records), 'photos': sum(bool(player['photo_url']) for player in records)}
         if include_records:
@@ -77,7 +78,7 @@ def discover_roster_source(*, athletics_url, existing_url, season, sport, captur
             continue
         checked.add(url)
         try:
-            content = fetch_source(url, capture_dir=capture_dir, refresh=refresh)
+            content = fetch_source(url, capture_dir=capture_dir, refresh=refresh, expected_hosts=expected_hosts)
             players = parse_roster(content, source_url=url, season=season, sport=sport, position_overrides=position_overrides)
             return result(url, players, [{'source_url': url, 'season': season, 'sha256': hashlib.sha256(content).hexdigest()}])
         except SourceError as exc:
@@ -87,7 +88,7 @@ def discover_roster_source(*, athletics_url, existing_url, season, sport, captur
     if athletics_url:
         landing_url = urllib.parse.urljoin(athletics_url, f'/sports/{sport}')
         try:
-            soup = BeautifulSoup(fetch_source(landing_url, capture_dir=capture_dir, refresh=refresh), 'html.parser')
+            soup = BeautifulSoup(fetch_source(landing_url, capture_dir=capture_dir, refresh=refresh, expected_hosts=expected_hosts), 'html.parser')
             links = []
             for anchor in soup.select('a[href]'):
                 href = urllib.parse.urljoin(landing_url, anchor['href'])
@@ -99,7 +100,7 @@ def discover_roster_source(*, athletics_url, existing_url, season, sport, captur
                     continue
                 checked.add(url)
                 try:
-                    content = fetch_source(url, capture_dir=capture_dir, refresh=refresh)
+                    content = fetch_source(url, capture_dir=capture_dir, refresh=refresh, expected_hosts=expected_hosts)
                     players = parse_roster(content, source_url=url, season=season, sport=sport, position_overrides=position_overrides)
                     return result(url, players, [{'source_url': url, 'season': season, 'sha256': hashlib.sha256(content).hexdigest()}])
                 except SourceError as exc:

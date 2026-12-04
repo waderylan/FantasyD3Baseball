@@ -6,6 +6,15 @@ URLs containing ``{season}`` are expanded by the catalog commands.
 
 DIRECTORY_URL = 'https://www.ncsasports.org/baseball/division-3-colleges'
 
+# Same-institution migrations verified by the captured official 2026 roster
+# headers and school source links in roster_audit2026. Redirects outside these
+# explicit groups cannot supply another school's roster or statistics facts.
+SCHOOL_REDIRECT_HOSTS = [
+    {'athletics.sjfc.edu', 'sjfathletics.com'},
+    {'ucpioneers.com', 'uticapioneers.com'},
+    {'smithpioneers.com', 'gosmithbears.com'},
+]
+
 from .catalog_expansion import EXPANDED_CONFERENCES, EXPANSION_TEAM_ALIASES
 
 # Exact school display variants, scoped to the athletics host supplied by the

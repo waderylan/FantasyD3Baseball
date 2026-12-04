@@ -9,7 +9,7 @@ from django.db import transaction
 from league.models import Player, RealTeam
 from league.catalog_sources import ROSTER_POSITION_CORRECTIONS
 from league.ingestion import selected_conferences
-from league.sources import SourceError, fetch_source, normalize_name, parse_roster
+from league.sources import SourceError, fetch_source, normalize_name, parse_roster, school_source_hosts
 from league.roster_recovery import recover_roster
 
 
@@ -104,7 +104,7 @@ class Command(BaseCommand):
                 corrections = ROSTER_POSITION_CORRECTIONS.get((team.abbreviation, options['sport'], season), {})
                 overrides = {key: value['position'] for key, value in corrections.items()}
                 try:
-                    content = fetch_source(url, capture_dir=options['capture_dir'], refresh=options['refresh'])
+                    content = fetch_source(url, capture_dir=options['capture_dir'], refresh=options['refresh'], expected_hosts=school_source_hosts(team.roster_url))
                     records = parse_roster(content, source_url=url, season=season, sport=options['sport'], position_overrides=overrides)
                 except SourceError as primary:
                     item['primary_error'] = str(primary)

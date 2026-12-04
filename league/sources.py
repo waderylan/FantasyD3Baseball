@@ -25,7 +25,11 @@ class SourceError(ValueError):
 
 
 def canonical_url(url):
-    parsed = urllib.parse.urlsplit(url)
+    try:
+        parsed = urllib.parse.urlsplit(url)
+        parsed.port
+    except (TypeError, ValueError) as exc:
+        raise SourceError('Source URL has an invalid host or port.') from exc
     if parsed.scheme not in ('http', 'https') or not parsed.hostname or parsed.username or parsed.password:
         raise SourceError('Source URL must be a public HTTP or HTTPS URL.')
     query = [(key, value) for key, value in urllib.parse.parse_qsl(parsed.query, keep_blank_values=True)
@@ -44,14 +48,40 @@ def _public_url(url):
         raise SourceError('Source host must resolve to public addresses.')
 
 
+def school_source_hosts(url):
+    from league.catalog_sources import SCHOOL_REDIRECT_HOSTS
+    host = (urllib.parse.urlsplit(url).hostname or '').lower().removeprefix('www.')
+    allowed = {host} if host else set()
+    for group in SCHOOL_REDIRECT_HOSTS:
+        if host in group:
+            allowed.update(group)
+    return allowed
+
+
+def require_source_host(url, expected_hosts):
+    if expected_hosts is None:
+        return
+    values = [expected_hosts] if isinstance(expected_hosts, str) else expected_hosts
+    allowed = {(urllib.parse.urlsplit(value if '://' in value else '//' + value).hostname or '').lower().removeprefix('www.') for value in values}
+    host = (urllib.parse.urlsplit(url).hostname or '').lower().removeprefix('www.')
+    if not host or host not in allowed:
+        raise SourceError(f'School source host {host!r} is outside verified institution hosts {sorted(allowed)}.')
+
+
 class _PublicRedirect(urllib.request.HTTPRedirectHandler):
+    def __init__(self, expected_hosts=None):
+        super().__init__()
+        self.expected_hosts = expected_hosts
+
     def redirect_request(self, req, fp, code, msg, headers, newurl):
+        require_source_host(newurl, self.expected_hosts)
         _public_url(newurl)
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
-def fetch_source(url, *, capture_dir=None, maximum_bytes=15_000_000, refresh=False):
+def fetch_source(url, *, capture_dir=None, maximum_bytes=15_000_000, refresh=False, expected_hosts=None):
     url = canonical_url(url)
+    require_source_host(url, expected_hosts)
     cache_index = Path(capture_dir) / ('url-' + hashlib.sha256(url.encode()).hexdigest() + '.index.json') if capture_dir else None
     if cache_index and cache_index.exists() and not refresh:
         pointer = json.loads(cache_index.read_text(encoding='utf-8'))
@@ -62,6 +92,7 @@ def fetch_source(url, *, capture_dir=None, maximum_bytes=15_000_000, refresh=Fal
         if pointer.get('requested_url', url) != url:
             raise SourceError('Source cache index does not identify the requested URL.')
         final_url = canonical_url(metadata['url'])
+        require_source_host(final_url, expected_hosts)
         if pointer.get('final_url'):
             if final_url != pointer['final_url']:
                 raise SourceError('Source cache metadata URL differs from the captured redirect destination.')
@@ -79,9 +110,10 @@ def fetch_source(url, *, capture_dir=None, maximum_bytes=15_000_000, refresh=Fal
                                                   'Accept': 'text/html,application/json,application/pdf'})
     try:
         time.sleep(0.25)
-        with urllib.request.build_opener(_PublicRedirect()).open(request, timeout=45) as response:
-            content = response.read(maximum_bytes + 1)
+        with urllib.request.build_opener(_PublicRedirect(expected_hosts)).open(request, timeout=45) as response:
             final_url = response.geturl()
+            require_source_host(final_url, expected_hosts)
+            content = response.read(maximum_bytes + 1)
             content_type = response.headers.get('Content-Type', '')
     except (OSError, urllib.error.URLError) as exc:
         raise SourceError(f'Cannot fetch {url}: {exc}') from exc
