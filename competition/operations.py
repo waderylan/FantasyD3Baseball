@@ -77,6 +77,9 @@ def update_policy(league, *, actor, roster_locked, features, reason):
         before['released_coach_entries'] = released_coaches
     policy.roster_locked, policy.features = roster_locked, features
     policy.save(update_fields=['roster_locked', 'features'])
+    if before['features'].get('waivers', False) and not features['waivers']:
+        from .waivers import cancel_pending_waivers
+        cancel_pending_waivers(league)
     if before['features'].get('draft_clock', False) != features.get('draft_clock', False):
         from .draft_clock import sync_turn
         draft = Draft.objects.filter(league=league).first()

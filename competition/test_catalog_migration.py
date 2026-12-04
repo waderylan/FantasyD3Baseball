@@ -136,6 +136,11 @@ class CatalogMigrationTests(unittest.TestCase):
     def test_downgrade_refuses_before_recreating_empty_original_tables(self):
         self.old('FantasyTeam').create(name='Original owner', password_hash=make_password('secret'))
         apps = self.migrate_forward()
+        # Reversible feature tables may be removed before reaching the catalog
+        # boundary. Check that the irreversible core itself stays untouched.
+        core_targets = [('competition', '0008_league_discovery'),
+                        ('league', '0033_schedule_source_lifecycle')]
+        MigrationExecutor(self.connection).migrate(core_targets)
         tables = set(self.connection.introspection.table_names())
         self.assertNotIn('league_fantasyteam', tables)
         executor = MigrationExecutor(self.connection)
