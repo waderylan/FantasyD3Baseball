@@ -1,0 +1,80 @@
+"""Exact player aliases require captured official season and source-ID evidence."""
+import datetime as dt
+import json
+from pathlib import Path
+
+from bs4 import BeautifulSoup
+from django.test import SimpleTestCase, TestCase
+
+from league.catalog_sources import PLAYER_NAME_ALIASES
+from league.ingestion import prepare_game_logs
+from league.models import Player, RealTeam
+from league.sources import SourceError, canonical_url, normalize_name, read_capture
+
+
+DIRECTORY = Path(__file__).parent / 'source_fixtures' / 'player_aliases2026'
+MANIFEST = json.loads((DIRECTORY / 'manifest.json').read_text(encoding='utf-8'))
+
+
+class OfficialPlayerAliasEvidenceTests(SimpleTestCase):
+    def test_each_alias_has_official_2026_text_and_a_link_to_its_exact_source_id(self):
+        for case in MANIFEST['cases']:
+            with self.subTest(team=case['team'], source_id=case['source_id']):
+                texts = []
+                headings = []
+                links = []
+                for url in case['proof_urls']:
+                    pointer = MANIFEST['captures'][canonical_url(url)]
+                    content, _ = read_capture(DIRECTORY / pointer['metadata'])
+                    soup = BeautifulSoup(content, 'html.parser')
+                    for tag in soup(['script', 'style']):
+                        tag.decompose()
+                    texts.append(soup.get_text(' ', strip=True))
+                    headings.extend(tag.get_text(' ', strip=True) for tag in soup.select('title,h1,h2'))
+                    links.extend(a['href'] for a in soup.select('a[href]'))
+                combined = ' '.join(texts)
+                self.assertTrue(any('2026' in heading and ('Baseball' in heading or 'baseball' in heading) for heading in headings))
+                for text in case['proof_text']:
+                    self.assertIn(text, combined)
+                self.assertTrue(any('/' + case['source_id'] in link and '/roster/' in link for link in links), case['source_url'])
+                for alias in case['aliases']:
+                    key = normalize_name(alias['first_name'] + ' ' + alias['last_name'])
+                    registered = PLAYER_NAME_ALIASES[(case['team'], 'baseball', 2026)][key]
+                    self.assertEqual(registered['source_id'], case['source_id'])
+                    self.assertEqual(registered['source_url'], case['source_url'])
+
+
+class ExactPlayerAliasScopeTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.targets = {}
+        for case in MANIFEST['cases']:
+            team, _ = RealTeam.objects.get_or_create(abbreviation=case['team'], sport='baseball', defaults={'name': case['team']})
+            player = Player.objects.create(real_team=team, first_name=case['first_name'], last_name=case['last_name'],
+                                           source_id=case['source_id'], source_url=case['source_url'], season=2026, position='P')
+            cls.targets[(case['team'], case['source_id'])] = player
+
+    def parsed(self, team, alias):
+        return {'hitting': {team.name: [{**alias, 'ab': 1}]}, 'pitching': {team.name: [{**alias, 'outs': 3}]}}
+
+    def test_observed_aliases_resolve_to_the_exact_official_player(self):
+        for case in MANIFEST['cases']:
+            player = self.targets[(case['team'], case['source_id'])]
+            for alias in case['aliases']:
+                with self.subTest(team=case['team'], alias=alias):
+                    prepared = prepare_game_logs(self.parsed(player.real_team, alias), game_date=dt.date(2026, 3, 1), sport='baseball')
+                    for kind in ('hitting', 'pitching'):
+                        self.assertEqual([target.pk for target, _ in prepared[kind]], [player.pk])
+
+    def test_aliases_do_not_apply_to_another_team_sport_or_season(self):
+        for index, case in enumerate(MANIFEST['cases']):
+            alias = case['aliases'][0]
+            with self.subTest(team=case['team']):
+                for sport, abbreviation, season in [('baseball', 'OTHER' + str(index), 2026),
+                                                     ('softball', case['team'], 2026),
+                                                     ('baseball', case['team'], 2027)]:
+                    team, _ = RealTeam.objects.get_or_create(abbreviation=abbreviation, sport=sport, defaults={'name': abbreviation})
+                    Player.objects.create(real_team=team, first_name=case['first_name'], last_name=case['last_name'],
+                                          source_id=case['source_id'], source_url=case['source_url'], season=season, position='P')
+                    with self.assertRaises(SourceError):
+                        prepare_game_logs(self.parsed(team, alias), game_date=dt.date(season, 3, 1), sport=sport)

@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://gobrockport.com/sports/baseball/stats/2026",
+  "fetched_at": "2026-12-04T19:36:58.189665+00:00",
+  "sha256": "2a87662379f8717e9d057f741144070f1ff9380afc0ecf0dde3de2b9245682b1",
+  "file": "2a87662379f8717e9d057f741144070f1ff9380afc0ecf0dde3de2b9245682b1.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "metadata_file": "2a87662379f8717e9d057f741144070f1ff9380afc0ecf0dde3de2b9245682b1-441b3b1f07212cb6.source.json"
+}

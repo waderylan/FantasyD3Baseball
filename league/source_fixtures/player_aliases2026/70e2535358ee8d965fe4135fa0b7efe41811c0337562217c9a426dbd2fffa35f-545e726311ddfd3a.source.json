@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://athletics.middlebury.edu/sports/baseball/stats/2026",
+  "fetched_at": "2026-12-04T19:36:47.004870+00:00",
+  "sha256": "70e2535358ee8d965fe4135fa0b7efe41811c0337562217c9a426dbd2fffa35f",
+  "file": "70e2535358ee8d965fe4135fa0b7efe41811c0337562217c9a426dbd2fffa35f.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "metadata_file": "70e2535358ee8d965fe4135fa0b7efe41811c0337562217c9a426dbd2fffa35f-545e726311ddfd3a.source.json"
+}

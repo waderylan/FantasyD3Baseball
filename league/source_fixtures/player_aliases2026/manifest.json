@@ -1,0 +1,212 @@
+{
+  "schema": 1,
+  "season": 2026,
+  "sport": "baseball",
+  "captures": {
+    "https://bantamsports.com/sports/baseball/roster/timothy-domizio/14224": {
+      "metadata": "ea793b14124dcc02341e31e66653f3a921e94bd5085d63e694a99548225add72-013afca2ecfaad7d.source.json",
+      "final_url": "https://bantamsports.com/sports/baseball/roster/timothy-domizio/14224"
+    },
+    "https://bantamsports.com/news/2026/5/4/baseball-timmy-domizio-tabbed-as-nescac-player-of-the-week.aspx": {
+      "metadata": "319db4133095fe73eebe40658484388bfc413502154fb9460cbbb0567b8bab60-24566e4a6bf510d1.source.json",
+      "final_url": "https://bantamsports.com/news/2026/5/4/baseball-timmy-domizio-tabbed-as-nescac-player-of-the-week.aspx"
+    },
+    "https://bantamsports.com/sports/baseball/stats/2026": {
+      "metadata": "d4723193a31ba8df2e1a71444f18db30c1b45e5b8428486db5b4eb5a9851aeed-0f897daf565f1084.source.json",
+      "final_url": "https://bantamsports.com/sports/baseball/stats/2026"
+    },
+    "https://bantamsports.com/sports/baseball/roster/quintin-sotero/14243": {
+      "metadata": "fe99bc57c9152e588e184bcc20bea5a815072f3ce5e64fc1da493425c06384f8-4de0a47864e0d5fb.source.json",
+      "final_url": "https://bantamsports.com/sports/baseball/roster/quintin-sotero/14243"
+    },
+    "https://gobatesbobcats.com/sports/baseball/roster/diego-r-sarabia/17228": {
+      "metadata": "cf393dcf00a489e2060f98d4191c1d8e310006d3fda3f8ebf93d89d68a044de1-05a6dc7d2e6af2e2.source.json",
+      "final_url": "https://gobatesbobcats.com/sports/baseball/roster/diego-r-sarabia/17228"
+    },
+    "https://gobatesbobcats.com/sports/baseball/stats/2026": {
+      "metadata": "aebc5d7a3c1eb0464522be2a7f1d598b02abf79e0ee5eb616e94b8cea4129fd8-218c787b53511d1c.source.json",
+      "final_url": "https://gobatesbobcats.com/sports/baseball/stats/2026"
+    },
+    "https://athletics.middlebury.edu/sports/baseball/roster/pablo-spielman-rodriguez/19947": {
+      "metadata": "9461b6464266b39911c124e2ab017f0c11032f5430e51f0c7e204a3a925408eb-a9e331b5f407e417.source.json",
+      "final_url": "https://athletics.middlebury.edu/sports/baseball/roster/pablo-spielman-rodriguez/19947"
+    },
+    "https://athletics.middlebury.edu/sports/baseball/stats/2026": {
+      "metadata": "70e2535358ee8d965fe4135fa0b7efe41811c0337562217c9a426dbd2fffa35f-545e726311ddfd3a.source.json",
+      "final_url": "https://athletics.middlebury.edu/sports/baseball/stats/2026"
+    },
+    "https://babsonathletics.com/sports/baseball/roster/bobby-christensen/9478": {
+      "metadata": "f3e6d22803d1c3b25c42f13de73d12ba64c7e83ad31c4df7789899b56025d6bf-4f6db5e7a5818c6d.source.json",
+      "final_url": "https://babsonathletics.com/sports/baseball/roster/bobby-christensen/9478"
+    },
+    "https://babsonathletics.com/news/2026/2/28/baseball-drops-game-two-at-no-1-6-trinity-9-4.aspx": {
+      "metadata": "ea70e5b28e128730881a36d1fb463eb91a0eaafbde0095d8cbd981b30eefc45d-a298933387ea2dc6.source.json",
+      "final_url": "https://babsonathletics.com/news/2026/2/28/baseball-drops-game-two-at-no-1-6-trinity-9-4.aspx"
+    },
+    "https://salveathletics.com/sports/baseball/stats/2026": {
+      "metadata": "d5721729698fdad7167e67fa8c6c14754fa964505c004489c338e7972a8207de-6ed57329aed087ba.source.json",
+      "final_url": "https://salveathletics.com/sports/baseball/stats/2026"
+    },
+    "https://gobrockport.com/sports/baseball/roster/brendan-pajak/16245": {
+      "metadata": "de902d55109148a2574c1ebfffee39f1f8ebf97e6b9727944c85adee0d494aa7-487d3cdc3ae88e55.source.json",
+      "final_url": "https://gobrockport.com/sports/baseball/roster/brendan-pajak/16245"
+    },
+    "https://gobrockport.com/sports/baseball/stats/2026": {
+      "metadata": "2a87662379f8717e9d057f741144070f1ff9380afc0ecf0dde3de2b9245682b1-441b3b1f07212cb6.source.json",
+      "final_url": "https://gobrockport.com/sports/baseball/stats/2026"
+    }
+  },
+  "cases": [
+    {
+      "team": "TRICT",
+      "first_name": "Timothy",
+      "last_name": "Domizio",
+      "source_id": "14224",
+      "aliases": [
+        {
+          "first_name": "Timmy",
+          "last_name": "Domizio"
+        }
+      ],
+      "proof_text": [
+        "Timmy Domizio",
+        "Timothy Domizio"
+      ],
+      "source_url": "https://bantamsports.com/sports/baseball/roster/timothy-domizio/14224",
+      "proof_urls": [
+        "https://bantamsports.com/sports/baseball/roster/timothy-domizio/14224",
+        "https://bantamsports.com/news/2026/5/4/baseball-timmy-domizio-tabbed-as-nescac-player-of-the-week.aspx",
+        "https://bantamsports.com/sports/baseball/stats/2026"
+      ]
+    },
+    {
+      "team": "TRICT",
+      "first_name": "Quintin",
+      "last_name": "Sotero",
+      "source_id": "14243",
+      "aliases": [
+        {
+          "first_name": "Quinn",
+          "last_name": "Sotero"
+        }
+      ],
+      "proof_text": [
+        "Quinn Sotero",
+        "Sotero, Quintin"
+      ],
+      "source_url": "https://bantamsports.com/sports/baseball/roster/quintin-sotero/14243",
+      "proof_urls": [
+        "https://bantamsports.com/sports/baseball/roster/quintin-sotero/14243",
+        "https://bantamsports.com/sports/baseball/stats/2026"
+      ]
+    },
+    {
+      "team": "BATES",
+      "first_name": "Diego",
+      "last_name": "R. Sarabia",
+      "source_id": "17228",
+      "aliases": [
+        {
+          "first_name": "Diego",
+          "last_name": "Sarabia"
+        }
+      ],
+      "proof_text": [
+        "Diego Sarabia",
+        "Sarabia, Diego R."
+      ],
+      "source_url": "https://gobatesbobcats.com/sports/baseball/roster/diego-r-sarabia/17228",
+      "proof_urls": [
+        "https://gobatesbobcats.com/sports/baseball/roster/diego-r-sarabia/17228",
+        "https://gobatesbobcats.com/sports/baseball/stats/2026"
+      ]
+    },
+    {
+      "team": "MID",
+      "first_name": "Pablo",
+      "last_name": "Spielman-Rodriguez",
+      "source_id": "19947",
+      "aliases": [
+        {
+          "first_name": "P.",
+          "last_name": "Spielman"
+        }
+      ],
+      "proof_text": [
+        "P. Spielman",
+        "Spielman-Rodriguez, Pablo"
+      ],
+      "source_url": "https://athletics.middlebury.edu/sports/baseball/roster/pablo-spielman-rodriguez/19947",
+      "proof_urls": [
+        "https://athletics.middlebury.edu/sports/baseball/roster/pablo-spielman-rodriguez/19947",
+        "https://athletics.middlebury.edu/sports/baseball/stats/2026"
+      ]
+    },
+    {
+      "team": "BAB",
+      "first_name": "Bobby",
+      "last_name": "Christensen",
+      "source_id": "9478",
+      "aliases": [
+        {
+          "first_name": "Robert",
+          "last_name": "Christensen"
+        }
+      ],
+      "proof_text": [
+        "Robert Christensen",
+        "Bobby Christensen"
+      ],
+      "source_url": "https://babsonathletics.com/sports/baseball/roster/bobby-christensen/9478",
+      "proof_urls": [
+        "https://babsonathletics.com/sports/baseball/roster/bobby-christensen/9478",
+        "https://babsonathletics.com/news/2026/2/28/baseball-drops-game-two-at-no-1-6-trinity-9-4.aspx"
+      ]
+    },
+    {
+      "team": "SALVE",
+      "first_name": "Luis",
+      "last_name": "Ortiz Ramirez",
+      "source_id": "10792",
+      "aliases": [
+        {
+          "first_name": "L.",
+          "last_name": "Ortiz"
+        },
+        {
+          "first_name": "Luis",
+          "last_name": "Ortiz"
+        }
+      ],
+      "proof_text": [
+        "Luis Ortiz",
+        "Ortiz Ramirez, Luis"
+      ],
+      "source_url": "https://salveathletics.com/sports/baseball/roster/luis-ortiz-ramirez/10792",
+      "proof_urls": [
+        "https://salveathletics.com/sports/baseball/stats/2026"
+      ]
+    },
+    {
+      "team": "EMPBRK",
+      "first_name": "Brendan",
+      "last_name": "Pajak",
+      "source_id": "16245",
+      "aliases": [
+        {
+          "first_name": "Brenden",
+          "last_name": "Pajak"
+        }
+      ],
+      "proof_text": [
+        "Pajak, Brenden",
+        "Pajak, Brendan"
+      ],
+      "source_url": "https://gobrockport.com/sports/baseball/roster/brendan-pajak/16245",
+      "proof_urls": [
+        "https://gobrockport.com/sports/baseball/roster/brendan-pajak/16245",
+        "https://gobrockport.com/sports/baseball/stats/2026"
+      ]
+    }
+  ]
+}

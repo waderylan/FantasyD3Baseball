@@ -48,6 +48,26 @@ ROSTER_POSITION_CORRECTIONS = {
 # Box-score display names differ from official roster names. Targets use the
 # school's own player ID; each alias is limited to one team, sport, and season.
 PLAYER_NAME_ALIASES = {
+    ('TRICT', 'baseball', 2026): {
+        'timmydomizio': {'source_id': '14224', 'source_url': 'https://bantamsports.com/sports/baseball/roster/timothy-domizio/14224'},
+        'quinnsotero': {'source_id': '14243', 'source_url': 'https://bantamsports.com/sports/baseball/roster/quintin-sotero/14243'},
+    },
+    ('BATES', 'baseball', 2026): {
+        'diegosarabia': {'source_id': '17228', 'source_url': 'https://gobatesbobcats.com/sports/baseball/roster/diego-r-sarabia/17228'},
+    },
+    ('MID', 'baseball', 2026): {
+        'pspielman': {'source_id': '19947', 'source_url': 'https://athletics.middlebury.edu/sports/baseball/roster/pablo-spielman-rodriguez/19947'},
+    },
+    ('BAB', 'baseball', 2026): {
+        'robertchristensen': {'source_id': '9478', 'source_url': 'https://babsonathletics.com/sports/baseball/roster/bobby-christensen/9478'},
+    },
+    ('SALVE', 'baseball', 2026): {
+        'lortiz': {'source_id': '10792', 'source_url': 'https://salveathletics.com/sports/baseball/roster/luis-ortiz-ramirez/10792'},
+        'luisortiz': {'source_id': '10792', 'source_url': 'https://salveathletics.com/sports/baseball/roster/luis-ortiz-ramirez/10792'},
+    },
+    ('EMPBRK', 'baseball', 2026): {
+        'brendenpajak': {'source_id': '16245', 'source_url': 'https://gobrockport.com/sports/baseball/roster/brendan-pajak/16245'},
+    },
     ('JHU', 'baseball', 2026): {
         'mikebaturin': {'source_id': '21448', 'source_url': 'https://hopkinssports.com/sports/baseball/roster/michael-baturin/21448'},
     },
