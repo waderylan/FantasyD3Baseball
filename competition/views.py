@@ -8,9 +8,9 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import redirect_to_login
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.paginator import Paginator
-from django.db.models import CharField, F, Q, Value, Window
+from django.db.models import Case, CharField, F, Q, When, Window
 from django.db.models.fields.json import KeyTextTransform
-from django.db.models.functions import Coalesce, NullIf, RowNumber
+from django.db.models.functions import Greatest, Least, RowNumber
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
@@ -339,10 +339,14 @@ def games(request, league):
             qs = qs.none()
     else:
         scheduled, qs = scheduled.none(), qs.none()
-    scheduled = scheduled.annotate(_fixture_identity=Coalesce(
-        NullIf(KeyTextTransform('display_fixture_key', 'source_details'), Value('')),
-        F('source_event_id'), output_field=CharField(),
-    )).annotate(_fixture_row=Window(expression=RowNumber(), partition_by=[F('_fixture_identity')],
+    scheduled = scheduled.annotate(_fixture_identity=Case(
+        When(status='FINAL', start_time_utc__isnull=False, home_score__isnull=False, away_score__isnull=False,
+             source_details__display_fixture_key__regex=r'^v1:[0-9a-f]{64}$',
+             then=KeyTextTransform('display_fixture_key', 'source_details')),
+        default=F('source_event_id'), output_field=CharField(),
+    )).annotate(_fixture_row=Window(expression=RowNumber(), partition_by=[F('_fixture_identity'),
+        F('date'), F('sport'), F('game_number'), F('start_time_utc'), Least('home_score', 'away_score'),
+        Greatest('home_score', 'away_score')],
         order_by=F('pk').asc())).filter(_fixture_row=1)
     query = request.GET.copy()
     query.pop('page', None)

@@ -14,6 +14,7 @@ from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
 
 from .models import HittingGameLog, PitchingGameLog, Player, RealGame, RealTeam, ScheduledGame
+from .schedule_identity import preserve_schedule_metadata
 
 logger = logging.getLogger(__name__)
 HITTING_FIELDS = ('ab', 'runs', 'hits', 'doubles', 'triples', 'hr', 'rbi', 'bb', 'so', 'sb', 'cs', 'hbp')
@@ -331,6 +332,7 @@ def ingest_schedule(request):
                     _error('Schedule event ID belongs to a different sport.')
                 if existing and existing.date.year != defaults['date'].year:
                     _error('Schedule event ID belongs to a different season.')
+                preserve_schedule_metadata(existing, defaults)
                 ScheduledGame.objects.update_or_create(source_event_id=event_id, defaults=defaults)
     except ValidationError as exc:
         return JsonResponse({'error': ' '.join(exc.messages)}, status=400)

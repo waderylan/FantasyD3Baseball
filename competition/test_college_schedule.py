@@ -73,9 +73,11 @@ class CollegeScheduleTests(TestCase):
                 ScheduledGame.objects.create(conference=conference, sport='baseball', date=datetime.date(2026, 3, 2),
                     source_event_id=f'{prefix}-{number}', home_team_name=f'Home {number}', away_team_name='Away',
                     status='FINAL', home_score=3, away_score=1,
-                    source_details={'display_fixture_key': f'verified-key-{number}'})
+                    start_time_utc=datetime.datetime(2026, 3, 2, 18, tzinfo=datetime.timezone.utc),
+                    source_details={'display_fixture_key': f'v1:{number:064x}'})
         self.fixture('DH-second', game_number=2, status='FINAL', home_score=3, away_score=1,
-                     source_details={'display_fixture_key': 'verified-second-game'})
+                     start_time_utc=datetime.datetime(2026, 3, 2, 20, tzinfo=datetime.timezone.utc),
+                     source_details={'display_fixture_key': 'v1:' + 'f' * 64})
         self.fixture('unknown-identity-one')
         self.fixture('unknown-identity-two')
         response = self.client.get(self.url, {'schedule_page': 2})

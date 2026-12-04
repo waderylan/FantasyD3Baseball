@@ -4,13 +4,14 @@ import hashlib
 import json
 import os
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from django.core.management.base import BaseCommand, CommandError
 from django.core.serializers.json import DjangoJSONEncoder
 
 from league.ingestion import TeamIdentityConflict, discover_games, prepare_game_logs, selected_conferences
 from league.management.commands.scrape_stats import read_game
-from league.models import ConferenceMembership, Player
+from league.models import ConferenceMembership, Player, RealTeam
 from league.published_totals import compare_published_totals
 from league.source_recovery import recover_boxscore
 from league.sources import SourceError, calendar_api_url, canonical_url, read_capture
@@ -20,9 +21,9 @@ def encode(value):
     return json.dumps(value, cls=DjangoJSONEncoder, sort_keys=True)
 
 
-def audit_fingerprint(season, sports):
+def audit_fingerprint(season, sports, *, no_recovery=False):
     """Code and catalog changes invalidate completed replay checkpoints."""
-    digest = hashlib.sha256(encode({'season': season, 'sports': sports}).encode())
+    digest = hashlib.sha256(encode({'season': season, 'sports': sports, 'no_recovery': no_recovery}).encode())
     root = Path(__file__).resolve().parents[2]
     for path in sorted(root.rglob('*.py')):
         if not path.name.startswith('test') and 'migrations' not in path.parts:
@@ -34,6 +35,11 @@ def audit_fingerprint(season, sports):
     memberships = ConferenceMembership.objects.filter(season=season, sport__in=sports).order_by('pk').values(
         'conference_id', 'team_id', 'sport', 'season', 'team__name', 'team__abbreviation', 'team__aliases', 'team__roster_url')
     digest.update(encode(list(memberships)).encode())
+    # Opponents without memberships still participate in school identity and
+    # alias resolution; their changes can invalidate a previously accepted box.
+    teams = RealTeam.objects.filter(sport__in=sports).order_by('pk').values(
+        'id', 'sport', 'name', 'abbreviation', 'aliases', 'roster_url')
+    digest.update(encode(list(teams)).encode())
     return digest.hexdigest()
 
 
@@ -84,12 +90,21 @@ def source_capture(url, cache_dir):
     if Path(filename).name != filename:
         raise SourceError('Invalid source cache metadata path.')
     _, metadata = read_capture(index.parent / filename)
+    requested = canonical_url(url)
+    if pointer.get('requested_url', requested) != requested:
+        raise SourceError('Source cache index does not identify the requested URL.')
+    final = canonical_url(metadata['url'])
+    if pointer.get('final_url'):
+        if canonical_url(pointer['final_url']) != final:
+            raise SourceError('Source cache metadata differs from its recorded redirect destination.')
+    elif final not in {requested, urlsplit(requested)._replace(scheme='https').geturl()}:
+        raise SourceError('Legacy source cache identity differs from the requested URL.')
     return {'requested_url': canonical_url(url), 'metadata': pointer['metadata'], 'url': metadata['url'],
             'sha256': metadata['sha256'], 'file': metadata['file'], 'fetched_at': metadata['fetched_at'],
             'content_type': metadata['content_type']}
 
 
-def can_resume(ledger, key, game, cache_dir):
+def can_resume(ledger, key, game, cache_dir, *, no_recovery=False):
     if not ledger.completed(key):
         return False
     previous = ledger.latest[key]
@@ -97,7 +112,14 @@ def can_resume(ledger, key, game, cache_dir):
         return False
     captures = [(game['box_score_url'], previous.get('original_capture') if previous.get('recovered_url') else previous.get('capture'))]
     if previous.get('recovered_url'):
+        if no_recovery:
+            return False
         captures.append((previous['recovered_url'], previous.get('capture')))
+        dependencies = previous.get('recovery_captures') or []
+        expected_urls = {item['schedule_url'] for item in previous.get('recovery', []) if item.get('schedule_url')}
+        if not expected_urls or {item.get('requested_url') for item in dependencies} != expected_urls:
+            return False
+        captures.extend((item['requested_url'], item) for item in dependencies)
     try:
         for url, expected in captures:
             actual = source_capture(url, cache_dir)
@@ -154,7 +176,7 @@ class Command(BaseCommand):
         sports = ['baseball', 'softball'] if options['sport'] == 'all' else [options['sport']]
         try:
             conferences = selected_conferences(options['conference'])
-            ledger = Ledger(options['ledger'] or options['report'] + '.events.jsonl', audit_fingerprint(season, sports),
+            ledger = Ledger(options['ledger'] or options['report'] + '.events.jsonl', audit_fingerprint(season, sports, no_recovery=options['no_recovery']),
                             restart=options['restart'], retry_errors=options['retry_errors'])
         except SourceError as exc:
             raise CommandError(str(exc)) from exc
@@ -198,7 +220,7 @@ class Command(BaseCommand):
                 imported = set(ConferenceMembership.objects.filter(conference=conference, season=season, sport=sport).values_list('team_id', flat=True))
                 for game in sorted(finished, key=lambda game: (game['date'], game['source_event_id'])):
                     key = f'{season}:{game["source_event_id"]}'
-                    if not options['refresh'] and can_resume(ledger, key, game, options['capture_dir']):
+                    if not options['refresh'] and can_resume(ledger, key, game, options['capture_dir'], no_recovery=options['no_recovery']):
                         continue
                     row = {'kind': 'game', 'key': key, 'conference': conference.slug, 'sport': sport,
                            'event': game['source_event_id'], 'source_url': game['box_score_url'], 'game': game,
@@ -250,6 +272,12 @@ class Command(BaseCommand):
                         row['capture'] = source_capture(game['box_score_url'], options['capture_dir'])
                         if row.get('recovered_url'):
                             row['original_capture'] = source_capture(row['source_url'], options['capture_dir'])
+                            row['recovery_captures'] = []
+                            for evidence in row['recovery']:
+                                schedule = source_capture(evidence['schedule_url'], options['capture_dir'])
+                                if schedule is None:
+                                    raise SourceError('Recovered box score has no captured school schedule authorization.')
+                                row['recovery_captures'].append(schedule)
                     except (SourceError, OSError, KeyError, json.JSONDecodeError) as exc:
                         row.update(status='error', capture_error=str(exc))
                     ledger.append(row)

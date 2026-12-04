@@ -25,6 +25,16 @@ class PlayerManager(models.Manager):
                 return candidates.get(source_id=source_id)
             except self.model.DoesNotExist:
                 pass
-        # A sourced identity may attach to one unsourced historical row.
-        # Ambiguous names raise MultipleObjectsReturned and abort the import.
-        return candidates.get(source_id='', first_name__iexact=first_name, last_name__iexact=last_name)
+        named = candidates.filter(first_name__iexact=first_name, last_name__iexact=last_name)
+        if source_id and not named.filter(source_id='').exists():
+            # Distinct verified biography IDs establish separate identities,
+            # even when two athletes share a display name.
+            raise self.model.DoesNotExist
+        matches = list(named[:2])
+        if not matches:
+            raise self.model.DoesNotExist
+        if len(matches) != 1 or matches[0].source_id:
+            # Refuse a blank-ID downgrade and ambiguous historical attachment.
+            # Django loaddata rolls the whole fixture back on this exception.
+            raise self.model.MultipleObjectsReturned('Ambiguous player transfer; reconcile the named identities before importing.')
+        return matches[0]

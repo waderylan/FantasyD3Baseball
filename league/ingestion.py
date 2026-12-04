@@ -8,6 +8,7 @@ from django.db import transaction
 
 from league.models import Conference, HittingGameLog, PitchingGameLog, Player, RealGame, RealTeam, ScheduledGame
 from league.sources import SourceError, calendar_api_url, canonical_url, fetch_source, match_name, normalize_name, parse_calendar_json
+from league.schedule_identity import preserve_schedule_metadata
 
 
 class TeamIdentityConflict(SourceError):
@@ -136,6 +137,7 @@ def store_schedule(conference, games, *, sport=None, start=None, end=None, compl
         fields = {key: value for key, value in game.items() if key not in ('away_source', 'home_source', 'unresolved_sides', 'duplicate_source_event_ids')}
         if game.get('duplicate_source_event_ids'):
             fields['source_details'] = {**fields.get('source_details', {}), 'duplicate_source_event_ids': game['duplicate_source_event_ids']}
+        preserve_schedule_metadata(existing, fields)
         scheduled, is_new = ScheduledGame.objects.update_or_create(
             source_event_id=event_id, defaults={**fields, 'conference': conference},
         )
@@ -145,6 +147,8 @@ def store_schedule(conference, games, *, sport=None, start=None, end=None, compl
             metadata = game.get(side + '_source') or {}
             try:
                 team = resolve_team(game[side + '_team_name'], sport=game['sport'], athletics_url=metadata.get('athletics_url'))
+            except TeamIdentityConflict:
+                raise
             except SourceError:
                 # Schedules retain publisher names. An unvalidated opponent
                 # must not create or contaminate the shared program catalog.
