@@ -1,0 +1,28 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --frozen
+      - name: Check schema and test
+        env:
+          DJANGO_SETTINGS_MODULE: fantasy_baseball.test_settings
+        run: |
+          uv run python manage.py check
+          uv run python manage.py makemigrations --check --dry-run
+          uv run python manage.py test
+      - name: Verify production static assets
+        env:
+          SECRET_KEY: ci-collectstatic-only
+          DEBUG: 'False'
+        run: uv run python manage.py collectstatic --noinput

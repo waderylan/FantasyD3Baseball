@@ -1,315 +1,294 @@
-"""
-Ingest API — accepts scraped game/stat data from the local scraper script.
+"""Atomic catalog imports. Game identity is date, teams, and game number."""
 
-POST /api/ingest/
-  Authorization: Bearer <INGEST_SECRET>
-  Content-Type:  application/json
-
-Payload schema
---------------
-{
-  "games": [
-    {
-      "date":        "YYYY-MM-DD",
-      "home_team":   "<RealTeam abbreviation>",
-      "away_team":   "<RealTeam abbreviation>",
-      "game_number": 1,            // optional, defaults to 1
-      "source_url":  "https://...",// optional but used as upsert key when present
-      "hitting_logs": [
-        {
-          "player_first_name": "...",
-          "player_last_name":  "...",
-          "player_team":       "<RealTeam abbreviation>",
-          "ab": 0, "runs": 0, "hits": 0, "doubles": 0, "triples": 0,
-          "hr": 0, "rbi": 0, "bb": 0, "so": 0, "sb": 0, "cs": 0, "hbp": 0
-        }
-      ],
-      "pitching_logs": [
-        {
-          "player_first_name": "...",
-          "player_last_name":  "...",
-          "player_team":       "<RealTeam abbreviation>",
-          "outs": 0, "hits": 0, "runs": 0, "er": 0,
-          "bb": 0, "so": 0, "hr": 0,
-          "win": false, "loss": false, "save_game": false
-        }
-      ]
-    }
-  ]
-}
-
-Responses
----------
-200  { "status": "ok", "games_processed": N, "warnings": [...] }
-400  { "error": "<reason>" }
-401  { "error": "unauthorized" }
-"""
-
+import datetime
+import hmac
 import json
 import logging
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from django.conf import settings
+from django.core.exceptions import RequestDataTooBig, ValidationError
+from django.db import IntegrityError, transaction
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
 
 from .models import HittingGameLog, PitchingGameLog, Player, RealGame, RealTeam, ScheduledGame
-from .scoring import refresh_player_points, refresh_all_coaches
 
-logger = logging.getLogger('league')
+logger = logging.getLogger(__name__)
+HITTING_FIELDS = ('ab', 'runs', 'hits', 'doubles', 'triples', 'hr', 'rbi', 'bb', 'so', 'sb', 'cs', 'hbp')
+PITCHING_FIELDS = ('outs', 'hits', 'runs', 'er', 'bb', 'so', 'hr')
+DECISION_FIELDS = ('win', 'loss', 'save_game')
+MAX_RECORDS = 5000
 
-# Required top-level key; hitting and pitching are optional per game
-_REQUIRED_GAME_FIELDS = {'date', 'home_team', 'away_team'}
 
-_HITTING_INT_FIELDS = ('ab', 'runs', 'hits', 'doubles', 'triples', 'hr',
-                        'rbi', 'bb', 'so', 'sb', 'cs', 'hbp')
-_PITCHING_INT_FIELDS = ('outs', 'hits', 'runs', 'er', 'bb', 'so', 'hr')
-_PITCHING_BOOL_FIELDS = ('win', 'loss', 'save_game')
+def _error(message):
+    raise ValidationError(message)
+
+
+def _json_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            _error(f'Duplicate JSON key: {key}.')
+        result[key] = value
+    return result
+
+
+def _object(value, label):
+    if not isinstance(value, dict):
+        _error(f'{label} must be an object.')
+    return value
+
+
+def _text(value, label, maximum=150, optional=False):
+    if not isinstance(value, str) or len(value.strip()) > maximum or (not optional and not value.strip()):
+        _error(f'{label} must be a string of 1 to {maximum} characters.')
+    return value.strip()
+
+
+def _integer(value, label, minimum=0, maximum=100000):
+    if type(value) is not int or not minimum <= value <= maximum:
+        _error(f'{label} must be an integer from {minimum} to {maximum}.')
+    return value
+
+
+def _date(value, label):
+    if not isinstance(value, str):
+        _error(f'{label} must use YYYY-MM-DD.')
+    try:
+        parsed = datetime.date.fromisoformat(value)
+    except ValueError:
+        _error(f'{label} must use YYYY-MM-DD.')
+    if parsed.isoformat() != value or not 1900 <= parsed.year <= 2200:
+        _error(f'{label} must use YYYY-MM-DD with a year from 1900 to 2200.')
+    return parsed
+
+
+def canonical_source_url(value):
+    if value in (None, ''):
+        return None
+    value = _text(value, 'source URL', maximum=500)
+    try:
+        parts = urlsplit(value)
+        valid = parts.scheme.lower() in ('http', 'https') and parts.hostname and not parts.username and not parts.password
+        parts.port
+    except ValueError:
+        valid = False
+    if not valid:
+        _error('Source URLs must be absolute HTTP or HTTPS URLs without credentials.')
+    query = [(key, val) for key, val in parse_qsl(parts.query, keep_blank_values=True)
+             if not key.lower().startswith('utm_') and key.lower() not in {'fbclid', 'gclid'}]
+    return urlunsplit((parts.scheme.lower(), parts.netloc.lower(), parts.path, urlencode(query), ''))
+
+
+def _team(abbreviation, label):
+    abbreviation = _text(abbreviation, label, 10)
+    try:
+        return RealTeam.objects.get(abbreviation=abbreviation)
+    except RealTeam.DoesNotExist:
+        _error(f'{label}: unknown team {abbreviation}. Import its roster first.')
+
+
+def _player(data, game_date, participants, label):
+    data = _object(data, label)
+    first = _text(data.get('player_first_name'), f'{label}.player_first_name', 50)
+    last = _text(data.get('player_last_name'), f'{label}.player_last_name', 50)
+    team = _team(data.get('player_team'), f'{label}.player_team')
+    if team.pk not in participants:
+        _error(f'{label}: player team is not playing in this game.')
+    season = _integer(data.get('player_season', game_date.year), f'{label}.player_season', 1900, 2200)
+    if season != game_date.year:
+        _error(f'{label}: player season must match game year.')
+    try:
+        return Player.objects.get(first_name__iexact=first, last_name__iexact=last, real_team=team, season=season)
+    except Player.DoesNotExist:
+        _error(f'{label}: player {first} {last} ({team.abbreviation}, {season}) not found. Import its roster first.')
+    except Player.MultipleObjectsReturned:
+        _error(f'{label}: player identity is ambiguous; fix the catalog before importing.')
+
+
+def _logs(data, key, model, date, participants, label):
+    values = data.get(key, [])
+    if not isinstance(values, list) or len(values) > 1000:
+        _error(f'{label}.{key} must be a list of at most 1000 logs.')
+    parsed, seen = [], set()
+    for index, raw in enumerate(values):
+        prefix = f'{label}.{key}[{index}]'
+        player = _player(raw, date, participants, prefix)
+        if player.pk in seen:
+            _error(f'{prefix}: duplicate player log.')
+        seen.add(player.pk)
+        fields = HITTING_FIELDS if model is HittingGameLog else PITCHING_FIELDS
+        stats = {field: _integer(raw.get(field), f'{prefix}.{field}') for field in fields}
+        if model is HittingGameLog:
+            if stats['hits'] > stats['ab'] or stats['doubles'] + stats['triples'] + stats['hr'] > stats['hits']:
+                _error(f'{prefix}: extra-base hits must not exceed hits, and hits must not exceed at-bats.')
+        else:
+            for field in DECISION_FIELDS:
+                if type(raw.get(field)) is not bool:
+                    _error(f'{prefix}.{field} must be a JSON boolean.')
+                stats[field] = raw[field]
+            if stats['er'] > stats['runs'] or (stats['win'] and stats['loss']):
+                _error(f'{prefix}: earned runs cannot exceed runs; a pitcher cannot win and lose the same game.')
+        parsed.append((player, stats))
+    return parsed
+
+
+def _validated_game(raw, label):
+    raw = _object(raw, label)
+    date = _date(raw.get('date'), f'{label}.date')
+    home = _team(raw.get('home_team'), f'{label}.home_team')
+    away = _team(raw.get('away_team'), f'{label}.away_team')
+    if home == away:
+        _error(f'{label}: home and away teams must differ.')
+    number = _integer(raw.get('game_number', 1), f'{label}.game_number', 1, 20)
+    source_url = canonical_source_url(raw.get('source_url'))
+    participants = {home.pk, away.pk}
+    hitting = _logs(raw, 'hitting_logs', HittingGameLog, date, participants, label)
+    pitching = _logs(raw, 'pitching_logs', PitchingGameLog, date, participants, label)
+    winning = [player.real_team_id for player, stats in pitching if stats['win']]
+    if len(winning) > 1:
+        _error(f'{label}: a game cannot have multiple winning pitchers.')
+    winner = _team(raw['winner'], f'{label}.winner').pk if raw.get('winner') else (winning[0] if winning else None)
+    if winner is not None and winner not in participants:
+        _error(f'{label}: winner must be a participating team.')
+    if winning and winner != winning[0]:
+        _error(f'{label}: winner disagrees with winning pitcher.')
+    replace = raw.get('replace_logs', False)
+    if type(replace) is not bool:
+        _error(f'{label}.replace_logs must be a JSON boolean.')
+    if replace and ('hitting_logs' not in raw or 'pitching_logs' not in raw):
+        _error(f'{label}: replace_logs requires both hitting_logs and pitching_logs.')
+    return {'date': date, 'home_team': home, 'away_team': away, 'game_number': number,
+            'source_url': source_url, 'winner_id': winner, 'hitting': hitting, 'pitching': pitching,
+            'replace': replace, 'winner_supplied': 'winner' in raw}
+
+
+def _authorize_and_parse(request, key):
+    secret = settings.INGEST_SECRET
+    if not secret:
+        return None, JsonResponse({'error': 'Ingest is not configured.'}, status=503)
+    auth = request.headers.get('Authorization', '')
+    if not auth.startswith('Bearer ') or not hmac.compare_digest(auth[7:].encode(), secret.encode()):
+        return None, JsonResponse({'error': 'Unauthorized.'}, status=401)
+    if request.content_type != 'application/json':
+        return None, JsonResponse({'error': 'Content-Type must be application/json.'}, status=415)
+    try:
+        payload = json.loads(request.body, object_pairs_hook=_json_object,
+                             parse_constant=lambda value: _error('Nonfinite JSON numbers are invalid.'))
+    except (json.JSONDecodeError, UnicodeDecodeError, ValidationError, RecursionError):
+        return None, JsonResponse({'error': 'Invalid JSON.'}, status=400)
+    except RequestDataTooBig:
+        return None, JsonResponse({'error': 'Payload is too large.'}, status=413)
+    if not isinstance(payload, dict) or not isinstance(payload.get(key), list) or len(payload[key]) > MAX_RECORDS:
+        return None, JsonResponse({'error': f'Payload must contain a {key} list of at most {MAX_RECORDS} records.'}, status=400)
+    return payload[key], None
 
 
 @csrf_exempt
 @require_POST
 def ingest(request):
-    # --- Authentication ---
-    secret = settings.INGEST_SECRET
-    if not secret:
-        logger.error('INGEST_SECRET is not configured')
-        return JsonResponse({'error': 'ingest endpoint not configured'}, status=500)
-
-    auth_header = request.META.get('HTTP_AUTHORIZATION', '')
-    if not auth_header.startswith('Bearer ') or auth_header[7:] != secret:
-        logger.warning('Ingest auth failure from %s', request.META.get('REMOTE_ADDR'))
-        return JsonResponse({'error': 'unauthorized'}, status=401)
-
-    # --- Parse body ---
+    raw, error = _authorize_and_parse(request, 'games')
+    if error is not None:
+        return error
     try:
-        payload = json.loads(request.body)
-    except (json.JSONDecodeError, UnicodeDecodeError) as exc:
-        return JsonResponse({'error': f'invalid JSON: {exc}'}, status=400)
+        with transaction.atomic():
+            games = [_validated_game(game, f'games[{i}]') for i, game in enumerate(raw)]
+            seen, urls, affected = set(), set(), set()
+            for data in games:
+                identity = (data['date'], data['home_team'].pk, data['away_team'].pk, data['game_number'])
+                if identity in seen or (data['source_url'] and data['source_url'] in urls):
+                    _error('Duplicate game identity or source URL in request.')
+                seen.add(identity)
+                if data['source_url']:
+                    urls.add(data['source_url'])
+                lookup = {field: data[field] for field in ('date', 'home_team', 'away_team', 'game_number')}
+                game = RealGame.objects.select_for_update().filter(**lookup).first()
+                by_url = RealGame.objects.select_for_update().filter(source_url=data['source_url']).first() if data['source_url'] else None
+                if by_url and (game is None or by_url.pk != game.pk):
+                    _error('Source URL already identifies a different game. Correct the date, teams, or game number.')
+                if game is None:
+                    game = RealGame.objects.create(**lookup, source_url=data['source_url'])
+                elif not game.source_url and data['source_url']:
+                    game.source_url = data['source_url']
+                for model, key in ((HittingGameLog, 'hitting'), (PitchingGameLog, 'pitching')):
+                    if data['replace']:
+                        model.objects.filter(game=game).exclude(player_id__in=[p.pk for p, _ in data[key]]).delete()
+                    for player, stats in data[key]:
+                        model.objects.update_or_create(game=game, player=player, defaults=stats)
+                        affected.add(player.pk)
+                winning = list(PitchingGameLog.objects.filter(game=game, win=True).values_list('player__real_team_id', flat=True))
+                if len(winning) > 1:
+                    _error('Stored game would have multiple winning pitchers; send a complete replacement.')
+                if data['winner_supplied'] or data['replace']:
+                    game.winner_id = data['winner_id']
+                elif winning:
+                    game.winner_id = winning[0]
+                if winning and game.winner_id != winning[0]:
+                    _error('Stored winner disagrees with winning pitcher.')
+                game.save(update_fields=['source_url', 'winner'])
+    except ValidationError as exc:
+        return JsonResponse({'error': ' '.join(exc.messages)}, status=400)
+    except IntegrityError:
+        logger.warning('Conflicting catalog identity during stats import.')
+        return JsonResponse({'error': 'Conflicting catalog identity. No records were imported.'}, status=409)
+    return JsonResponse({'status': 'ok', 'games_processed': len(games), 'players_updated': len(affected), 'warnings': []})
 
-    if not isinstance(payload, dict) or 'games' not in payload:
-        return JsonResponse({'error': 'payload must be {"games": [...]}'}, status=400)
 
-    games_data = payload['games']
-    if not isinstance(games_data, list):
-        return JsonResponse({'error': '"games" must be a list'}, status=400)
-
-    # --- Process each game ---
-    warnings = []
-    games_processed = 0
-    affected_players = set()
-    affected_games = set()
-
-    for idx, game_data in enumerate(games_data):
-        prefix = f'games[{idx}]'
-
-        missing = _REQUIRED_GAME_FIELDS - set(game_data.keys())
-        if missing:
-            warnings.append(f'{prefix}: missing fields {sorted(missing)}, skipped')
-            continue
-
-        # Resolve real teams
-        home_abbr = game_data['home_team']
-        away_abbr = game_data['away_team']
+def _validated_schedule(raw, label):
+    from .models import Conference
+    raw = _object(raw, label)
+    date = _date(raw.get('date'), f'{label}.date')
+    event_id = _text(raw.get('source_event_id'), f'{label}.source_event_id', 200)
+    status = _text(raw.get('status'), f'{label}.status', 12)
+    if status not in {'UPCOMING', 'FINAL', 'POSTPONED', 'CANCELLED'}:
+        _error(f'{label}: unknown game status.')
+    conference = None
+    if raw.get('conference'):
         try:
-            home_team = RealTeam.objects.get(abbreviation=home_abbr)
-        except RealTeam.DoesNotExist:
-            warnings.append(f'{prefix}: unknown home_team abbreviation "{home_abbr}", skipped')
-            continue
-        try:
-            away_team = RealTeam.objects.get(abbreviation=away_abbr)
-        except RealTeam.DoesNotExist:
-            warnings.append(f'{prefix}: unknown away_team abbreviation "{away_abbr}", skipped')
-            continue
-
-        # Parse date
-        try:
-            game_date = game_data['date']  # Django will validate format on save
-        except Exception:
-            warnings.append(f'{prefix}: bad date format, skipped')
-            continue
-
-        game_number = int(game_data.get('game_number', 1))
-        source_url = game_data.get('source_url') or None
-
-        # Upsert RealGame
-        try:
-            if source_url:
-                game, _ = RealGame.objects.update_or_create(
-                    source_url=source_url,
-                    defaults={
-                        'date': game_date,
-                        'home_team': home_team,
-                        'away_team': away_team,
-                        'game_number': game_number,
-                    },
-                )
-            else:
-                game, _ = RealGame.objects.update_or_create(
-                    date=game_date,
-                    home_team=home_team,
-                    away_team=away_team,
-                    game_number=game_number,
-                    defaults={},
-                )
-        except Exception as exc:
-            warnings.append(f'{prefix}: could not upsert game record: {exc}, skipped')
-            continue
-
-        # Hitting logs
-        for hlog in game_data.get('hitting_logs', []):
-            player = _resolve_player(hlog, warnings, prefix + '.hitting')
-            if player is None:
-                continue
-            hit_defaults = {f: int(hlog.get(f, 0)) for f in _HITTING_INT_FIELDS}
-            try:
-                HittingGameLog.objects.update_or_create(
-                    player=player, game=game, defaults=hit_defaults
-                )
-                affected_players.add(player.pk)
-            except Exception as exc:
-                warnings.append(f'{prefix}.hitting {player}: {exc}')
-
-        # Pitching logs
-        for plog in game_data.get('pitching_logs', []):
-            player = _resolve_player(plog, warnings, prefix + '.pitching')
-            if player is None:
-                continue
-            pitch_defaults = {f: int(plog.get(f, 0)) for f in _PITCHING_INT_FIELDS}
-            pitch_defaults.update({f: bool(plog.get(f, False)) for f in _PITCHING_BOOL_FIELDS})
-            try:
-                PitchingGameLog.objects.update_or_create(
-                    player=player, game=game, defaults=pitch_defaults
-                )
-                affected_players.add(player.pk)
-                affected_games.add(game.pk)
-            except Exception as exc:
-                warnings.append(f'{prefix}.pitching {player}: {exc}')
-
-        games_processed += 1
-
-    # Derive winner for each affected game
-    for game_pk in affected_games:
-        try:
-            game = RealGame.objects.get(pk=game_pk)
-            winning_log = PitchingGameLog.objects.filter(game=game, win=True).select_related('player__real_team').first()
-            if winning_log:
-                game.winner = winning_log.player.real_team
-                game.save(update_fields=['winner'])
-        except Exception as exc:
-            logger.warning('Could not set winner for game %s: %s', game_pk, exc)
-
-    # Refresh cached points for every touched player
-    for pk in affected_players:
-        try:
-            refresh_player_points(Player.objects.get(pk=pk))
-        except Exception as exc:
-            logger.warning('refresh_player_points failed for player %s: %s', pk, exc)
-
-    try:
-        refresh_all_coaches()
-    except Exception as exc:
-        logger.warning('refresh_all_coaches failed: %s', exc)
-
-    logger.info('Ingest: %d games processed, %d players refreshed, %d warnings',
-                games_processed, len(affected_players), len(warnings))
-
-    return JsonResponse({
-        'status': 'ok',
-        'games_processed': games_processed,
-        'players_refreshed': len(affected_players),
-        'warnings': warnings,
-    })
+            conference = Conference.objects.get(slug=_text(raw['conference'], f'{label}.conference', 50))
+        except Conference.DoesNotExist:
+            _error(f'{label}: unknown conference.')
+        if not event_id.startswith(f'{conference.slug}:'):
+            _error(f'{label}: source_event_id must start with the conference slug and a colon.')
+    result = {'date': date, 'conference': conference, 'status': status,
+              'game_number': _integer(raw.get('game_number', 1), f'{label}.game_number', 1, 20),
+              'away_team_name': _text(raw.get('away_team_name'), f'{label}.away_team_name'),
+              'home_team_name': _text(raw.get('home_team_name'), f'{label}.home_team_name'),
+              'game_time': _text(raw.get('game_time', ''), f'{label}.game_time', 30, optional=True),
+              'box_score_url': canonical_source_url(raw.get('box_score_url')) or ''}
+    if result['home_team_name'].casefold() == result['away_team_name'].casefold():
+        _error(f'{label}: home and away teams must differ.')
+    for field in ('away_score', 'home_score'):
+        result[field] = None if raw.get(field) is None else _integer(raw[field], f'{label}.{field}', 0, 1000)
+    if status == 'FINAL' and (result['away_score'] is None or result['home_score'] is None):
+        _error(f'{label}: final games require both scores.')
+    if 'source_url' in {f.name for f in ScheduledGame._meta.fields}:
+        result['source_url'] = canonical_source_url(raw.get('source_url')) or ''
+    return event_id, result
 
 
 @csrf_exempt
 @require_POST
 def ingest_schedule(request):
-    """Receive scraped LL schedule data and upsert into ScheduledGame."""
-    secret = settings.INGEST_SECRET
-    if not secret:
-        logger.error('INGEST_SECRET is not configured')
-        return JsonResponse({'error': 'ingest endpoint not configured'}, status=500)
-
-    auth_header = request.META.get('HTTP_AUTHORIZATION', '')
-    if not auth_header.startswith('Bearer ') or auth_header[7:] != secret:
-        logger.warning('Schedule ingest auth failure from %s', request.META.get('REMOTE_ADDR'))
-        return JsonResponse({'error': 'unauthorized'}, status=401)
-
+    raw, error = _authorize_and_parse(request, 'schedule')
+    if error is not None:
+        return error
     try:
-        payload = json.loads(request.body)
-    except (json.JSONDecodeError, UnicodeDecodeError) as exc:
-        return JsonResponse({'error': f'invalid JSON: {exc}'}, status=400)
-
-    if not isinstance(payload, dict) or 'schedule' not in payload:
-        return JsonResponse({'error': 'payload must be {"schedule": [...]}'}, status=400)
-
-    schedule_data = payload['schedule']
-    if not isinstance(schedule_data, list):
-        return JsonResponse({'error': '"schedule" must be a list'}, status=400)
-
-    warnings = []
-    upserted = 0
-
-    for idx, g in enumerate(schedule_data):
-        required = {'source_event_id', 'date', 'away_team_name', 'home_team_name', 'status'}
-        missing = required - set(g.keys())
-        if missing:
-            warnings.append(f'schedule[{idx}]: missing {sorted(missing)}, skipped')
-            continue
-        try:
-            ScheduledGame.objects.update_or_create(
-                source_event_id=g['source_event_id'],
-                defaults={
-                    'date':           g['date'],
-                    'away_team_name': g['away_team_name'],
-                    'home_team_name': g['home_team_name'],
-                    'game_time':      g.get('game_time', ''),
-                    'away_score':     g.get('away_score'),
-                    'home_score':     g.get('home_score'),
-                    'status':         g['status'],
-                    'box_score_url':  g.get('box_score_url', ''),
-                },
-            )
-            upserted += 1
-        except Exception as exc:
-            warnings.append(f'schedule[{idx}]: {exc}')
-
-    logger.info('Schedule ingest: %d games upserted, %d warnings', upserted, len(warnings))
-
-    return JsonResponse({'status': 'ok', 'games_upserted': upserted, 'warnings': warnings})
-
-
-# ---------------------------------------------------------------------------
-# Helpers
-# ---------------------------------------------------------------------------
-
-def _resolve_player(log_data, warnings, prefix):
-    """Look up a Player by name + team abbreviation. Returns None and appends
-    a warning if not found."""
-    first = log_data.get('player_first_name', '').strip()
-    last = log_data.get('player_last_name', '').strip()
-    team_abbr = log_data.get('player_team', '').strip()
-
-    if not first or not last or not team_abbr:
-        warnings.append(f'{prefix}: missing player_first_name/player_last_name/player_team, skipped')
-        return None
-
-    try:
-        team = RealTeam.objects.get(abbreviation=team_abbr)
-    except RealTeam.DoesNotExist:
-        warnings.append(f'{prefix}: unknown player_team abbreviation "{team_abbr}", skipped')
-        return None
-
-    try:
-        return Player.objects.get(
-            first_name__iexact=first,
-            last_name__iexact=last,
-            real_team=team,
-        )
-    except Player.DoesNotExist:
-        warnings.append(f'{prefix}: player "{first} {last}" ({team_abbr}) not found, skipped')
-        return None
-    except Player.MultipleObjectsReturned:
-        warnings.append(f'{prefix}: multiple players matched "{first} {last}" ({team_abbr}), skipped')
-        return None
+        with transaction.atomic():
+            records = [_validated_schedule(row, f'schedule[{i}]') for i, row in enumerate(raw)]
+            seen = set()
+            for event_id, defaults in records:
+                if event_id in seen:
+                    _error('Duplicate schedule event ID in request.')
+                seen.add(event_id)
+                existing = ScheduledGame.objects.select_for_update().filter(source_event_id=event_id).first()
+                if existing and existing.conference_id != (defaults['conference'].pk if defaults['conference'] else None):
+                    _error('Schedule event ID belongs to a different conference.')
+                ScheduledGame.objects.update_or_create(source_event_id=event_id, defaults=defaults)
+    except ValidationError as exc:
+        return JsonResponse({'error': ' '.join(exc.messages)}, status=400)
+    except IntegrityError:
+        return JsonResponse({'error': 'Conflicting schedule identity. No records were imported.'}, status=409)
+    return JsonResponse({'status': 'ok', 'games_upserted': len(records), 'warnings': []})

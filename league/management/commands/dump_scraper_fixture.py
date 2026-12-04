@@ -1,53 +1,32 @@
 import json
+from pathlib import Path
+
+from django.core import serializers
 from django.core.management.base import BaseCommand
-from league.models import RealTeam, Player
+
+from league.models import Conference, RealTeam, Player
 
 
 class Command(BaseCommand):
-    help = 'Export RealTeam + Player fixture safe for committing (no fantasy team data).'
+    help = 'Export only shared conference, team, and season-roster catalog records.'
 
     def add_arguments(self, parser):
-        parser.add_argument(
-            '--output', default='league/fixtures/bootstrap.json',
-            help='Output path (default: league/fixtures/bootstrap.json)',
-        )
+        parser.add_argument('--output', default='league/fixtures/bootstrap.json')
+        parser.add_argument('--season', type=int)
 
     def handle(self, *args, **options):
         records = []
-
-        for team in RealTeam.objects.all():
-            records.append({
-                'model': 'league.realteam',
-                'pk': team.pk,
-                'fields': {
-                    'name': team.name,
-                    'abbreviation': team.abbreviation,
-                },
-            })
-
-        for player in Player.objects.select_related('real_team').all():
-            records.append({
-                'model': 'league.player',
-                'pk': player.pk,
-                'fields': {
-                    'first_name': player.first_name,
-                    'last_name': player.last_name,
-                    'position': player.position,
-                    'class_year': player.class_year,
-                    'real_team': player.real_team_id,
-                    'fantasy_team': None,
-                    'fantasy_team_since': None,
-                    'cached_season_points': '0.00',
-                    'cached_weekly_points': '0.00',
-                    'cached_games_played': 0,
-                    'cached_ppg': '0.00',
-                },
-            })
-
-        out_path = options['output']
-        with open(out_path, 'w', encoding='utf-8') as f:
-            json.dump(records, f, indent=2)
-
-        self.stdout.write(self.style.SUCCESS(
-            f'Wrote {len(records)} records to {out_path}'
-        ))
+        selections = [
+            (Conference.objects.order_by('pk'), ('name', 'slug', 'website_url', 'calendar_url', 'roster_directory_url', 'adapter')),
+            (RealTeam.objects.order_by('pk'), ('name', 'abbreviation', 'conference', 'roster_url')),
+            (Player.objects.order_by('pk'), ('first_name', 'last_name', 'position', 'class_year', 'real_team', 'season', 'source_id', 'source_url')),
+        ]
+        for queryset, desired in selections:
+            if queryset.model is Player and options['season']:
+                queryset = queryset.filter(season=options['season'])
+            known = {field.name for field in queryset.model._meta.fields}
+            records.extend(json.loads(serializers.serialize('json', queryset, fields=[field for field in desired if field in known])))
+        output = Path(options['output'])
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(json.dumps(records, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+        self.stdout.write(self.style.SUCCESS(f'Wrote {len(records)} catalog records to {output}.'))

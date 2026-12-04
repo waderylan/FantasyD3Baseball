@@ -1,60 +1,50 @@
-name: Scrape and Send Stats
+name: Capture Conference Stats
 
 on:
-  schedule:
-    # 6 PM, 7 PM, 8 PM, 9 PM, 10 PM EDT (UTC-4) = 22, 23, 0, 1, 2 UTC
-    - cron: '0 22,23,0,1,2 * * *'
-  workflow_dispatch: # allow manual trigger from GitHub UI
+  workflow_dispatch:
+    inputs:
+      conference:
+        description: Conference slug
+        required: true
+        default: liberty
+      season:
+        description: Season year
+        required: true
+        default: '2026'
+      start_date:
+        description: Start date (YYYY-MM-DD)
+        required: true
+      end_date:
+        description: End date (YYYY-MM-DD)
+        required: true
+
+permissions:
+  contents: read
 
 jobs:
-  scrape-and-send:
+  capture:
     runs-on: ubuntu-latest
-
+    env:
+      DJANGO_SETTINGS_MODULE: fantasy_baseball.test_settings
+      CONFERENCE: ${{ inputs.conference }}
+      SEASON: ${{ inputs.season }}
+      START_DATE: ${{ inputs.start_date }}
+      END_DATE: ${{ inputs.end_date }}
     steps:
       - uses: actions/checkout@v4
-
-      - name: Install uv
-        uses: astral-sh/setup-uv@v5
-
-      - name: Install dependencies
-        run: uv sync
-
-      - name: Cache Playwright browsers
-        uses: actions/cache@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --frozen
+      - run: uv run playwright install chromium --with-deps
+      - name: Capture rosters and game logs
+        run: |
+          uv run python manage.py migrate --noinput
+          uv run python manage.py setup_catalog --season "$SEASON" --conference "$CONFERENCE"
+          uv run python manage.py sync_rosters --season "$SEASON" --conference "$CONFERENCE" --capture-dir captures
+          uv run python manage.py scrape_stats --season "$SEASON" --conference "$CONFERENCE" --start-date "$START_DATE" --end-date "$END_DATE" --capture-dir captures
+          uv run python manage.py export_stats --conference "$CONFERENCE" --start-date "$START_DATE" --end-date "$END_DATE" > stats.json
+      - uses: actions/upload-artifact@v4
         with:
-          path: ~/.cache/ms-playwright
-          key: playwright-chromium-${{ runner.os }}
-
-      - name: Install Playwright Chromium
-        run: uv run playwright install chromium --with-deps
-
-      - name: Set up Django env
-        run: |
-          echo "SECRET_KEY=${{ secrets.DJANGO_SECRET_KEY }}" >> .env
-          echo "DEBUG=False" >> .env
-          echo "ALLOWED_HOSTS=localhost" >> .env
-          echo "INGEST_SECRET=${{ secrets.INGEST_SECRET }}" >> .env
-
-      - name: Migrate database
-        run: uv run python manage.py migrate --run-syncdb
-
-      - name: Load teams and players
-        run: uv run python manage.py loaddata league/fixtures/bootstrap.json
-
-      - name: Scrape stats (today)
-        run: |
-          YESTERDAY=$(date -d 'yesterday' +%m/%d/%Y)
-          TODAY=$(date +%m/%d/%Y)
-          uv run python manage.py scrape_stats --start-date "$YESTERDAY" --end-date "$TODAY"
-
-      - name: Export and send stats
-        env:
-          INGEST_SECRET: ${{ secrets.INGEST_SECRET }}
-          INGEST_URL: https://rylanwwade.pythonanywhere.com
-        run: |
-          YESTERDAY=$(date -d 'yesterday' +%m/%d/%Y)
-          TODAY=$(date +%m/%d/%Y)
-          uv run python manage.py export_stats \
-            --start-date "$YESTERDAY" \
-            --end-date "$TODAY" \
-            --send
+          name: conference-stats
+          path: |
+            stats.json
+            captures/

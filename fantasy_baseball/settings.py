@@ -35,6 +35,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'widget_tweaks',
     'league',
+    'competition',
 ]
 
 MIDDLEWARE = [
@@ -46,7 +47,6 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    'league.middleware.FantasyTeamAuthMiddleware',
 ]
 
 ROOT_URLCONF = 'fantasy_baseball.urls'
@@ -61,10 +61,6 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
-                'league.context_processors.demo_context',
-            ],
-            'builtins': [
-                'league.templatetags.demo_tags',
             ],
         },
     },
@@ -78,7 +74,10 @@ WSGI_APPLICATION = 'fantasy_baseball.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'NAME': os.environ.get('DATABASE_PATH', BASE_DIR / 'db.sqlite3'),
+        # SQLite serializes writers; acquire that lock before reading mutable
+        # draft/roster state. select_for_update alone has no effect on SQLite.
+        'OPTIONS': {'timeout': 30, 'transaction_mode': 'IMMEDIATE'},
     }
 }
 
@@ -105,13 +104,16 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+STORAGES = {
+    'default': {'BACKEND': 'django.core.files.storage.FileSystemStorage'},
+    'staticfiles': {'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage'},
+}
 
 
 # --- Session security ---
 
 SESSION_COOKIE_HTTPONLY = True
-SESSION_COOKIE_SAMESITE = 'Strict'
+SESSION_COOKIE_SAMESITE = 'Lax'
 if not DEBUG:
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
@@ -120,9 +122,13 @@ if not DEBUG:
     SECURE_HSTS_PRELOAD = True
     SECURE_CONTENT_TYPE_NOSNIFF = True
 
-CSRF_FAILURE_VIEW = 'league.views.csrf_failure'
+CSRF_FAILURE_VIEW = 'django.views.csrf.csrf_failure'
 CSRF_COOKIE_AGE = 31449600   # 1 year
 SESSION_COOKIE_AGE = 1209600  # 2 weeks
+LOGIN_URL = '/login/'
+LOGIN_REDIRECT_URL = '/'
+LOGOUT_REDIRECT_URL = '/login/'
+DATA_UPLOAD_MAX_MEMORY_SIZE = 16 * 1024 * 1024
 
 # Derive CSRF_TRUSTED_ORIGINS from ALLOWED_HOSTS (prepend https://)
 CSRF_TRUSTED_ORIGINS = [
@@ -139,9 +145,6 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # --- Ingest API ---
 
 INGEST_SECRET = os.environ.get('INGEST_SECRET', '')
-if not DEBUG and not INGEST_SECRET:
-    from django.core.exceptions import ImproperlyConfigured
-    raise ImproperlyConfigured('INGEST_SECRET must be set in production.')
 
 
 # --- Messages ---

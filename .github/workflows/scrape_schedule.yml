@@ -1,51 +1,40 @@
-name: Scrape and Send Schedule
+name: Capture Conference Schedule
 
 on:
-  schedule:
-    # Midnight EDT (04:00 UTC) and Noon EDT (16:00 UTC)
-    - cron: '0 4,16 * * *'
   workflow_dispatch:
+    inputs:
+      conference:
+        description: Conference slug
+        required: true
+        default: liberty
+      season:
+        description: Season year
+        required: true
+        default: '2026'
+
+permissions:
+  contents: read
 
 jobs:
-  scrape-and-send-schedule:
+  capture:
     runs-on: ubuntu-latest
-
+    env:
+      DJANGO_SETTINGS_MODULE: fantasy_baseball.test_settings
+      CONFERENCE: ${{ inputs.conference }}
+      SEASON: ${{ inputs.season }}
     steps:
       - uses: actions/checkout@v4
-
-      - name: Install uv
-        uses: astral-sh/setup-uv@v5
-
-      - name: Install dependencies
-        run: uv sync
-
-      - name: Cache Playwright browsers
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-chromium-${{ runner.os }}
-
-      - name: Install Playwright Chromium
-        run: uv run playwright install chromium --with-deps
-
-      - name: Set up Django env
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --frozen
+      - name: Capture season schedule
         run: |
-          echo "SECRET_KEY=${{ secrets.DJANGO_SECRET_KEY }}" >> .env
-          echo "DEBUG=False" >> .env
-          echo "ALLOWED_HOSTS=localhost" >> .env
-          echo "INGEST_SECRET=${{ secrets.INGEST_SECRET }}" >> .env
-
-      - name: Migrate database
-        run: uv run python manage.py migrate --run-syncdb
-
-      - name: Load teams and players
-        run: uv run python manage.py loaddata league/fixtures/bootstrap.json
-
-      - name: Scrape schedule
-        run: uv run python manage.py scrape_schedule
-
-      - name: Export and send schedule
-        env:
-          INGEST_SECRET: ${{ secrets.INGEST_SECRET }}
-          INGEST_URL: https://rylanwwade.pythonanywhere.com
-        run: uv run python manage.py export_schedule --send
+          uv run python manage.py migrate --noinput
+          uv run python manage.py setup_catalog --season "$SEASON" --conference "$CONFERENCE"
+          uv run python manage.py scrape_schedule --season "$SEASON" --conference "$CONFERENCE" --capture-dir captures
+          uv run python manage.py export_schedule --season "$SEASON" --conference "$CONFERENCE" > schedule.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: conference-schedule
+          path: |
+            schedule.json
+            captures/
