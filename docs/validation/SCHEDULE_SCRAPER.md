@@ -12,6 +12,10 @@ uv run python manage.py scrape_schedule --conference all --season 2026 --sport a
 - Quarantined source records block removals for that feed. Valid events still
   update. A completely empty response cannot retire existing schedules unless
   the operator passes `--allow-empty-snapshot`.
+- Exact reviewed duplicate aliases can be retired despite an unrelated
+  quarantine. Both current canonical facts and the stored legacy fixture must
+  match the reviewed evidence. Their original rows and source metadata remain
+  available with status `REMOVED`; general omission-based removals stay blocked.
 - `--dry-run` previews omitted events without changing schedules. `--refresh`
   requests current source responses; cached responses remain available for
   offline reproduction.
@@ -34,3 +38,13 @@ conference adapters, refresh routing, namespaced event IDs, initialized scores,
 and export/import lifecycle behavior. The independent schedule review replays
 all twenty full-year captures and compares available official school schedule
 rows. Publisher disagreements remain reported source facts.
+
+The frozen twenty-feed reports preserve the original 6,088 parsed rows and
+5,675 final contexts. The reviewed replay has 6,084 rows and 5,671 final contexts
+after four evidence-backed aliases. The original nine quarantines and all
+school comparison findings are unchanged. Current regression snapshots are
+[the calendar replay](../../league/source_fixtures/schedule_review2026.reviewed.json)
+and [the school comparison](../../league/source_fixtures/school_schedule2026/report.reviewed.json).
+Their original reports remain alongside them. The
+[reviewed fixture evidence](../../league/source_fixtures/fixture_identity_reviews2026/README.md)
+also records Keene's ordinal correction and Emerson's corrected source link.

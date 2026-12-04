@@ -50,6 +50,9 @@ class ConferenceGameCoverageTests(SimpleTestCase):
 
     def test_nine_real_calendar_failures_remain_explicit(self):
         expected = {'littleeast': {61615}, 'newmac': {75111}, 'odac': {161303, 161304, 161323, 164339, 164344}}
+        reviewed_aliases = {('littleeast', 'baseball'): {'littleeast:baseball:62275'},
+            ('littleeast', 'softball'): {'littleeast:softball:62320', 'littleeast:softball:62325'},
+            ('newmac', 'baseball'): {'newmac:baseball:76719'}}
         captures = self.manifest['captures']
         for feed in self.manifest['discovery']:
             with self.subTest(conference=feed['conference'], sport=feed['sport']):
@@ -61,7 +64,11 @@ class ConferenceGameCoverageTests(SimpleTestCase):
                 missing = expected.get(feed['conference'], set()) if feed['sport'] == 'softball' else set()
                 missing_scores = {88185, 88186} if (feed['conference'], feed['sport']) == ('cciw', 'softball') else set()
                 self.assertEqual({error['source_id'] for error in errors}, missing | missing_scores)
-                duplicates = feed.get('duplicate_events', 0)
+                reviewed = reviewed_aliases.get((feed['conference'], feed['sport']), set())
+                retained_aliases = {event for game in games for event in game.get('duplicate_source_event_ids', [])}
+                self.assertTrue(reviewed <= retained_aliases)
+                self.assertFalse(reviewed & {game['source_event_id'] for game in games})
+                duplicates = feed.get('duplicate_events', 0) + len(reviewed)
                 self.assertEqual(sum(len(game.get('duplicate_source_event_ids', [])) for game in games), duplicates)
                 self.assertEqual(len(games), feed['scheduled'] - len(missing) - len(missing_scores) - duplicates)
                 self.assertEqual(sum(game['status'] == 'FINAL' for game in games), feed['finished'] - len(missing) - duplicates)

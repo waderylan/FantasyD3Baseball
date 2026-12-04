@@ -83,6 +83,7 @@ class ExpandedConferenceEvidenceTests(SimpleTestCase):
             ('odac', 'softball'): {'161303', '161304', '161323', '164339', '164344'},
             ('littleeast', 'softball'): {'61615'},
         }
+        reviewed_aliases = {('littleeast', 'baseball'): 1, ('littleeast', 'softball'): 2}
         for case in self.manifest['cases']:
             with self.subTest(conference=case['conference'], sport=case['sport']):
                 api = calendar_api_url(self.content(case['calendar_capture']), calendar_url=case['calendar_url'], start=start, end=end)
@@ -93,7 +94,8 @@ class ExpandedConferenceEvidenceTests(SimpleTestCase):
                                             errors=errors)
                 expected_rejections = rejected_events.get((case['conference'], case['sport']), set())
                 self.assertEqual({str(error['source_id']) for error in errors}, expected_rejections)
-                self.assertEqual(len(games) + len(errors), case['expected_games'])
+                self.assertEqual(len(games) + len(errors) + reviewed_aliases.get(
+                    (case['conference'], case['sport']), 0), case['expected_games'])
                 self.assertTrue(all(game['sport'] == case['sport'] for game in games))
                 hosts = {urlsplit(game[side + '_source']['athletics_url']).netloc.lower().removeprefix('www.')
                          for game in games for side in ('away', 'home')}

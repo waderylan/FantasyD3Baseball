@@ -160,8 +160,8 @@ class IndependentCalendarTests(SimpleTestCase):
     def test_complete_twenty_feed_status_and_quarantine_counts(self):
         report = build_report()
         self.assertEqual(len(report['feeds']), 20)
-        self.assertEqual((report['raw_rows'], report['parsed_rows']), (6098, 6088))
-        self.assertEqual(report['status_counts'], {'FINAL': 5675, 'CANCELLED': 242, 'POSTPONED': 131, 'UPCOMING': 35, 'SUSPENDED': 4, 'IN_PROGRESS': 1})
+        self.assertEqual((report['raw_rows'], report['parsed_rows']), (6098, 6084))
+        self.assertEqual(report['status_counts'], {'FINAL': 5671, 'CANCELLED': 242, 'POSTPONED': 131, 'UPCOMING': 35, 'SUSPENDED': 4, 'IN_PROGRESS': 1})
         self.assertEqual({e['source_id'] for e in report['quarantines']}, {88185, 88186, 61615, 75111, 161303, 161304, 161323, 164339, 164344})
         self.assertEqual((report['neutral_false_rows'], report['neutral_unknown_rows'], report['paired_id_rows']), (337, 962, 1969))
         self.assertEqual((report['cross_conference']['exact_shared_fixture_groups'], report['cross_conference']['source_rows']), (366, 732))
@@ -207,7 +207,7 @@ class IndependentCalendarTests(SimpleTestCase):
         self.assertEqual(games[1]['away_team_name'], second['school']['title'].strip())
 
     def test_checked_in_report_matches_the_captured_evidence(self):
-        expected = json.loads((ROOT.parent / 'schedule_review2026.json').read_text(encoding='utf-8'))
+        expected = json.loads((ROOT.parent / 'schedule_review2026.reviewed.json').read_text(encoding='utf-8'))
         self.assertEqual(build_report(), expected)
 
     def test_conflicting_paired_status_or_known_time_quarantines_both_records(self):

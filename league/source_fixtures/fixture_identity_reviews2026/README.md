@@ -5,10 +5,10 @@ The fixture bundle contains 33 captured official responses and 11 conference con
 | Sport | Conference | Official fixture | Reviewed calendar action |
 | --- | --- | --- | --- |
 | Baseball | Little East | Keene State at Cal Lutheran, March 7 | Alias event 62275 to 61092; native Keene boxes 13998/13999 and Game 1/Game 2 schedule links establish two games. The 5 pm fixture receives ordinal 2. |
-| Baseball | NEWMAC | WPI at Roger Williams, April 16 | Alias event 76719 to 74708; WPI schedule and native box 16695 establish one 18?12 fixture. |
-| Softball | Little East | Gwynedd Mercy vs Castleton, March 12 | Alias event 62320 to 61998; Castleton schedule and native box 12777 establish one 12?8 fixture. The later opponent is Immaculata. |
-| Softball | Little East | Rhode Island College at Eastern Connecticut, May 7 | Alias event 62325 to 62287; both school schedules and native Eastern Connecticut box 7826 establish one 5?3 fixture. |
-| Softball | NEWMAC | Springfield at Emerson, April 18 | Preserve both games. Event 75020 repeats the first game's box and score. Both school schedules identify a distinct second game, Springfield 3?2 in eight innings. Use native Emerson box 4296 only after complete strict validation. |
+| Baseball | NEWMAC | WPI at Roger Williams, April 16 | Alias event 76719 to 74708; WPI schedule and native box 16695 establish one 18-12 fixture. |
+| Softball | Little East | Gwynedd Mercy vs Castleton, March 12 | Alias event 62320 to 61998; Castleton schedule and native box 12777 establish one 12-8 fixture. The later opponent is Immaculata. |
+| Softball | Little East | Rhode Island College at Eastern Connecticut, May 7 | Alias event 62325 to 62287; both school schedules and native Eastern Connecticut box 7826 establish one 5-3 fixture. |
+| Softball | NEWMAC | Springfield at Emerson, April 18 | Preserve both games. Event 75020 repeats the first game's box and score. Both school schedules identify a distinct second game, Springfield 3-2 in eight innings. Use native Emerson box 4296 only after complete strict validation. |
 
 Calendar aliases apply only while all reviewed fixture facts match. They retain duplicate event IDs and source URLs before doubleheader numbering. A changed record remains visible for renewed review. The Emerson replacement also requires its exact captured body hash, official school host, date, opponents, final score, independent batting/pitching totals, and complete roster identities.
 

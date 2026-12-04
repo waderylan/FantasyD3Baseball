@@ -1,0 +1,555 @@
+{
+  "cross_conference": {
+    "exact_shared_fixture_groups": 366,
+    "examples": [
+      [
+        "centennial:baseball:93806",
+        "odac:baseball:161888"
+      ],
+      [
+        "centennial:baseball:92653",
+        "odac:baseball:161742"
+      ],
+      [
+        "centennial:baseball:92654",
+        "odac:baseball:161743"
+      ],
+      [
+        "centennial:baseball:93807",
+        "odac:baseball:163004"
+      ],
+      [
+        "centennial:baseball:93742",
+        "littleeast:baseball:61948"
+      ],
+      [
+        "centennial:baseball:93823",
+        "liberty:baseball:67780"
+      ]
+    ],
+    "identity": "sport, exact UTC start, official school hosts, and host-associated scores",
+    "source_rows": 732
+  },
+  "feeds": [
+    {
+      "conference": "centennial",
+      "errors": 0,
+      "parsed_rows": 339,
+      "raw_rows": 339,
+      "source_url": "https://centennial.org/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01",
+      "sport": "baseball",
+      "statuses": {
+        "CANCELLED": 19,
+        "FINAL": 307,
+        "POSTPONED": 9,
+        "SUSPENDED": 1,
+        "UPCOMING": 3
+      }
+    },
+    {
+      "conference": "cciw",
+      "errors": 0,
+      "parsed_rows": 278,
+      "raw_rows": 278,
+      "source_url": "https://cciw.org/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=20&start=2026-01-01",
+      "sport": "baseball",
+      "statuses": {
+        "CANCELLED": 2,
+        "FINAL": 273,
+        "POSTPONED": 2,
+        "UPCOMING": 1
+      }
+    },
+    {
+      "conference": "empire8",
+      "errors": 0,
+      "parsed_rows": 273,
+      "raw_rows": 273,
+      "source_url": "https://empire8.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01",
+      "sport": "baseball",
+      "statuses": {
+        "CANCELLED": 23,
+        "FINAL": 239,
+        "IN_PROGRESS": 1,
+        "POSTPONED": 10
+      }
+    },
+    {
+      "conference": "liberty",
+      "errors": 0,
+      "parsed_rows": 344,
+      "raw_rows": 345,
+      "source_url": "https://libertyleagueathletics.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01",
+      "sport": "baseball",
+      "statuses": {
+        "CANCELLED": 35,
+        "FINAL": 295,
+        "POSTPONED": 10,
+        "UPCOMING": 4
+      }
+    },
+    {
+      "conference": "littleeast",
+      "errors": 0,
+      "parsed_rows": 305,
+      "raw_rows": 306,
+      "source_url": "https://littleeast.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01",
+      "sport": "baseball",
+      "statuses": {
+        "CANCELLED": 15,
+        "FINAL": 273,
+        "POSTPONED": 15,
+        "UPCOMING": 2
+      }
+    },
+    {
+      "conference": "nescac",
+      "errors": 0,
+      "parsed_rows": 288,
+      "raw_rows": 288,
+      "source_url": "https://nescac.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01",
+      "sport": "baseball",
+      "statuses": {
+        "CANCELLED": 13,
+        "FINAL": 271,
+        "POSTPONED": 4
+      }
+    },
+    {
+      "conference": "newmac",
+      "errors": 0,
+      "parsed_rows": 294,
+      "raw_rows": 295,
+      "source_url": "https://newmacsports.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01",
+      "sport": "baseball",
+      "statuses": {
+        "CANCELLED": 15,
+        "FINAL": 267,
+        "POSTPONED": 8,
+        "UPCOMING": 4
+      }
+    },
+    {
+      "conference": "njac",
+      "errors": 0,
+      "parsed_rows": 315,
+      "raw_rows": 315,
+      "source_url": "https://njacsports.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=102&start=2026-01-01",
+      "sport": "baseball",
+      "statuses": {
+        "CANCELLED": 1,
+        "FINAL": 314
+      }
+    },
+    {
+      "conference": "odac",
+      "errors": 0,
+      "parsed_rows": 371,
+      "raw_rows": 371,
+      "source_url": "https://odaconline.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01",
+      "sport": "baseball",
+      "statuses": {
+        "CANCELLED": 22,
+        "FINAL": 338,
+        "POSTPONED": 8,
+        "UPCOMING": 3
+      }
+    },
+    {
+      "conference": "wiac",
+      "errors": 0,
+      "parsed_rows": 219,
+      "raw_rows": 219,
+      "source_url": "https://wiacsports.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01",
+      "sport": "baseball",
+      "statuses": {
+        "FINAL": 219
+      }
+    },
+    {
+      "conference": "centennial",
+      "errors": 0,
+      "parsed_rows": 309,
+      "raw_rows": 309,
+      "source_url": "https://centennial.org/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=14&start=2026-01-01",
+      "sport": "softball",
+      "statuses": {
+        "CANCELLED": 13,
+        "FINAL": 279,
+        "POSTPONED": 15,
+        "UPCOMING": 2
+      }
+    },
+    {
+      "conference": "cciw",
+      "errors": 2,
+      "parsed_rows": 290,
+      "raw_rows": 292,
+      "source_url": "https://cciw.org/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=22&start=2026-01-01",
+      "sport": "softball",
+      "statuses": {
+        "CANCELLED": 1,
+        "FINAL": 284,
+        "POSTPONED": 5
+      }
+    },
+    {
+      "conference": "empire8",
+      "errors": 0,
+      "parsed_rows": 332,
+      "raw_rows": 332,
+      "source_url": "https://empire8.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=14&start=2026-01-01",
+      "sport": "softball",
+      "statuses": {
+        "CANCELLED": 15,
+        "FINAL": 310,
+        "POSTPONED": 7
+      }
+    },
+    {
+      "conference": "liberty",
+      "errors": 0,
+      "parsed_rows": 268,
+      "raw_rows": 268,
+      "source_url": "https://libertyleagueathletics.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=10&start=2026-01-01",
+      "sport": "softball",
+      "statuses": {
+        "CANCELLED": 26,
+        "FINAL": 237,
+        "POSTPONED": 4,
+        "SUSPENDED": 1
+      }
+    },
+    {
+      "conference": "littleeast",
+      "errors": 1,
+      "parsed_rows": 311,
+      "raw_rows": 314,
+      "source_url": "https://littleeast.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=12&start=2026-01-01",
+      "sport": "softball",
+      "statuses": {
+        "CANCELLED": 15,
+        "FINAL": 267,
+        "POSTPONED": 21,
+        "UPCOMING": 8
+      }
+    },
+    {
+      "conference": "nescac",
+      "errors": 0,
+      "parsed_rows": 307,
+      "raw_rows": 307,
+      "source_url": "https://nescac.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=13&start=2026-01-01",
+      "sport": "softball",
+      "statuses": {
+        "CANCELLED": 12,
+        "FINAL": 293,
+        "SUSPENDED": 2
+      }
+    },
+    {
+      "conference": "newmac",
+      "errors": 1,
+      "parsed_rows": 333,
+      "raw_rows": 334,
+      "source_url": "https://newmacsports.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=13&start=2026-01-01",
+      "sport": "softball",
+      "statuses": {
+        "CANCELLED": 13,
+        "FINAL": 305,
+        "POSTPONED": 7,
+        "UPCOMING": 8
+      }
+    },
+    {
+      "conference": "njac",
+      "errors": 0,
+      "parsed_rows": 305,
+      "raw_rows": 305,
+      "source_url": "https://njacsports.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=115&start=2026-01-01",
+      "sport": "softball",
+      "statuses": {
+        "FINAL": 305
+      }
+    },
+    {
+      "conference": "odac",
+      "errors": 5,
+      "parsed_rows": 338,
+      "raw_rows": 343,
+      "source_url": "https://odaconline.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=15&start=2026-01-01",
+      "sport": "softball",
+      "statuses": {
+        "CANCELLED": 2,
+        "FINAL": 330,
+        "POSTPONED": 6
+      }
+    },
+    {
+      "conference": "wiac",
+      "errors": 0,
+      "parsed_rows": 265,
+      "raw_rows": 265,
+      "source_url": "https://wiacsports.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=11&start=2026-01-01",
+      "sport": "softball",
+      "statuses": {
+        "FINAL": 265
+      }
+    }
+  ],
+  "limitations": [
+    "School checks cover five member-school schedules linked by exact official host and box ID; they do not establish all-school season coverage.",
+    "Four linked CCIW rows disagree with their school box identities; one also has a different local date. No source identity or result was guessed or rewritten.",
+    "Clock label differences include unspecified school time zones and later start-time edits; they are not proven timestamp errors.",
+    "Neutral rows without an explicit home designation retain publisher ordering; physical home status remains unconfirmed.",
+    "Nine malformed final events remain quarantined: seven missing opponents and two missing scores. Their feeds cannot authorize omission-based removals.",
+    "366 fixtures appear in two selected conference feeds. Source snapshots preserve both records; concatenating those feeds in the college schedule UI displays both."
+  ],
+  "neutral_false_rows": 337,
+  "neutral_unknown_rows": 962,
+  "paired_id_rows": 1969,
+  "parsed_rows": 6084,
+  "quarantines": [
+    {
+      "date": "2026-03-25T13:00:00",
+      "error": "Final calendar event 88185 is missing its final scores.",
+      "record_index": 116,
+      "source_id": 88185,
+      "source_url": "https://cciw.org/calendar.aspx?path=softball"
+    },
+    {
+      "date": "2026-03-25T15:00:00",
+      "error": "Final calendar event 88186 is missing its final scores.",
+      "record_index": 118,
+      "source_id": 88186,
+      "source_url": "https://cciw.org/calendar.aspx?path=softball"
+    },
+    {
+      "date": "2026-03-14T14:30:00",
+      "error": "Finished calendar event 61615 is missing its away participant identity.",
+      "record_index": 30,
+      "source_id": 61615,
+      "source_url": "https://littleeast.com/calendar.aspx?path=softball"
+    },
+    {
+      "date": "2026-03-16T10:00:00",
+      "error": "Finished calendar event 75111 is missing its home participant identity.",
+      "record_index": 65,
+      "source_id": 75111,
+      "source_url": "https://newmacsports.com/calendar.aspx?path=softball"
+    },
+    {
+      "date": "2026-03-02T14:00:00",
+      "error": "Finished calendar event 161303 is missing its home participant identity.",
+      "record_index": 58,
+      "source_id": 161303,
+      "source_url": "https://odaconline.com/calendar.aspx?path=softball"
+    },
+    {
+      "date": "2026-03-02T16:00:00",
+      "error": "Finished calendar event 161304 is missing its home participant identity.",
+      "record_index": 59,
+      "source_id": 161304,
+      "source_url": "https://odaconline.com/calendar.aspx?path=softball"
+    },
+    {
+      "date": "2026-03-06T13:30:00",
+      "error": "Finished calendar event 161323 is missing its home participant identity.",
+      "record_index": 75,
+      "source_id": 161323,
+      "source_url": "https://odaconline.com/calendar.aspx?path=softball"
+    },
+    {
+      "date": "2026-05-28T11:00:00",
+      "error": "Finished calendar event 164339 is missing its away participant identity.",
+      "record_index": 341,
+      "source_id": 164339,
+      "source_url": "https://odaconline.com/calendar.aspx?path=softball"
+    },
+    {
+      "date": "2026-05-29T13:30:00",
+      "error": "Finished calendar event 164344 is missing its away participant identity.",
+      "record_index": 342,
+      "source_id": 164344,
+      "source_url": "https://odaconline.com/calendar.aspx?path=softball"
+    }
+  ],
+  "raw_rows": 6098,
+  "schema": 1,
+  "school_comparisons": [
+    {
+      "capture": "656bebe0e0d86882a44fc3b7522d3eb9789f47d254407705eae83413cc158d48-1f3f946a29b667ab.source.json",
+      "clock_label_differences": 10,
+      "date_disagreements": 1,
+      "disagreements": [
+        {
+          "clock_match": false,
+          "conference_date": "2026-03-29",
+          "conference_school_score": [
+            "1",
+            "11"
+          ],
+          "conference_time": "All Day",
+          "conference_timezone": "CT",
+          "date_match": false,
+          "event": "cciw:baseball:89621",
+          "nexus_game_id": "5954",
+          "school_date": "2026-03-28",
+          "school_result": "L, 8-9",
+          "school_time": "1:00 PM",
+          "score_match": false
+        },
+        {
+          "clock_match": true,
+          "conference_date": "2026-03-28",
+          "conference_school_score": [
+            "8",
+            "9"
+          ],
+          "conference_time": "4:00 P.M.",
+          "conference_timezone": "CT",
+          "date_match": true,
+          "event": "cciw:baseball:89618",
+          "nexus_game_id": "5955",
+          "school_date": "2026-03-28",
+          "school_result": "L, 1-11 (8 Inn.)",
+          "school_time": "4:00 PM",
+          "score_match": false
+        }
+      ],
+      "linked_rows": 42,
+      "school_rows": 44,
+      "score_disagreements": 2,
+      "url": "https://athletics.northpark.edu/sports/baseball/schedule/2026?grid=true"
+    },
+    {
+      "capture": "29eb927320515d6135b4fdd29048c374d7c77b1824590c71201c565d6c7d1b8f-530f054c2ef5e585.source.json",
+      "clock_label_differences": 2,
+      "date_disagreements": 0,
+      "disagreements": [],
+      "linked_rows": 43,
+      "school_rows": 44,
+      "score_disagreements": 0,
+      "url": "https://www.corsairathletics.com/sports/baseball/schedule/2026?grid=true"
+    },
+    {
+      "capture": "7c05f4fb676f930a7720af5d24a6b35c658258273acecbf7a2f3a64e9a8f03f5-c6693e913248d78a.source.json",
+      "clock_label_differences": 2,
+      "date_disagreements": 0,
+      "disagreements": [],
+      "linked_rows": 37,
+      "school_rows": 37,
+      "score_disagreements": 0,
+      "url": "https://athletics.bowdoin.edu/sports/baseball/schedule/2026?grid=true"
+    },
+    {
+      "capture": "743d833666fd1a3a98a09ecc75b2124a69a53d027310296b46d1850384b827ac-b77c78da643648c8.source.json",
+      "clock_label_differences": 14,
+      "date_disagreements": 0,
+      "disagreements": [
+        {
+          "clock_match": false,
+          "conference_date": "2026-04-21",
+          "conference_school_score": [
+            "0",
+            "8"
+          ],
+          "conference_time": "5:00 P.M.",
+          "conference_timezone": "CT",
+          "date_match": true,
+          "event": "cciw:softball:88010",
+          "nexus_game_id": "16831",
+          "school_date": "2026-04-21",
+          "school_result": "L, 1-5",
+          "school_time": "3:00 PM",
+          "score_match": false
+        },
+        {
+          "clock_match": false,
+          "conference_date": "2026-04-21",
+          "conference_school_score": [
+            "1",
+            "5"
+          ],
+          "conference_time": "3:00 P.M.",
+          "conference_timezone": "CT",
+          "date_match": true,
+          "event": "cciw:softball:87999",
+          "nexus_game_id": "16801",
+          "school_date": "2026-04-21",
+          "school_result": "L, 0-8",
+          "school_time": "5:00 PM",
+          "score_match": false
+        }
+      ],
+      "linked_rows": 39,
+      "school_rows": 40,
+      "score_disagreements": 2,
+      "url": "https://gopios.com/sports/softball/schedule/2026?grid=true"
+    },
+    {
+      "capture": "e7e75573e835ed339bbd4fa0354584e416375a031b47e99f53af8dda83a04cd5-f48912fbe61da847.source.json",
+      "clock_label_differences": 13,
+      "date_disagreements": 0,
+      "disagreements": [],
+      "linked_rows": 39,
+      "school_rows": 41,
+      "score_disagreements": 0,
+      "url": "https://letsgopioneers.com/sports/softball/schedule/2026?grid=true"
+    }
+  ],
+  "season": 2026,
+  "source_manifest": "game_coverage2026/manifest.json",
+  "status_counts": {
+    "CANCELLED": 242,
+    "FINAL": 5671,
+    "IN_PROGRESS": 1,
+    "POSTPONED": 131,
+    "SUSPENDED": 4,
+    "UPCOMING": 35
+  },
+  "utc_day_crossings": [
+    "centennial:baseball:93780",
+    "cciw:baseball:88539",
+    "cciw:baseball:88543",
+    "cciw:baseball:88353",
+    "cciw:baseball:89321",
+    "cciw:baseball:89337",
+    "cciw:baseball:88326",
+    "cciw:baseball:89506",
+    "cciw:baseball:89658",
+    "cciw:baseball:89659",
+    "empire8:baseball:76778",
+    "empire8:baseball:76696",
+    "liberty:baseball:67696",
+    "liberty:baseball:67833",
+    "liberty:baseball:67707",
+    "liberty:baseball:67811",
+    "littleeast:baseball:61267",
+    "newmac:baseball:74611",
+    "newmac:baseball:74536",
+    "njac:baseball:109146",
+    "njac:baseball:109109",
+    "njac:baseball:110259",
+    "njac:baseball:109104",
+    "njac:baseball:109419",
+    "odac:baseball:162047",
+    "odac:baseball:164311",
+    "wiac:baseball:71184",
+    "cciw:softball:88016",
+    "cciw:softball:88126",
+    "cciw:softball:87977",
+    "cciw:softball:89660",
+    "empire8:softball:77383",
+    "empire8:softball:77387",
+    "newmac:softball:75032",
+    "newmac:softball:75042",
+    "odac:softball:163352",
+    "wiac:softball:69460",
+    "wiac:softball:69511"
+  ],
+  "window": [
+    "2026-01-01",
+    "2026-12-31"
+  ]
+}

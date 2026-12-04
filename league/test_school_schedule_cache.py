@@ -130,4 +130,4 @@ class SchoolScheduleCacheTests(SimpleTestCase):
         self.assertEqual((coverage['status'], coverage['feed_coverage_status']), ('partial', 'complete'))
         self.assertEqual((coverage['compared_school_sports'], coverage['linked_rows'], len(coverage['missing_captures'])), (120, 4647, 73))
         self.assertEqual({row['url'].split('/')[2] for row in coverage['rejected_captures']}, {'www.njcugothicknights.com'})
-        self.assertEqual(report, json.loads((SCHOOLS / 'report.json').read_text(encoding='utf-8')))
+        self.assertEqual(report, json.loads((SCHOOLS / 'report.reviewed.json').read_text(encoding='utf-8')))
