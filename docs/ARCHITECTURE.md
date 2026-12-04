@@ -19,6 +19,12 @@ All authorized mutations pass through `competition.services`, `competition.opera
 
 Commissioner actions affect their league. Corrections use `StatOverride`; approving a dispute never rewrites another league's source statistics. Site administration uses active superuser checks. Raw fantasy administration is read-only, and privileged operations retain actor, reason, and before/after values.
 
+## Joining and discovery
+
+Leagues default to private. Commissioners can advertise registration through public listings, set a team limit, and issue expiring single-use or shared invitation links. Public listings expose only the league's name, sport, season, conference pool, and team count. Rosters, activity, team owners, and preparation data still require the appropriate membership.
+
+Public joining and invitation redemption lock the same league row before checking current visibility, capacity, account state, existing membership, and league state. This serializes simultaneous claims for the last place on SQLite. Starting a draft, generating scoring weeks, or starting play closes admission. Demo, sample, suspended, and archived leagues cannot accept public joins.
+
 ## Drafts
 
 Snake order reverses each round. Picks include the expected pick number so a stale browser submission cannot consume a second turn. A position-capacity check rejects a draft or pick that would prevent the remaining rosters from being filled. Commissioner undo returns the draft to a paused state and is blocked once a scoring week has started.
