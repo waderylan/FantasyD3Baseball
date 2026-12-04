@@ -15,6 +15,8 @@ Verified athletics-host aliases cover publisher abbreviations, school names, pre
 
 The [captured regression manifest](../../league/source_fixtures/school_labels2026/manifest.json) includes 53 official contexts: 45 complete parser/calendar/independent-total checks, four explicit downstream scoring or pitching rejections, and four wrong-opponent or campus rejections. Providence, RI, and Rhode Island labels share the verified Providence host; Charlotte labels remain separate. Centenary's New Jersey host recognizes NJ and New Jersey without accepting Louisiana. Correcting a label does not waive a different source inconsistency. NJCU roster retrieval remains unavailable; a recognized table label does not create athletes or grant draft eligibility.
 
+The separate [accepted-context regression assessment](school-label-accepted-regressions2026.json) checks all 53 previously accepted contexts involving the nine hosts that gained qualified aliases. All 53 pass parsing, calendar checks, independent totals, and strict roster preparation with unchanged published totals. The captured sources and immutable catalog are unchanged; this assessment performs no HTTP or database writes.
+
 Run the captured checks without network access:
 
 ```text

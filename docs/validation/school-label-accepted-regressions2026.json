@@ -1,0 +1,342 @@
+{
+  "code_revision": "849f40bd8af75d37ccc0552bdca3eaa4dffc5bee",
+  "scope": "Previously accepted contexts for every host gaining qualified aliases",
+  "catalog_sha256": "cb588baaefae374f39cca1c2aa1d11cc41b3762cdd97d01487cc14cf7064695e",
+  "offline": true,
+  "database": "mode=ro&immutable=1",
+  "changed_qualifier_hosts": [
+    "athletics.concordia.edu",
+    "centenarycyclones.com",
+    "cuwfalcons.com",
+    "gocobbers.com",
+    "jwuathletics.com",
+    "sjbkathletics.com",
+    "sjliathletics.com",
+    "usjbluejays.com",
+    "ycpspartans.com"
+  ],
+  "previously_accepted_qualified_host_contexts": 53,
+  "still_valid": 53,
+  "unchanged_published_totals": 53,
+  "errors": [],
+  "outcomes": [
+    {
+      "event": "centennial:baseball:92700",
+      "source_url": "https://centennial.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPTAIN0up5ZX6UcebInsPA3t2OvmXyIWjgRMFL2h83JksnexfLrstC2XLGhn9XzpsAEsGibSIR%2FnMtIHHj4WvOIGZD%2BUFu20C4S%2BxePPq3IjZgFSuqjYRZ3LToNStbxmlo48G6MVnQktAFaId62qXlWg%3D%3D&path=baseball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "centennial:baseball:93786",
+      "source_url": "https://centennial.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPeTp5wNKcYHrtF2Yu9NP5c69Q63UbFgtEOJvUvZcecISCfv9k8iPOx2MgdUD1mNDHkGFdKJyHF4AdUcLhPBTz8sxB8rF0A8%2B6FTtmOfrbtl1SfLPFiwy2ittEUyTvysMTvYNczhdpNlMCWKmFIpDpOg%3D%3D&path=baseball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "centennial:baseball:93787",
+      "source_url": "https://centennial.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPeTp5wNKcYHrtF2Yu9NP5c69Q63UbFgtEOJvUvZcecISCfv9k8iPOx2MgdUD1mNDHkGFdKJyHF4AdUcLhPBTz8l%2BiGCIZm7kHeCFBYZzrbYpA9Mqg36QwvvJDjzCntTHKcuFCVz957YkoGZS%2FLqxdZg%3D%3D&path=baseball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "centennial:baseball:93817",
+      "source_url": "https://centennial.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPdNqbBHSpIiN7rWLJI3mRJOBXlddaD5Lizap0WtAJCC%2FCRvl93zU4mtxN%2F9fRFjFdm%2FpSOfZkz7UyuhOyfMq0uedTQOaQyMQWRg%2FP6u4gy5IgSncmwLkpaKeiqOc2hqZX&path=baseball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "centennial:baseball:93818",
+      "source_url": "https://centennial.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPdNqbBHSpIiN7rWLJI3mRJOBXlddaD5Lizap0WtAJCC%2FCRvl93zU4mtxN%2F9fRFjFd0yunXO7V7ZuVUv1HL58st3k9LM2f3Q%2FtApUUbwP1lQOeQeKVvhMoOVFTD32RPwSB&path=baseball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "centennial:baseball:92540",
+      "source_url": "https://centennial.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPpix%2Ff9sgfdgPIk47qf19ZE86S%2FgXdg5tHkR%2BRP4KEX3KeTCFesvDrLd4q9u0%2F4YuF1xhh7w5XWMHV1hwi8g%2FwqfU3jdoP%2F%2Bqd%2BqrWhp5MXU%3D&path=baseball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "centennial:softball:92950",
+      "source_url": "https://centennial.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPpix%2Ff9sgfdgPIk47qf19ZE86S%2FgXdg5tHkR%2BRP4KEX3xVTg8x%2FvgR6p0kwqp4sNnR6VCOii3Vo9jHKzIQ%2FG34s%2FKRPurTi5As%2FfqW0%2FwDNY%3D&path=softball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "centennial:softball:92951",
+      "source_url": "https://centennial.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPpix%2Ff9sgfdgPIk47qf19ZE86S%2FgXdg5tHkR%2BRP4KEX3xVTg8x%2FvgR6p0kwqp4sNndclFpUR5TBQTwr0bSO3tFaoLwqA%2FJVgJLWLgWjxoIG8%3D&path=softball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "cciw:baseball:89332",
+      "source_url": "https://cciw.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPU2iqzJuGrvibprNxltHfhhRGEffKc%2BoMuUVds5On%2BHrjTNbUuAn1Q8RNrM8GPrJRCFnxsdiX5qdDgzieDS%2FcMtqUXAo2gK3O6BipEzFH7q8%3D&path=baseball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "cciw:baseball:89333",
+      "source_url": "https://cciw.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPU2iqzJuGrvibprNxltHfhhRGEffKc%2BoMuUVds5On%2BHrjTNbUuAn1Q8RNrM8GPrJRLuonQwDyOGkGdgWswUwDvaqph4yFvkBlPGXfXyhNApE%3D&path=baseball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "cciw:baseball:88542",
+      "source_url": "https://cciw.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPShD0hev%2FRD0lN33gaVspZjj0Vmik2xjvYQpOqtUdgfPZSq3Jzc9L%2BJ%2F68i9nVghwrmDX5coQ849XfSOiiLRGLci12FpSOK0RLJQ0HWA5w3TnN2jBitJWqiXSPDbgk%2BVI&path=baseball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "cciw:baseball:88411",
+      "source_url": "https://cciw.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPU2iqzJuGrvibprNxltHfhvSADoY9MlcMj5D8NLPlZCJPGCb6y0POD2N%2FA9DB0wvaiGTfU5U92LjwsDY7StdONsftUQFoDQ1c14iPmQtpNrc%3D&path=baseball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "cciw:softball:87993",
+      "source_url": "https://cciw.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPOlE9uYNj%2FUuuwnJ3sm9elDC7wTfwLDqKiXp%2F0v9v7Trt1BODuLhGoW2o%2FwwlEsoPEQ9v8XDNrSHuZchgBaOhje%2F6SxfQ7dNNLCb2WV9pipcdhliCpw9FWkaFBL24be%2BfkeUKvhYvWQjTn12vUOKt%2Bw%3D%3D&path=softball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "empire8:baseball:77115",
+      "source_url": "https://empire8.com/boxscore.aspx?id=JcLFfL9RUu0H5ystoOMbjRno%2BQgeMfo1xYQ7lQotz5N24bmkWY1MbtDT2SxcHRfUGKKd5koR%2FunRgv9CNtMhq5yu2M708BMny3NLWDiG9g8QrG6ATfs6mVd1jRgXYn0m46fLu6pE1cCeusBXY%2FokAw%3D%3D&path=baseball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "liberty:baseball:68202",
+      "source_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPra3l5WODlNo8k6QancyFDAunn7%2FC6aoZKrahI7ekub%2B6WIgt%2FyChiKz0UV7xZzGe5NoNtITAkN9viW16xP630ZComTu6ERdRwA3%2FF7dLK3Y%3D&path=baseball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "liberty:softball:68519",
+      "source_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPMmV9uRrRNLxTNLbETd1XOlGXlEw2YEkudlFnWuFJy7Ix1w5mOKASgETAwWBJkoDP1NrVzrlh8n%2F%2FUBdXVMMYEDZ9ZroLT4Dfo%2FcFMi7MjNouCTGuwkApnXPl91rzFoLo&path=softball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "liberty:softball:68522",
+      "source_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPMmV9uRrRNLxTNLbETd1XOlGXlEw2YEkudlFnWuFJy7Ix1w5mOKASgETAwWBJkoDPvVkQVdYCJMe2toRfGoXSWHnaG9JoQljUgbn60I3QOVKlN7%2FRgQFHg6qF7V8znqwu&path=softball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "liberty:softball:68433",
+      "source_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUP%2FRdIPt2SZdkAkpoeTctyA0iBLe2rHTwnNdBHU3KCrZ5GtKwooSPjgPXFSHprdtnwfmC66kBKJYHFKRvf9G8WQC%2FF%2FtOg0r8lRjVUbgAHbmBOnP3rQK70hgPtH5qdPN1S&path=softball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "littleeast:baseball:61810",
+      "source_url": "https://littleeast.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUP%2Fb%2FAp%2FNRFEpKN4bsgxRgCwUyVdlvGsDaSKm3X0TsZMaU4XAJXZ0WwCzRRjy1jSavf3bMifMpOHCJzVJ%2Brwd%2BBpAn10j%2BwkxxFKsXY6NsPqI0qAZdgjkMi7ni2Rot4MFP&path=baseball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "littleeast:baseball:61100",
+      "source_url": "https://littleeast.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPO4BxCr0XsczqA9v1AsepLUpmnMvIqmt8yQxvEHwPZTxZP6ZYZrU7QuTF2jCUzxzco5wHYS4tN5wBj22%2FGRaKIzFyN0qDzdFNfbCyWNUd99k%3D&path=baseball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "littleeast:baseball:61314",
+      "source_url": "https://littleeast.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPKiD9yrzdjpkjjiyoWAJO%2FIl2OaNbheHjxcivWk7ya2KvVBxohoavpNucSRGbNezGLnblyx%2FZK7eU4ZLTxWMLo%2FIoQVUZMEfEbqJyH6B8GSZLaN%2BJKvf4pLSTJA3%2BET2q&path=baseball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "littleeast:softball:61640",
+      "source_url": "https://littleeast.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPKiD9yrzdjpkjjiyoWAJO%2FIl2OaNbheHjxcivWk7ya2IEn9wz3huGWY3x2noQ2jX9w1RIal4V%2BNj9aOJffS07HuQlYUoBv9%2Boe41NQrT9lMFcacHtPXvw3Ymyp9yOl2T4&path=softball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "littleeast:softball:61641",
+      "source_url": "https://littleeast.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPKiD9yrzdjpkjjiyoWAJO%2FIl2OaNbheHjxcivWk7ya2IEn9wz3huGWY3x2noQ2jX9nmByeUswCBoyujhb20q6NBPa4P1p1NNs50DOHs1u7kvPrTGf6PbHjdcdbtBMMePG&path=softball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "nescac:baseball:122101",
+      "source_url": "https://nescac.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPU2iqzJuGrvibprNxltHfhq%2FKxOJw%2FiLNYiNLQXhh1P6HY9v2ztT7yYmFMfGKM0%2Bp6W5XfqNq%2FipAzSCM3pKpKDdOQxnkOU8yB8vAbo%2BmyolKHG7qTNrTeyQKztOZAgvn&path=baseball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "nescac:baseball:120589",
+      "source_url": "https://nescac.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPNfp4llUO2sSDIOiOzv1uQ%2FBii00qkz1ainpwPCYcI%2F6f08Uiuf1F18rawtAanf1fm%2B7BZQC%2FSb%2FwKkLQJOFUGKrsswyBne9PWvv5cpmH6%2Fc%3D&path=baseball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "nescac:baseball:120534",
+      "source_url": "https://nescac.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPeqts0nDacVXMb5Vn9R%2Fw0tLma3rOrYpJiC4df7upw9LDrJJFPNjjdcF%2Bjeyy%2Bvs3dZ3JI9Eg48%2BAxHtnYjfXSNfFNYdFyflJP9fagBWdbT9LiLjRZrFzC8yKDpSLPKyc&path=baseball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "nescac:baseball:122730",
+      "source_url": "https://nescac.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPeqts0nDacVXMb5Vn9R%2Fw0tLma3rOrYpJiC4df7upw9LDrJJFPNjjdcF%2Bjeyy%2Bvs3szIWRYOCP9l6D2OhZoWVl92SZDAgBXMimoY3%2FBRF9IE%3D&path=baseball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "newmac:baseball:74568",
+      "source_url": "https://newmacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPV7mtx%2BT1%2FhOz3E2YtC%2FVlFQWXNXaOVb9cwRKdYt%2Bxw5Oj%2B50bIi2dnbTIki7TsAkzdxgIaIu%2Bc90NdCHgZR2JnMzuAE0tRdmhKkl7D44j%2Fs9DkdnYyHdxhU7M%2B4XNgsC&path=baseball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "newmac:baseball:76028",
+      "source_url": "https://newmacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPdl5QUgStYlPMHiIAcZvArdUbxKZWPBZLa7ZvLGUFaCsXBDCtQYp%2BOLlaEywod1SK5NbI3eDCQsVLjUbMoHOFBH%2F9T8Paf8fA8GBm8SQ2%2Bic2Ep8K%2BaTMU9%2FctaII2afB&path=baseball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "newmac:baseball:74628",
+      "source_url": "https://newmacsports.com/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBR7ppFKzUnRsPqOxn329u0DNmtgX6BUR1jls6PhjJgj%2BisuQITRX6gC7jQTIvRCn0O7SMG%2BzO0lt3P8KgmqYL9aALAF2vHtni7O7nqOul%2Btbs%3D&path=baseball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "newmac:baseball:74560",
+      "source_url": "https://newmacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPV7mtx%2BT1%2FhOz3E2YtC%2FVlFQWXNXaOVb9cwRKdYt%2Bxw5Oj%2B50bIi2dnbTIki7TsAkwJhBuc5FraS%2FCEoMYHiqfHKGu%2BADVFBFS4aNgbtQebA%3D&path=baseball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "newmac:softball:76207",
+      "source_url": "https://newmacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPdl5QUgStYlPMHiIAcZvArdUbxKZWPBZLa7ZvLGUFaCujngMOekitavkeNjxnDwM1SwUrbhxs%2B7rG3IiaEfZQOu2YX9DC89E8sFFinikPf5O2%2BFAbq3xjQtl0Y%2F%2FawefI&path=softball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "njac:baseball:109275",
+      "source_url": "https://njacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPW7wKhkhM6Y0iUo6kwwr%2F1pHP%2B2N0lhTEJWb1mMQQ9VCtfT1TjO7rXukN9ejVx4GBiQV62Uh6ck13JRA0Gkit32V%2FUMfr%2FlkwHE7tEuQ%2BJ2Nw7kYhj6ALSp7Rq3buyk74&path=baseball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "njac:baseball:110166",
+      "source_url": "https://njacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPJQFGSSU%2FEJg4gpMoaadsoklHDL13SHWtalz4g0kbA9iPpPYhnQuQyTGPsUrPSxR7hqot0lzRIIcmlVFSVr%2BYmAgbq4Le2q6ogTomR5B2abvMniPFyShxUigvWimU2%2BFWoaVNp%2FxWWDwJ5m3x%2Bj%2BwLg%3D%3D&path=baseball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "njac:baseball:109277",
+      "source_url": "https://njacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPW7wKhkhM6Y0iUo6kwwr%2F1pHP%2B2N0lhTEJWb1mMQQ9VCtfT1TjO7rXukN9ejVx4GBiQV62Uh6ck13JRA0Gkit30IE0EoqkkTNPOtSJcsGO0dmxlCQFRioxNhqBJ9mZiHp&path=baseball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "njac:baseball:109128",
+      "source_url": "https://njacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPWInUp5gDtfj0avCAlEfFmipdf%2BiYosI7WnQ9BD33PQohkTS0sG3XZED%2F1aZkR6Veu9GzF7c%2BpCkEvWfc1rjIsIjCRzlBho3YOkRSAwL2PaTqdpWuE3A2iZ0%2BFsR9zyUQqEFnAZIHTFGqZGwsa5sFiw%3D%3D&path=baseball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "njac:baseball:109416",
+      "source_url": "https://njacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPLIltQIpIkX2FinI2lKdZ4420gtcfDNw2EaYE5ro0us5fKZRsiBNBlabb4CZGCFpw%2BT01riymHMfWL1%2FIa7Nr6bGtpZHnZPyUEeW1vnor0QQvd2L5csHpOEIEDKwiC3Qg&path=baseball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "njac:baseball:109087",
+      "source_url": "https://njacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPCT7EP1SBPMya%2B9WuMDP3D5YbudZHW94B8Z9WPVaOEE4HBlqQYp7UdOREg558gNFOVtODkUXKBP1uJB7jN72ffle6fz12QedFVCXESpsamQBDyT4p6bZiCYJTd0LCQ%2FWE&path=baseball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "njac:baseball:109244",
+      "source_url": "https://njacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPt1n9vFEfrzsK0875VYni6Lje%2FSrq1jDqCdaxJQGG%2F4XT4BBQd%2Bv463M47y8nnV4YZ4VmkxmhWJ%2BM5mb7udEYcq6tKywt9JMEqRUKF%2BXC9JqGLp3aHTUhTnTDVkz7CMud&path=baseball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "njac:baseball:109210",
+      "source_url": "https://njacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUP2d84ZFpK5pd1Mvo8XrgHEE4R0%2FOkD6plirJ4%2BcU84XSmo8fwSLsw8ZR1WHldTBIkyu7EIIJv0JkQOz7PsS4mfnDeAJGKd77LLOGLYhGV16Azhsq9YuxtrmHX6XOgdEMS&path=baseball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "njac:softball:109806",
+      "source_url": "https://njacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPLIltQIpIkX2FinI2lKdZ4420gtcfDNw2EaYE5ro0us6s1d5krqyIpGh3JnXndrJR3K%2FC2WrvPH%2Fkh5rmAKA9oFZ30vP8KUnlIvrsrQZ7qRmtEOra02SM6Tz8wllSpawB&path=softball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "njac:softball:109498",
+      "source_url": "https://njacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPCT7EP1SBPMya%2B9WuMDP3D5YbudZHW94B8Z9WPVaOEE7MmqxdCnXtE3hs18V2c0Wg%2FjnfbUtwolz4beJZfiBkrKCXHagbF0g%2Fv9Dlwxvwogk%3D&path=softball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "njac:softball:109499",
+      "source_url": "https://njacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPCT7EP1SBPMya%2B9WuMDP3D5YbudZHW94B8Z9WPVaOEE7MmqxdCnXtE3hs18V2c0WgiS73l1o1Vly%2B%2BzLyZq5LwqlB9DPsChY4sDEeyWRDyOk%3D&path=softball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "njac:softball:111001",
+      "source_url": "https://njacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPL6cuTOv3wS2cgUEF6BHGixEthZO%2FvC8WU0kFKLbcTfKhSZ9U%2F%2FWiErrftfJKpPQdxbJEi69lKkmUOPNaq8TjEO3vF5fgyhACsugRDDx0Xo8%3D&path=softball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "njac:softball:111002",
+      "source_url": "https://njacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPL6cuTOv3wS2cgUEF6BHGixEthZO%2FvC8WU0kFKLbcTfKhSZ9U%2F%2FWiErrftfJKpPQdye699et36iwPsjn%2BCCMw1rZJLnb%2BqGIRWwhfSAuW8p8%3D&path=softball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "odac:baseball:162040",
+      "source_url": "https://odaconline.com/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRXpToqEnP%2BsDNxqGI4jejRhlfQlvxMha640MEagrj1M7bq2LqDCs94yWRSmutwsZ64oJ4RRi9lk3%2B3MBphrOrAf2hDz1bMqbximJdf758LQY72ZQwQp%2BImhWBGAHihYzK&path=baseball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "odac:baseball:162041",
+      "source_url": "https://odaconline.com/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRXpToqEnP%2BsDNxqGI4jejRhlfQlvxMha640MEagrj1M7bq2LqDCs94yWRSmutwsZ6sdeped5niBFnu8Pxc6epNH4yEXsnSSO%2BSWoVlBGQPsiVlz0wY19bbutqD3R62zvE&path=baseball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "odac:baseball:161877",
+      "source_url": "https://odaconline.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPemh3wG0dSsMsce2vuXJmT7SCq5uRqc46GhlGy%2BN3q88VFMZ74UemkAxb%2FsM5cEUKEuIdrp4pEwSZxnmCl8uqmM67cNFxVrPLqypjBEJ9JOXNKARqh2AatTaTWfNID5ZW&path=baseball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "odac:baseball:162042",
+      "source_url": "https://odaconline.com/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRXpToqEnP%2BsDNxqGI4jejRhlfQlvxMha640MEagrj1M7bq2LqDCs94yWRSmutwsZ6Vz6iNAmFpud4jMa6oHALLF3g1NdcgNCTOgXm5yDPeLtAxF60KXtVzCdI%2F1CBy48N&path=baseball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "odac:baseball:161893",
+      "source_url": "https://odaconline.com/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRkVpDAVoQYGiGJrPmQlufanJqLzezrtUlB%2F8SiNtX77w4UBnsICvncfeZ4mwYS0y7LAe9wMhTmXDBazF57N0kBgSaWfL2ix1lxzP1kXQ9zxfXke3kj4yn5xrJJppgpAvU&path=baseball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "odac:baseball:161996",
+      "source_url": "https://odaconline.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPouwRhrEkfhsbvng1irZD1cYXG43giDPbfi6dSVd43MY2ZwYiOU8AbVq6KmbQBmt0RWvft%2Fo8gRZCve9cRjziWmA6Nb8MV0FT0iyrmuoC2QfKF21EY5AC72MCZ21N0Dxr&path=baseball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "wiac:baseball:69925",
+      "source_url": "https://wiacsports.com/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBR%2FmRwixjf5Kv72FGXgcKnjXHpSeVsgaGb8Q55Iaq2dol1lh%2ByhZpsNTCXnKGOB3no5TOOxEIV3R8Jl4jDlOLmmbtvu0GcNur3yUqpuqsjkgSuR52xiejsNcjl9peZA5CA&path=baseball",
+      "status": "ok",
+      "totals_unchanged": true
+    },
+    {
+      "event": "wiac:softball:69614",
+      "source_url": "https://wiacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPbUkfWgD0IusIY3mqzngCDykYJWhOPD%2FrcZc3ZD989WyKgEERcS0c1g9drPYZffDI9gnL%2FDUy%2FP%2FLoIGHsj1aJGDmzDkSANyVt8dzqaWgnDkijaP9f95AtiU4BFLwPJUJVnPSOISa0CBWJ6GaDZ3HKg%3D%3D&path=softball",
+      "status": "ok",
+      "totals_unchanged": true
+    }
+  ]
+}
