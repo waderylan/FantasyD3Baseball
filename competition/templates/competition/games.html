@@ -1,3 +1,29 @@
 {% extends 'competition/base.html' %}
-{% block content %}<h1>College games</h1><p class="muted">{{ league.season }} games for your selected conferences.</p><h2>Imported box scores</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>Away</th><th>Home</th><th>Game</th><th>Source</th></tr></thead><tbody>{% for game in page %}<tr><td>{{ game.date|date:'M j' }}</td><td>{{ game.away_team.name }}</td><td>{{ game.home_team.name }}</td><td>{{ game.game_number }}</td><td>{% if game.source_url %}<a href="{{ game.source_url }}" target="_blank" rel="noopener noreferrer">Box score</a>{% endif %}</td></tr>{% empty %}<tr><td colspan="5">No box scores imported.</td></tr>{% endfor %}</tbody></table></div>{% include 'competition/pagination.html' %}
-<h2>Conference schedule</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>Away</th><th>Home</th><th>Status</th><th>Score / time</th></tr></thead><tbody>{% for game in upcoming %}<tr><td>{{ game.date|date:'M j' }}</td><td>{{ game.away_team_name }}</td><td>{{ game.home_team_name }}</td><td>{{ game.get_status_display }}</td><td>{% if game.status == 'FINAL' %}{{ game.away_score }}–{{ game.home_score }}{% else %}{{ game.game_time }}{% endif %}</td></tr>{% empty %}<tr><td colspan="5">No conference schedule imported.</td></tr>{% endfor %}</tbody></table></div>{% endblock %}
+{% block content %}
+<h1>College games</h1>
+<p class="muted">{{ league.season }} {{ league.get_sport_display|lower }} games for your selected conferences.</p>
+<form method="get" class="filters">
+  {{ filter_form.non_field_errors }}
+  <div>{{ filter_form.date_from.label_tag }}{{ filter_form.date_from }}{{ filter_form.date_from.errors }}</div>
+  <div>{{ filter_form.date_to.label_tag }}{{ filter_form.date_to }}{{ filter_form.date_to.errors }}</div>
+  <div>{{ filter_form.status.label_tag }}{{ filter_form.status }}{{ filter_form.status.errors }}</div>
+  <button>Filter games</button>
+</form>
+<h2>Imported box scores</h2>
+<div class="table-wrap"><table><thead><tr><th>Date</th><th>Away</th><th>Home</th><th>Game</th><th>Source</th></tr></thead><tbody>
+{% for game in page %}<tr><td>{{ game.date|date:'M j' }}</td><td>{{ game.away_team.name }}</td><td>{{ game.home_team.name }}</td><td>{{ game.game_number }}</td><td>{% if game.source_url %}<a href="{{ game.source_url }}" target="_blank" rel="noopener noreferrer">Box score</a>{% endif %}</td></tr>
+{% empty %}<tr><td colspan="5">No box scores match these filters.</td></tr>{% endfor %}
+</tbody></table></div>
+{% include 'competition/pagination.html' %}
+<h2 id="conference-schedule">Conference schedule</h2>
+<p class="muted">Times are listed by the conference.</p>
+<div class="table-wrap"><table><thead><tr><th>Date</th><th>Away</th><th>Home</th><th>Game</th><th>Status</th><th>Score / time</th></tr></thead><tbody>
+{% for game in schedule_page %}<tr><td>{{ game.date|date:'M j' }}</td><td>{{ game.away_team_name }}</td><td>{{ game.home_team_name }}</td><td>{{ game.game_number }}</td><td>{{ game.get_status_display }}</td><td>{% if game.status == 'FINAL' %}{{ game.away_score }}&ndash;{{ game.home_score }}{% else %}{{ game.game_time }}{% endif %}</td></tr>
+{% empty %}<tr><td colspan="6">No conference games match these filters.</td></tr>{% endfor %}
+</tbody></table></div>
+{% if schedule_page.has_other_pages %}<nav class="pagination" aria-label="Conference schedule pages">
+<span>{% if schedule_page.has_previous %}<a href="?{% if schedule_query %}{{ schedule_query }}&amp;{% endif %}schedule_page={{ schedule_page.previous_page_number }}#conference-schedule">Previous games</a>{% endif %}</span>
+<span>Page {{ schedule_page.number }} of {{ schedule_page.paginator.num_pages }}</span>
+<span>{% if schedule_page.has_next %}<a href="?{% if schedule_query %}{{ schedule_query }}&amp;{% endif %}schedule_page={{ schedule_page.next_page_number }}#conference-schedule">Next games</a>{% endif %}</span>
+</nav>{% endif %}
+{% endblock %}

@@ -5,7 +5,19 @@ from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth import get_user_model
 from django.core.validators import MaxLengthValidator
 
-from league.models import Conference, RealGame
+from league.models import Conference, RealGame, GAME_STATUS_CHOICES
+
+
+class CollegeGamesFilterForm(forms.Form):
+    date_from = forms.DateField(required=False, label='From', widget=forms.DateInput(attrs={'type': 'date'}))
+    date_to = forms.DateField(required=False, label='To', widget=forms.DateInput(attrs={'type': 'date'}))
+    status = forms.ChoiceField(required=False, choices=[('', 'Current schedule'), *GAME_STATUS_CHOICES])
+
+    def clean(self):
+        data = super().clean()
+        if data.get('date_from') and data.get('date_to') and data['date_from'] > data['date_to']:
+            raise forms.ValidationError('The end date must be on or after the start date.')
+        return data
 
 
 class RegisterForm(UserCreationForm):

@@ -319,9 +319,29 @@ def standings_view(request, league):
 @member
 def games(request, league):
     real_teams = services.eligible_players(league).values('real_team_id')
-    qs = RealGame.objects.filter(Q(home_team_id__in=real_teams) | Q(away_team_id__in=real_teams), date__year=league.season).select_related('home_team', 'away_team')
-    upcoming = ScheduledGame.objects.filter(conference__in=league.conferences.all(), date__year=league.season).order_by('date', 'game_time')
-    return render_league(request, 'games', page=Paginator(qs, 50).get_page(request.GET.get('page')), upcoming=upcoming[:100])
+    qs = RealGame.objects.filter(Q(home_team_id__in=real_teams) | Q(away_team_id__in=real_teams),
+        date__year=league.season, home_team__sport=league.sport, away_team__sport=league.sport).select_related('home_team', 'away_team')
+    scheduled = ScheduledGame.objects.filter(conference__in=league.conferences.all(), sport=league.sport,
+        date__year=league.season).order_by('date', 'game_number', 'pk')
+    filter_form = forms.CollegeGamesFilterForm(request.GET)
+    if filter_form.is_valid():
+        values = filter_form.cleaned_data
+        if values['date_from']:
+            scheduled = scheduled.filter(date__gte=values['date_from'])
+            qs = qs.filter(date__gte=values['date_from'])
+        if values['date_to']:
+            scheduled = scheduled.filter(date__lte=values['date_to'])
+            qs = qs.filter(date__lte=values['date_to'])
+        scheduled = scheduled.filter(status=values['status']) if values['status'] else scheduled.exclude(status='REMOVED')
+    else:
+        scheduled, qs = scheduled.none(), qs.none()
+    query = request.GET.copy()
+    query.pop('page', None)
+    schedule_query = request.GET.copy()
+    schedule_query.pop('schedule_page', None)
+    return render_league(request, 'games', page=Paginator(qs, 50).get_page(request.GET.get('page')),
+        schedule_page=Paginator(scheduled, 50).get_page(request.GET.get('schedule_page')),
+        filter_form=filter_form, query=query.urlencode(), schedule_query=schedule_query.urlencode())
 
 
 @member
