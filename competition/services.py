@@ -164,6 +164,18 @@ def update_scoring(league, scoring, *, actor):
     return league
 
 
+@transaction.atomic
+def update_team_name(team, name, *, actor):
+    _team_actor(team, actor)
+    league = _lock(team.league)
+    name = _text(name, 'Team name')
+    if league.teams.filter(name=name).exclude(pk=team.pk).exists():
+        raise ValidationError('That team name is already in use in this league.')
+    team.name = name
+    team.save(update_fields=['name'])
+    return team
+
+
 def _slot(team, player, slot_type=None, slot_number=None, exclude_player=None):
     roster = team.roster.filter(released_at__isnull=True)
     if exclude_player:
@@ -280,11 +292,21 @@ def move_player(team, player, slot_type, slot_number, *, actor):
         raise ValidationError('This player is not on this roster.')
     if entry.slot_type == slot_type and entry.slot_number == slot_number:
         return entry
-    kind, number = _slot(team, player, slot_type, slot_number, exclude_player=player)
+    if slot_type not in SLOT_LIMITS or type(slot_number) is not int or not 1 <= slot_number <= SLOT_LIMITS[slot_type]:
+        raise ValidationError('Select a valid roster slot.')
+    if player.position not in SLOT_ELIGIBLE[slot_type]:
+        raise ValidationError('This player is not eligible for that slot.')
+    occupant = team.roster.filter(slot_type=slot_type, slot_number=slot_number, released_at__isnull=True).select_related('player').first()
+    if occupant and occupant.player.position not in SLOT_ELIGIBLE[entry.slot_type]:
+        raise ValidationError('The player in that slot cannot move to the vacated slot.')
     moment = timezone.now()
     entry.released_at = moment
     entry.save(update_fields=['released_at'])
-    replacement = RosterEntry.objects.create(league=league, team=team, player=player, slot_type=kind, slot_number=number, acquired_at=moment)
+    if occupant:
+        occupant.released_at = moment
+        occupant.save(update_fields=['released_at'])
+        RosterEntry.objects.create(league=league, team=team, player=occupant.player, slot_type=entry.slot_type, slot_number=entry.slot_number, acquired_at=moment)
+    replacement = RosterEntry.objects.create(league=league, team=team, player=player, slot_type=slot_type, slot_number=slot_number, acquired_at=moment)
     _activity(league, actor, 'lineup', f'{team.name} moved {player.first_name} {player.last_name} to {replacement.slot_label}.', team)
     return replacement
 

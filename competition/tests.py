@@ -1,11 +1,16 @@
 import datetime
+import copy
+import concurrent.futures
+import sqlite3
+import tempfile
+import threading
 from decimal import Decimal
 from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
 from django.core.exceptions import PermissionDenied, ValidationError
-from django.db import IntegrityError, transaction
-from django.test import TestCase
+from django.db import IntegrityError, connection, connections, transaction
+from django.test import TestCase, TransactionTestCase
 from django.utils import timezone
 
 from league.models import Coach, Conference, HittingGameLog, PitchingGameLog, Player, RealGame, RealTeam
@@ -125,12 +130,33 @@ class CompetitionTests(TestCase):
     def test_invalid_slot_change_preserves_complete_roster(self):
         entry = self.entry()
         self.entry(player=self.players[1], slot_number=2)
-        for kind, number in [('P', 1), ('IF', 2), ('IF', 0), ('garbage', 1)]:
+        for kind, number in [('P', 1), ('IF', 0), ('garbage', 1)]:
             with self.assertRaises(ValidationError):
                 move_player(self.home, self.players[0], kind, number, actor=self.owner)
         entry.refresh_from_db()
         self.assertIsNone(entry.released_at)
         self.assertEqual(self.home.roster.filter(released_at__isnull=True).count(), 2)
+
+    def test_swap_occupied_compatible_slots_preserves_history(self):
+        first = self.entry()
+        second = self.entry(player=self.players[1], slot_type='BN', slot_number=1)
+        move_player(self.home, self.players[0], 'BN', 1, actor=self.owner)
+        first.refresh_from_db()
+        second.refresh_from_db()
+        self.assertIsNotNone(first.released_at)
+        self.assertEqual(first.released_at, second.released_at)
+        self.assertEqual(self.home.roster.get(slot_type='BN', slot_number=1, released_at__isnull=True).player, self.players[0])
+        self.assertEqual(self.home.roster.get(slot_type='IF', slot_number=1, released_at__isnull=True).player, self.players[1])
+
+    def test_invalid_swap_preserves_both_players(self):
+        first = self.entry()
+        second = self.entry(player=self.players[10], slot_type='BN', slot_number=1)
+        with self.assertRaises(ValidationError):
+            move_player(self.home, self.players[0], 'BN', 1, actor=self.owner)
+        first.refresh_from_db()
+        second.refresh_from_db()
+        self.assertIsNone(first.released_at)
+        self.assertIsNone(second.released_at)
 
     def test_move_preserves_slot_history(self):
         old = self.entry()
@@ -387,3 +413,81 @@ class CompetitionTests(TestCase):
         cancel_dispute(dispute, actor=self.friend)
         dispute.refresh_from_db()
         self.assertEqual(dispute.status, 'cancelled')
+
+
+class SQLiteConcurrencyTests(TransactionTestCase):
+    """Use independent file-backed SQLite connections, matching deployment locks.
+
+    Shared-cache in-memory SQLite returns SQLITE_LOCKED rather than waiting for
+    writers, so a private database snapshot is necessary for meaningful races.
+    """
+
+    def setUp(self):
+        if connection.vendor != 'sqlite':
+            self.skipTest('This test exercises SQLite writer serialization.')
+        self.owner = get_user_model().objects.create_user(username='owner')
+        self.friend = get_user_model().objects.create_user(username='friend')
+        self.third = get_user_model().objects.create_user(username='third')
+        conference = Conference.objects.create(name='Conference', slug='conference')
+        real = RealTeam.objects.create(name='College', abbreviation='COL', conference=conference)
+        self.players = [Player.objects.create(first_name=f'Player{i}', last_name='Test', position='IF', season=2026, real_team=real) for i in range(4)]
+        self.league = create_league(actor=self.owner, name='Concurrent', season=2026, conference_ids=[conference.pk], team_name='Home')
+        self.home = self.league.teams.get()
+        self.away = Team.objects.create(league=self.league, owner=self.friend, name='Away')
+
+    def race(self, operations, assertion):
+        with tempfile.TemporaryDirectory(prefix='fantasy-concurrency-') as directory:
+            database = directory + '/concurrency.sqlite3'
+            connection.ensure_connection()
+            target = sqlite3.connect(database)
+            connection.connection.backup(target)
+            target.close()
+            config = copy.deepcopy(connection.settings_dict)
+            config['NAME'] = database
+            config['OPTIONS'] = {'timeout': 10, 'transaction_mode': 'IMMEDIATE'}
+            barrier = threading.Barrier(len(operations))
+            wrapper_class = type(connections['default'])
+
+            def worker(operation):
+                wrapper = wrapper_class(config, alias='default')
+                connections['default'] = wrapper
+                try:
+                    barrier.wait(timeout=10)
+                    try:
+                        operation()
+                        return 'ok'
+                    except ValidationError:
+                        return 'invalid'
+                finally:
+                    wrapper.close()
+
+            with concurrent.futures.ThreadPoolExecutor(max_workers=len(operations)) as executor:
+                results = list(executor.map(worker, operations))
+            self.assertCountEqual(results, ['ok', 'invalid'])
+            # Verify committed state through a third independent connection.
+            verifier = sqlite3.connect(database)
+            try:
+                assertion(verifier)
+            finally:
+                verifier.close()
+
+    def test_two_managers_cannot_acquire_the_same_player(self):
+        self.race([
+            lambda: add_player(self.home, self.players[0], actor=self.owner),
+            lambda: add_player(self.away, self.players[0], actor=self.friend),
+        ], lambda db: self.assertEqual(db.execute('SELECT COUNT(*) FROM competition_rosterentry WHERE released_at IS NULL').fetchone()[0], 1))
+
+    def test_two_submissions_cannot_consume_the_same_draft_turn(self):
+        start_draft(self.league, actor=self.owner, rounds=2)
+        self.race([
+            lambda: make_pick(self.league, self.players[0], actor=self.owner, expected_pick=1),
+            lambda: make_pick(self.league, self.players[1], actor=self.owner, expected_pick=1),
+        ], lambda db: self.assertEqual(db.execute('SELECT current_pick FROM competition_draft').fetchone()[0], 2))
+
+    def test_two_users_cannot_consume_the_last_invitation_use(self):
+        self.away.delete()
+        invitation = create_invitation(self.league, actor=self.owner, max_uses=1)
+        self.race([
+            lambda: join_league(invitation.token, actor=self.friend, team_name='Friend'),
+            lambda: join_league(invitation.token, actor=self.third, team_name='Third'),
+        ], lambda db: self.assertEqual(db.execute('SELECT uses FROM competition_invitation').fetchone()[0], 1))

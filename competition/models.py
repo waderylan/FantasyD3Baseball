@@ -38,6 +38,12 @@ def invitation_token():
     return secrets.token_urlsafe(32)
 
 
+class LoginThrottle(models.Model):
+    key = models.CharField(max_length=64, unique=True)
+    failures = models.PositiveIntegerField(default=0)
+    window_started = models.DateTimeField(default=timezone.now)
+
+
 class League(models.Model):
     STATUS_CHOICES = [('setup', 'Setup'), ('drafting', 'Drafting'), ('active', 'Active')]
     name = models.CharField(max_length=100)
