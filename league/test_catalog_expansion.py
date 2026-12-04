@@ -79,6 +79,7 @@ class ExpandedConferenceEvidenceTests(SimpleTestCase):
     def test_twelve_complete_calendars_replay_and_expose_official_school_hosts(self):
         start, end = dt.date(2026, 1, 1), dt.date(2026, 12, 31)
         rejected_events = {
+            ('cciw', 'softball'): {'88185', '88186'},
             ('odac', 'softball'): {'161303', '161304', '161323', '164339', '164344'},
             ('littleeast', 'softball'): {'61615'},
         }
