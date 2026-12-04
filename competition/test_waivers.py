@@ -14,7 +14,7 @@ from django.utils import timezone
 from league.models import Conference, Player, RealTeam
 from .models import League, LeaguePolicy, RosterEntry, Team
 from .waiver_models import WaiverAccount, WaiverClaim
-from .waivers import cancel_round, change_claim, open_round, process_round, submit_claim
+from .waivers import cancel_round, change_claim, open_round, process_round, process_due_round, submit_claim
 from .services import add_player
 
 
@@ -216,3 +216,43 @@ class WaiverTests(TestCase):
         for clock in ('2026-03-08 02:30', '2026-11-01 01:30', 'not a date'):
             self.assertFalse(WaiverDeadlineForm({**data, 'closes_at': clock}).is_valid())
         self.assertTrue(WaiverDeadlineForm({**data, 'closes_at': '2026-11-01 01:30-05:00'}).is_valid())
+
+    def test_system_due_round_has_no_impersonated_actor_and_is_idempotent(self):
+        round = self.open(mode='faab')
+        claim = submit_claim(self.b, self.players[0], actor=self.second, bid=5)
+        self.assertTrue(process_due_round(round.pk, now=self.now)['not_due'])
+        result = process_due_round(round.pk, now=self.deadline + dt.timedelta(seconds=1))
+        self.assertEqual(result['succeeded'], 1)
+        self.assertTrue(process_due_round(round.pk)['already_processed'])
+        self.assertEqual(self.league.waiver_accounts.get(team=self.b).remaining, 95)
+        self.assertIsNone(self.league.activity.get(kind='waiver_add').actor_id)
+        from .models import SiteAudit
+        self.assertIsNone(SiteAudit.objects.get(league=self.league, action='waiver_processed').actor_id)
+        self.assertEqual(RosterEntry.objects.count(), 1)
+
+    def test_system_pauses_for_roster_lock_demo_suspension_disabled_or_inactive_commissioner(self):
+        round = self.open()
+        submit_claim(self.b, self.players[0], actor=self.second)
+        for field, value in [('roster_locked', True), ('is_demo', True), ('archived_at', self.now), ('suspended_at', self.now), ('features', {'waivers': False})]:
+            original = getattr(self.policy, field)
+            setattr(self.policy, field, value)
+            self.policy.save()
+            with self.subTest(field=field), self.assertRaises(ValidationError):
+                process_due_round(round.pk, now=self.deadline)
+            setattr(self.policy, field, original)
+            self.policy.save()
+        self.first.is_active = False
+        self.first.save()
+        with self.assertRaises(ValidationError):
+            process_due_round(round.pk, now=self.deadline)
+        self.assertFalse(RosterEntry.objects.exists())
+        self.assertEqual(WaiverClaim.objects.get().status, 'pending')
+        self.assertEqual(self.b.waiver_account.remaining, 100)
+
+    def test_bounded_system_command_processes_due_round_without_actor_argument(self):
+        round = self.open()
+        submit_claim(self.a, self.players[0], actor=self.first)
+        with patch('competition.waivers.timezone.now', return_value=self.deadline + dt.timedelta(seconds=1)):
+            call_command('process_waivers', due_all=True, limit=1, stdout=io.StringIO())
+            call_command('process_waivers', due_all=True, limit=1, stdout=io.StringIO())
+        self.assertEqual(RosterEntry.objects.count(), 1)

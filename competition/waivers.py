@@ -2,13 +2,14 @@
 from datetime import timezone as datetime_timezone
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
+from django.contrib.auth import get_user_model
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
 from django.utils import timezone
 
 from . import services
-from .models import RosterEntry, Team
-from .operations import check_writable, _audit, feature_enabled
+from .models import RosterEntry, Team, SiteAudit
+from .operations import check_writable, _audit, feature_enabled, policy_for
 from .waiver_models import WaiverAccount, WaiverClaim, WaiverRound, WaiverSettings
 
 
@@ -173,7 +174,37 @@ def process_round(round, *, actor):
         return {'succeeded': 0, 'failed': 0, 'already_processed': True}
     if round.closes_at > timezone.now():
         raise ValidationError('This waiver deadline has not passed.')
+    return _execute_round(league, round, actor=actor, now=timezone.now())
+
+
+@transaction.atomic
+def process_due_round(round_id, *, now=None):
+    """System entry point: no manager is impersonated and all state is fresh."""
+    now = now or timezone.now()
+    if not hasattr(now, 'utcoffset') or timezone.is_naive(now):
+        raise ValidationError('The processing time must include a timezone.')
+    candidate = WaiverRound.objects.select_related('league').get(pk=round_id)
+    league = services._lock(candidate.league)
+    round = WaiverRound.objects.get(pk=round_id, league=league)
+    if round.processed_at:
+        return {'succeeded': 0, 'failed': 0, 'already_processed': True}
+    if round.closes_at > now:
+        return {'succeeded': 0, 'failed': 0, 'already_processed': False, 'not_due': True}
+    policy = policy_for(league)
+    if league.status != 'active' or not feature_enabled(league, 'waivers'):
+        raise ValidationError('Automatic waivers are disabled for this league.')
+    if policy and (policy.is_demo or policy.archived_at or policy.suspended_at or policy.roster_locked):
+        raise ValidationError('Automatic waivers are paused by league controls.')
+    if not get_user_model().objects.filter(pk=league.commissioner_id, is_active=True).exists():
+        raise ValidationError('Automatic waivers require an active commissioner.')
+    return _execute_round(league, round, actor=None, now=now)
+
+
+def _execute_round(league, round, *, actor, now):
+    """Called only after authorization and under the league mutation lock."""
     config = WaiverSettings.objects.get(league=league)
+    if round.mode not in {'rolling', 'faab'} or round.mode != config.mode:
+        raise ValidationError('The waiver deadline method differs from its league settings.')
     accounts = _accounts(league, config)
     services._freeze_started(league)
     pending = list(round.claims.filter(status='pending').select_related('team__league', 'team__owner', 'player', 'drop_player'))
@@ -194,7 +225,7 @@ def process_round(round, *, actor):
                 _validate_claim(claim.team, claim.player, claim.drop_player)
                 if claim.drop_player_id:
                     entry = claim.team.roster.get(player_id=claim.drop_player_id, released_at__isnull=True)
-                    entry.released_at = timezone.now()
+                    entry.released_at = now
                     entry.save(update_fields=['released_at'])
                 services._acquire(claim.team, claim.player)
         except ValidationError as exc:
@@ -207,12 +238,17 @@ def process_round(round, *, actor):
             account.save(update_fields=['remaining', 'priority'])
             services._activity(league, actor, 'waiver_add', f'{claim.team.name} added {claim.player.first_name} {claim.player.last_name} through waivers.', claim.team)
             result['succeeded'] += 1
-        claim.resolved_at = timezone.now()
+        claim.resolved_at = now
         claim.save(update_fields=['status', 'reason', 'resolved_at'])
     for priority, account in enumerate(sorted(accounts.values(), key=lambda row: (row.priority, row.team_id)), 1):
         account.priority = priority
     WaiverAccount.objects.bulk_update(list(accounts.values()), ['priority'])
-    round.processed_at = timezone.now()
+    round.processed_at = now
     round.save(update_fields=['processed_at'])
-    _audit(league, actor, 'waiver_processed', 'Processed the waiver deadline.', after={'round': round.pk, **result})
+    if actor is None:
+        SiteAudit.objects.create(league=league, actor=None, action='waiver_processed',
+            reason='Automatically processed the due waiver deadline.', after={'round': round.pk, **result})
+        services._activity(league, None, 'waiver_processed', 'Automatically processed the due waiver deadline.')
+    else:
+        _audit(league, actor, 'waiver_processed', 'Processed the waiver deadline.', after={'round': round.pk, **result})
     return result

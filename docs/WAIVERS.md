@@ -38,3 +38,16 @@ uv run python manage.py process_waivers --league 1 --actor rwade
 This command requires the commissioner's active account. It does not schedule
 hosted jobs. A league mutation lock serializes claim submissions, awards and
 ordinary roster transactions.
+
+The system processor can run due deadlines locally without impersonating a
+commissioner:
+
+```text
+uv run python manage.py process_waivers --due-all --limit 100
+```
+
+It rechecks the deadline, feature flag and active commissioner under the league
+lock. Demo, archived, suspended and roster-locked leagues remain paused. System
+awards and audit entries have no user actor. The internal scheduler entry point
+is `process_due_round(round_id, now=None)`; repeated or not-yet-due invocations
+make no roster or budget changes. Hosted scheduling remains deferred.
