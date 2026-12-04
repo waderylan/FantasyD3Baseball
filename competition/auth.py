@@ -1,6 +1,7 @@
 """Database-backed authentication throttling shared by all web workers."""
 import datetime
 import hashlib
+import unicodedata
 
 from django.contrib.auth.views import LoginView
 from django.db import transaction
@@ -15,12 +16,16 @@ def _key(scope, value):
     return hashlib.sha256(f'{scope}:{value}'.encode()).hexdigest()
 
 
+def account_name(value):
+    return unicodedata.normalize('NFKC', value.strip()).casefold()[:254]
+
+
 @transaction.atomic
 def reserve_attempt(username, address):
     """Reserve a failed attempt before expensive password work; reset after 15 min."""
     now = timezone.now()
     window = now - datetime.timedelta(minutes=15)
-    keys = [(_key('account', username.casefold()[:254]), 10), (_key('address', address), 100)]
+    keys = [(_key('address', address), 100), (_key('account', account_name(username)), 10)]
     rows = []
     for key, limit in keys:
         row, _ = LoginThrottle.objects.get_or_create(key=key)
@@ -49,5 +54,5 @@ class AccountLoginView(LoginView):
         return super().post(request, *args, **kwargs)
 
     def form_valid(self, form):
-        LoginThrottle.objects.filter(key=_key('account', form.cleaned_data['username'].casefold()[:254])).delete()
+        LoginThrottle.objects.filter(key=_key('account', account_name(form.cleaned_data['username']))).delete()
         return super().form_valid(form)
