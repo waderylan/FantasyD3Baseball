@@ -94,11 +94,20 @@ def _activity(league, actor, kind, description, team=None):
     return Activity.objects.create(league=league, actor=actor, team=team, kind=kind, description=description)
 
 
+def _discovery_values(visibility, max_teams):
+    if visibility not in ('private', 'public'):
+        raise ValidationError('Choose private or public visibility.')
+    if type(max_teams) is not int or not 2 <= max_teams <= 32:
+        raise ValidationError('The team limit must be a whole number from 2 to 32.')
+
+
 @transaction.atomic
-def create_league(*, actor, name, season, conference_ids, team_name, roster_size=18, sport='baseball'):
+def create_league(*, actor, name, season, conference_ids, team_name, roster_size=18, sport='baseball', visibility='private', max_teams=12):
     _authenticated(actor)
+    _discovery_values(visibility, max_teams)
     selected = _conference_ids(conference_ids)
-    league = League(name=_text(name, 'League name'), season=season, commissioner=actor, roster_size=roster_size, sport=sport)
+    league = League(name=_text(name, 'League name'), season=season, commissioner=actor, roster_size=roster_size, sport=sport,
+                    visibility=visibility, max_teams=max_teams)
     league.full_clean()
     league.save()
     league.conferences.set(selected)
@@ -107,14 +116,76 @@ def create_league(*, actor, name, season, conference_ids, team_name, roster_size
     return league
 
 
+def _joining_leagues():
+    """One state predicate for discovery and both membership entry points."""
+    return League.objects.filter(
+        status='setup', commissioner__is_active=True, policy__archived_at__isnull=True, policy__suspended_at__isnull=True,
+    ).filter(Q(policy__isnull=True) | Q(policy__is_demo=False)).exclude(conferences__is_sample=True).annotate(
+        team_count=Count('teams', distinct=True),
+        _has_draft=Exists(Draft.objects.filter(league_id=OuterRef('pk'))),
+        _has_weeks=Exists(Week.objects.filter(league_id=OuterRef('pk'))),
+    ).filter(_has_draft=False, _has_weeks=False)
+
+
+def public_leagues():
+    """Public, writable setup leagues with room, annotated team_count/open_spots.
+
+    No membership, invitation, roster, or manager data is exposed by this query.
+    Callers choose which public league fields to render.
+    """
+    return _joining_leagues().filter(visibility='public', team_count__lt=F('max_teams')).annotate(
+        open_spots=F('max_teams') - F('team_count'),
+    )
+
+
+def _joining_state(league, actor, *, require_public=False):
+    """Check fresh state while the caller holds the league write lock."""
+    from .operations import check_writable
+    check_writable(league, actor)
+    query = _joining_leagues().filter(pk=league.pk)
+    if require_public:
+        query = query.filter(visibility='public')
+    state = query.first()
+    if state is None:
+        raise ValidationError('This league is no longer accepting teams.')
+    if state.team_count >= state.max_teams:
+        raise ValidationError('This league is full.')
+    return state
+
+
+def _join_team(league, actor, team_name, *, require_public=False):
+    if Team.objects.filter(league=league, owner=actor).exists():
+        raise ValidationError('You already have a team in this league.')
+    _joining_state(league, actor, require_public=require_public)
+    name = _text(team_name, 'Team name')
+    if Team.objects.filter(league=league, name=name).exists():
+        raise ValidationError('That team name is already in use in this league.')
+    team = Team.objects.create(league=league, owner=actor, name=name)
+    _activity(league, actor, 'team_joined', f'{team.name} joined the league.', team)
+    return team
+
+
+@transaction.atomic
+def public_join_league(league, *, actor, team_name):
+    """Join a public setup league after rechecking visibility and capacity."""
+    _authenticated(actor)
+    league = _lock(league)
+    _authenticated(actor)
+    return _join_team(league, actor, team_name, require_public=True)
+
+
+def configure_discovery(league, *, actor, visibility, max_teams, reason='Updated league visibility and team limit.'):
+    from .operations import configure_discovery as configure
+    return configure(league, actor=actor, visibility=visibility, max_teams=max_teams, reason=reason)
+
+
 @transaction.atomic
 def create_invitation(league, *, actor, max_uses=1, days=7):
     league = _lock(league)
     _commissioner(league, actor)
-    if league.status != 'setup' or league.weeks.exists():
-        raise ValidationError('Invite teams before starting the draft or creating the schedule.')
-    if type(max_uses) is not int or not 1 <= max_uses <= 100 or type(days) is not int or not 1 <= days <= 30:
-        raise ValidationError('Use 1–100 invitations and an expiry of 1–30 days.')
+    _joining_state(league, actor)
+    if (max_uses is not None and (type(max_uses) is not int or not 1 <= max_uses <= 100)) or type(days) is not int or not 1 <= days <= 30:
+        raise ValidationError('Use a shared link or 1–100 uses, with an expiry of 1–30 days.')
     return Invitation.objects.create(league=league, created_by=actor, max_uses=max_uses, expires_at=timezone.now() + datetime.timedelta(days=days))
 
 
@@ -130,17 +201,11 @@ def join_league(token, *, actor, team_name):
     from .operations import check_writable
     check_writable(league, actor)
     invitation.refresh_from_db()
-    if league.status != 'setup' or league.weeks.exists() or not invitation.is_valid:
+    if not invitation.is_valid:
         raise ValidationError('This invitation has expired or is no longer available.')
-    if Team.objects.filter(league=league, owner=actor).exists():
-        raise ValidationError('You already have a team in this league.')
-    name = _text(team_name, 'Team name')
-    if Team.objects.filter(league=league, name=name).exists():
-        raise ValidationError('That team name is already in use in this league.')
-    team = Team.objects.create(league=league, owner=actor, name=name)
+    team = _join_team(league, actor, team_name)
     invitation.uses += 1
     invitation.save(update_fields=['uses'])
-    _activity(league, actor, 'team_joined', f'{team.name} joined the league.', team)
     return team
 
 

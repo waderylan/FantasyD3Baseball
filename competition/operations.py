@@ -95,6 +95,21 @@ def rename_league(league, name, *, actor, reason):
 
 
 @transaction.atomic
+def configure_discovery(league, *, actor, visibility, max_teams, reason='Updated league visibility and team limit.'):
+    league = services._lock(league)
+    _admin(league, actor)
+    check_writable(league, actor)
+    services._discovery_values(visibility, max_teams)
+    if max_teams < league.teams.count():
+        raise ValidationError('The team limit cannot be lower than the current number of teams.')
+    before = {'visibility': league.visibility, 'max_teams': league.max_teams}
+    league.visibility, league.max_teams = visibility, max_teams
+    league.save(update_fields=['visibility', 'max_teams'])
+    _audit(league, actor, 'league_discovery', reason, before, {'visibility': visibility, 'max_teams': max_teams})
+    return league
+
+
+@transaction.atomic
 def activate_without_draft(league, *, actor, reason):
     league = services._lock(league)
     _admin(league, actor)

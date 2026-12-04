@@ -46,6 +46,7 @@ class LoginThrottle(models.Model):
 
 class League(models.Model):
     STATUS_CHOICES = [('setup', 'Setup'), ('drafting', 'Drafting'), ('active', 'Active')]
+    VISIBILITY_CHOICES = [('private', 'Private'), ('public', 'Public')]
     name = models.CharField(max_length=100)
     sport = models.CharField(max_length=10, choices=[('baseball', 'Baseball'), ('softball', 'Softball')], default='baseball')
     season = models.PositiveSmallIntegerField(validators=[MinValueValidator(2000), MaxValueValidator(2100)])
@@ -53,13 +54,17 @@ class League(models.Model):
     conferences = models.ManyToManyField('league.Conference', related_name='fantasy_leagues')
     roster_size = models.PositiveSmallIntegerField(default=18, validators=[MinValueValidator(1), MaxValueValidator(18)])
     status = models.CharField(max_length=12, choices=STATUS_CHOICES, default='setup')
+    visibility = models.CharField(max_length=7, choices=VISIBILITY_CHOICES, default='private', db_index=True)
+    max_teams = models.PositiveSmallIntegerField(default=12, validators=[MinValueValidator(2), MaxValueValidator(32)])
     scoring = models.JSONField(default=default_scoring, validators=[validate_scoring])
     revision = models.PositiveIntegerField(default=0, editable=False)
     created_at = models.DateTimeField(default=timezone.now)
 
     class Meta:
         ordering = ['name', 'pk']
-        constraints = [models.CheckConstraint(condition=Q(roster_size__gte=1, roster_size__lte=18), name='competition_valid_roster_size')]
+        constraints = [models.CheckConstraint(condition=Q(roster_size__gte=1, roster_size__lte=18), name='competition_valid_roster_size'),
+                       models.CheckConstraint(condition=Q(max_teams__gte=2, max_teams__lte=32), name='competition_valid_team_capacity'),
+                       models.CheckConstraint(condition=Q(visibility__in=['private', 'public']), name='competition_valid_visibility')]
 
     def __str__(self):
         return self.name
@@ -84,18 +89,18 @@ class Invitation(models.Model):
     league = models.ForeignKey(League, on_delete=models.CASCADE, related_name='invitations')
     token = models.CharField(max_length=64, default=invitation_token, unique=True)
     expires_at = models.DateTimeField()
-    max_uses = models.PositiveSmallIntegerField(default=1)
+    max_uses = models.PositiveSmallIntegerField(default=1, null=True, blank=True)
     uses = models.PositiveSmallIntegerField(default=0)
     created_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
     created_at = models.DateTimeField(default=timezone.now)
 
     class Meta:
         ordering = ['-created_at']
-        constraints = [models.CheckConstraint(condition=Q(max_uses__gte=1) & Q(uses__lte=models.F('max_uses')), name='competition_invitation_uses')]
+        constraints = [models.CheckConstraint(condition=Q(max_uses__isnull=True) | (Q(max_uses__gte=1) & Q(uses__lte=models.F('max_uses'))), name='competition_invitation_uses')]
 
     @property
     def is_valid(self):
-        return self.expires_at > timezone.now() and self.uses < self.max_uses
+        return self.expires_at > timezone.now() and (self.max_uses is None or self.uses < self.max_uses)
 
 
 class RosterEntry(models.Model):
