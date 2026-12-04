@@ -16,3 +16,13 @@ STORAGES = {
 SESSION_COOKIE_SECURE = False
 CSRF_COOKIE_SECURE = False
 INGEST_SECRET = 'test-ingest-secret'
+
+# Expected authorization failures must not write into development log files.
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'handlers': {'discard': {'class': 'logging.NullHandler'}},
+    'root': {'handlers': ['discard'], 'level': 'CRITICAL'},
+    'loggers': {name: {'handlers': ['discard'], 'level': 'CRITICAL', 'propagate': False}
+                for name in ('django', 'django.request', 'django.security.csrf', 'league')},
+}

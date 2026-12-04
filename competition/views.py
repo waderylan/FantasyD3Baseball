@@ -15,6 +15,7 @@ from django.urls import reverse
 from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
+from django.views.decorators.cache import never_cache
 
 from league.models import Coach, Player, RealGame, ScheduledGame, SLOT_CHOICES, SLOT_LIMITS
 from . import forms, services, scoring
@@ -22,6 +23,7 @@ from .models import League, Team, Invitation, Draft, Week, Matchup, RosterEntry,
 
 
 def member(view):
+    @never_cache
     @wraps(view)
     def wrapped(request, league_id, *args, **kwargs):
         league = get_object_or_404(League, pk=league_id)
@@ -177,8 +179,16 @@ def players(request, league):
 @member
 def player_detail(request, league, player_id):
     player = get_object_or_404(services.eligible_players(league).select_related('real_team'), pk=player_id)
-    logs = player.hitting_logs.filter(game__date__year=league.season).select_related('game__away_team', 'game__home_team')
-    pitching = player.pitching_logs.filter(game__date__year=league.season).select_related('game__away_team', 'game__home_team')
+    logs = list(player.hitting_logs.filter(game__date__year=league.season).select_related('game__away_team', 'game__home_team'))
+    pitching = list(player.pitching_logs.filter(game__date__year=league.season).select_related('game__away_team', 'game__home_team'))
+    from .models import StatOverride
+    overrides = {(o.stat_type, o.game_id): o.data for o in StatOverride.objects.filter(league=league, player=player)}
+    for kind, rows in [('hitting', logs), ('pitching', pitching)]:
+        for log in rows:
+            if (kind, log.game_id) in overrides:
+                for key, value in overrides[kind, log.game_id].items():
+                    setattr(log, key, value)
+                log.league_corrected = True
     owner = RosterEntry.objects.filter(league=league, player=player, released_at__isnull=True).select_related('team').first()
     return render_league(request, 'player', player=player, hitting=logs, pitching=pitching, ownership=owner,
                          points=scoring.player_points(player, league))
@@ -277,8 +287,12 @@ def schedule(request, league):
 @member
 def matchup(request, league, matchup_id):
     game = get_object_or_404(Matchup.objects.select_related('week', 'home', 'away'), pk=matchup_id, week__league=league)
-    return render_league(request, 'matchup', matchup=game, home_points=scoring.team_week_points(game.home, game.week),
-                         away_points=scoring.team_week_points(game.away, game.week) if game.away else None)
+    home_rows = scoring.team_week_breakdown(game.home, game.week)
+    away_rows = scoring.team_week_breakdown(game.away, game.week) if game.away else []
+    return render_league(request, 'matchup', matchup=game,
+                         home_points=sum((row['points'] for row in home_rows), 0),
+                         away_points=sum((row['points'] for row in away_rows), 0) if game.away else None,
+                         sides=[{'team': game.home, 'rows': home_rows}] + ([{'team': game.away, 'rows': away_rows}] if game.away else []))
 
 
 @member
@@ -371,7 +385,11 @@ def trades(request, league):
 def trade_action(request, league, trade_id, action):
     trade = get_object_or_404(Trade, pk=trade_id, league=league)
     try:
-        services.respond_trade(trade, action, actor=request.user)
+        if request.POST.get('commissioner_override') == '1':
+            from .operations import resolve_trade
+            resolve_trade(trade, action, actor=request.user, reason=request.POST.get('reason', ''))
+        else:
+            services.respond_trade(trade, action, actor=request.user)
         messages.success(request, 'Trade updated.')
     except ValidationError as exc:
         error_message(request, exc)
