@@ -17,6 +17,8 @@ def seed_sample_playoffs(league):
         raise ValidationError('Sample playoff installation requires an explicitly flagged sample-catalog demo.')
     if league.roster_entries.exclude(player__real_team__conference__is_sample=True).exists():
         raise ValidationError('A sample bracket cannot use real catalog players.')
+    if league.coach_roster_entries.exclude(coach__real_team__conference__is_sample=True).exists():
+        raise ValidationError('A sample bracket cannot use real catalog coaches.')
     existing = PlayoffTournament.objects.filter(league=league, season=league.season).first()
     if existing:
         return existing

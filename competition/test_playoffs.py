@@ -287,3 +287,15 @@ class PlayoffServiceTests(TestCase):
         self.assertContains(self.client.get(url), 'Seeds')
         self.assertEqual(self.client.post(url, {'action': 'process'}).status_code, 403)
         self.assertEqual(before, (PlayoffMatch.objects.count(), Week.objects.count(), Lineup.objects.count()))
+
+    def test_sample_bracket_rejects_a_real_catalog_coach(self):
+        from league.models import Coach
+        from .models import CoachRosterEntry
+        from .playoff_demo import seed_sample_playoffs
+        call_command('seed_demo', stdout=io.StringIO())
+        demo = League.objects.get(sport='baseball', policy__is_demo=True)
+        CoachRosterEntry.objects.filter(league=demo).delete()
+        coach = Coach.objects.create(real_team=self.school, first_name='Real', last_name='Coach')
+        CoachRosterEntry.objects.create(league=demo, team=demo.teams.first(), coach=coach)
+        with self.assertRaises(ValidationError):seed_sample_playoffs(demo)
+        self.assertFalse(PlayoffTournament.objects.filter(league=demo).exists())
