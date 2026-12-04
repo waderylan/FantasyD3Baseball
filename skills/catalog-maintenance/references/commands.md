@@ -1,0 +1,57 @@
+# Operator commands
+
+- Run commands from the repository root with the existing environment configured as described in `README.md`. These examples use the bundled verified 2026 Liberty baseball sources. Repeat a `--conference` flag for each selected conference. Use `--sport softball` for a separate softball run.
+- In PowerShell, create a private run directory and keep one report per preview, apply, or audit:
+
+```powershell
+New-Item -ItemType Directory -Force .local/catalog-run/captures
+uv run python manage.py backup_catalog --output .local/catalog-run/before-import.sqlite3
+uv run python manage.py backtest_sources --report .local/catalog-run/source-replay.json
+```
+
+- Discover national candidates without creating memberships:
+
+```powershell
+uv run python manage.py discover_programs --sport baseball --output .local/catalog-run/discovery-baseball.json --capture-dir .local/catalog-run/captures
+```
+
+- For a published future season, discover official conference membership and validate each roster source before applying. The following 2027 example must fail without writes when official 2027 sources are still unpublished. Read the preview report's member statuses, roster URLs, player/photo counts, failures, and `removed_team_ids` before applying:
+
+```powershell
+uv run python manage.py discover_catalog --season 2027 --sport baseball --conference liberty --capture-dir .local/catalog-run/captures --output .local/catalog-run/membership-2027-preview.json
+uv run python manage.py discover_catalog --season 2027 --sport baseball --conference liberty --capture-dir .local/catalog-run/captures --output .local/catalog-run/membership-2027-applied.json --apply
+```
+
+- Discovery fetches current official sources by default. `--use-cache` reuses captured responses for reproducible investigation. If a verified membership change removes a program, inspect the official requested-season evidence before adding `--allow-removals` to the apply command. Keep prior season memberships intact. After a successful new season setup, use that year consistently in the roster, schedule, game, and cumulative audit commands below.
+
+- Install the bundled verified membership registry, preview rosters, inspect `rosters-preview.json`, and apply the validated roster scope:
+
+```powershell
+uv run python manage.py setup_catalog --season 2026 --sport baseball --conference liberty
+uv run python manage.py sync_rosters --season 2026 --sport baseball --conference liberty --dry-run --capture-dir .local/catalog-run/captures --report .local/catalog-run/rosters-preview.json
+uv run python manage.py sync_rosters --season 2026 --sport baseball --conference liberty --capture-dir .local/catalog-run/captures --report .local/catalog-run/rosters-applied.json
+```
+
+- Preview schedules and complete game logs. These dates request the full 2026 season; use the actual requested window for routine updates:
+
+```powershell
+uv run python manage.py scrape_schedule --season 2026 --sport baseball --conference liberty --start-date 2026-01-01 --end-date 2026-12-31 --dry-run --capture-dir .local/catalog-run/captures --report .local/catalog-run/schedule-preview.json
+uv run python manage.py scrape_stats --season 2026 --sport baseball --conference liberty --start-date 2026-01-01 --end-date 2026-12-31 --dry-run --capture-dir .local/catalog-run/captures --report .local/catalog-run/stats-preview.json
+```
+
+- Inspect both previews before applying. The commands refetch their sources on apply; inspect the applied reports too. Each validated source or complete game can be committed separately, so a nonzero exit does not imply the whole run rolled back:
+
+```powershell
+uv run python manage.py scrape_schedule --season 2026 --sport baseball --conference liberty --start-date 2026-01-01 --end-date 2026-12-31 --capture-dir .local/catalog-run/captures --report .local/catalog-run/schedule-applied.json
+uv run python manage.py scrape_stats --season 2026 --sport baseball --conference liberty --start-date 2026-01-01 --end-date 2026-12-31 --capture-dir .local/catalog-run/captures --report .local/catalog-run/stats-applied.json
+uv run python manage.py backtest_season --season 2026 --sport baseball --conference liberty --capture-dir .local/catalog-run/captures --report .local/catalog-run/season-audit.json
+```
+
+- `scrape_stats --force` replaces existing logs after validation; use it only for the requested source correction scope. `--url` selects a box score already discovered in the selected calendar window. `--limit` is useful for a smoke check and does not prove full coverage. Full season cumulative audits require the full season to be imported; a date-window update alone cannot satisfy that audit on an empty database.
+- Run authorization and backup regressions after editing operator code, and source regressions after adapter changes:
+
+```powershell
+uv run python manage.py test league.test_catalog_permissions league.test_catalog_backup league.test_sources
+```
+
+- Do not run remote send/export flags as part of this local workflow. Read each command's `--help` when working on a newer checkout to confirm its current arguments.
