@@ -43,6 +43,8 @@
 
 ## Local checks
 
+The complete isolated suite passed **731 tests in 303.349 seconds** on December 4, 2026, with process exit 0. Independent review passed a 723-test full run and 26 final focused checks. Django checks and migration-drift checks reported no issues; dependency checks and static collection passed. All 27 implementation, operating, validation, and skill documents checked had valid local link targets.
+
 ```text
 uv run python manage.py test competition --settings=fantasy_baseball.test_settings
 uv run python manage.py makemigrations --check --dry-run
