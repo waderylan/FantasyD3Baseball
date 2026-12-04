@@ -29,7 +29,7 @@ def _owner(team, actor):
 
 
 def watched_players(league, *, actor):
-    services._member(league, actor)
+    services._member(league, actor, writable=False)
     _feature(league, 'watchlist')
     return WatchedPlayer.objects.filter(league=league, owner=actor).select_related('player', 'player__real_team')
 

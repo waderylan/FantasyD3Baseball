@@ -4,6 +4,7 @@ import datetime
 from django.contrib.auth import get_user_model
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
+from django.db.models import Q
 from django.utils import timezone
 
 from .models import (Activity, CoachRosterEntry, Draft, DraftPick, Invitation,
@@ -108,7 +109,7 @@ def reassign_team(team, owner, *, actor, reason):
     _admin(league, actor)
     check_writable(league, actor)
     team.refresh_from_db()
-    if not owner.is_active or league.teams.filter(owner=owner).exclude(pk=team.pk).exists():
+    if not get_user_model().objects.filter(pk=owner.pk, is_active=True).exists() or league.teams.filter(owner=owner).exclude(pk=team.pk).exists():
         raise ValidationError('Choose an active account without a team in this league.')
     before = {'team_id': team.pk, 'owner_id': team.owner_id}
     team.owner = owner
@@ -140,9 +141,9 @@ def undo_pick(league, *, actor, expected_pick, reason):
     _admin(league, actor)
     check_writable(league, actor)
     draft = Draft.objects.select_for_update().filter(league=league).first()
-    if draft is None or draft.current_pick != expected_pick or draft.status not in {'live', 'paused', 'complete'}:
+    if type(expected_pick) is not int or draft is None or draft.current_pick != expected_pick or draft.status not in {'live', 'paused', 'complete'}:
         raise ValidationError('Refresh the draft before undoing a pick.')
-    if league.weeks.filter(locked_at__isnull=False).exists():
+    if league.weeks.filter(Q(locked_at__isnull=False) | Q(start_date__lte=timezone.localdate())).exists():
         raise ValidationError('A scoring week has locked. Picks cannot be undone.')
     pick = draft.picks.order_by('-number').first()
     if pick is None:
@@ -190,12 +191,19 @@ def correct_lineup(team, week, assignments, *, actor, reason):
     check_writable(league, actor)
     if week.league_id != league.pk or not isinstance(assignments, list):
         raise ValidationError('Choose a team and week in this league.')
+    week.refresh_from_db()
+    if week.league_id != league.pk:
+        raise ValidationError('Choose a team and week in this league.')
     services._freeze(week)
     players, slots, values = set(), set(), []
     for item in assignments:
+        if not isinstance(item, dict):
+            raise ValidationError('Provide a valid lineup assignment.')
         kind, number, player_id = item.get('slot_type'), item.get('slot_number'), item.get('player_id')
-        if kind not in SLOT_LIMITS or type(number) is not int or not 1 <= number <= SLOT_LIMITS[kind] or (kind, number) in slots:
+        if not isinstance(kind, str) or kind not in SLOT_LIMITS or type(number) is not int or not 1 <= number <= SLOT_LIMITS[kind] or (kind, number) in slots:
             raise ValidationError('Choose valid, unique lineup slots.')
+        if player_id is not None and (type(player_id) is not int or player_id < 1):
+            raise ValidationError('Choose a valid player or an empty slot.')
         slots.add((kind, number))
         player = services.eligible_players(league).filter(pk=player_id).first() if player_id else None
         if player_id:
@@ -217,6 +225,8 @@ def correct_lineup(team, week, assignments, *, actor, reason):
 def archive_league(league, archived, *, actor, reason):
     league = services._lock(league)
     _admin(league, actor)
+    if type(archived) is not bool:
+        raise ValidationError('Choose whether to archive this league.')
     policy, _ = LeaguePolicy.objects.get_or_create(league=league)
     if policy.is_demo or policy.suspended_at:
         raise PermissionDenied('This league cannot be changed.')

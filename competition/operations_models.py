@@ -19,7 +19,20 @@ class LeaguePolicy(models.Model):
     is_demo = models.BooleanField(default=False, db_index=True)
 
 
+class SiteAuditQuerySet(models.QuerySet):
+    def update(self, **kwargs):
+        # Django's deletion collector clears SET_NULL references when an actor
+        # or league is removed. Preserve the audit content through those deletes.
+        if kwargs and set(kwargs) <= {'actor', 'actor_id', 'league', 'league_id'} and all(value is None for value in kwargs.values()):
+            return super().update(**kwargs)
+        raise ValidationError('Audit entries cannot be edited.')
+
+    def delete(self):
+        raise ValidationError('Audit entries cannot be deleted.')
+
+
 class SiteAudit(models.Model):
+    objects = SiteAuditQuerySet.as_manager()
     actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True)
     league = models.ForeignKey('competition.League', on_delete=models.SET_NULL, null=True, blank=True)
     action = models.CharField(max_length=50)
@@ -35,3 +48,6 @@ class SiteAudit(models.Model):
         if self.pk:
             raise ValidationError('Audit entries cannot be edited.')
         return super().save(*args, **kwargs)
+
+    def delete(self, *args, **kwargs):
+        raise ValidationError('Audit entries cannot be deleted.')

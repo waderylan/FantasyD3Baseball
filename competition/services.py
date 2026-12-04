@@ -27,11 +27,12 @@ def _authenticated(actor):
         raise PermissionDenied('Sign in to continue.')
 
 
-def _member(league, actor):
+def _member(league, actor, *, writable=True):
     _authenticated(actor)
-    from .operations import check_writable
-    check_writable(league, actor)
-    if not Team.objects.filter(league=league, owner=actor).exists():
+    if writable:
+        from .operations import check_writable
+        check_writable(league, actor)
+    if not Team.objects.filter(league=league, owner=actor).exists() and not League.objects.filter(pk=league.pk, commissioner=actor).exists():
         raise PermissionDenied('You are not a member of this league.')
 
 
