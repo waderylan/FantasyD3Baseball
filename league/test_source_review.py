@@ -118,6 +118,14 @@ class IndependentSourceValidationTests(SimpleTestCase):
         with self.assertRaises(SourceError):
             self.parse(str(soup))
 
+    def test_impossible_source_date_is_reported_as_a_source_failure(self):
+        soup = BeautifulSoup(self.content, 'html.parser')
+        soup.title.string = 'Baseball Box Score - 2/30/2026'
+        label = next(label for label in soup.select('dt') if label.get_text(strip=True).rstrip(':').lower() == 'date')
+        label.find_next_sibling('dd').string = '2/30/2026'
+        with self.assertRaises(SourceError):
+            self.parse(str(soup))
+
     def test_truncated_real_roster_row_rejects_the_whole_source(self):
         manifest = json.loads((FIXTURES / 'manifest.json').read_text(encoding='utf-8'))
         case = next(case for case in manifest['cases'] if case['kind'] == 'roster')
