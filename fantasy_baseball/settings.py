@@ -27,7 +27,7 @@ ALLOWED_HOSTS = [h.strip() for h in os.environ.get('ALLOWED_HOSTS', 'localhost,1
 # --- Application definition ---
 
 INSTALLED_APPS = [
-    'django.contrib.admin',
+    'fantasy_baseball.admin_apps.MetaAdminConfig',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',

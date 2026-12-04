@@ -66,7 +66,9 @@ class CatalogAdminPermissionsTests(TestCase):
             for route in routes:
                 for method in ['get', 'post']:
                     with self.subTest(route=route, method=method):
-                        self.assertEqual(getattr(self.client, method)(route).status_code, 403)
+                        response = getattr(self.client, method)(route)
+                        self.assertEqual(response.status_code, 302)
+                        self.assertIn('/admin/login/', response.url)
 
     def test_nonstaff_commissioner_is_redirected_before_catalog_access(self):
         self.client.force_login(self.commissioner)
