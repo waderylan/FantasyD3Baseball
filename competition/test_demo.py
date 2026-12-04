@@ -162,7 +162,8 @@ class PublicDemoTests(TestCase):
         for league in (self.baseball, self.softball):
             self.assertEqual(league.teams.count(), 4)
             self.assertEqual(league.roster_entries.filter(released_at__isnull=True).count(), 72)
-            self.assertEqual(league.weeks.count(), 3)
+            self.assertEqual(league.weeks.filter(matchups__isnull=False).distinct().count(), 3)
+            self.assertEqual(league.playoff_tournaments.get().rounds.count(), 2)
             self.assertEqual(league.draft.picks.count(), 72)
             self.assertEqual(set(league.draft.picks.values_list('team_id', 'player_id')),
                              set(league.roster_entries.values_list('team_id', 'player_id')))

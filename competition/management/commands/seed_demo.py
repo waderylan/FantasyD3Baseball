@@ -107,6 +107,8 @@ class Command(BaseCommand):
                 raise CommandError('The demo contains non-sample owners. No changes were committed.')
             if not reset:
                 return existing
+            from competition.playoffs import clear_playoffs_for_reset
+            clear_playoffs_for_reset(existing)
             from competition.community_models import Announcement, Notification, TradeListing, TradeNeed
             from competition.waiver_models import WaiverRound, WaiverSettings
             Announcement.objects.filter(league=existing).delete()
@@ -200,5 +202,7 @@ class Command(BaseCommand):
         TradeItem.objects.create(trade=trade, player=rosters[teams[1].pk][-1].player, direction='receive')
         from competition.demo_extensions import seed_community_examples
         seed_community_examples(league)
+        from competition.playoff_demo import seed_sample_playoffs
+        seed_sample_playoffs(league)
         Activity.objects.create(league=league, kind='demo', description='Sample league prepared with fictional teams, draft results, and three weeks of statistics.', created_at=acquired_at)
         return league

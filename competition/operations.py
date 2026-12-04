@@ -229,7 +229,18 @@ def reset_competition(league, *, actor, confirmation, reason):
     check_writable(league, actor)
     if confirmation != league.name:
         raise ValidationError('Type the league name exactly to reset it.')
+    reason = _reason(reason)
     before = {'weeks': league.weeks.count(), 'players': league.roster_entries.filter(released_at__isnull=True).count(), 'status': league.status}
+    from .playoffs import clear_playoffs_for_reset
+    from .waiver_models import WaiverAccount, WaiverRound, WaiverSettings
+    from .community_models import TradeListing, TradeNeed
+    before['playoffs'] = clear_playoffs_for_reset(league)
+    before['waiver_rounds'] = WaiverRound.objects.filter(league=league).count()
+    WaiverRound.objects.filter(league=league).delete()
+    WaiverAccount.objects.filter(league=league).delete()
+    WaiverSettings.objects.filter(league=league).delete()
+    TradeListing.objects.filter(league=league).delete()
+    TradeNeed.objects.filter(team__league=league).delete()
     # Deliberate commissioner reset: retain members, source data, and audit trail.
     league.weeks.all().delete()
     Trade.objects.filter(league=league).delete()

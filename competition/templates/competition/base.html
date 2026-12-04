@@ -26,6 +26,7 @@
   {% if not demo_mode %}{% if features.watchlist or features.draft_queue %}<a href="{% url 'competition:preparation' league.id %}">Watchlist &amp; draft queue</a>{% endif %}{% endif %}
   <a href="{% url 'competition:schedule' league.id %}">Fantasy schedule</a>
   <a href="{% url 'competition:standings' league.id %}">Standings</a>
+  {% if features.playoffs %}<a href="{% url 'competition:playoffs' league.id %}">Playoffs</a>{% endif %}
   <a href="{% url 'competition:games' league.id %}">College games</a>
   <a href="{% url 'competition:trades' league.id %}">Trades</a>
   {% if features.trade_block and features.trades %}<a href="{% url 'competition:trade_block' league.id %}">Trade block</a>{% endif %}

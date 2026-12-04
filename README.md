@@ -48,6 +48,7 @@ The backup command uses SQLite's backup API, checks integrity, and refuses to ov
 - Weekly lineup locks, historical snapshots, adds/drops, compatible slot swaps, and trades.
 - League-specific scoring and stat correction overlays; shared source statistics stay separate.
 - Private ranked waiver claims with rolling priority or season bidding budgets.
+- Two-, four-, six-, and eight-team playoffs with frozen seeding, byes, and audited tie resolution.
 - Personal in-app notifications, commissioner announcements, and member-visible trade blocks.
 - Commissioner roster tools, lineup corrections, scoring exclusions, manager replacement, role transfer, archive/reset, and data export.
 - Meta commissioner inspection, suspension, commissioner recovery, and protected audit records.
