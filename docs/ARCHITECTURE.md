@@ -13,6 +13,12 @@ A user may own one team in each league and participate in many leagues. A real p
 
 Real programs are distinct by sport. `ConferenceMembership` binds a program to a conference for one season. A player record identifies an athlete on a real program's roster for one season. Exact source IDs take precedence over names; ambiguous identities fail rather than selecting the first match.
 
+Coaching staff is a program scoring asset: each school win earns the league's configured coach points. `Coach.kind` distinguishes an unnamed program slot from a stored named person. A conditional unique constraint permits one program slot per real team. Named coach rows and their ownership/lineup IDs remain intact; the available pool prefers the program slot, while owned named coaches remain visible and droppable. Multiple staff names cannot create multiple ownership claims on the same school's wins within one league.
+
+Migration backfill, `setup_catalog`, verified `discover_catalog` application, and `sync_program_coaches` create program slots from annual non-sample memberships whose sport matches the real team. A program slot does not assert future conference membership or a person's employment. Unknown opponents and sample programs receive no real catalog slots. Player and coach pools exclude a sample-current program from a real league even when inconsistent annual metadata points to that league; isolated demos may use their explicitly selected sample conference.
+
+Annual `ConferenceMembership` is the sole eligibility authority for both player and coaching pools. The current conference label on `RealTeam` never supplies membership. Missing or removed annual records exclude that program from the season's pools without deleting its source identities, ownership, or historical lineups. Historical exports retain the recorded coach ID with its explicit kind and display name.
+
 ## Fantasy mutations
 
 Authorized mutations pass through the competition service modules, including `services`, `operations`, `draft_tools`, `waivers`, `playoffs`, and `trade_block`. They lock the league before checking mutable roles and state. SQLite uses immediate transactions because `SELECT FOR UPDATE` alone does not serialize SQLite writers. Partial unique constraints protect current ownership, roster slots, draft picks, and invitations.

@@ -44,7 +44,7 @@ The backup command uses SQLite's backup API, checks integrity, and refuses to ov
 - Snake drafts with custom order, pause/resume, commissioner picks, undo, and optional autopick.
 - Configurable draft clocks with queue-based timeout picks and a local processor.
 - Private watchlists and ordered draft queues.
-- Up to 18 players: C, four IF, three OF, DH, five P, and four bench slots. An optional coach slot scores real-team wins.
+- Up to 18 players: C, four IF, three OF, DH, five P, and four bench slots. An optional coaching staff slot scores school wins. Setup supplies one slot for every verified baseball and softball program.
 - Weekly lineup locks, historical snapshots, adds/drops, compatible slot swaps, and trades.
 - League-specific scoring and stat correction overlays; shared source statistics stay separate.
 - Private ranked waiver claims with rolling priority or season bidding budgets.

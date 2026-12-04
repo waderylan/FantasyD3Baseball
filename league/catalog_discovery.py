@@ -211,3 +211,5 @@ def apply_discovery(conference, report, *, capture_dir=None, allow_removals=Fals
     if allow_removals:
         ConferenceMembership.objects.filter(pk__in=ConferenceMembership.objects.filter(conference=conference, season=report['season'],
                                                                                      team_id__in=report['removed_team_ids']).values('pk')).delete()
+    from league.program_coaches import sync_program_coaches
+    sync_program_coaches(season=report['season'], sport=report['sport'], conferences=[conference])

@@ -43,7 +43,18 @@ uv run python manage.py tick_drafts --league 5 --iterations 60 --interval 1
 
 The second command polls one league for a bounded number of iterations. Run the processor only while timers should advance; no hosted worker is configured. Each observed turn can produce at most one pick, even if processors overlap or a manager submits a pick at the same time. Timeout picks use the on-clock team's private queue, then recorded season points and names, while preserving enough eligible players to finish the draft. A disabled queue is ignored. Commissioner autopick permission is separate from the configured timer. Demo, archived, suspended, and disabled-clock leagues cannot receive timeout picks. Automatic picks have a system audit record without attributing the action to a user.
 
-Disabling coaches freezes started weeks, then releases current coach roster entries. Historical coach snapshots retain their points. Future lineups have no coach until the feature is enabled and a coach is acquired again.
+Open **Coaching staff** to roster one school after league play starts. Each school win earns the configured coach points. The available slot represents the program; no individual employee identity is guessed. Existing named coach assignments retain their names, IDs and recorded ownership until released. Commissioners can select a fantasy team when assigning staff and can drop another team's assignment within their league.
+
+`setup_catalog` and verified `discover_catalog` application supply school coaching slots automatically. The 2026 catalog provides 96 baseball and 97 softball slots. Repair a catalog missing slots from its established annual memberships with:
+
+```text
+uv run python manage.py sync_program_coaches --season 2026 --sport all
+uv run python manage.py sync_program_coaches --season 2026 --sport softball --conference liberty
+```
+
+The command uses local catalog facts without HTTP, does not change named coaches or fantasy ownership, and preserves existing slot IDs when repeated. It excludes sample programs, unknown opponents, and mismatched membership sports. Another season needs its own verified annual memberships before its coaching pool becomes available.
+
+Disabling the coaching staff feature freezes started weeks, then releases current coach roster entries. Historical coach snapshots retain their points. Future lineups have no coaching staff until the feature is enabled and a school is acquired again.
 
 ## Notifications and trade block
 

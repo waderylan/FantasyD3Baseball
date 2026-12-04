@@ -27,12 +27,12 @@ class PolicyForm(ReasonForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        labels = {'watchlist': 'Player watchlists', 'draft_queue': 'Private draft queues', 'autopick': 'Commissioner autopick', 'trades': 'Trades', 'coaches': 'Coach roster slot',
+        labels = {'watchlist': 'Player watchlists', 'draft_queue': 'Private draft queues', 'autopick': 'Commissioner autopick', 'trades': 'Trades', 'coaches': 'Coaching staff slot',
                   'waivers': 'Waiver claims', 'draft_clock': 'Draft clock', 'playoffs': 'Playoffs',
                   'notifications': 'In-app notifications', 'trade_block': 'Trade block'}
         for key in default_features():
             self.fields[key] = forms.BooleanField(required=False, label=labels[key])
-        self.fields['coaches'].help_text = 'Turning this off removes coaches from future lineups. Locked weeks keep their recorded coach points.'
+        self.fields['coaches'].help_text = 'Turning this off removes coaching staff from future lineups. Locked weeks keep their recorded points.'
 
 
 def site_admin(view):

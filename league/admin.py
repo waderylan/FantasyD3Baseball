@@ -74,6 +74,9 @@ class PitchingGameLogAdmin(SourceCatalogAdmin):
 
 @admin.register(Coach)
 class CoachAdmin(SourceCatalogAdmin):
+    list_display = ['display_name', 'kind', 'real_team']
+    list_filter = ['kind', 'real_team__sport']
+    search_fields = ['first_name', 'last_name', 'real_team__name']
     exclude = ['fantasy_team', 'fantasy_team_since', 'cached_season_points',
                'cached_weekly_points']
 

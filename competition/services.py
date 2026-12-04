@@ -73,25 +73,29 @@ def _conference_ids(conference_ids):
     return selected
 
 
+def _sample_program_scope(league):
+    return (Q(real_team__conference__is_sample=False) | Q(real_team__conference__isnull=True)
+            | Q(real_team__conference__in=league.conferences.filter(is_sample=True)))
+
+
 def eligible_players(league):
     """Catalog players in this league's season and selected conferences."""
     memberships = ConferenceMembership.objects.filter(team_id=OuterRef('real_team_id'), season=league.season, sport=league.sport)
-    # The single conference field supports unconfigured legacy fixtures only.
-    # Any annual history disables that fallback, including a different year.
-    history = ConferenceMembership.objects.filter(team_id=OuterRef('real_team_id'))
     return Player.objects.filter(season=league.season, real_team__sport=league.sport).exclude(position='UNK').annotate(
-        _has_membership=Exists(history),
         _selected_membership=Exists(memberships.filter(conference__in=league.conferences.all())),
-    ).filter(Q(_selected_membership=True) | Q(_has_membership=False, real_team__conference__in=league.conferences.all())).select_related('real_team')
+    ).filter(_selected_membership=True).filter(
+        _sample_program_scope(league)).select_related('real_team')
 
 
 def eligible_coaches(league):
     memberships = ConferenceMembership.objects.filter(team_id=OuterRef('real_team_id'), season=league.season, sport=league.sport)
-    history = ConferenceMembership.objects.filter(team_id=OuterRef('real_team_id'))
+    programs = Coach.objects.filter(real_team_id=OuterRef('real_team_id'), kind='program')
     return Coach.objects.filter(real_team__sport=league.sport).annotate(
-        _has_membership=Exists(history),
+        _has_program=Exists(programs),
         _selected_membership=Exists(memberships.filter(conference__in=league.conferences.all())),
-    ).filter(Q(_selected_membership=True) | Q(_has_membership=False, real_team__conference__in=league.conferences.all())).select_related('real_team')
+    ).filter(_selected_membership=True).filter(
+        Q(kind='program') | Q(kind='person', _has_program=False)).filter(
+        _sample_program_scope(league)).select_related('real_team').order_by('real_team__name', 'pk')
 
 
 def _activity(league, actor, kind, description, team=None):
@@ -626,7 +630,7 @@ def add_coach(team, coach, *, actor):
     if team.coach_roster.filter(released_at__isnull=True).exists():
         raise ValidationError('This team already has a coach.')
     entry = CoachRosterEntry.objects.create(league=league, team=team, coach=coach)
-    _activity(league, actor, 'coach_add', f'{team.name} added coach {coach.first_name} {coach.last_name}.', team)
+    _activity(league, actor, 'coach_add', f'{team.name} added {coach}.', team)
     return entry
 
 
@@ -644,7 +648,7 @@ def drop_coach(team, coach, *, actor):
         raise ValidationError('This coach is not on this team.')
     entry.released_at = timezone.now()
     entry.save(update_fields=['released_at'])
-    _activity(league, actor, 'coach_drop', f'{team.name} dropped coach {coach.first_name} {coach.last_name}.', team)
+    _activity(league, actor, 'coach_drop', f'{team.name} dropped {coach}.', team)
 
 
 @transaction.atomic

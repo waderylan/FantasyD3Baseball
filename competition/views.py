@@ -520,25 +520,44 @@ def coaches(request, league):
     from .models import CoachRosterEntry
     owned = {entry.coach.real_team_id: entry for entry in CoachRosterEntry.objects.filter(league=league, released_at__isnull=True).select_related('team', 'coach')}
     rows = []
+    seen = set()
     for coach in services.eligible_coaches(league):
+        if coach.real_team_id in seen:
+            continue
+        seen.add(coach.real_team_id)
         entry = owned.get(coach.real_team_id)
-        rows.append({'coach': coach, 'team': entry.team if entry else None,
-                     'owned_coach': bool(entry and entry.coach_id == coach.pk),
+        display = entry.coach if entry else coach
+        rows.append({'coach': display, 'team': entry.team if entry else None,
+                     'owned_coach': entry.coach if entry else None, 'in_pool': True,
                      'points': scoring.coach_points(coach, league)})
-    return render_league(request, 'coaches', rows=rows)
+    for school_id, entry in owned.items():
+        if school_id not in seen:
+            rows.append({'coach': entry.coach, 'team': entry.team, 'owned_coach': entry.coach, 'in_pool': False,
+                         'points': scoring.coach_points(entry.coach, league)})
+    rows.sort(key=lambda row: (row['coach'].real_team.name, row['coach'].pk))
+    return render_league(request, 'coaches', rows=rows, coach_teams=league.teams.all())
 
 
 @member
 @require_POST
 def coach_action(request, league, coach_id, action):
-    if request.team is None:
+    target_team = request.team
+    if request.POST.get('team_id'):
+        commissioner(request, league)
+        target_team = league.teams.filter(pk=posted_id(request, 'team_id')).first()
+    if target_team is None:
         raise PermissionDenied
-    coach = get_object_or_404(services.eligible_coaches(league), pk=coach_id)
+    if action == 'drop':
+        entry = get_object_or_404(target_team.coach_roster.select_related('coach'), league=league,
+                                 coach_id=coach_id, released_at__isnull=True)
+        coach = entry.coach
+    else:
+        coach = get_object_or_404(services.eligible_coaches(league), pk=coach_id)
     try:
         if action == 'add':
-            services.add_coach(request.team, coach, actor=request.user)
+            services.add_coach(target_team, coach, actor=request.user)
         elif action == 'drop':
-            services.drop_coach(request.team, coach, actor=request.user)
+            services.drop_coach(target_team, coach, actor=request.user)
         else:
             raise Http404
         messages.success(request, 'Coach roster updated.')

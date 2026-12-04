@@ -64,3 +64,5 @@ class Command(BaseCommand):
                 raise CommandError(f'{team} already has conflicting conference or sport membership in {season}.')
             count += 1
         self.stdout.write(f'{conference.name}: {count} {sport} programs configured for {season}.')
+        from league.program_coaches import sync_program_coaches
+        sync_program_coaches(season=season, sport=sport, conferences=[conference])

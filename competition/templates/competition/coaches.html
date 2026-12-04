@@ -1,2 +1,20 @@
 {% extends 'competition/base.html' %}
-{% block content %}<h1>Coaches</h1><p>Roster one coach. Real team wins earn {{ league.scoring.coach_win }} points each.</p><div class="table-wrap"><table><thead><tr><th>Coach</th><th>School</th><th>Fantasy team</th><th class="number">Season pts</th><th></th></tr></thead><tbody>{% for row in rows %}<tr><td>{{ row.coach.first_name }} {{ row.coach.last_name }}</td><td>{% include 'competition/partials/team_identity.html' with team=row.coach.real_team %}</td><td>{{ row.team.name|default:'Free agent' }}</td><td class="number">{{ row.points|floatformat:2 }}</td><td>{% if not row.team and my_team and league.status == 'active' and not demo_mode %}<form method="post" action="{% url 'competition:coach_action' league.id row.coach.id 'add' %}">{% csrf_token %}<button class="small">Add</button></form>{% elif row.team.id == my_team.id and row.owned_coach and not demo_mode %}<form method="post" action="{% url 'competition:coach_action' league.id row.coach.id 'drop' %}">{% csrf_token %}<button class="small danger">Drop</button></form>{% endif %}</td></tr>{% empty %}<tr><td colspan="5">No coaches imported for these conferences.</td></tr>{% endfor %}</tbody></table></div>{% endblock %}
+{% block content %}
+<h1>Coaching staff</h1>
+<p>Roster one school. Each win earns {{ league.scoring.coach_win }} points.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Coaching staff</th><th>School</th><th>Fantasy team</th><th class="number">Season pts</th><th></th></tr></thead>
+<tbody>{% for row in rows %}<tr>
+<td>{{ row.coach.display_name }}{% if not row.in_pool %} <span class="badge">Outside current pool</span>{% endif %}</td>
+<td>{% include 'competition/partials/team_identity.html' with team=row.coach.real_team %}</td>
+<td>{{ row.team.name|default:'Free agent' }}</td><td class="number">{{ row.points|floatformat:2 }}</td>
+<td>{% if not row.team and league.status == 'active' and not demo_mode %}{% if my_team or is_commissioner %}
+<form method="post" action="{% url 'competition:coach_action' league.id row.coach.id 'add' %}">{% csrf_token %}
+{% if is_commissioner %}<label class="sr-only" for="staff-team-{{ row.coach.id }}">Fantasy team</label><select name="team_id" id="staff-team-{{ row.coach.id }}">{% for target in coach_teams %}<option value="{{ target.id }}"{% if target.id == my_team.id %} selected{% endif %}>{{ target.name }}</option>{% endfor %}</select>{% endif %}
+<button class="small">Add</button></form>{% endif %}
+{% elif row.owned_coach and not demo_mode %}{% if row.team.id == my_team.id or is_commissioner %}
+<form method="post" action="{% url 'competition:coach_action' league.id row.owned_coach.id 'drop' %}">{% csrf_token %}{% if is_commissioner and row.team.id != my_team.id %}<input type="hidden" name="team_id" value="{{ row.team.id }}">{% endif %}<button class="small danger">Drop</button></form>
+{% endif %}{% endif %}</td>
+</tr>{% empty %}<tr><td colspan="5">No coaching slots are available for these conferences and season.</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endblock %}

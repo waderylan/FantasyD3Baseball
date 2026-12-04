@@ -7,6 +7,17 @@ from .playoff_models import PlayoffConfig, PlayoffMatch, PlayoffRound, PlayoffTo
 from .waiver_models import WaiverAccount, WaiverClaim, WaiverRound, WaiverSettings
 
 
+def _coach_rows(queryset, fields):
+    rows = []
+    for item in queryset.select_related('coach__real_team'):
+        row = {field: getattr(item, field) for field in fields}
+        coach = item.coach
+        row.update(coach_kind=coach.kind if coach else None, coach_display_name=coach.display_name if coach else None,
+                   school_id=coach.real_team_id if coach else None, school_name=coach.real_team.name if coach else None)
+        rows.append(row)
+    return rows
+
+
 def feature_state(league, *, actor):
     """The caller must already require commissioner access to this league."""
     policy = operations.policy_for(league)
@@ -16,8 +27,8 @@ def feature_state(league, *, actor):
         'draft': Draft.objects.filter(league=league).values('status', 'rounds', 'current_pick', 'order', 'started_at').first(),
         'draft_picks': list(DraftPick.objects.filter(draft__league=league).values('number', 'round_number', 'team_id', 'player_id', 'created_at')),
         'draft_clock': DraftClock.objects.filter(league=league).values('timeout_seconds', 'deadline', 'remaining_seconds', 'pick_number').first(),
-        'coaches': list(CoachRosterEntry.objects.filter(league=league).values('team_id', 'coach_id', 'acquired_at', 'released_at')),
-        'coach_lineups': list(CoachLineup.objects.filter(week__league=league).values('team_id', 'week_id', 'coach_id')),
+        'coaches': _coach_rows(CoachRosterEntry.objects.filter(league=league), ('team_id', 'coach_id', 'acquired_at', 'released_at')),
+        'coach_lineups': _coach_rows(CoachLineup.objects.filter(week__league=league), ('team_id', 'week_id', 'coach_id')),
         'stat_overrides': list(StatOverride.objects.filter(league=league).values('player_id', 'game_id', 'stat_type', 'data')),
         'playoffs': {
             'configuration': PlayoffConfig.objects.filter(league=league).values('size', 'regular_end_id', 'start_date', 'tiebreakers').first(),
