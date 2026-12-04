@@ -62,7 +62,8 @@ class Command(BaseCommand):
                     self.stderr.write(f'Waiver league {round["league_id"]}: {exc}')
             # Draft clocks may tick each second. Reminders need only a minute scan.
             if time.monotonic() >= next_reminders:
-                leagues = League.objects.filter(status='active').order_by('pk')
+                leagues = League.objects.filter(status='active', commissioner__is_active=True).exclude(
+                    Q(policy__is_demo=True) | Q(policy__archived_at__isnull=False) | Q(policy__suspended_at__isnull=False)).order_by('pk')
                 if selected:
                     leagues = leagues.filter(pk__in=selected)
                 for league in leagues.iterator():

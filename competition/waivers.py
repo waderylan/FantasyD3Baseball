@@ -189,8 +189,10 @@ def process_due_round(round_id, *, now=None):
     league = services._lock(candidate.league)
     round = WaiverRound.objects.get(pk=round_id, league=league)
     if round.processed_at:
+        transaction.set_rollback(True)
         return {'succeeded': 0, 'failed': 0, 'already_processed': True}
     if round.closes_at > now:
+        transaction.set_rollback(True)
         return {'succeeded': 0, 'failed': 0, 'already_processed': False, 'not_due': True}
     policy = policy_for(league)
     if league.status != 'active' or not feature_enabled(league, 'waivers'):

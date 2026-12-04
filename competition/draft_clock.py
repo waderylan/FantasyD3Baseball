@@ -70,11 +70,14 @@ def tick_draft(league_id, *, expected_pick, expected_deadline, now=None):
     league = services._lock(league)
     now = now or timezone.now()
     if not enabled(league) or not league.commissioner.is_active:
+        transaction.set_rollback(True)
         return None
     policy = operations.policy_for(league)
     if policy and (policy.is_demo or policy.suspended_at or policy.archived_at):
+        transaction.set_rollback(True)
         return None
     if league.conferences.filter(is_sample=True).exists():
+        transaction.set_rollback(True)
         return None
     draft = Draft.objects.filter(league=league).first()
     clock = DraftClock.objects.filter(league=league).first()
@@ -82,6 +85,7 @@ def tick_draft(league_id, *, expected_pick, expected_deadline, now=None):
             or not clock.timeout_seconds or clock.deadline is None or clock.deadline > now
             or draft.current_pick != expected_pick or clock.pick_number != expected_pick
             or clock.deadline != expected_deadline):
+        transaction.set_rollback(True)
         return None
     from .draft_tools import autopick_candidates
     team = league.teams.get(pk=draft.on_clock_team_id)

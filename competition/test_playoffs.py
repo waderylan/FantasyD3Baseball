@@ -20,7 +20,7 @@ from .playoff_models import PlayoffConfig, PlayoffMatch, PlayoffTournament
 class PlayoffServiceTests(TestCase):
     def setUp(self):
         self.owner = get_user_model().objects.create_user('commissioner')
-        self.league = League.objects.create(name='Postseason', commissioner=self.owner, season=2026)
+        self.league = League.objects.create(name='Postseason', commissioner=self.owner, season=2026, status='active')
         LeaguePolicy.objects.create(league=self.league, features={**default_features(), 'playoffs': True})
         self.teams = []
         self.players = []

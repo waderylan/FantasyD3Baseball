@@ -12,7 +12,7 @@ from django.db import transaction
 from django.utils import timezone
 
 from . import operations, scoring, services
-from .models import Lineup, Matchup, Team, Week
+from .models import CoachLineup, Lineup, Matchup, Team, Week
 from .playoff_models import PlayoffConfig, PlayoffMatch, PlayoffRound, PlayoffTournament
 
 
@@ -21,6 +21,11 @@ def _authorize(league, actor, reason):
     services._commissioner(league, actor)
     operations.check_writable(league, actor, feature='playoffs')
     return league, operations._reason(reason)
+
+
+def _require_active(league):
+    if league.status != 'active':
+        raise ValidationError('Start league play before generating or processing playoffs.')
 
 
 @transaction.atomic
@@ -71,6 +76,8 @@ def _seed_groups(league, config):
             home['ties' if hp == ap else 'wins' if hp > ap else 'losses'] += 1
             away['ties' if hp == ap else 'wins' if ap > hp else 'losses'] += 1
             encounters.append((matchup.home_id, matchup.away_id, hp, ap))
+        if seen != set(records):
+            raise ValidationError('Every team needs a regular-season matchup or bye in each scoring week.')
     def percentage(row):
         games = row['wins'] + row['losses'] + row['ties']
         return Fraction(2 * row['wins'] + row['ties'], 2 * games) if games else Fraction(0)
@@ -155,6 +162,7 @@ def _advance(tournament):
 @transaction.atomic
 def generate_bracket(league, *, actor, reason, seed_order=None):
     league, reason = _authorize(league, actor, reason)
+    _require_active(league)
     existing = PlayoffTournament.objects.filter(league=league, season=league.season).first()
     if existing:
         return existing
@@ -197,6 +205,7 @@ def generate_bracket(league, *, actor, reason, seed_order=None):
 @transaction.atomic
 def process_playoffs(league, *, actor, reason):
     league, reason = _authorize(league, actor, reason)
+    _require_active(league)
     tournament = PlayoffTournament.objects.filter(league=league, season=league.season).first()
     if tournament is None:
         raise ValidationError('Generate a bracket first.')
@@ -218,6 +227,7 @@ def process_playoffs(league, *, actor, reason):
             match.away_points = totals[round.week_id, match.away_id]
             match.frozen_at = timezone.now()
             match.score_snapshot = {'scoring': scoring_league.scoring, 'excluded_dates': round.week.excluded_dates,
+                'coach_lineups': list(CoachLineup.objects.filter(week=round.week, team_id__in=[match.home_id, match.away_id]).values('team_id', 'coach_id', 'coach__real_team_id')),
                 'lineups': list(Lineup.objects.filter(week=round.week, team_id__in=[match.home_id, match.away_id]).exclude(slot_type='BN').values('team_id', 'player_id', 'slot_type', 'slot_number'))}
             if match.home_points == match.away_points:
                 match.state = 'tied'
@@ -233,6 +243,7 @@ def process_playoffs(league, *, actor, reason):
 @transaction.atomic
 def resolve_playoff_tie(league, match, winner, *, actor, reason):
     league, reason = _authorize(league, actor, reason)
+    _require_active(league)
     if not isinstance(match, PlayoffMatch) or not PlayoffMatch.objects.filter(pk=match.pk).exists():
         raise ValidationError('Select an existing playoff match.')
     match = PlayoffMatch.objects.select_related('round__tournament', 'round__week').get(pk=match.pk)

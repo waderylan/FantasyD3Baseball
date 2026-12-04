@@ -1,11 +1,12 @@
 # League playoffs
 
 - The commissioner configures 2, 4, 6, or 8 qualifying teams, the last regular-season week, the first playoff date, and ordered seeding tiebreakers.
+- Configuration can precede league play. Generating, processing, and resolving the bracket require an active league. Every regular-season week must schedule each team in a matchup or bye before seeds can be frozen.
 - Winning percentage ranks teams first; a tie contributes half a win. Available tiebreakers are points scored, head-to-head percentage, wins, and fewest points allowed. Head-to-head applies only when every pair in the tied group played the same positive number of games.
 - Remaining seeding ties require explicit qualifying seed choices and an audit reason. Manual choices can reorder statistically tied teams only. Team names and database order never decide real-league ties.
 - Six-team brackets give the top two seeds byes. Other sizes use standard seeded elimination brackets. Playoff weeks and matches remain separate from regular-season matchups.
 - Generation retains all regular-season records, qualifying seeds, and scoring weights. An existing bracket is returned unchanged; its configuration and recorded results cannot be regenerated.
-- Processing scores completed weeks from frozen player and coach lineups, actual shared game logs, league corrections, and excluded dates. It records Decimal points once. Later raw-stat or scoring changes do not rewrite those playoff results.
+- Processing scores completed weeks from frozen player and coach lineups, actual shared game logs, league corrections, and excluded dates. It records Decimal points and the player/coach lineup identities once. Later raw-stat, coaching catalog, or scoring changes do not rewrite those playoff results.
 - A current scoring week remains pending. A completed equal-point match remains tied until the commissioner selects a participating team and records a reason. Only recorded winners advance.
 - Members can read the bracket. Commissioner mutations require authentication, CSRF protection, the enabled `playoffs` feature, and a writable league. Demo leagues remain read-only.
 

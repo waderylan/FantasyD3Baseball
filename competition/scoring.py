@@ -162,7 +162,7 @@ def _frozen_week_totals(league, weeks, team_ids):
 def standings(league):
     records = {team.pk: {'team': team, 'wins': 0, 'losses': 0, 'ties': 0, 'points_for': Decimal('0'), 'points_against': Decimal('0'), 'pct': Decimal('0')}
                for team in league.teams.all()}
-    weeks = list(league.weeks.filter(end_date__lt=timezone.localdate()).prefetch_related('matchups'))
+    weeks = list(league.weeks.filter(end_date__lt=timezone.localdate(), playoff_round__isnull=True).prefetch_related('matchups'))
     weeks = [week for week in weeks if any(matchup.home_id in records for matchup in week.matchups.all())]
     for week in weeks:
         if week.locked_at is None:

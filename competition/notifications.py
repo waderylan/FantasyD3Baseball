@@ -113,7 +113,8 @@ def lineup_reminders(league, *, now=None, hours=24):
     now = timezone.now() if now is None else now
     if timezone.is_naive(now):
         raise ValidationError('Reminder time must include a timezone.')
-    if league.status != 'active' or not _enabled(league):
+    if league.status != 'active' or not league.commissioner.is_active or not _enabled(league):
+        transaction.set_rollback(True)
         return 0
     until = now + datetime.timedelta(hours=hours)
     count = 0
@@ -130,4 +131,6 @@ def lineup_reminders(league, *, now=None, hours=24):
                 f'Week {week.number} locks {timezone.localtime(deadline).strftime("%b %d at %I:%M %p %Z")}.',
                 reverse('competition:roster', args=[league.pk, team.pk]))
             count += int(item is not None and not before)
+    if not count:
+        transaction.set_rollback(True)
     return count
