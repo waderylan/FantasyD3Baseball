@@ -28,6 +28,9 @@ class CapturedSourceTests(SimpleTestCase):
         with self.assertRaisesMessage(SourceError, 'Ambiguous truncated'):
             match_name('Christian', 'Cl', [player, {'first_name': 'Christian', 'last_name': 'Cline'}])
         self.assertIsNone(match_name('Christian', 'C', [player]))
+        compound = {'first_name': 'Ashleigh', 'last_name': 'von der Linden'}
+        self.assertEqual(match_name('Ashleigh', 'von der Lin', [compound]), compound)
+        self.assertIsNone(match_name('Ashleigh', 'von der Li', [compound]))
 
     def test_explicit_two_letter_initials_distinguish_same_surname(self):
         players = [{'first_name': 'Gricelda', 'last_name': 'Castro'}, {'first_name': 'Gwen', 'last_name': 'Castro'}]
