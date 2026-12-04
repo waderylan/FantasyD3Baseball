@@ -92,7 +92,7 @@ class Command(BaseCommand):
                     try:
                         parsed = read_game(game, options)
                     except SourceError as original_error:
-                        recovery = recover_boxscore(game, capture_dir=options['capture_dir'])
+                        recovery = recover_boxscore(game, capture_dir=options['capture_dir'], refresh=options['refresh'])
                         if not recovery:
                             raise
                         item.update(original_url=game['box_score_url'], original_error=str(original_error),

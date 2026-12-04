@@ -499,7 +499,10 @@ def parse_boxscore(html, *, teams, game_date=None, sport=None):
                     raise SourceError('Box score has an unsupported labeled game date.')
         if not matches:
             raise SourceError('Box score has no reliable game date.')
-        dates = {dt.date(int(match.group(3)), int(match.group(1)), int(match.group(2))) for match in matches}
+        try:
+            dates = {dt.date(int(match.group(3)), int(match.group(1)), int(match.group(2))) for match in matches}
+        except ValueError as exc:
+            raise SourceError(f'Box score contains an impossible calendar date: {exc}') from exc
         if len(dates) != 1:
             raise SourceError(f'Box score title and labeled game dates disagree: {sorted(dates)}.')
         source_date = next(iter(dates))

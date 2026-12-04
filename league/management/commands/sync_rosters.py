@@ -79,10 +79,10 @@ class Command(BaseCommand):
         season = options['season']
         if not 1900 <= season <= 2200:
             raise CommandError('Season must be a four-digit year between 1900 and 2200.')
-        teams = RealTeam.objects.filter(sport=options['sport']).exclude(roster_url='').order_by('name')
+        membership_filters = {'conference_memberships__season': season, 'conference_memberships__sport': options['sport']}
         if options['conference']:
-            teams = teams.filter(conference_memberships__conference__slug__in=options['conference'],
-                                 conference_memberships__season=season)
+            membership_filters['conference_memberships__conference__slug__in'] = options['conference']
+        teams = RealTeam.objects.filter(sport=options['sport'], **membership_filters).exclude(roster_url='').order_by('name')
         if options['team']:
             teams = teams.filter(abbreviation__in=options['team'])
             missing = set(options['team']) - set(teams.values_list('abbreviation', flat=True))
@@ -90,7 +90,7 @@ class Command(BaseCommand):
                 raise CommandError(f'No configured season roster source for {sorted(missing)}. Run setup_catalog first.')
         if not teams.exists():
             raise CommandError('No configured roster sources. Run setup_catalog --season 2026 first.')
-        report = {'season': season, 'dry_run': options['dry_run'], 'sources': [], 'failures': 0}
+        report = {'season': season, 'sport': options['sport'], 'dry_run': options['dry_run'], 'sources': [], 'failures': 0}
         for team in teams:
             url = team.roster_url.format(season=season)
             item = {'team': team.abbreviation, 'url': url}

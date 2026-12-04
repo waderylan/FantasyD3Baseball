@@ -9,8 +9,20 @@ from league.sources import SourceError, calendar_api_url, canonical_url, fetch_s
 
 
 def resolve_team(name, *, sport, create_opponent=False):
+    direct = RealTeam.objects.filter(sport=sport, name__iexact=name).first()
+    if direct is not None:
+        return direct
+    direct = RealTeam.objects.filter(sport=sport, abbreviation__iexact=name).first()
+    if direct is not None:
+        return direct
     key = normalize_name(name)
-    matches = [team for team in RealTeam.objects.filter(sport=sport)
+    teams = list(RealTeam.objects.filter(sport=sport))
+    canonical_matches = [team for team in teams if key in {normalize_name(team.name), normalize_name(team.abbreviation)}]
+    if len(canonical_matches) == 1:
+        return canonical_matches[0]
+    if len(canonical_matches) > 1:
+        raise SourceError(f'Duplicate canonical {sport} program identity for {name!r}. Reconcile the catalog before importing.')
+    matches = [team for team in teams
                if key in {normalize_name(value) for value in [team.name, team.abbreviation, *team.aliases]}]
     if not matches and create_opponent:
         abbreviation = 'X' + hashlib.sha256((sport + ':' + name).encode()).hexdigest()[:8].upper()
