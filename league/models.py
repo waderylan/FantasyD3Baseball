@@ -33,6 +33,16 @@ class RealTeam(models.Model):
         return self.name
 
 
+class ConferenceMembership(models.Model):
+    conference = models.ForeignKey(Conference, on_delete=models.CASCADE, related_name='memberships')
+    team = models.ForeignKey(RealTeam, on_delete=models.CASCADE, related_name='conference_memberships')
+    season = models.PositiveSmallIntegerField(db_index=True)
+    source_url = models.URLField(max_length=500, blank=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['team', 'season'], name='team_conference_per_season')]
+
+
 class FantasyTeam(models.Model):
     name = models.CharField(max_length=100, unique=True)
     display_name = models.CharField(max_length=100, blank=True)
