@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://njacsports.com/calendar.aspx?path=baseball",
+  "fetched_at": "2026-12-04T18:35:11.883499+00:00",
+  "sha256": "f041ca68fa46f93c3d5d29c42f52347a01ab7908abfd57e1fb4cbf65f9336f1f",
+  "file": "f041ca68fa46f93c3d5d29c42f52347a01ab7908abfd57e1fb4cbf65f9336f1f.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "requested_url": "https://njacsports.com/calendar.aspx?path=baseball"
+}

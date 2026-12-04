@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://odaconline.com/calendar.aspx?path=baseball",
+  "fetched_at": "2026-12-04T18:35:08.560113+00:00",
+  "sha256": "652798080265f2536c5a87251819a169373c5821d1d203de7aea3687b7e71f3e",
+  "file": "652798080265f2536c5a87251819a169373c5821d1d203de7aea3687b7e71f3e.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "requested_url": "https://odaconline.com/calendar.aspx?path=baseball"
+}

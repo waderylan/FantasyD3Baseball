@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://wiacsports.com/standings.aspx?path=softball",
+  "fetched_at": "2026-12-04T18:35:09.328819+00:00",
+  "sha256": "5a1102d444cea569df4e243cdc8eedc5c8a1ebb88d297df42990f83b1ebb0e3e",
+  "file": "5a1102d444cea569df4e243cdc8eedc5c8a1ebb88d297df42990f83b1ebb0e3e.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "requested_url": "https://wiacsports.com/standings.aspx?path=softball"
+}

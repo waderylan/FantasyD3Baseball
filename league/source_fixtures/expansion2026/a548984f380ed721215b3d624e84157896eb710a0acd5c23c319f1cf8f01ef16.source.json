@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://cciw.org/standings.aspx?path=baseball",
+  "fetched_at": "2026-12-04T18:35:07.565125+00:00",
+  "sha256": "a548984f380ed721215b3d624e84157896eb710a0acd5c23c319f1cf8f01ef16",
+  "file": "a548984f380ed721215b3d624e84157896eb710a0acd5c23c319f1cf8f01ef16.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "requested_url": "https://cciw.org/standings.aspx?path=baseball"
+}

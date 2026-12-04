@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://njacsports.com/standings.aspx?path=softball",
+  "fetched_at": "2026-12-04T18:35:13.053416+00:00",
+  "sha256": "a0ef06e6f27a3d2e676651af4aa71cbf7e3d1cb71071f0d2f34b6f747e238508",
+  "file": "a0ef06e6f27a3d2e676651af4aa71cbf7e3d1cb71071f0d2f34b6f747e238508.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "requested_url": "https://njacsports.com/standings.aspx?path=softball"
+}

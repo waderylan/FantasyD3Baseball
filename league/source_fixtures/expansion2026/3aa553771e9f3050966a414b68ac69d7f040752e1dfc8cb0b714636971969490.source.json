@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://wiacsports.com/calendar.aspx?path=baseball",
+  "fetched_at": "2026-12-04T18:35:08.711167+00:00",
+  "sha256": "3aa553771e9f3050966a414b68ac69d7f040752e1dfc8cb0b714636971969490",
+  "file": "3aa553771e9f3050966a414b68ac69d7f040752e1dfc8cb0b714636971969490.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "requested_url": "https://wiacsports.com/calendar.aspx?path=baseball"
+}

@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://empire8.com/calendar.aspx?path=baseball",
+  "fetched_at": "2026-12-04T18:35:08.475462+00:00",
+  "sha256": "ef3a814d2d7a3b96695b80dd5db328f8a728b3539db90e86f31f24ba1f48c977",
+  "file": "ef3a814d2d7a3b96695b80dd5db328f8a728b3539db90e86f31f24ba1f48c977.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "requested_url": "https://empire8.com/calendar.aspx?path=baseball"
+}

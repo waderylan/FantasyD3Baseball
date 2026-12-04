@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://wiacsports.com/calendar.aspx?path=softball",
+  "fetched_at": "2026-12-04T18:35:10.171198+00:00",
+  "sha256": "e4bf00779d50c663e843be07b454b5c430c9b0a97ff62a7f43bdacbb4c0fa254",
+  "file": "e4bf00779d50c663e843be07b454b5c430c9b0a97ff62a7f43bdacbb4c0fa254.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "requested_url": "https://wiacsports.com/calendar.aspx?path=softball"
+}

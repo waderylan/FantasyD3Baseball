@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://odaconline.com/standings.aspx?path=baseball",
+  "fetched_at": "2026-12-04T18:35:07.651341+00:00",
+  "sha256": "b18b15e8721a86a0dd9f5147393bdc3d6d3b20bfa6f6eec156dfbce6ece2fc1b",
+  "file": "b18b15e8721a86a0dd9f5147393bdc3d6d3b20bfa6f6eec156dfbce6ece2fc1b.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "requested_url": "https://odaconline.com/standings.aspx?path=baseball"
+}

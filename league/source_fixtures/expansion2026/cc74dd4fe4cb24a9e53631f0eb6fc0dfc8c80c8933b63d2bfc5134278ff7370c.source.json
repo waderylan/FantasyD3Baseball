@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://gobrockport.com/sports/baseball/roster/2026",
+  "fetched_at": "2026-12-04T18:35:58.917702+00:00",
+  "sha256": "cc74dd4fe4cb24a9e53631f0eb6fc0dfc8c80c8933b63d2bfc5134278ff7370c",
+  "file": "cc74dd4fe4cb24a9e53631f0eb6fc0dfc8c80c8933b63d2bfc5134278ff7370c.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "requested_url": "https://gobrockport.com/sports/baseball/roster/2026"
+}

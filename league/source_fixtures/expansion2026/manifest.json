@@ -1,0 +1,2050 @@
+{
+  "schema": 1,
+  "season": 2026,
+  "verified_at": "2026-12-04T18:38:13.267065+00:00",
+  "scope": "Official sport-specific conference memberships and calendars; roster availability is explicit per program.",
+  "cases": [
+    {
+      "conference": "odac",
+      "sport": "baseball",
+      "season": 2026,
+      "members": [
+        "Lynchburg",
+        "Shenandoah",
+        "Randolph-Macon",
+        "Bridgewater",
+        "Washington and Lee",
+        "Batten",
+        "Hampden-Sydney",
+        "Roanoke",
+        "Guilford",
+        "Averett",
+        "EMU"
+      ],
+      "standings_url": "https://odaconline.com/standings.aspx?path=baseball",
+      "standings_capture": "b18b15e8721a86a0dd9f5147393bdc3d6d3b20bfa6f6eec156dfbce6ece2fc1b.source.json",
+      "calendar_url": "https://odaconline.com/calendar.aspx?path=baseball",
+      "calendar_capture": "652798080265f2536c5a87251819a169373c5821d1d203de7aea3687b7e71f3e.source.json",
+      "api_url": "https://odaconline.com/services/responsive-calendar.ashx?start=2026-01-01&end=2026-12-31+23%3A59%3A59&sport_id=1&school_id=0",
+      "api_capture": "2ef0a627f5b6859f1f6a4d43d231fc7531ec437cbccecab979615e29e36be283.source.json",
+      "expected_games": 371,
+      "sample_roster": {
+        "url": "https://www.lynchburgsports.com/sports/baseball/roster/2026",
+        "players": 56,
+        "photos": 56,
+        "capture": "9a3922e7d6c711408f0b9a42db474b2ef8e8a664397612a32d38aa2d2404cae5.source.json"
+      }
+    },
+    {
+      "conference": "odac",
+      "sport": "softball",
+      "season": 2026,
+      "members": [
+        "Batten",
+        "Shenandoah",
+        "Randolph-Macon",
+        "Lynchburg",
+        "Roanoke",
+        "Bridgewater",
+        "Averett",
+        "Guilford",
+        "Sweet Briar",
+        "EMU",
+        "Randolph"
+      ],
+      "standings_url": "https://odaconline.com/standings.aspx?path=softball",
+      "standings_capture": "4168ade3229f5be1c7e295829679600dedaa5ca741847e3e1b1a6bd7d6acce3b.source.json",
+      "calendar_url": "https://odaconline.com/calendar.aspx?path=softball",
+      "calendar_capture": "c73925f5e0f6604462e809b3a0604aad9ea48904f73bce9ca9163bffa7adcb14.source.json",
+      "api_url": "https://odaconline.com/services/responsive-calendar.ashx?start=2026-01-01&end=2026-12-31+23%3A59%3A59&sport_id=15&school_id=0",
+      "api_capture": "552534291467c510d16466258a99f57246cdfd08f180e17cb6b4c0b4e5ff2ef6.source.json",
+      "expected_games": 343,
+      "sample_roster": {
+        "url": "https://battenathletics.com/sports/softball/roster/2026",
+        "players": 21,
+        "photos": 21,
+        "capture": "afc09aaf9e4fb36be0c035c3eecc62d5bd89296a58f42bfb77f200ed2845a4db.source.json"
+      }
+    },
+    {
+      "conference": "wiac",
+      "sport": "baseball",
+      "season": 2026,
+      "members": [
+        "UW-Whitewater",
+        "UW-La Crosse",
+        "UW-Eau Claire",
+        "UW-River Falls",
+        "UW-Oshkosh",
+        "UW-Platteville",
+        "UW-Stevens Point",
+        "UW-Stout"
+      ],
+      "standings_url": "https://wiacsports.com/standings.aspx?path=baseball",
+      "standings_capture": "5af21078db0c9b1cf42f347afd0e91af50fdd1904dd49f2c0bc9eed49108bd9f.source.json",
+      "calendar_url": "https://wiacsports.com/calendar.aspx?path=baseball",
+      "calendar_capture": "3aa553771e9f3050966a414b68ac69d7f040752e1dfc8cb0b714636971969490.source.json",
+      "api_url": "https://wiacsports.com/services/responsive-calendar.ashx?start=2026-01-01&end=2026-12-31+23%3A59%3A59&sport_id=1&school_id=0",
+      "api_capture": "bed1d9df7d220493cff984cc8ff8e7e9f2bbc905a6a6d073d9114c9f835063bd.source.json",
+      "expected_games": 219,
+      "sample_roster": {
+        "url": "https://www.uwwsports.com/sports/baseball/roster/2026",
+        "players": 35,
+        "photos": 35,
+        "capture": "2b270de6354f4d436e0f2107e2a9b72b7bff43660cf7c6e5d1d1383abc3ffe9f.source.json"
+      }
+    },
+    {
+      "conference": "wiac",
+      "sport": "softball",
+      "season": 2026,
+      "members": [
+        "UW-Oshkosh",
+        "UW-Platteville",
+        "UW-Eau Claire",
+        "UW-Whitewater",
+        "UW-Stevens Point",
+        "UW-La Crosse",
+        "UW-Stout",
+        "UW-River Falls"
+      ],
+      "standings_url": "https://wiacsports.com/standings.aspx?path=softball",
+      "standings_capture": "5a1102d444cea569df4e243cdc8eedc5c8a1ebb88d297df42990f83b1ebb0e3e.source.json",
+      "calendar_url": "https://wiacsports.com/calendar.aspx?path=softball",
+      "calendar_capture": "e4bf00779d50c663e843be07b454b5c430c9b0a97ff62a7f43bdacbb4c0fa254.source.json",
+      "api_url": "https://wiacsports.com/services/responsive-calendar.ashx?start=2026-01-01&end=2026-12-31+23%3A59%3A59&sport_id=11&school_id=0",
+      "api_capture": "48a97599d0a09225f4f4290b5eac42599374f5c423c0d12020c28fb84a17584f.source.json",
+      "expected_games": 265,
+      "sample_roster": {
+        "url": "https://www.uwoshkoshtitans.com/sports/softball/roster/2026",
+        "players": 20,
+        "photos": 20,
+        "capture": "afebec33dbc157dbacbfbb49aa3d1568bb8a215f27684c04691fb1d0eb62f389.source.json"
+      }
+    },
+    {
+      "conference": "cciw",
+      "sport": "baseball",
+      "season": 2026,
+      "members": [
+        "Millikin",
+        "Illinois Wesleyan",
+        "North Park",
+        "Carthage",
+        "Augustana",
+        "Wheaton",
+        "North Central",
+        "Carroll",
+        "Elmhurst"
+      ],
+      "standings_url": "https://cciw.org/standings.aspx?path=baseball",
+      "standings_capture": "a548984f380ed721215b3d624e84157896eb710a0acd5c23c319f1cf8f01ef16.source.json",
+      "calendar_url": "https://cciw.org/calendar.aspx?path=baseball",
+      "calendar_capture": "e7e3e97460d9055b0630f8f07728afa748f93a26932b38781e962e81f513d510.source.json",
+      "api_url": "https://cciw.org/services/responsive-calendar.ashx?start=2026-01-01&end=2026-12-31+23%3A59%3A59&sport_id=20&school_id=0",
+      "api_capture": "bec600c5fc5d1f04108799bb503e9ec25f9c61db95b0ccafa08f32680cb6f176.source.json",
+      "expected_games": 278,
+      "sample_roster": {
+        "url": "https://www.iwusports.com/sports/baseball/roster/2026",
+        "players": 49,
+        "photos": 49,
+        "capture": "5325c00ad99594dd45bf745efd893b1893dddff6ae7bbc94e2375353f429576e.source.json"
+      }
+    },
+    {
+      "conference": "cciw",
+      "sport": "softball",
+      "season": 2026,
+      "members": [
+        "Illinois Wesleyan",
+        "Millikin",
+        "Augustana",
+        "North Central",
+        "Carthage",
+        "North Park",
+        "Carroll",
+        "Elmhurst",
+        "Wheaton"
+      ],
+      "standings_url": "https://cciw.org/standings.aspx?path=softball",
+      "standings_capture": "4c661dd547c3a70616944b41d356d1cc7369e23b51320f537cd97ef431daced9.source.json",
+      "calendar_url": "https://cciw.org/calendar.aspx?path=softball",
+      "calendar_capture": "923c3dc3e914282a748410695bd9eb0d1e62ee90aee3a0eca29226aacada2454.source.json",
+      "api_url": "https://cciw.org/services/responsive-calendar.ashx?start=2026-01-01&end=2026-12-31+23%3A59%3A59&sport_id=22&school_id=0",
+      "api_capture": "e53523768bbbc56290dfc3ffd79e8d1f3c6b7d7b31b44626e1a4c9a2439fc91f.source.json",
+      "expected_games": 292,
+      "sample_roster": {
+        "url": "https://www.iwusports.com/sports/softball/roster/2026",
+        "players": 24,
+        "photos": 24,
+        "capture": "a630ab1fbce474259228e131cadb2b6275d592a699446479913365c5316ce8e5.source.json"
+      }
+    },
+    {
+      "conference": "empire8",
+      "sport": "baseball",
+      "season": 2026,
+      "members": [
+        "Russell Sage",
+        "Brockport",
+        "St. John Fisher",
+        "Utica",
+        "Poly",
+        "Keuka",
+        "Houghton",
+        "Elmira",
+        "Alfred"
+      ],
+      "standings_url": "https://empire8.com/standings.aspx?path=baseball",
+      "standings_capture": "a46d2b881ac6620b2030c7656e02f01ecbd6cc1f7b1a0dd0df7dc9ea56466233.source.json",
+      "calendar_url": "https://empire8.com/calendar.aspx?path=baseball",
+      "calendar_capture": "ef3a814d2d7a3b96695b80dd5db328f8a728b3539db90e86f31f24ba1f48c977.source.json",
+      "api_url": "https://empire8.com/services/responsive-calendar.ashx?start=2026-01-01&end=2026-12-31+23%3A59%3A59&sport_id=1&school_id=0",
+      "api_capture": "9c75d8ff3e413592d39bb9c7721e95384197309a942c73bf39f6480de4e7fe5c.source.json",
+      "expected_games": 273,
+      "sample_roster": {
+        "url": "https://gobrockport.com/sports/baseball/roster/2026",
+        "players": 45,
+        "photos": 45,
+        "capture": "cc74dd4fe4cb24a9e53631f0eb6fc0dfc8c80c8933b63d2bfc5134278ff7370c.source.json"
+      }
+    },
+    {
+      "conference": "empire8",
+      "sport": "softball",
+      "season": 2026,
+      "members": [
+        "Geneseo",
+        "St. John Fisher",
+        "Alfred",
+        "Nazareth",
+        "Brockport",
+        "Russell Sage",
+        "Utica",
+        "Elmira",
+        "Poly",
+        "Keuka",
+        "Houghton",
+        "Hartwick"
+      ],
+      "standings_url": "https://empire8.com/standings.aspx?path=softball",
+      "standings_capture": "aa9afac1af8924595f2756a675b6af1e3d1a8eda6765ab945634335113d90764.source.json",
+      "calendar_url": "https://empire8.com/calendar.aspx?path=softball",
+      "calendar_capture": "5e43df658b861330ee1f8e87659355e690ace7a11d74612cb1883b71ccda50b8.source.json",
+      "api_url": "https://empire8.com/services/responsive-calendar.ashx?start=2026-01-01&end=2026-12-31+23%3A59%3A59&sport_id=14&school_id=0",
+      "api_capture": "be451247ffcfea4cb7e3d5abe5ff2346c2d7827ab4bc5018bd2763da00d62aeb.source.json",
+      "expected_games": 332,
+      "sample_roster": {
+        "url": "https://athletics.sjfc.edu/sports/softball/roster/2026",
+        "players": 23,
+        "photos": 23,
+        "capture": "ab47f6113edaaed04b98ad4e0e8efce09f388c3c57fa3d7068f51c10f735efd2.source.json"
+      }
+    },
+    {
+      "conference": "njac",
+      "sport": "baseball",
+      "season": 2026,
+      "members": [
+        "Rowan",
+        "Montclair State",
+        "Kean",
+        "Ramapo",
+        "Rutgers-Camden",
+        "William Paterson",
+        "Stockton",
+        "TCNJ",
+        "Rutgers-Newark",
+        "NJCU"
+      ],
+      "standings_url": "https://njacsports.com/standings.aspx?path=baseball",
+      "standings_capture": "8a28cd08e5ad227eaf89d1b0e0bfdd71f1b91e19df5925712f659bb4d0c36524.source.json",
+      "calendar_url": "https://njacsports.com/calendar.aspx?path=baseball",
+      "calendar_capture": "f041ca68fa46f93c3d5d29c42f52347a01ab7908abfd57e1fb4cbf65f9336f1f.source.json",
+      "api_url": "https://njacsports.com/services/responsive-calendar.ashx?start=2026-01-01&end=2026-12-31+23%3A59%3A59&sport_id=102&school_id=0",
+      "api_capture": "69615b0e83d8f0f3acf2c06b1324a559a8195dda352ba761317900ffa2c1e1eb.source.json",
+      "expected_games": 315,
+      "sample_roster": {
+        "url": "https://www.rowanathletics.com/sports/baseball/roster/2026",
+        "players": 37,
+        "photos": 37,
+        "capture": "9f2d720d374853416649588f629a32bf2ee6109fef937127b559a5ec0fa28333.source.json"
+      }
+    },
+    {
+      "conference": "njac",
+      "sport": "softball",
+      "season": 2026,
+      "members": [
+        "Stockton",
+        "Rowan",
+        "Kean",
+        "TCNJ",
+        "Montclair State",
+        "Ramapo",
+        "William Paterson",
+        "Rutgers-Camden",
+        "Rutgers-Newark",
+        "NJCU"
+      ],
+      "standings_url": "https://njacsports.com/standings.aspx?path=softball",
+      "standings_capture": "a0ef06e6f27a3d2e676651af4aa71cbf7e3d1cb71071f0d2f34b6f747e238508.source.json",
+      "calendar_url": "https://njacsports.com/calendar.aspx?path=softball",
+      "calendar_capture": "bfb768c43b5e030de439ccd040d74aab4a5d046444d0ade9631b5e5724a906f1.source.json",
+      "api_url": "https://njacsports.com/services/responsive-calendar.ashx?start=2026-01-01&end=2026-12-31+23%3A59%3A59&sport_id=115&school_id=0",
+      "api_capture": "1a1aab771e740eb5f12a387b3edb58c0ac46766d365e12ac1130be277cf93ad2.source.json",
+      "expected_games": 305,
+      "sample_roster": {
+        "url": "https://www.stocktonathletics.com/sports/softball/roster/2026",
+        "players": 23,
+        "photos": 23,
+        "capture": "15ff9d9075937a4228c84d42bc4570a1ad1e7b6eb4ab2b8cf0268fa73538f152.source.json"
+      }
+    },
+    {
+      "conference": "littleeast",
+      "sport": "baseball",
+      "season": 2026,
+      "members": [
+        "Southern Maine",
+        "Keene State",
+        "UMass Dartmouth",
+        "Eastern Connecticut",
+        "UMass Boston",
+        "VTSU Castleton",
+        "Rhode Island College",
+        "Plymouth State",
+        "Western Connecticut"
+      ],
+      "standings_url": "https://littleeast.com/standings.aspx?path=baseball",
+      "standings_capture": "f42780d9079908516e5e00d5942cc21efa8d93e1f0d0c9b9b4b461d16dcbc183.source.json",
+      "calendar_url": "https://littleeast.com/calendar.aspx?path=baseball",
+      "calendar_capture": "adddfc692810f75795031cd86cee48e14661e7cbc89b39c08b29be27b25cc5ae.source.json",
+      "api_url": "https://littleeast.com/services/responsive-calendar.ashx?start=2026-01-01&end=2026-12-31+23%3A59%3A59&sport_id=1&school_id=0",
+      "api_capture": "08b1a408f28717156feb69ef77f451ac84175ea188e708699d7b5f11ab568b81.source.json",
+      "expected_games": 306,
+      "sample_roster": {
+        "url": "https://www.southernmainehuskies.com/sports/baseball/roster/2026",
+        "players": 41,
+        "photos": 38,
+        "capture": "fc868bc87c3e3aad500cc425f25e36c7a9afb161a6e04aa5cbc362b172f9ae7b.source.json"
+      }
+    },
+    {
+      "conference": "littleeast",
+      "sport": "softball",
+      "season": 2026,
+      "members": [
+        "VTSU Castleton",
+        "UMass Dartmouth",
+        "Plymouth State",
+        "Eastern Connecticut",
+        "Rhode Island College",
+        "UMass Boston",
+        "Southern Maine",
+        "Keene State",
+        "Western Connecticut"
+      ],
+      "standings_url": "https://littleeast.com/standings.aspx?path=softball",
+      "standings_capture": "075ea44eaae59c2b88421a122bd22fad753286408eb2b87017a4d55e5a4fafd4.source.json",
+      "calendar_url": "https://littleeast.com/calendar.aspx?path=softball",
+      "calendar_capture": "307801bdaec9597f2ea7db1d58dfbbbdd69167dc78f4d96c4ff1eaa5ab918669.source.json",
+      "api_url": "https://littleeast.com/services/responsive-calendar.ashx?start=2026-01-01&end=2026-12-31+23%3A59%3A59&sport_id=12&school_id=0",
+      "api_capture": "bbad17c82829fb5014ac319321a2e3a0956bce19aa2c518c02603c3a2b6d21b3.source.json",
+      "expected_games": 314,
+      "sample_roster": {
+        "url": "https://www.castletonsports.com/sports/softball/roster/2026",
+        "players": 18,
+        "photos": 18,
+        "capture": "a3076b9364005ed571fe239c30faaa04d09ab23a01174faa9abd10467445e160.source.json"
+      }
+    }
+  ],
+  "programs": [
+    {
+      "conference": "odac",
+      "sport": "baseball",
+      "name": "University of Lynchburg",
+      "abbreviation": "ODALYN",
+      "standings_label": "Lynchburg",
+      "standings_url": "https://odaconline.com/standings.aspx?path=baseball",
+      "athletics_url": "https://www.lynchburgsports.com/",
+      "roster": {
+        "url": "https://www.lynchburgsports.com/sports/baseball/roster/2026",
+        "players": 56,
+        "photos": 56
+      },
+      "error": null
+    },
+    {
+      "conference": "odac",
+      "sport": "baseball",
+      "name": "Shenandoah University",
+      "abbreviation": "ODASU",
+      "standings_label": "Shenandoah",
+      "standings_url": "https://odaconline.com/standings.aspx?path=baseball",
+      "athletics_url": "https://www.suhornets.com/",
+      "roster": {
+        "url": "https://www.suhornets.com/sports/baseball/roster/2026",
+        "players": 62,
+        "photos": 62
+      },
+      "error": null
+    },
+    {
+      "conference": "odac",
+      "sport": "baseball",
+      "name": "Randolph-Macon College",
+      "abbreviation": "ODARMC",
+      "standings_label": "Randolph-Macon",
+      "standings_url": "https://odaconline.com/standings.aspx?path=baseball",
+      "athletics_url": "https://rmcathletics.com/",
+      "roster": {
+        "url": "https://rmcathletics.com/sports/baseball/roster/2026",
+        "players": 44,
+        "photos": 42
+      },
+      "error": null
+    },
+    {
+      "conference": "odac",
+      "sport": "baseball",
+      "name": "Bridgewater College",
+      "abbreviation": "ODABC",
+      "standings_label": "Bridgewater",
+      "standings_url": "https://odaconline.com/standings.aspx?path=baseball",
+      "athletics_url": "https://bridgewatereagles.com/",
+      "roster": {
+        "url": "https://bridgewatereagles.com/sports/baseball/roster/2026",
+        "players": 48,
+        "photos": 45
+      },
+      "error": null
+    },
+    {
+      "conference": "odac",
+      "sport": "baseball",
+      "name": "Washington and Lee University",
+      "abbreviation": "ODAWLU",
+      "standings_label": "Washington and Lee",
+      "standings_url": "https://odaconline.com/standings.aspx?path=baseball",
+      "athletics_url": "https://www.generalssports.com/",
+      "roster": {
+        "url": "https://www.generalssports.com/sports/baseball/roster/2026",
+        "players": 29,
+        "photos": 29
+      },
+      "error": null
+    },
+    {
+      "conference": "odac",
+      "sport": "baseball",
+      "name": "Batten University",
+      "abbreviation": "ODABATN",
+      "standings_label": "Batten",
+      "standings_url": "https://odaconline.com/standings.aspx?path=baseball",
+      "athletics_url": "https://battenathletics.com/",
+      "roster": {
+        "url": "https://battenathletics.com/sports/baseball/roster/2026",
+        "players": 54,
+        "photos": 54
+      },
+      "error": null
+    },
+    {
+      "conference": "odac",
+      "sport": "baseball",
+      "name": "Hampden-Sydney College",
+      "abbreviation": "ODAHSC",
+      "standings_label": "Hampden-Sydney",
+      "standings_url": "https://odaconline.com/standings.aspx?path=baseball",
+      "athletics_url": "https://hscathletics.com/",
+      "roster": {
+        "url": "https://hscathletics.com/sports/baseball/roster/2026",
+        "players": 43,
+        "photos": 43
+      },
+      "error": null
+    },
+    {
+      "conference": "odac",
+      "sport": "baseball",
+      "name": "Roanoke College",
+      "abbreviation": "ODARC",
+      "standings_label": "Roanoke",
+      "standings_url": "https://odaconline.com/standings.aspx?path=baseball",
+      "athletics_url": "https://roanokemaroons.com/",
+      "roster": {
+        "url": "https://roanokemaroons.com/sports/baseball/roster/2026",
+        "players": 48,
+        "photos": 48
+      },
+      "error": null
+    },
+    {
+      "conference": "odac",
+      "sport": "baseball",
+      "name": "Guilford College",
+      "abbreviation": "ODAGC",
+      "standings_label": "Guilford",
+      "standings_url": "https://odaconline.com/standings.aspx?path=baseball",
+      "athletics_url": "https://guilfordquakers.com/",
+      "roster": {
+        "url": "https://guilfordquakers.com/sports/baseball/roster/2026",
+        "players": 48,
+        "photos": 48
+      },
+      "error": null
+    },
+    {
+      "conference": "odac",
+      "sport": "baseball",
+      "name": "Averett University",
+      "abbreviation": "ODAAU",
+      "standings_label": "Averett",
+      "standings_url": "https://odaconline.com/standings.aspx?path=baseball",
+      "athletics_url": "https://www.averettcougars.com/",
+      "roster": {
+        "url": "https://www.averettcougars.com/sports/baseball/roster/2026",
+        "players": 44,
+        "photos": 44
+      },
+      "error": null
+    },
+    {
+      "conference": "odac",
+      "sport": "baseball",
+      "name": "Eastern Mennonite University",
+      "abbreviation": "ODAEMU",
+      "standings_label": "EMU",
+      "standings_url": "https://odaconline.com/standings.aspx?path=baseball",
+      "athletics_url": "https://emuroyals.com/",
+      "roster": {
+        "url": "https://emuroyals.com/sports/baseball/roster/2026",
+        "players": 51,
+        "photos": 51
+      },
+      "error": null
+    },
+    {
+      "conference": "odac",
+      "sport": "softball",
+      "name": "Batten University",
+      "abbreviation": "ODABATN",
+      "standings_label": "Batten",
+      "standings_url": "https://odaconline.com/standings.aspx?path=softball",
+      "athletics_url": "https://battenathletics.com/",
+      "roster": {
+        "url": "https://battenathletics.com/sports/softball/roster/2026",
+        "players": 21,
+        "photos": 21
+      },
+      "error": null
+    },
+    {
+      "conference": "odac",
+      "sport": "softball",
+      "name": "Shenandoah University",
+      "abbreviation": "ODASU",
+      "standings_label": "Shenandoah",
+      "standings_url": "https://odaconline.com/standings.aspx?path=softball",
+      "athletics_url": "https://www.suhornets.com/",
+      "roster": {
+        "url": "https://www.suhornets.com/sports/softball/roster/2026",
+        "players": 23,
+        "photos": 23
+      },
+      "error": null
+    },
+    {
+      "conference": "odac",
+      "sport": "softball",
+      "name": "Randolph-Macon College",
+      "abbreviation": "ODARMC",
+      "standings_label": "Randolph-Macon",
+      "standings_url": "https://odaconline.com/standings.aspx?path=softball",
+      "athletics_url": "https://rmcathletics.com/",
+      "roster": {
+        "url": "https://rmcathletics.com/sports/softball/roster/2026",
+        "players": 26,
+        "photos": 26
+      },
+      "error": null
+    },
+    {
+      "conference": "odac",
+      "sport": "softball",
+      "name": "University of Lynchburg",
+      "abbreviation": "ODALYN",
+      "standings_label": "Lynchburg",
+      "standings_url": "https://odaconline.com/standings.aspx?path=softball",
+      "athletics_url": "https://www.lynchburgsports.com/",
+      "roster": {
+        "url": "https://www.lynchburgsports.com/sports/softball/roster/2026",
+        "players": 17,
+        "photos": 17
+      },
+      "error": null
+    },
+    {
+      "conference": "odac",
+      "sport": "softball",
+      "name": "Roanoke College",
+      "abbreviation": "ODARC",
+      "standings_label": "Roanoke",
+      "standings_url": "https://odaconline.com/standings.aspx?path=softball",
+      "athletics_url": "https://roanokemaroons.com/",
+      "roster": {
+        "url": "https://roanokemaroons.com/sports/softball/roster/2026",
+        "players": 31,
+        "photos": 31
+      },
+      "error": null
+    },
+    {
+      "conference": "odac",
+      "sport": "softball",
+      "name": "Bridgewater College",
+      "abbreviation": "ODABC",
+      "standings_label": "Bridgewater",
+      "standings_url": "https://odaconline.com/standings.aspx?path=softball",
+      "athletics_url": "https://bridgewatereagles.com/",
+      "roster": {
+        "url": "https://bridgewatereagles.com/sports/softball/roster/2026",
+        "players": 29,
+        "photos": 29
+      },
+      "error": null
+    },
+    {
+      "conference": "odac",
+      "sport": "softball",
+      "name": "Averett University",
+      "abbreviation": "ODAAU",
+      "standings_label": "Averett",
+      "standings_url": "https://odaconline.com/standings.aspx?path=softball",
+      "athletics_url": "https://www.averettcougars.com/",
+      "roster": {
+        "url": "https://www.averettcougars.com/sports/softball/roster/2026",
+        "players": 19,
+        "photos": 19
+      },
+      "error": null
+    },
+    {
+      "conference": "odac",
+      "sport": "softball",
+      "name": "Guilford College",
+      "abbreviation": "ODAGC",
+      "standings_label": "Guilford",
+      "standings_url": "https://odaconline.com/standings.aspx?path=softball",
+      "athletics_url": "https://guilfordquakers.com/",
+      "roster": {
+        "url": "https://guilfordquakers.com/sports/softball/roster/2026",
+        "players": 29,
+        "photos": 29
+      },
+      "error": null
+    },
+    {
+      "conference": "odac",
+      "sport": "softball",
+      "name": "Sweet Briar College",
+      "abbreviation": "ODASBC",
+      "standings_label": "Sweet Briar",
+      "standings_url": "https://odaconline.com/standings.aspx?path=softball",
+      "athletics_url": "https://vixenathletics.com/",
+      "roster": {
+        "url": "https://vixenathletics.com/sports/softball/roster/2026",
+        "players": 19,
+        "photos": 19
+      },
+      "error": null
+    },
+    {
+      "conference": "odac",
+      "sport": "softball",
+      "name": "Eastern Mennonite University",
+      "abbreviation": "ODAEMU",
+      "standings_label": "EMU",
+      "standings_url": "https://odaconline.com/standings.aspx?path=softball",
+      "athletics_url": "https://emuroyals.com/",
+      "roster": {
+        "url": "https://emuroyals.com/sports/softball/roster/2026",
+        "players": 18,
+        "photos": 18
+      },
+      "error": null
+    },
+    {
+      "conference": "odac",
+      "sport": "softball",
+      "name": "Randolph College",
+      "abbreviation": "ODARAND",
+      "standings_label": "Randolph",
+      "standings_url": "https://odaconline.com/standings.aspx?path=softball",
+      "athletics_url": "https://www.randolphwildcats.com/",
+      "roster": {
+        "url": "https://www.randolphwildcats.com/sports/softball/roster/2026",
+        "players": 21,
+        "photos": 21
+      },
+      "error": null
+    },
+    {
+      "conference": "wiac",
+      "sport": "baseball",
+      "name": "UW-Whitewater",
+      "abbreviation": "WIAWW",
+      "standings_label": "UW-Whitewater",
+      "standings_url": "https://wiacsports.com/standings.aspx?path=baseball",
+      "athletics_url": "https://www.uwwsports.com/",
+      "roster": {
+        "url": "https://www.uwwsports.com/sports/baseball/roster/2026",
+        "players": 35,
+        "photos": 35
+      },
+      "error": null
+    },
+    {
+      "conference": "wiac",
+      "sport": "baseball",
+      "name": "UW-La Crosse",
+      "abbreviation": "WIALC",
+      "standings_label": "UW-La Crosse",
+      "standings_url": "https://wiacsports.com/standings.aspx?path=baseball",
+      "athletics_url": "https://www.uwlathletics.com/",
+      "roster": {
+        "url": "https://www.uwlathletics.com/sports/baseball/roster/2026",
+        "players": 33,
+        "photos": 33
+      },
+      "error": null
+    },
+    {
+      "conference": "wiac",
+      "sport": "baseball",
+      "name": "UW-Eau Claire",
+      "abbreviation": "WIAEC",
+      "standings_label": "UW-Eau Claire",
+      "standings_url": "https://wiacsports.com/standings.aspx?path=baseball",
+      "athletics_url": "https://www.blugolds.com/",
+      "roster": {
+        "url": "https://www.blugolds.com/sports/baseball/roster/2026",
+        "players": 56,
+        "photos": 56
+      },
+      "error": null
+    },
+    {
+      "conference": "wiac",
+      "sport": "baseball",
+      "name": "UW-River Falls",
+      "abbreviation": "WIARF",
+      "standings_label": "UW-River Falls",
+      "standings_url": "https://wiacsports.com/standings.aspx?path=baseball",
+      "athletics_url": "https://www.uwrfsports.com/",
+      "roster": {
+        "url": "https://www.uwrfsports.com/sports/baseball/roster/2026",
+        "players": 41,
+        "photos": 41
+      },
+      "error": null
+    },
+    {
+      "conference": "wiac",
+      "sport": "baseball",
+      "name": "UW-Oshkosh",
+      "abbreviation": "WIAOSH",
+      "standings_label": "UW-Oshkosh",
+      "standings_url": "https://wiacsports.com/standings.aspx?path=baseball",
+      "athletics_url": "https://www.uwoshkoshtitans.com/",
+      "roster": {
+        "url": "https://www.uwoshkoshtitans.com/sports/baseball/roster/2026",
+        "players": 39,
+        "photos": 38
+      },
+      "error": null
+    },
+    {
+      "conference": "wiac",
+      "sport": "baseball",
+      "name": "UW-Platteville",
+      "abbreviation": "WIAPLT",
+      "standings_label": "UW-Platteville",
+      "standings_url": "https://wiacsports.com/standings.aspx?path=baseball",
+      "athletics_url": "https://letsgopioneers.com/",
+      "roster": {
+        "url": "https://letsgopioneers.com/sports/baseball/roster/2026",
+        "players": 43,
+        "photos": 43
+      },
+      "error": null
+    },
+    {
+      "conference": "wiac",
+      "sport": "baseball",
+      "name": "UW-Stevens Point",
+      "abbreviation": "WIASTP",
+      "standings_label": "UW-Stevens Point",
+      "standings_url": "https://wiacsports.com/standings.aspx?path=baseball",
+      "athletics_url": "https://athletics.uwsp.edu/",
+      "roster": {
+        "url": "https://athletics.uwsp.edu/sports/baseball/roster/2026",
+        "players": 43,
+        "photos": 43
+      },
+      "error": null
+    },
+    {
+      "conference": "wiac",
+      "sport": "baseball",
+      "name": "UW-Stout",
+      "abbreviation": "WIAST",
+      "standings_label": "UW-Stout",
+      "standings_url": "https://wiacsports.com/standings.aspx?path=baseball",
+      "athletics_url": "https://www.stoutbluedevils.com/",
+      "roster": {
+        "url": "https://www.stoutbluedevils.com/sports/baseball/roster/2026",
+        "players": 39,
+        "photos": 38
+      },
+      "error": null
+    },
+    {
+      "conference": "wiac",
+      "sport": "softball",
+      "name": "UW-Oshkosh",
+      "abbreviation": "WIAOSH",
+      "standings_label": "UW-Oshkosh",
+      "standings_url": "https://wiacsports.com/standings.aspx?path=softball",
+      "athletics_url": "https://www.uwoshkoshtitans.com/",
+      "roster": {
+        "url": "https://www.uwoshkoshtitans.com/sports/softball/roster/2026",
+        "players": 20,
+        "photos": 20
+      },
+      "error": null
+    },
+    {
+      "conference": "wiac",
+      "sport": "softball",
+      "name": "UW-Platteville",
+      "abbreviation": "WIAPLT",
+      "standings_label": "UW-Platteville",
+      "standings_url": "https://wiacsports.com/standings.aspx?path=softball",
+      "athletics_url": "https://letsgopioneers.com/",
+      "roster": {
+        "url": "https://letsgopioneers.com/sports/softball/roster/2026",
+        "players": 30,
+        "photos": 30
+      },
+      "error": null
+    },
+    {
+      "conference": "wiac",
+      "sport": "softball",
+      "name": "UW-Eau Claire",
+      "abbreviation": "WIAEC",
+      "standings_label": "UW-Eau Claire",
+      "standings_url": "https://wiacsports.com/standings.aspx?path=softball",
+      "athletics_url": "https://www.blugolds.com/",
+      "roster": {
+        "url": "https://www.blugolds.com/sports/softball/roster/2026",
+        "players": 26,
+        "photos": 26
+      },
+      "error": null
+    },
+    {
+      "conference": "wiac",
+      "sport": "softball",
+      "name": "UW-Whitewater",
+      "abbreviation": "WIAWW",
+      "standings_label": "UW-Whitewater",
+      "standings_url": "https://wiacsports.com/standings.aspx?path=softball",
+      "athletics_url": "https://www.uwwsports.com/",
+      "roster": {
+        "url": "https://www.uwwsports.com/sports/softball/roster/2026",
+        "players": 26,
+        "photos": 26
+      },
+      "error": null
+    },
+    {
+      "conference": "wiac",
+      "sport": "softball",
+      "name": "UW-Stevens Point",
+      "abbreviation": "WIASTP",
+      "standings_label": "UW-Stevens Point",
+      "standings_url": "https://wiacsports.com/standings.aspx?path=softball",
+      "athletics_url": "https://athletics.uwsp.edu/",
+      "roster": {
+        "url": "https://athletics.uwsp.edu/sports/softball/roster/2026",
+        "players": 20,
+        "photos": 20
+      },
+      "error": null
+    },
+    {
+      "conference": "wiac",
+      "sport": "softball",
+      "name": "UW-La Crosse",
+      "abbreviation": "WIALC",
+      "standings_label": "UW-La Crosse",
+      "standings_url": "https://wiacsports.com/standings.aspx?path=softball",
+      "athletics_url": "https://www.uwlathletics.com/",
+      "roster": {
+        "url": "https://www.uwlathletics.com/sports/softball/roster/2026",
+        "players": 21,
+        "photos": 21
+      },
+      "error": null
+    },
+    {
+      "conference": "wiac",
+      "sport": "softball",
+      "name": "UW-Stout",
+      "abbreviation": "WIAST",
+      "standings_label": "UW-Stout",
+      "standings_url": "https://wiacsports.com/standings.aspx?path=softball",
+      "athletics_url": "https://www.stoutbluedevils.com/",
+      "roster": {
+        "url": "https://www.stoutbluedevils.com/sports/softball/roster/2026",
+        "players": 25,
+        "photos": 25
+      },
+      "error": null
+    },
+    {
+      "conference": "wiac",
+      "sport": "softball",
+      "name": "UW-River Falls",
+      "abbreviation": "WIARF",
+      "standings_label": "UW-River Falls",
+      "standings_url": "https://wiacsports.com/standings.aspx?path=softball",
+      "athletics_url": "https://www.uwrfsports.com/",
+      "roster": {
+        "url": "https://www.uwrfsports.com/sports/softball/roster/2026",
+        "players": 19,
+        "photos": 19
+      },
+      "error": null
+    },
+    {
+      "conference": "cciw",
+      "sport": "baseball",
+      "name": "Millikin University",
+      "abbreviation": "CCIMILLIKI",
+      "standings_label": "Millikin",
+      "standings_url": "https://cciw.org/standings.aspx?path=baseball",
+      "athletics_url": "https://athletics.millikin.edu/",
+      "roster": null,
+      "error": "No verified 2026 baseball roster source. Attempts: [{'url': 'https://athletics.millikin.edu/sports/baseball/roster/2026', 'error': \"Unknown baseball position ''.\"}, {'url': 'https://athletics.millikin.edu/roster.aspx?path=baseball&season=2026', 'error': \"Unknown baseball position ''.\"}, {'url': 'https://athletics.millikin.edu/sports/baseball/roster', 'error': 'The page does not identify a 2026 baseball roster.'}]"
+    },
+    {
+      "conference": "cciw",
+      "sport": "baseball",
+      "name": "Illinois Wesleyan University",
+      "abbreviation": "CCIIWU",
+      "standings_label": "Illinois Wesleyan",
+      "standings_url": "https://cciw.org/standings.aspx?path=baseball",
+      "athletics_url": "https://www.iwusports.com/",
+      "roster": {
+        "url": "https://www.iwusports.com/sports/baseball/roster/2026",
+        "players": 49,
+        "photos": 49
+      },
+      "error": null
+    },
+    {
+      "conference": "cciw",
+      "sport": "baseball",
+      "name": "North Park University",
+      "abbreviation": "CCINPU",
+      "standings_label": "North Park",
+      "standings_url": "https://cciw.org/standings.aspx?path=baseball",
+      "athletics_url": "https://athletics.northpark.edu/",
+      "roster": {
+        "url": "https://athletics.northpark.edu/sports/baseball/roster/2026",
+        "players": 50,
+        "photos": 50
+      },
+      "error": null
+    },
+    {
+      "conference": "cciw",
+      "sport": "baseball",
+      "name": "Carthage College",
+      "abbreviation": "CCICARTHAG",
+      "standings_label": "Carthage",
+      "standings_url": "https://cciw.org/standings.aspx?path=baseball",
+      "athletics_url": "https://athletics.carthage.edu/",
+      "roster": null,
+      "error": "No verified 2026 baseball roster source. Attempts: [{'url': 'https://athletics.carthage.edu/sports/baseball/roster/2026', 'error': \"Unknown baseball position ''.\"}, {'url': 'https://athletics.carthage.edu/roster.aspx?path=baseball&season=2026', 'error': \"Unknown baseball position ''.\"}, {'url': 'https://athletics.carthage.edu/sports/baseball/roster', 'error': \"Unknown baseball position ''.\"}]"
+    },
+    {
+      "conference": "cciw",
+      "sport": "baseball",
+      "name": "Augustana College",
+      "abbreviation": "CCIAUGIE",
+      "standings_label": "Augustana",
+      "standings_url": "https://cciw.org/standings.aspx?path=baseball",
+      "athletics_url": "https://www.athletics.augustana.edu/",
+      "roster": {
+        "url": "https://www.athletics.augustana.edu/sports/baseball/roster/2026",
+        "players": 28,
+        "photos": 28
+      },
+      "error": null
+    },
+    {
+      "conference": "cciw",
+      "sport": "baseball",
+      "name": "Wheaton College",
+      "abbreviation": "CCIWHEATON",
+      "standings_label": "Wheaton",
+      "standings_url": "https://cciw.org/standings.aspx?path=baseball",
+      "athletics_url": "https://athletics.wheaton.edu/",
+      "roster": {
+        "url": "https://athletics.wheaton.edu/sports/baseball/roster/2026",
+        "players": 41,
+        "photos": 41
+      },
+      "error": null
+    },
+    {
+      "conference": "cciw",
+      "sport": "baseball",
+      "name": "North Central College",
+      "abbreviation": "CCINCC",
+      "standings_label": "North Central",
+      "standings_url": "https://cciw.org/standings.aspx?path=baseball",
+      "athletics_url": "https://northcentralcardinals.com/",
+      "roster": {
+        "url": "https://northcentralcardinals.com/sports/baseball/roster/2026",
+        "players": 40,
+        "photos": 40
+      },
+      "error": null
+    },
+    {
+      "conference": "cciw",
+      "sport": "baseball",
+      "name": "Carroll University",
+      "abbreviation": "CCICARROLL",
+      "standings_label": "Carroll",
+      "standings_url": "https://cciw.org/standings.aspx?path=baseball",
+      "athletics_url": "https://gopios.com/",
+      "roster": {
+        "url": "https://gopios.com/sports/baseball/roster/2026",
+        "players": 40,
+        "photos": 40
+      },
+      "error": null
+    },
+    {
+      "conference": "cciw",
+      "sport": "baseball",
+      "name": "Elmhurst University",
+      "abbreviation": "CCIELMHURS",
+      "standings_label": "Elmhurst",
+      "standings_url": "https://cciw.org/standings.aspx?path=baseball",
+      "athletics_url": "https://www.elmhurstbluejays.com/",
+      "roster": {
+        "url": "https://www.elmhurstbluejays.com/sports/baseball/roster/2026",
+        "players": 41,
+        "photos": 39
+      },
+      "error": null
+    },
+    {
+      "conference": "cciw",
+      "sport": "softball",
+      "name": "Illinois Wesleyan University",
+      "abbreviation": "CCIIWU",
+      "standings_label": "Illinois Wesleyan",
+      "standings_url": "https://cciw.org/standings.aspx?path=softball",
+      "athletics_url": "https://www.iwusports.com/",
+      "roster": {
+        "url": "https://www.iwusports.com/sports/softball/roster/2026",
+        "players": 24,
+        "photos": 24
+      },
+      "error": null
+    },
+    {
+      "conference": "cciw",
+      "sport": "softball",
+      "name": "Millikin University",
+      "abbreviation": "CCIMILLIKI",
+      "standings_label": "Millikin",
+      "standings_url": "https://cciw.org/standings.aspx?path=softball",
+      "athletics_url": "https://athletics.millikin.edu/",
+      "roster": {
+        "url": "https://athletics.millikin.edu/sports/softball/roster/2026",
+        "players": 25,
+        "photos": 25
+      },
+      "error": null
+    },
+    {
+      "conference": "cciw",
+      "sport": "softball",
+      "name": "Augustana College",
+      "abbreviation": "CCIAUGIE",
+      "standings_label": "Augustana",
+      "standings_url": "https://cciw.org/standings.aspx?path=softball",
+      "athletics_url": "https://www.athletics.augustana.edu/",
+      "roster": {
+        "url": "https://www.athletics.augustana.edu/sports/softball/roster/2026",
+        "players": 20,
+        "photos": 20
+      },
+      "error": null
+    },
+    {
+      "conference": "cciw",
+      "sport": "softball",
+      "name": "North Central College",
+      "abbreviation": "CCINCC",
+      "standings_label": "North Central",
+      "standings_url": "https://cciw.org/standings.aspx?path=softball",
+      "athletics_url": "https://northcentralcardinals.com/",
+      "roster": {
+        "url": "https://northcentralcardinals.com/sports/softball/roster/2026",
+        "players": 22,
+        "photos": 22
+      },
+      "error": null
+    },
+    {
+      "conference": "cciw",
+      "sport": "softball",
+      "name": "Carthage College",
+      "abbreviation": "CCICARTHAG",
+      "standings_label": "Carthage",
+      "standings_url": "https://cciw.org/standings.aspx?path=softball",
+      "athletics_url": "https://athletics.carthage.edu/",
+      "roster": null,
+      "error": "No verified 2026 softball roster source. Attempts: [{'url': 'https://athletics.carthage.edu/sports/softball/roster/2026', 'error': \"Unknown baseball position ''.\"}, {'url': 'https://athletics.carthage.edu/roster.aspx?path=softball&season=2026', 'error': \"Unknown baseball position ''.\"}, {'url': 'https://athletics.carthage.edu/sports/softball/roster', 'error': \"Unknown baseball position ''.\"}]"
+    },
+    {
+      "conference": "cciw",
+      "sport": "softball",
+      "name": "North Park University",
+      "abbreviation": "CCINPU",
+      "standings_label": "North Park",
+      "standings_url": "https://cciw.org/standings.aspx?path=softball",
+      "athletics_url": "https://athletics.northpark.edu/",
+      "roster": {
+        "url": "https://athletics.northpark.edu/sports/softball/roster/2026",
+        "players": 27,
+        "photos": 27
+      },
+      "error": null
+    },
+    {
+      "conference": "cciw",
+      "sport": "softball",
+      "name": "Carroll University",
+      "abbreviation": "CCICARROLL",
+      "standings_label": "Carroll",
+      "standings_url": "https://cciw.org/standings.aspx?path=softball",
+      "athletics_url": "https://gopios.com/",
+      "roster": null,
+      "error": "No verified 2026 softball roster source. Attempts: [{'url': 'https://gopios.com/sports/softball/roster/2026', 'error': \"Unknown baseball position 'IN'.\"}, {'url': 'https://gopios.com/roster.aspx?path=softball&season=2026', 'error': \"Unknown baseball position 'IN'.\"}, {'url': 'https://gopios.com/sports/softball/roster', 'error': \"Unknown baseball position 'IN'.\"}]"
+    },
+    {
+      "conference": "cciw",
+      "sport": "softball",
+      "name": "Elmhurst University",
+      "abbreviation": "CCIELMHURS",
+      "standings_label": "Elmhurst",
+      "standings_url": "https://cciw.org/standings.aspx?path=softball",
+      "athletics_url": "https://www.elmhurstbluejays.com/",
+      "roster": {
+        "url": "https://www.elmhurstbluejays.com/sports/softball/roster/2026",
+        "players": 24,
+        "photos": 24
+      },
+      "error": null
+    },
+    {
+      "conference": "cciw",
+      "sport": "softball",
+      "name": "Wheaton College",
+      "abbreviation": "CCIWHEATON",
+      "standings_label": "Wheaton",
+      "standings_url": "https://cciw.org/standings.aspx?path=softball",
+      "athletics_url": "https://athletics.wheaton.edu/",
+      "roster": null,
+      "error": "No verified 2026 softball roster source. Attempts: [{'url': 'https://athletics.wheaton.edu/sports/softball/roster/2026', 'error': \"Unknown baseball position ''.\"}, {'url': 'https://athletics.wheaton.edu/roster.aspx?path=softball&season=2026', 'error': \"Unknown baseball position ''.\"}, {'url': 'https://athletics.wheaton.edu/sports/softball/roster', 'error': \"Unknown baseball position ''.\"}]"
+    },
+    {
+      "conference": "empire8",
+      "sport": "baseball",
+      "name": "Russell Sage College",
+      "abbreviation": "EMPSAGE",
+      "standings_label": "Russell Sage",
+      "standings_url": "https://empire8.com/standings.aspx?path=baseball",
+      "athletics_url": "https://www.sagegators.com/",
+      "roster": null,
+      "error": "No verified 2026 baseball roster source. Attempts: [{'url': 'https://www.sagegators.com/sports/baseball/roster/2026', 'error': 'Cannot fetch https://www.sagegators.com/sports/baseball/roster/2026: HTTP Error 404: Not Found'}, {'url': 'https://www.sagegators.com/roster.aspx?path=baseball&season=2026', 'error': 'Cannot fetch https://www.sagegators.com/roster.aspx?path=baseball&season=2026: HTTP Error 404: Not Found'}]"
+    },
+    {
+      "conference": "empire8",
+      "sport": "baseball",
+      "name": "Brockport",
+      "abbreviation": "EMPBRK",
+      "standings_label": "Brockport",
+      "standings_url": "https://empire8.com/standings.aspx?path=baseball",
+      "athletics_url": "https://gobrockport.com/",
+      "roster": {
+        "url": "https://gobrockport.com/sports/baseball/roster/2026",
+        "players": 45,
+        "photos": 45
+      },
+      "error": null
+    },
+    {
+      "conference": "empire8",
+      "sport": "baseball",
+      "name": "St. John Fisher University",
+      "abbreviation": "EMPFISHER",
+      "standings_label": "St. John Fisher",
+      "standings_url": "https://empire8.com/standings.aspx?path=baseball",
+      "athletics_url": "https://athletics.sjfc.edu/",
+      "roster": {
+        "url": "https://athletics.sjfc.edu/sports/baseball/roster/2026",
+        "players": 40,
+        "photos": 40
+      },
+      "error": null
+    },
+    {
+      "conference": "empire8",
+      "sport": "baseball",
+      "name": "Utica University",
+      "abbreviation": "EMPUTICA",
+      "standings_label": "Utica",
+      "standings_url": "https://empire8.com/standings.aspx?path=baseball",
+      "athletics_url": "https://www.ucpioneers.com/",
+      "roster": {
+        "url": "https://www.ucpioneers.com/sports/baseball/roster/2026",
+        "players": 60,
+        "photos": 60
+      },
+      "error": null
+    },
+    {
+      "conference": "empire8",
+      "sport": "baseball",
+      "name": "Poly",
+      "abbreviation": "EMPPOLY",
+      "standings_label": "Poly",
+      "standings_url": "https://empire8.com/standings.aspx?path=baseball",
+      "athletics_url": "https://wildcats.sunypoly.edu/",
+      "roster": {
+        "url": "https://wildcats.sunypoly.edu/sports/baseball/roster/2026",
+        "players": 42,
+        "photos": 42
+      },
+      "error": null
+    },
+    {
+      "conference": "empire8",
+      "sport": "baseball",
+      "name": "Keuka College",
+      "abbreviation": "EMPKEUKA",
+      "standings_label": "Keuka",
+      "standings_url": "https://empire8.com/standings.aspx?path=baseball",
+      "athletics_url": "https://keukaathletics.com/",
+      "roster": {
+        "url": "https://keukaathletics.com/sports/baseball/roster/2026",
+        "players": 38,
+        "photos": 38
+      },
+      "error": null
+    },
+    {
+      "conference": "empire8",
+      "sport": "baseball",
+      "name": "Houghton University",
+      "abbreviation": "EMPHOUGHTO",
+      "standings_label": "Houghton",
+      "standings_url": "https://empire8.com/standings.aspx?path=baseball",
+      "athletics_url": "https://athletics.houghton.edu/",
+      "roster": {
+        "url": "https://athletics.houghton.edu/sports/baseball/roster/2026",
+        "players": 41,
+        "photos": 41
+      },
+      "error": null
+    },
+    {
+      "conference": "empire8",
+      "sport": "baseball",
+      "name": "Elmira College",
+      "abbreviation": "EMPELMIRA",
+      "standings_label": "Elmira",
+      "standings_url": "https://empire8.com/standings.aspx?path=baseball",
+      "athletics_url": "https://athletics.elmira.edu/",
+      "roster": {
+        "url": "https://athletics.elmira.edu/sports/baseball/roster/2026",
+        "players": 33,
+        "photos": 33
+      },
+      "error": null
+    },
+    {
+      "conference": "empire8",
+      "sport": "baseball",
+      "name": "Alfred University",
+      "abbreviation": "EMPALFRED",
+      "standings_label": "Alfred",
+      "standings_url": "https://empire8.com/standings.aspx?path=baseball",
+      "athletics_url": "https://gosaxons.com/",
+      "roster": {
+        "url": "https://gosaxons.com/sports/baseball/roster/2026",
+        "players": 38,
+        "photos": 38
+      },
+      "error": null
+    },
+    {
+      "conference": "empire8",
+      "sport": "softball",
+      "name": "Geneseo",
+      "abbreviation": "EMPGEN",
+      "standings_label": "Geneseo",
+      "standings_url": "https://empire8.com/standings.aspx?path=softball",
+      "athletics_url": "https://geneseoknights.com/",
+      "roster": null,
+      "error": "No verified 2026 softball roster source. Attempts: [{'url': 'https://geneseoknights.com/sports/softball/roster/2026', 'error': \"Unknown baseball position 'Asst.'.\"}, {'url': 'https://geneseoknights.com/roster.aspx?path=softball&season=2026', 'error': \"Unknown baseball position 'Asst.'.\"}, {'url': 'https://geneseoknights.com/sports/softball/roster', 'error': \"Unknown baseball position 'Asst.'.\"}]"
+    },
+    {
+      "conference": "empire8",
+      "sport": "softball",
+      "name": "St. John Fisher University",
+      "abbreviation": "EMPFISHER",
+      "standings_label": "St. John Fisher",
+      "standings_url": "https://empire8.com/standings.aspx?path=softball",
+      "athletics_url": "https://athletics.sjfc.edu/",
+      "roster": {
+        "url": "https://athletics.sjfc.edu/sports/softball/roster/2026",
+        "players": 23,
+        "photos": 23
+      },
+      "error": null
+    },
+    {
+      "conference": "empire8",
+      "sport": "softball",
+      "name": "Alfred University",
+      "abbreviation": "EMPALFRED",
+      "standings_label": "Alfred",
+      "standings_url": "https://empire8.com/standings.aspx?path=softball",
+      "athletics_url": "https://gosaxons.com/",
+      "roster": {
+        "url": "https://gosaxons.com/sports/softball/roster/2026",
+        "players": 17,
+        "photos": 17
+      },
+      "error": null
+    },
+    {
+      "conference": "empire8",
+      "sport": "softball",
+      "name": "Nazareth University",
+      "abbreviation": "EMPNAZ",
+      "standings_label": "Nazareth",
+      "standings_url": "https://empire8.com/standings.aspx?path=softball",
+      "athletics_url": "https://www.nazathletics.com/",
+      "roster": {
+        "url": "https://www.nazathletics.com/sports/softball/roster/2026",
+        "players": 21,
+        "photos": 21
+      },
+      "error": null
+    },
+    {
+      "conference": "empire8",
+      "sport": "softball",
+      "name": "Brockport",
+      "abbreviation": "EMPBRK",
+      "standings_label": "Brockport",
+      "standings_url": "https://empire8.com/standings.aspx?path=softball",
+      "athletics_url": "https://gobrockport.com/",
+      "roster": {
+        "url": "https://gobrockport.com/sports/softball/roster/2026",
+        "players": 21,
+        "photos": 21
+      },
+      "error": null
+    },
+    {
+      "conference": "empire8",
+      "sport": "softball",
+      "name": "Russell Sage College",
+      "abbreviation": "EMPSAGE",
+      "standings_label": "Russell Sage",
+      "standings_url": "https://empire8.com/standings.aspx?path=softball",
+      "athletics_url": "https://www.sagegators.com/",
+      "roster": null,
+      "error": "No verified 2026 softball roster source. Attempts: [{'url': 'https://www.sagegators.com/sports/softball/roster/2026', 'error': 'Cannot fetch https://www.sagegators.com/sports/softball/roster/2026: HTTP Error 404: Not Found'}, {'url': 'https://www.sagegators.com/roster.aspx?path=softball&season=2026', 'error': 'Cannot fetch https://www.sagegators.com/roster.aspx?path=softball&season=2026: HTTP Error 404: Not Found'}, {'url': 'https://www.sagegators.com/sports/softball', 'error': 'Cannot fetch https://www.sagegators.com/sports/softball: HTTP Error 404: Not Found'}]"
+    },
+    {
+      "conference": "empire8",
+      "sport": "softball",
+      "name": "Utica University",
+      "abbreviation": "EMPUTICA",
+      "standings_label": "Utica",
+      "standings_url": "https://empire8.com/standings.aspx?path=softball",
+      "athletics_url": "https://www.ucpioneers.com/",
+      "roster": {
+        "url": "https://www.ucpioneers.com/sports/softball/roster/2026",
+        "players": 17,
+        "photos": 17
+      },
+      "error": null
+    },
+    {
+      "conference": "empire8",
+      "sport": "softball",
+      "name": "Elmira College",
+      "abbreviation": "EMPELMIRA",
+      "standings_label": "Elmira",
+      "standings_url": "https://empire8.com/standings.aspx?path=softball",
+      "athletics_url": "https://athletics.elmira.edu/",
+      "roster": {
+        "url": "https://athletics.elmira.edu/sports/softball/roster/2026",
+        "players": 25,
+        "photos": 25
+      },
+      "error": null
+    },
+    {
+      "conference": "empire8",
+      "sport": "softball",
+      "name": "Poly",
+      "abbreviation": "EMPPOLY",
+      "standings_label": "Poly",
+      "standings_url": "https://empire8.com/standings.aspx?path=softball",
+      "athletics_url": "https://wildcats.sunypoly.edu/",
+      "roster": {
+        "url": "https://wildcats.sunypoly.edu/sports/softball/roster/2026",
+        "players": 15,
+        "photos": 15
+      },
+      "error": null
+    },
+    {
+      "conference": "empire8",
+      "sport": "softball",
+      "name": "Keuka College",
+      "abbreviation": "EMPKEUKA",
+      "standings_label": "Keuka",
+      "standings_url": "https://empire8.com/standings.aspx?path=softball",
+      "athletics_url": "https://keukaathletics.com/",
+      "roster": {
+        "url": "https://keukaathletics.com/sports/softball/roster/2026",
+        "players": 17,
+        "photos": 17
+      },
+      "error": null
+    },
+    {
+      "conference": "empire8",
+      "sport": "softball",
+      "name": "Houghton University",
+      "abbreviation": "EMPHOUGHTO",
+      "standings_label": "Houghton",
+      "standings_url": "https://empire8.com/standings.aspx?path=softball",
+      "athletics_url": "https://athletics.houghton.edu/",
+      "roster": {
+        "url": "https://athletics.houghton.edu/sports/softball/roster/2026",
+        "players": 13,
+        "photos": 13
+      },
+      "error": null
+    },
+    {
+      "conference": "empire8",
+      "sport": "softball",
+      "name": "Hartwick College",
+      "abbreviation": "EMPHARTWIC",
+      "standings_label": "Hartwick",
+      "standings_url": "https://empire8.com/standings.aspx?path=softball",
+      "athletics_url": "https://www.hartwickhawks.com/",
+      "roster": {
+        "url": "https://www.hartwickhawks.com/sports/softball/roster/2026",
+        "players": 20,
+        "photos": 20
+      },
+      "error": null
+    },
+    {
+      "conference": "njac",
+      "sport": "baseball",
+      "name": "Rowan",
+      "abbreviation": "NJAROWAN",
+      "standings_label": "Rowan",
+      "standings_url": "https://njacsports.com/standings.aspx?path=baseball",
+      "athletics_url": "https://www.rowanathletics.com/",
+      "roster": {
+        "url": "https://www.rowanathletics.com/sports/baseball/roster/2026",
+        "players": 37,
+        "photos": 37
+      },
+      "error": null
+    },
+    {
+      "conference": "njac",
+      "sport": "baseball",
+      "name": "Montclair State",
+      "abbreviation": "NJAMONTCLA",
+      "standings_label": "Montclair State",
+      "standings_url": "https://njacsports.com/standings.aspx?path=baseball",
+      "athletics_url": "https://www.montclairathletics.com/",
+      "roster": {
+        "url": "https://www.montclairathletics.com/sports/baseball/roster/2026",
+        "players": 34,
+        "photos": 34
+      },
+      "error": null
+    },
+    {
+      "conference": "njac",
+      "sport": "baseball",
+      "name": "Kean",
+      "abbreviation": "NJAKEAN",
+      "standings_label": "Kean",
+      "standings_url": "https://njacsports.com/standings.aspx?path=baseball",
+      "athletics_url": "https://keanathletics.com/",
+      "roster": {
+        "url": "https://keanathletics.com/sports/baseball/roster/2026",
+        "players": 39,
+        "photos": 39
+      },
+      "error": null
+    },
+    {
+      "conference": "njac",
+      "sport": "baseball",
+      "name": "Ramapo",
+      "abbreviation": "NJARAMAPO",
+      "standings_label": "Ramapo",
+      "standings_url": "https://njacsports.com/standings.aspx?path=baseball",
+      "athletics_url": "https://www.ramapoathletics.com/",
+      "roster": {
+        "url": "https://www.ramapoathletics.com/sports/baseball/roster/2026",
+        "players": 33,
+        "photos": 33
+      },
+      "error": null
+    },
+    {
+      "conference": "njac",
+      "sport": "baseball",
+      "name": "Rutgers-Camden",
+      "abbreviation": "NJACAMDEN",
+      "standings_label": "Rutgers-Camden",
+      "standings_url": "https://njacsports.com/standings.aspx?path=baseball",
+      "athletics_url": "https://www.scarletraptors.com/",
+      "roster": {
+        "url": "https://www.scarletraptors.com/sports/baseball/roster/2026",
+        "players": 37,
+        "photos": 37
+      },
+      "error": null
+    },
+    {
+      "conference": "njac",
+      "sport": "baseball",
+      "name": "William Paterson",
+      "abbreviation": "NJAWPU",
+      "standings_label": "William Paterson",
+      "standings_url": "https://njacsports.com/standings.aspx?path=baseball",
+      "athletics_url": "https://www.wpupioneers.com/",
+      "roster": {
+        "url": "https://www.wpupioneers.com/sports/baseball/roster/2026",
+        "players": 35,
+        "photos": 35
+      },
+      "error": null
+    },
+    {
+      "conference": "njac",
+      "sport": "baseball",
+      "name": "Stockton ",
+      "abbreviation": "NJASTOCKTO",
+      "standings_label": "Stockton",
+      "standings_url": "https://njacsports.com/standings.aspx?path=baseball",
+      "athletics_url": "https://www.stocktonathletics.com/",
+      "roster": {
+        "url": "https://www.stocktonathletics.com/sports/baseball/roster/2026",
+        "players": 31,
+        "photos": 29
+      },
+      "error": null
+    },
+    {
+      "conference": "njac",
+      "sport": "baseball",
+      "name": "TCNJ",
+      "abbreviation": "NJATCNJ",
+      "standings_label": "TCNJ",
+      "standings_url": "https://njacsports.com/standings.aspx?path=baseball",
+      "athletics_url": "https://www.tcnjathletics.com/",
+      "roster": {
+        "url": "https://www.tcnjathletics.com/sports/baseball/roster/2026",
+        "players": 36,
+        "photos": 36
+      },
+      "error": null
+    },
+    {
+      "conference": "njac",
+      "sport": "baseball",
+      "name": "Rutgers-Newark",
+      "abbreviation": "NJANEWARK",
+      "standings_label": "Rutgers-Newark",
+      "standings_url": "https://njacsports.com/standings.aspx?path=baseball",
+      "athletics_url": "https://www.rutgersnewarkathletics.com/",
+      "roster": {
+        "url": "https://www.rutgersnewarkathletics.com/sports/baseball/roster/2026",
+        "players": 43,
+        "photos": 43
+      },
+      "error": null
+    },
+    {
+      "conference": "njac",
+      "sport": "baseball",
+      "name": "NJCU",
+      "abbreviation": "NJANJCU",
+      "standings_label": "NJCU",
+      "standings_url": "https://njacsports.com/standings.aspx?path=baseball",
+      "athletics_url": "https://www.njcugothicknights.com/",
+      "roster": null,
+      "error": "No verified 2026 baseball roster source. Attempts: [{'url': 'https://www.njcugothicknights.com/sports/baseball/roster/2026', 'error': 'The page does not identify a 2026 baseball roster.'}, {'url': 'https://www.njcugothicknights.com/roster.aspx?path=baseball&season=2026', 'error': 'The page does not identify a 2026 baseball roster.'}]"
+    },
+    {
+      "conference": "njac",
+      "sport": "softball",
+      "name": "Stockton ",
+      "abbreviation": "NJASTOCKTO",
+      "standings_label": "Stockton",
+      "standings_url": "https://njacsports.com/standings.aspx?path=softball",
+      "athletics_url": "https://www.stocktonathletics.com/",
+      "roster": {
+        "url": "https://www.stocktonathletics.com/sports/softball/roster/2026",
+        "players": 23,
+        "photos": 23
+      },
+      "error": null
+    },
+    {
+      "conference": "njac",
+      "sport": "softball",
+      "name": "Rowan",
+      "abbreviation": "NJAROWAN",
+      "standings_label": "Rowan",
+      "standings_url": "https://njacsports.com/standings.aspx?path=softball",
+      "athletics_url": "https://www.rowanathletics.com/",
+      "roster": {
+        "url": "https://www.rowanathletics.com/sports/softball/roster/2026",
+        "players": 24,
+        "photos": 24
+      },
+      "error": null
+    },
+    {
+      "conference": "njac",
+      "sport": "softball",
+      "name": "Kean",
+      "abbreviation": "NJAKEAN",
+      "standings_label": "Kean",
+      "standings_url": "https://njacsports.com/standings.aspx?path=softball",
+      "athletics_url": "https://keanathletics.com/",
+      "roster": {
+        "url": "https://keanathletics.com/sports/softball/roster/2026",
+        "players": 20,
+        "photos": 20
+      },
+      "error": null
+    },
+    {
+      "conference": "njac",
+      "sport": "softball",
+      "name": "TCNJ",
+      "abbreviation": "NJATCNJ",
+      "standings_label": "TCNJ",
+      "standings_url": "https://njacsports.com/standings.aspx?path=softball",
+      "athletics_url": "https://www.tcnjathletics.com/",
+      "roster": {
+        "url": "https://www.tcnjathletics.com/sports/softball/roster/2026",
+        "players": 20,
+        "photos": 20
+      },
+      "error": null
+    },
+    {
+      "conference": "njac",
+      "sport": "softball",
+      "name": "Montclair State",
+      "abbreviation": "NJAMONTCLA",
+      "standings_label": "Montclair State",
+      "standings_url": "https://njacsports.com/standings.aspx?path=softball",
+      "athletics_url": "https://www.montclairathletics.com/",
+      "roster": {
+        "url": "https://www.montclairathletics.com/sports/softball/roster/2026",
+        "players": 29,
+        "photos": 29
+      },
+      "error": null
+    },
+    {
+      "conference": "njac",
+      "sport": "softball",
+      "name": "Ramapo",
+      "abbreviation": "NJARAMAPO",
+      "standings_label": "Ramapo",
+      "standings_url": "https://njacsports.com/standings.aspx?path=softball",
+      "athletics_url": "https://www.ramapoathletics.com/",
+      "roster": {
+        "url": "https://www.ramapoathletics.com/sports/softball/roster/2026",
+        "players": 20,
+        "photos": 20
+      },
+      "error": null
+    },
+    {
+      "conference": "njac",
+      "sport": "softball",
+      "name": "William Paterson",
+      "abbreviation": "NJAWPU",
+      "standings_label": "William Paterson",
+      "standings_url": "https://njacsports.com/standings.aspx?path=softball",
+      "athletics_url": "https://www.wpupioneers.com/",
+      "roster": {
+        "url": "https://www.wpupioneers.com/sports/softball/roster/2026",
+        "players": 19,
+        "photos": 19
+      },
+      "error": null
+    },
+    {
+      "conference": "njac",
+      "sport": "softball",
+      "name": "Rutgers-Camden",
+      "abbreviation": "NJACAMDEN",
+      "standings_label": "Rutgers-Camden",
+      "standings_url": "https://njacsports.com/standings.aspx?path=softball",
+      "athletics_url": "https://www.scarletraptors.com/",
+      "roster": {
+        "url": "https://www.scarletraptors.com/sports/softball/roster/2026",
+        "players": 15,
+        "photos": 15
+      },
+      "error": null
+    },
+    {
+      "conference": "njac",
+      "sport": "softball",
+      "name": "Rutgers-Newark",
+      "abbreviation": "NJANEWARK",
+      "standings_label": "Rutgers-Newark",
+      "standings_url": "https://njacsports.com/standings.aspx?path=softball",
+      "athletics_url": "https://www.rutgersnewarkathletics.com/",
+      "roster": {
+        "url": "https://www.rutgersnewarkathletics.com/sports/softball/roster/2026",
+        "players": 24,
+        "photos": 24
+      },
+      "error": null
+    },
+    {
+      "conference": "njac",
+      "sport": "softball",
+      "name": "NJCU",
+      "abbreviation": "NJANJCU",
+      "standings_label": "NJCU",
+      "standings_url": "https://njacsports.com/standings.aspx?path=softball",
+      "athletics_url": "https://www.njcugothicknights.com/",
+      "roster": null,
+      "error": "No verified 2026 softball roster source. Attempts: [{'url': 'https://www.njcugothicknights.com/sports/softball/roster/2026', 'error': 'The page does not identify a 2026 softball roster.'}, {'url': 'https://www.njcugothicknights.com/roster.aspx?path=softball&season=2026', 'error': 'The page does not identify a 2026 softball roster.'}]"
+    },
+    {
+      "conference": "littleeast",
+      "sport": "baseball",
+      "name": "University of Southern Maine",
+      "abbreviation": "LITSOUTHER",
+      "standings_label": "Southern Maine",
+      "standings_url": "https://littleeast.com/standings.aspx?path=baseball",
+      "athletics_url": "https://www.southernmainehuskies.com/",
+      "roster": {
+        "url": "https://www.southernmainehuskies.com/sports/baseball/roster/2026",
+        "players": 41,
+        "photos": 38
+      },
+      "error": null
+    },
+    {
+      "conference": "littleeast",
+      "sport": "baseball",
+      "name": "Keene State College",
+      "abbreviation": "LITKEENE",
+      "standings_label": "Keene State",
+      "standings_url": "https://littleeast.com/standings.aspx?path=baseball",
+      "athletics_url": "https://www.keeneowls.com/",
+      "roster": {
+        "url": "https://www.keeneowls.com/sports/baseball/roster/2026",
+        "players": 40,
+        "photos": 40
+      },
+      "error": null
+    },
+    {
+      "conference": "littleeast",
+      "sport": "baseball",
+      "name": "UMass Dartmouth",
+      "abbreviation": "LITUMASSDA",
+      "standings_label": "UMass Dartmouth",
+      "standings_url": "https://littleeast.com/standings.aspx?path=baseball",
+      "athletics_url": "https://www.corsairathletics.com/",
+      "roster": {
+        "url": "https://www.corsairathletics.com/sports/baseball/roster/2026",
+        "players": 41,
+        "photos": 41
+      },
+      "error": null
+    },
+    {
+      "conference": "littleeast",
+      "sport": "baseball",
+      "name": "Eastern Connecticut State University",
+      "abbreviation": "LITECSU",
+      "standings_label": "Eastern Connecticut",
+      "standings_url": "https://littleeast.com/standings.aspx?path=baseball",
+      "athletics_url": "https://gowarriorathletics.com/",
+      "roster": {
+        "url": "https://gowarriorathletics.com/sports/baseball/roster/2026",
+        "players": 41,
+        "photos": 41
+      },
+      "error": null
+    },
+    {
+      "conference": "littleeast",
+      "sport": "baseball",
+      "name": "UMass Boston",
+      "abbreviation": "LITUMASSBO",
+      "standings_label": "UMass Boston",
+      "standings_url": "https://littleeast.com/standings.aspx?path=baseball",
+      "athletics_url": "https://www.beaconsathletics.com/",
+      "roster": {
+        "url": "https://www.beaconsathletics.com/sports/baseball/roster/2026",
+        "players": 40,
+        "photos": 39
+      },
+      "error": null
+    },
+    {
+      "conference": "littleeast",
+      "sport": "baseball",
+      "name": "Vermont State University Castleton",
+      "abbreviation": "LITCASTLET",
+      "standings_label": "VTSU Castleton",
+      "standings_url": "https://littleeast.com/standings.aspx?path=baseball",
+      "athletics_url": "https://www.castletonsports.com/",
+      "roster": {
+        "url": "https://www.castletonsports.com/sports/baseball/roster/2026",
+        "players": 31,
+        "photos": 31
+      },
+      "error": null
+    },
+    {
+      "conference": "littleeast",
+      "sport": "baseball",
+      "name": "Rhode Island College",
+      "abbreviation": "LITRIC",
+      "standings_label": "Rhode Island College",
+      "standings_url": "https://littleeast.com/standings.aspx?path=baseball",
+      "athletics_url": "https://goanchormen.com/",
+      "roster": {
+        "url": "https://goanchormen.com/sports/baseball/roster/2026",
+        "players": 30,
+        "photos": 30
+      },
+      "error": null
+    },
+    {
+      "conference": "littleeast",
+      "sport": "baseball",
+      "name": "Plymouth State University",
+      "abbreviation": "LITPLYMOUT",
+      "standings_label": "Plymouth State",
+      "standings_url": "https://littleeast.com/standings.aspx?path=baseball",
+      "athletics_url": "https://athletics.plymouth.edu/",
+      "roster": {
+        "url": "https://athletics.plymouth.edu/sports/baseball/roster/2026",
+        "players": 35,
+        "photos": 35
+      },
+      "error": null
+    },
+    {
+      "conference": "littleeast",
+      "sport": "baseball",
+      "name": "Western Connecticut State University",
+      "abbreviation": "LITWESTCON",
+      "standings_label": "Western Connecticut",
+      "standings_url": "https://littleeast.com/standings.aspx?path=baseball",
+      "athletics_url": "https://westconnathletics.com/",
+      "roster": {
+        "url": "https://westconnathletics.com/sports/baseball/roster/2026",
+        "players": 36,
+        "photos": 36
+      },
+      "error": null
+    },
+    {
+      "conference": "littleeast",
+      "sport": "softball",
+      "name": "Vermont State University Castleton",
+      "abbreviation": "LITCASTLET",
+      "standings_label": "VTSU Castleton",
+      "standings_url": "https://littleeast.com/standings.aspx?path=softball",
+      "athletics_url": "https://www.castletonsports.com/",
+      "roster": {
+        "url": "https://www.castletonsports.com/sports/softball/roster/2026",
+        "players": 18,
+        "photos": 18
+      },
+      "error": null
+    },
+    {
+      "conference": "littleeast",
+      "sport": "softball",
+      "name": "UMass Dartmouth",
+      "abbreviation": "LITUMASSDA",
+      "standings_label": "UMass Dartmouth",
+      "standings_url": "https://littleeast.com/standings.aspx?path=softball",
+      "athletics_url": "https://www.corsairathletics.com/",
+      "roster": {
+        "url": "https://www.corsairathletics.com/sports/softball/roster/2026",
+        "players": 15,
+        "photos": 15
+      },
+      "error": null
+    },
+    {
+      "conference": "littleeast",
+      "sport": "softball",
+      "name": "Plymouth State University",
+      "abbreviation": "LITPLYMOUT",
+      "standings_label": "Plymouth State",
+      "standings_url": "https://littleeast.com/standings.aspx?path=softball",
+      "athletics_url": "https://athletics.plymouth.edu/",
+      "roster": {
+        "url": "https://athletics.plymouth.edu/sports/softball/roster/2026",
+        "players": 24,
+        "photos": 23
+      },
+      "error": null
+    },
+    {
+      "conference": "littleeast",
+      "sport": "softball",
+      "name": "Eastern Connecticut State University",
+      "abbreviation": "LITECSU",
+      "standings_label": "Eastern Connecticut",
+      "standings_url": "https://littleeast.com/standings.aspx?path=softball",
+      "athletics_url": "https://gowarriorathletics.com/",
+      "roster": {
+        "url": "https://gowarriorathletics.com/sports/softball/roster/2026",
+        "players": 20,
+        "photos": 20
+      },
+      "error": null
+    },
+    {
+      "conference": "littleeast",
+      "sport": "softball",
+      "name": "Rhode Island College",
+      "abbreviation": "LITRIC",
+      "standings_label": "Rhode Island College",
+      "standings_url": "https://littleeast.com/standings.aspx?path=softball",
+      "athletics_url": "https://goanchormen.com/",
+      "roster": {
+        "url": "https://goanchormen.com/sports/softball/roster/2026",
+        "players": 19,
+        "photos": 19
+      },
+      "error": null
+    },
+    {
+      "conference": "littleeast",
+      "sport": "softball",
+      "name": "UMass Boston",
+      "abbreviation": "LITUMASSBO",
+      "standings_label": "UMass Boston",
+      "standings_url": "https://littleeast.com/standings.aspx?path=softball",
+      "athletics_url": "https://www.beaconsathletics.com/",
+      "roster": {
+        "url": "https://www.beaconsathletics.com/sports/softball/roster/2026",
+        "players": 19,
+        "photos": 19
+      },
+      "error": null
+    },
+    {
+      "conference": "littleeast",
+      "sport": "softball",
+      "name": "University of Southern Maine",
+      "abbreviation": "LITSOUTHER",
+      "standings_label": "Southern Maine",
+      "standings_url": "https://littleeast.com/standings.aspx?path=softball",
+      "athletics_url": "https://www.southernmainehuskies.com/",
+      "roster": {
+        "url": "https://www.southernmainehuskies.com/sports/softball/roster/2026",
+        "players": 23,
+        "photos": 23
+      },
+      "error": null
+    },
+    {
+      "conference": "littleeast",
+      "sport": "softball",
+      "name": "Keene State College",
+      "abbreviation": "LITKEENE",
+      "standings_label": "Keene State",
+      "standings_url": "https://littleeast.com/standings.aspx?path=softball",
+      "athletics_url": "https://www.keeneowls.com/",
+      "roster": {
+        "url": "https://www.keeneowls.com/sports/softball/roster/2026",
+        "players": 16,
+        "photos": 16
+      },
+      "error": null
+    },
+    {
+      "conference": "littleeast",
+      "sport": "softball",
+      "name": "Western Connecticut State University",
+      "abbreviation": "LITWESTCON",
+      "standings_label": "Western Connecticut",
+      "standings_url": "https://littleeast.com/standings.aspx?path=softball",
+      "athletics_url": "https://westconnathletics.com/",
+      "roster": {
+        "url": "https://westconnathletics.com/sports/softball/roster/2026",
+        "players": 29,
+        "photos": 29
+      },
+      "error": null
+    }
+  ]
+}

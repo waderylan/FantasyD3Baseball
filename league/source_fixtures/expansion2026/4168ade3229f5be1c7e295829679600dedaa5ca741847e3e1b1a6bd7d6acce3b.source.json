@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://odaconline.com/standings.aspx?path=softball",
+  "fetched_at": "2026-12-04T18:35:07.650204+00:00",
+  "sha256": "4168ade3229f5be1c7e295829679600dedaa5ca741847e3e1b1a6bd7d6acce3b",
+  "file": "4168ade3229f5be1c7e295829679600dedaa5ca741847e3e1b1a6bd7d6acce3b.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "requested_url": "https://odaconline.com/standings.aspx?path=softball"
+}
