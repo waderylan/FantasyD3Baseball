@@ -22,6 +22,9 @@ class FullSeasonFormatTests(SimpleTestCase):
                           if row['first_name'] == 'Jameson' and row['last_name'] == 'Quinn'], [3])
         with self.assertRaisesMessage(SourceError, 'Cannot attribute a pitching change'):
             parse_boxscore(raw.replace(b'Quinn. J.', b'Quinn. Q.'), **options)
+        self.assertIn(b'Van treeck,', raw)
+        with self.assertRaisesMessage(SourceError, 'Cannot attribute a pitching change'):
+            parse_boxscore(raw.replace(b'Van treeck,', b'Unknown surname,'), **options)
 
     def test_official_school_displays_preserve_wrong_opponent_rejection(self):
         cases = json.loads((ROOT / 'manifest.json').read_text())['cases'][1:]

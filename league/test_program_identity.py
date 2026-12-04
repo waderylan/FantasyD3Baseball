@@ -6,7 +6,7 @@ from django.test import TestCase
 
 from league.ingestion import TeamIdentityConflict, resolve_team
 from league.models import RealTeam
-from league.sources import read_capture
+from league.sources import SourceError, _team_label, read_capture
 
 
 class ProgramIdentityTests(TestCase):
@@ -37,3 +37,10 @@ class ProgramIdentityTests(TestCase):
                            ('Wheaton (Mass.)', 'athletics.wesleyan.edu')]:
             with self.subTest(name=name, host=host), self.assertRaises(TeamIdentityConflict):
                 resolve_team(name, sport='baseball', athletics_url='https://' + host)
+
+    def test_unqualified_calendar_label_retains_the_campus_from_its_known_alias(self):
+        teams = {'Trinity': ['Trinity College (Conn.)'], 'Opponent': []}
+        self.assertEqual(_team_label('Trinity (Conn.) 5', teams), 'Trinity')
+        for label in ('Trinity (TX) 5', 'Trinity (Texas) 5'):
+            with self.subTest(label=label), self.assertRaises(SourceError):
+                _team_label(label, teams)

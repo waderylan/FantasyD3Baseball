@@ -653,9 +653,11 @@ def _team_label(label, teams):
                 return {variants.get(normalize_name(part), normalize_name(part))
                         for part in re.findall(r'\(([^)]*)\)', value)}
             source_qualifiers = qualifiers(cleaned)
-            matches = [name for name, aliases in teams.items()
-                       if not (source_qualifiers and qualifiers(name) and source_qualifiers != qualifiers(name))
-                       if token_key in {display_tokens(alias) for alias in [name, *aliases]}]
+            for name, aliases in teams.items():
+                variants = [alias for alias in [name, *aliases] if display_tokens(alias) == token_key]
+                expected_qualifiers = set().union(*(qualifiers(alias) for alias in variants))
+                if variants and not (source_qualifiers and expected_qualifiers and source_qualifiers != expected_qualifiers):
+                    matches.append(name)
     if len(matches) != 1:
         raise SourceError(f'Cannot identify stat table team {label!r}; configure an exact school alias.')
     return matches[0]
@@ -715,7 +717,14 @@ def _attribute_pitching_home_runs(soup, output, teams, explicit_hr):
     attributed = {team: 0 for team in needed}
 
     def pitcher_for_name(name, defense):
-        given, surname = _player_name(name)
+        try:
+            given, surname = _player_name(name)
+        except SourceError:
+            # Some play feeds leave the given-name field empty after a
+            # surname comma. Only the complete game's staff can resolve it.
+            if not name.rstrip().endswith(',') or ',' in name.rstrip()[:-1] or not normalize_name(name):
+                raise
+            given, surname = '', name.rstrip().rstrip(',').strip()
         pitchers = output['pitching'][defense]
         match = match_name(given, surname, pitchers)
         if match is not None:
