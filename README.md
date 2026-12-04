@@ -148,6 +148,9 @@ A partial import or source disagreement must fail this audit. Capture and replay
 
 - [Architecture and data rules](docs/ARCHITECTURE.md)
 - [Roles and operating procedures](docs/OPERATIONS.md)
+- [Waiver claims and bidding budgets](docs/WAIVERS.md)
+- [Playoff seeding and results](docs/PLAYOFFS.md)
+- [League feature validation](docs/validation/LEAGUE_FEATURES.md)
 - [Source coverage and validation](docs/SOURCE_COVERAGE.md)
 - [Deployment](docs/DEPLOYMENT.md)
 - [Migration preservation evidence](docs/validation/MIGRATION_REVIEW.md)
