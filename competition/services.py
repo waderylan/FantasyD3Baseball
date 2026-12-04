@@ -592,6 +592,10 @@ def propose_trade(sender, receiver, give_player_ids, receive_player_ids, *, acto
 
 @transaction.atomic
 def respond_trade(trade, action, *, actor):
+    return _respond_trade(trade, action, actor=actor)
+
+
+def _respond_trade(trade, action, *, actor, commissioner_override=False):
     league = _lock(trade.league)
     if action == 'accept':
         from .operations import check_writable
@@ -601,7 +605,7 @@ def respond_trade(trade, action, *, actor):
     if trade.status != 'pending':
         raise ValidationError('This trade is no longer pending.')
     expected_owner = trade.sender.owner_id if action == 'cancel' else trade.receiver.owner_id
-    if actor.pk != expected_owner:
+    if actor.pk != expected_owner and not (commissioner_override and actor.pk == league.commissioner_id):
         raise PermissionDenied('Only the requested team can respond to this trade.')
     if action not in ('accept', 'deny', 'cancel'):
         raise ValidationError('Select a valid trade response.')

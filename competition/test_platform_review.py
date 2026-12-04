@@ -4,7 +4,7 @@ import datetime
 from django.contrib import admin
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Permission
-from django.core.exceptions import ValidationError
+from django.core.exceptions import PermissionDenied, ValidationError
 from django.test import RequestFactory, TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
@@ -182,3 +182,66 @@ class PlatformReviewTests(TestCase):
         self.assertTrue(Activity.objects.filter(league=self.league, kind='league_reset').exists())
         other_entry.refresh_from_db()
         self.assertIsNone(other_entry.released_at)
+
+    def trade(self):
+        services.add_player(self.home, self.players[0], actor=self.owner)
+        services.add_player(self.away, self.players[1], actor=self.friend)
+        League.objects.filter(pk=self.league.pk).update(status='active')
+        return services.propose_trade(self.home, self.away, [self.players[0].pk], [self.players[1].pk], actor=self.owner)
+
+    def test_commissioner_trade_acceptance_is_audited_and_preserves_history(self):
+        trade = self.trade()
+        with self.assertRaises(PermissionDenied):
+            services.respond_trade(trade, 'accept', actor=self.owner)
+        result = operations.resolve_trade(trade, 'accept', actor=self.owner, reason='Both managers approved the correction')
+        self.assertEqual(result.status, 'accepted')
+        self.assertTrue(self.home.roster.filter(player=self.players[1], released_at__isnull=True).exists())
+        self.assertTrue(self.away.roster.filter(player=self.players[0], released_at__isnull=True).exists())
+        self.assertEqual(self.league.roster_entries.filter(released_at__isnull=False).count(), 2)
+        audit = SiteAudit.objects.get(action='commissioner_trade')
+        self.assertEqual(audit.before['status'], 'pending')
+        self.assertEqual(audit.after, {'trade_id': trade.pk, 'status': 'accepted'})
+        self.assertEqual(audit.reason, 'Both managers approved the correction')
+
+    def test_commissioner_trade_resolution_requires_authority_and_reason(self):
+        trade = self.trade()
+        for actor in (self.friend, self.site_admin):
+            with self.subTest(actor=actor), self.assertRaises(PermissionDenied):
+                operations.resolve_trade(trade, 'accept', actor=actor, reason='Override')
+        with self.assertRaises(ValidationError):
+            operations.resolve_trade(trade, 'accept', actor=self.owner, reason='')
+        trade.refresh_from_db()
+        self.assertEqual(trade.status, 'pending')
+        self.assertFalse(SiteAudit.objects.exists())
+
+    def test_commissioner_can_deny_or_cancel_trade_with_disabled_trading(self):
+        for action, status in [('deny', 'denied'), ('cancel', 'cancelled')]:
+            with self.subTest(action=action):
+                trade = self.trade() if action == 'deny' else services.propose_trade(self.home, self.away, [self.players[0].pk], [self.players[1].pk], actor=self.owner)
+                policy, _ = LeaguePolicy.objects.get_or_create(league=self.league)
+                policy.features = {**policy.features, 'trades': False}
+                policy.save()
+                self.assertEqual(operations.resolve_trade(trade, action, actor=self.owner, reason='Remove obsolete offer').status, status)
+                policy.features['trades'] = True
+                policy.save()
+
+    def test_commissioner_trade_override_obeys_policy_and_rolls_back_invalid_response(self):
+        trade = self.trade()
+        policy, _ = LeaguePolicy.objects.get_or_create(league=self.league)
+        policy.features = {**policy.features, 'trades': False}
+        policy.save()
+        with self.assertRaises(ValidationError):
+            operations.resolve_trade(trade, 'accept', actor=self.owner, reason='Feature disabled')
+        policy.features['trades'] = True
+        policy.suspended_at = timezone.now()
+        policy.save()
+        with self.assertRaises(ValidationError):
+            operations.resolve_trade(trade, 'cancel', actor=self.owner, reason='Suspended')
+        policy.suspended_at = None
+        policy.save()
+        with self.assertRaises(ValidationError):
+            operations.resolve_trade(trade, 'invalid', actor=self.owner, reason='Invalid action')
+        trade.refresh_from_db()
+        self.assertEqual(trade.status, 'pending')
+        self.assertFalse(SiteAudit.objects.exists())
+        self.assertEqual(self.league.roster_entries.filter(released_at__isnull=True).count(), 2)

@@ -222,6 +222,20 @@ def correct_lineup(team, week, assignments, *, actor, reason):
 
 
 @transaction.atomic
+def resolve_trade(trade, action, *, actor, reason):
+    league = services._lock(trade.league)
+    _admin(league, actor)
+    check_writable(league, actor)
+    reason = _reason(reason)
+    trade.refresh_from_db()
+    before = {'trade_id': trade.pk, 'sender_id': trade.sender_id, 'receiver_id': trade.receiver_id,
+              'status': trade.status, 'items': list(trade.items.values('player_id', 'direction'))}
+    trade = services._respond_trade(trade, action, actor=actor, commissioner_override=True)
+    _audit(league, actor, 'commissioner_trade', reason, before, {'trade_id': trade.pk, 'status': trade.status})
+    return trade
+
+
+@transaction.atomic
 def archive_league(league, archived, *, actor, reason):
     league = services._lock(league)
     _admin(league, actor)
