@@ -18,7 +18,7 @@ class FullSeasonFormatTests(SimpleTestCase):
         for case in cases:
             with self.subTest(event=case['event']):
                 raw, metadata = read_capture(ROOT / case['capture'])
-                options = {'teams': case['teams'], 'sport': 'baseball', 'game_date': dt.date.fromisoformat(case['date'])}
+                options = {'teams': case['teams'], 'sport': case.get('sport', 'baseball'), 'game_date': dt.date.fromisoformat(case['date'])}
                 if case.get('expected_error'):
                     with self.assertRaisesMessage(SourceError, case['expected_error']):
                         parse_boxscore(raw, **options)

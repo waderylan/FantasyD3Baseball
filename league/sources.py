@@ -593,9 +593,10 @@ def _team_label(label, teams):
         def display_tokens(value):
             value = re.sub(r'\([^)]*\)', '', value.lower())
             substitutions = {'wash': 'washington', 'jeff': 'jefferson', 'penn': 'pennsylvania',
-                             'mt': 'mount', 'wis': 'wisconsin', 'wm': 'william', 'conn': 'connecticut'}
+                             'mt': 'mount', 'wis': 'wisconsin', 'wm': 'william', 'conn': 'connecticut',
+                             'va': 'virginia', 'tex': 'texas', 'me': 'maine', 'neb': 'nebraska', 'cal': 'california'}
             tokens = re.findall(r'[a-z]+', value)
-            ignored = {'the', 'of', 'at', 'and', 'college', 'col', 'university', 'u', 'suny', 'st', 'saint', 'state'}
+            ignored = {'the', 'of', 'at', 'and', 'college', 'col', 'coll', 'university', 'univ', 'uni', 'u', 'suny', 'st', 'saint', 'state'}
             return frozenset(substitutions.get(token, token) for token in tokens if token not in ignored)
         token_key = display_tokens(cleaned)
         if token_key:
@@ -603,7 +604,8 @@ def _team_label(label, teams):
                 variants = {'ct': 'connecticut', 'conn': 'connecticut', 'ma': 'massachusetts',
                             'mass': 'massachusetts', 'me': 'maine', 'ny': 'newyork',
                             'nc': 'northcarolina', 'ri': 'rhodeisland', 'tx': 'texas',
-                            'pa': 'pennsylvania', 'mn': 'minnesota', 'minn': 'minnesota', 'il': 'illinois'}
+                            'pa': 'pennsylvania', 'mn': 'minnesota', 'minn': 'minnesota', 'il': 'illinois', 'ill': 'illinois',
+                            'mo': 'missouri', 'va': 'virginia', 'tex': 'texas'}
                 return {variants.get(normalize_name(part), normalize_name(part))
                         for part in re.findall(r'\(([^)]*)\)', value)}
             source_qualifiers = qualifiers(cleaned)

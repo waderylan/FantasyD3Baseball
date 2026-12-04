@@ -72,6 +72,258 @@
       },
       "capture": "851f848facc83bf415036855c5fc8a728ee82a1c7eeb0abfb9f70c365997688f-fd18fe99522ba028.source.json",
       "expected_error": "Cannot identify stat table team"
+    },
+    {
+      "event": "centennial:softball:93086",
+      "sport": "softball",
+      "date": "2026-03-08",
+      "teams": {
+        "Virginia Wesleyan": [
+          "ODABATN",
+          "ODABATN",
+          "Batten",
+          "BATN",
+          "Virginia Wesleyan",
+          "Virginia Wesleyan University",
+          "VWU"
+        ],
+        "Muhlenberg College": [
+          "Muhlenberg",
+          "Muhlenberg College",
+          "MUH",
+          "MUHL",
+          "MUHL",
+          "Muhlenberg",
+          "Muhlenberg College",
+          "MUH"
+        ]
+      },
+      "capture": "2749f154d45d5357fec121efb6b6fddab10ce3069fee5a8b5fdca54edcc9eae0-14d3d5a353cad907.source.json"
+    },
+    {
+      "event": "centennial:softball:93022",
+      "sport": "softball",
+      "date": "2026-03-13",
+      "teams": {
+        "East Texas Baptist": [
+          "X40539262"
+        ],
+        "Swarthmore College": [
+          "Swarthmore",
+          "Swarthmore College",
+          "SWA",
+          "SWAT",
+          "SWAT",
+          "Swarthmore",
+          "Swarthmore College",
+          "SWA"
+        ]
+      },
+      "capture": "58dcfb0c497d3720b0e6ee9c17b3371d4542cca6894dc9cfef1185e96fa0b201-befd9cfcf3881ecc.source.json"
+    },
+    {
+      "event": "centennial:softball:93979",
+      "sport": "softball",
+      "date": "2026-03-14",
+      "teams": {
+        "Southern Maine": [
+          "LITSOUTHER",
+          "LITSOUTHER",
+          "University of Southern Maine",
+          "Southern Maine",
+          "southernmaine"
+        ],
+        "Ursinus College": [
+          "Ursinus",
+          "Ursinus College",
+          "URS",
+          "URS",
+          "URS",
+          "Ursinus",
+          "Ursinus College"
+        ]
+      },
+      "capture": "32130e412c0ab6994ef9e927e559450b1f836ea1606a1d15fdcf318faaa2adca-97908d2ee4ec7cc9.source.json"
+    },
+    {
+      "event": "centennial:softball:93981",
+      "sport": "softball",
+      "date": "2026-03-18",
+      "teams": {
+        "Maine-Farmington": [
+          "XD91A4F0C"
+        ],
+        "Ursinus College": [
+          "Ursinus",
+          "Ursinus College",
+          "URS",
+          "URS",
+          "URS",
+          "Ursinus",
+          "Ursinus College"
+        ]
+      },
+      "capture": "fac1967a3244985e8c9397533bf2eb4bd4fa0db3ecf0a9c3fc1afeed184aba0b-5974aefd6146e530.source.json"
+    },
+    {
+      "event": "cciw:baseball:88354",
+      "sport": "baseball",
+      "date": "2026-03-12",
+      "teams": {
+        "Nebraska Wesleyan": [
+          "XB777C350"
+        ],
+        "Carroll University": [
+          "Carroll",
+          "CARROLL",
+          "CCICARROLL",
+          "CCICARROLL",
+          "Carroll",
+          "CARROLL"
+        ]
+      },
+      "capture": "3a45acb5ea960ad7472d6fc95e7b16905b7fd152c8226f2303489211de0a3739-a8e2a2b4aa391192.source.json"
+    },
+    {
+      "event": "cciw:baseball:88355",
+      "sport": "baseball",
+      "date": "2026-03-14",
+      "teams": {
+        "Nebraska Wesleyan": [
+          "XB777C350"
+        ],
+        "Carroll University": [
+          "Carroll",
+          "CARROLL",
+          "CCICARROLL",
+          "CCICARROLL",
+          "Carroll",
+          "CARROLL"
+        ]
+      },
+      "capture": "90daa0eaffb591de7f6c7c718ffad46b0eba94e2243931dffce78449aefb48ba-e87b2aaebc191c8b.source.json"
+    },
+    {
+      "event": "cciw:softball:88215",
+      "sport": "softball",
+      "date": "2026-03-09",
+      "teams": {
+        "Buena Vista": [
+          "XDD1DC304"
+        ],
+        "North Central College": [
+          "North Central",
+          "NCC",
+          "CCINCC",
+          "CCINCC",
+          "North Central",
+          "NCC"
+        ]
+      },
+      "capture": "9c76bc6a19925a897674e725b664a668e7704b403a70231167c60ffd74324016-4b4912d761367db8.source.json"
+    },
+    {
+      "event": "cciw:softball:88964",
+      "sport": "softball",
+      "date": "2026-03-11",
+      "teams": {
+        "East Texas Baptist": [
+          "X40539262"
+        ],
+        "Carthage College": [
+          "Carthage",
+          "CARTHAGE",
+          "CCICARTHAG",
+          "CCICARTHAG",
+          "Carthage",
+          "CARTHAGE"
+        ]
+      },
+      "capture": "b685b2d83241c878fce9867617e7fa6ca915425a14a898b0598801e2569a9031-6c7914cc30ee7f99.source.json"
+    },
+    {
+      "event": "cciw:softball:88260",
+      "sport": "softball",
+      "date": "2026-03-12",
+      "teams": {
+        "Utica": [
+          "EMPUTICA",
+          "EMPUTICA",
+          "Utica"
+        ],
+        "North Park University": [
+          "North Park",
+          "NPU",
+          "CCINPU",
+          "CCINPU",
+          "North Park",
+          "NPU"
+        ]
+      },
+      "capture": "3bca53ad47f3aabbd2af6f80d4d3e181fd38399fd89006dfe2773756fb4b7214-b9c62fb3e59c8209.source.json"
+    },
+    {
+      "event": "cciw:softball:88282",
+      "sport": "softball",
+      "date": "2026-03-12",
+      "teams": {
+        "Lakeland University": [
+          "Lakeland",
+          "LAKELAND",
+          "XE72551DA",
+          "Lakeland",
+          "LAKELAND"
+        ],
+        "Wheaton College": [
+          "Wheaton",
+          "WHEATON",
+          "CCIWHEATON",
+          "CCIWHEATON",
+          "Wheaton",
+          "WHEATON",
+          "Wheaton College",
+          "wheaton"
+        ]
+      },
+      "capture": "0438dd55fc96920f066ec986e09661707cb3eef3987710830bb4e7b9e6aef5a6-6e6506096dd9dd7b.source.json"
+    },
+    {
+      "event": "cciw:softball:88074",
+      "sport": "softball",
+      "date": "2026-03-27",
+      "teams": {
+        "Elmhurst University": [
+          "Elmhurst",
+          "ELMHURST",
+          "CCIELMHURS",
+          "CCIELMHURS",
+          "Elmhurst",
+          "ELMHURST"
+        ],
+        "California Lutheran": [
+          "XEDC8F9B3"
+        ]
+      },
+      "capture": "90577c0db09ba87f921249c6ee369035849f83fd156bba93ce5ecb1c126aea7b-16c488642ae4d4bf.source.json"
+    },
+    {
+      "event": "cciw:softball:88075",
+      "sport": "softball",
+      "date": "2026-03-27",
+      "teams": {
+        "Elmhurst University": [
+          "Elmhurst",
+          "ELMHURST",
+          "CCIELMHURS",
+          "CCIELMHURS",
+          "Elmhurst",
+          "ELMHURST"
+        ],
+        "California Lutheran": [
+          "XEDC8F9B3"
+        ]
+      },
+      "capture": "6d64ccdf98315c4e7227cc89d7b11724286efa91172b3f0b8d159ef241017c55-8e40d3111dbf12c5.source.json"
     }
   ]
 }
