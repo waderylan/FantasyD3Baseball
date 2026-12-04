@@ -40,10 +40,11 @@ def public_leagues(request):
 
 
 @never_cache
-@require_http_methods(['GET', 'POST'])
+@require_http_methods(['GET', 'HEAD', 'POST'])
 def public_join(request, league_id):
     league = get_object_or_404(League.objects.filter(visibility='public', commissioner__is_active=True)
-        .exclude(policy__is_demo=True).exclude(policy__archived_at__isnull=False).exclude(policy__suspended_at__isnull=False)
+        .exclude(policy__is_demo=True).exclude(conferences__is_sample=True)
+        .exclude(policy__archived_at__isnull=False).exclude(policy__suspended_at__isnull=False)
         .annotate(team_count=Count('teams')), pk=league_id)
     if request.user.is_authenticated and league.teams.filter(owner=request.user).exists():
         return redirect('competition:overview', league_id=league.pk)
