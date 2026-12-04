@@ -135,8 +135,8 @@ def _logs(data, key, model, date, participants, label, sport):
                 if type(raw.get(field)) is not bool:
                     _error(f'{prefix}.{field} must be a JSON boolean.')
                 stats[field] = raw[field]
-            if stats['er'] > stats['runs'] or (stats['win'] and stats['loss']):
-                _error(f'{prefix}: earned runs cannot exceed runs; a pitcher cannot win and lose the same game.')
+            if stats['er'] > stats['runs'] or sum(stats[field] for field in DECISION_FIELDS) > 1:
+                _error(f'{prefix}: earned runs cannot exceed runs; pitcher decisions must be mutually exclusive.')
         parsed.append((player, stats))
     return parsed
 

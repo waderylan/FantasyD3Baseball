@@ -131,6 +131,14 @@ class IngestTests(TestCase):
         payload['games'][0]['pitching_logs'][0]['win'] = 'false'
         self.assertRejected(payload)
 
+    def test_rejects_conflicting_pitcher_decisions_atomically(self):
+        for decisions in (('win', 'loss'), ('win', 'save_game'), ('loss', 'save_game')):
+            with self.subTest(decisions=decisions):
+                payload = self.payload()
+                for field in decisions:
+                    payload['games'][0]['pitching_logs'][0][field] = True
+                self.assertRejected(payload)
+
     def test_rejects_invalid_baseball_totals(self):
         for key, value in (('hits', 2), ('doubles', 1)):
             payload = self.payload()

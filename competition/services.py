@@ -8,6 +8,7 @@ import datetime
 from collections import defaultdict, deque
 from decimal import Decimal
 
+from django.contrib.auth import get_user_model
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import IntegrityError, transaction
 from django.db.models import Count, Exists, F, OuterRef, Q
@@ -22,7 +23,7 @@ from .models import (
 
 
 def _authenticated(actor):
-    if actor is None or not actor.is_authenticated:
+    if actor is None or not actor.is_authenticated or not get_user_model().objects.filter(pk=actor.pk, is_active=True).exists():
         raise PermissionDenied('Sign in to continue.')
 
 
@@ -103,8 +104,8 @@ def create_league(*, actor, name, season, conference_ids, team_name, roster_size
 
 @transaction.atomic
 def create_invitation(league, *, actor, max_uses=1, days=7):
-    _commissioner(league, actor)
     league = _lock(league)
+    _commissioner(league, actor)
     if league.status != 'setup' or league.weeks.exists():
         raise ValidationError('Invite teams before starting the draft or creating the schedule.')
     if type(max_uses) is not int or not 1 <= max_uses <= 100 or type(days) is not int or not 1 <= days <= 30:
@@ -120,6 +121,7 @@ def join_league(token, *, actor, team_name):
     except Invitation.DoesNotExist:
         raise ValidationError('This invitation is invalid.')
     league = _lock(invitation.league)
+    _authenticated(actor)
     invitation.refresh_from_db()
     if league.status != 'setup' or league.weeks.exists() or not invitation.is_valid:
         raise ValidationError('This invitation has expired or is no longer available.')
@@ -137,16 +139,17 @@ def join_league(token, *, actor, team_name):
 
 @transaction.atomic
 def revoke_invitation(invitation, *, actor):
-    _commissioner(invitation.league, actor)
-    _lock(invitation.league)
+    league = _lock(invitation.league)
+    _commissioner(league, actor)
+    invitation.refresh_from_db()
     invitation.expires_at = timezone.now()
     invitation.save(update_fields=['expires_at'])
 
 
 @transaction.atomic
 def update_conferences(league, conference_ids, *, actor):
-    _commissioner(league, actor)
     league = _lock(league)
+    _commissioner(league, actor)
     if league.status != 'setup' or league.roster_entries.exists() or league.coach_roster_entries.exists():
         raise ValidationError('Choose conferences before adding players or starting the draft.')
     league.conferences.set(_conference_ids(conference_ids))
@@ -156,8 +159,8 @@ def update_conferences(league, conference_ids, *, actor):
 
 @transaction.atomic
 def update_scoring(league, scoring, *, actor):
-    _commissioner(league, actor)
     league = _lock(league)
+    _commissioner(league, actor)
     validate_scoring(scoring)
     league.scoring = {key: str(Decimal(str(value))) for key, value in scoring.items()}
     league.save(update_fields=['scoring'])
@@ -167,8 +170,10 @@ def update_scoring(league, scoring, *, actor):
 
 @transaction.atomic
 def update_team_name(team, name, *, actor):
-    _team_actor(team, actor)
     league = _lock(team.league)
+    team.refresh_from_db()
+    team.league = league
+    _team_actor(team, actor)
     name = _text(name, 'Team name')
     if league.teams.filter(name=name).exclude(pk=team.pk).exists():
         raise ValidationError('That team name is already in use in this league.')
@@ -237,9 +242,9 @@ def _freeze_started(league):
 
 @transaction.atomic
 def freeze_week(week, *, actor=None):
+    league = _lock(week.league)
     if actor is not None:
-        _commissioner(week.league, actor)
-    _lock(week.league)
+        _commissioner(league, actor)
     week.refresh_from_db()
     if actor is None and week.start_date > timezone.localdate():
         raise ValidationError('This week has not started.')
@@ -312,8 +317,10 @@ def _draft_can_finish(league, rounds, team_ids):
 
 @transaction.atomic
 def add_player(team, player, *, actor, slot_type=None):
-    _team_actor(team, actor)
     league = _lock(team.league)
+    team.refresh_from_db()
+    team.league = league
+    _team_actor(team, actor)
     if league.status == 'drafting':
         raise ValidationError('Use the draft room while the draft is in progress.')
     _freeze_started(league)
@@ -324,8 +331,10 @@ def add_player(team, player, *, actor, slot_type=None):
 
 @transaction.atomic
 def drop_player(team, player, *, actor):
-    _team_actor(team, actor)
     league = _lock(team.league)
+    team.refresh_from_db()
+    team.league = league
+    _team_actor(team, actor)
     if league.status == 'drafting':
         raise ValidationError('Roster changes are unavailable during the draft.')
     _freeze_started(league)
@@ -340,8 +349,10 @@ def drop_player(team, player, *, actor):
 
 @transaction.atomic
 def move_player(team, player, slot_type, slot_number, *, actor):
-    _team_actor(team, actor)
     league = _lock(team.league)
+    team.refresh_from_db()
+    team.league = league
+    _team_actor(team, actor)
     _freeze_started(league)
     try:
         entry = team.roster.get(player=player, released_at__isnull=True)
@@ -364,14 +375,17 @@ def move_player(team, player, slot_type, slot_number, *, actor):
         occupant.save(update_fields=['released_at'])
         RosterEntry.objects.create(league=league, team=team, player=occupant.player, slot_type=entry.slot_type, slot_number=entry.slot_number, acquired_at=moment)
     replacement = RosterEntry.objects.create(league=league, team=team, player=player, slot_type=slot_type, slot_number=slot_number, acquired_at=moment)
+    draft = Draft.objects.filter(league=league, status__in=['live', 'paused']).first()
+    if draft is not None and not _draft_can_finish(league, draft.rounds, draft.order):
+        raise ValidationError('This lineup change would leave too few eligible players to finish the draft.')
     _activity(league, actor, 'lineup', f'{team.name} moved {player.first_name} {player.last_name} to {replacement.slot_label}.', team)
     return replacement
 
 
 @transaction.atomic
 def start_draft(league, *, actor, rounds=None, order=None):
-    _commissioner(league, actor)
     league = _lock(league)
+    _commissioner(league, actor)
     if league.status != 'setup' or Draft.objects.filter(league=league).exists():
         raise ValidationError('This league already started its draft.')
     team_ids = list(league.teams.order_by('pk').values_list('pk', flat=True))
@@ -398,8 +412,8 @@ def start_draft(league, *, actor, rounds=None, order=None):
 
 @transaction.atomic
 def make_pick(league, player, *, actor, slot_type=None, expected_pick=None):
-    _member(league, actor)
     league = _lock(league)
+    _member(league, actor)
     try:
         draft = league.draft
     except Draft.DoesNotExist:
@@ -438,8 +452,8 @@ def resume_draft(league, *, actor):
 
 
 def _set_draft_status(league, actor, expected, target):
-    _commissioner(league, actor)
     league = _lock(league)
+    _commissioner(league, actor)
     draft = Draft.objects.filter(league=league).first()
     if draft is None or draft.status != expected:
         raise ValidationError('The draft cannot make that change now.')
@@ -451,8 +465,8 @@ def _set_draft_status(league, actor, expected, target):
 
 @transaction.atomic
 def generate_schedule(league, start_date, num_weeks, *, actor):
-    _commissioner(league, actor)
     league = _lock(league)
+    _commissioner(league, actor)
     if not isinstance(start_date, datetime.date) or start_date.year != league.season or start_date.weekday() != 0:
         raise ValidationError('Choose a Monday in the league season.')
     if type(num_weeks) is not int or not 1 <= num_weeks <= 52:
@@ -483,8 +497,9 @@ def generate_schedule(league, start_date, num_weeks, *, actor):
 
 @transaction.atomic
 def update_excluded_dates(week, dates, *, actor):
-    _commissioner(week.league, actor)
-    _lock(week.league)
+    league = _lock(week.league)
+    _commissioner(league, actor)
+    week.refresh_from_db()
     try:
         normalized = sorted({datetime.date.fromisoformat(str(day)).isoformat() for day in dates})
     except (ValueError, TypeError):
@@ -499,8 +514,10 @@ def update_excluded_dates(week, dates, *, actor):
 
 @transaction.atomic
 def add_coach(team, coach, *, actor):
-    _team_actor(team, actor)
     league = _lock(team.league)
+    team.refresh_from_db()
+    team.league = league
+    _team_actor(team, actor)
     _freeze_started(league)
     if not eligible_coaches(league).filter(pk=coach.pk).exists():
         raise ValidationError('This coach is outside the selected conferences.')
@@ -515,8 +532,10 @@ def add_coach(team, coach, *, actor):
 
 @transaction.atomic
 def drop_coach(team, coach, *, actor):
-    _team_actor(team, actor)
     league = _lock(team.league)
+    team.refresh_from_db()
+    team.league = league
+    _team_actor(team, actor)
     _freeze_started(league)
     entry = team.coach_roster.filter(coach=coach, released_at__isnull=True).first()
     if not entry:
@@ -528,8 +547,11 @@ def drop_coach(team, coach, *, actor):
 
 @transaction.atomic
 def propose_trade(sender, receiver, give_player_ids, receive_player_ids, *, actor):
-    _team_actor(sender, actor)
     league = _lock(sender.league)
+    sender.refresh_from_db()
+    sender.league = league
+    _team_actor(sender, actor)
+    receiver.refresh_from_db()
     if receiver.league_id != league.pk or sender.pk == receiver.pk:
         raise ValidationError('Select another team in this league.')
     if league.status != 'active':
@@ -551,8 +573,8 @@ def propose_trade(sender, receiver, give_player_ids, receive_player_ids, *, acto
 
 @transaction.atomic
 def respond_trade(trade, action, *, actor):
-    _member(trade.league, actor)
     league = _lock(trade.league)
+    _member(league, actor)
     trade.refresh_from_db()
     if trade.status != 'pending':
         raise ValidationError('This trade is no longer pending.')
@@ -612,10 +634,12 @@ def validate_stat_data(stat_type, data):
 
 @transaction.atomic
 def submit_dispute(team, player, game, stat_type, proposed_data, *, actor, message=''):
-    _member(team.league, actor)
+    league = _lock(team.league)
+    team.refresh_from_db()
+    team.league = league
+    _member(league, actor)
     if team.owner_id != actor.pk:
         raise PermissionDenied('Submit disputes for your own team.')
-    league = _lock(team.league)
     _validate_player(league, player)
     if game.date.year != league.season or player.real_team_id not in (game.home_team_id, game.away_team_id):
         raise ValidationError('Select a game played by this player’s real team in this season.')
@@ -629,8 +653,8 @@ def submit_dispute(team, player, game, stat_type, proposed_data, *, actor, messa
 
 @transaction.atomic
 def review_dispute(dispute, approve, *, actor, note=''):
-    _commissioner(dispute.league, actor)
     league = _lock(dispute.league)
+    _commissioner(league, actor)
     dispute.refresh_from_db()
     if dispute.status != 'pending':
         raise ValidationError('This dispute has already been reviewed.')
@@ -648,8 +672,8 @@ def review_dispute(dispute, approve, *, actor, note=''):
 
 @transaction.atomic
 def cancel_dispute(dispute, *, actor):
-    _member(dispute.league, actor)
-    _lock(dispute.league)
+    league = _lock(dispute.league)
+    _member(league, actor)
     dispute.refresh_from_db()
     if dispute.team.owner_id != actor.pk:
         raise PermissionDenied('Only the submitting team can cancel this dispute.')
