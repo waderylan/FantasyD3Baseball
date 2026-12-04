@@ -22,6 +22,15 @@
 - Regular-season standings exclude playoff weeks. Confirmed competition resets retain bracket details in the audit before removing protected references.
 - Trade listings advertise currently owned players and team needs. Only the current manager can edit them. Accepted trades or released ownership retire listings; rollback restores them if the roster operation fails.
 
+## Annual pools and coaching staff
+
+- Player and coaching pools require an explicit membership for the league's selected conference, sport, and season. Removing the final membership cannot revive eligibility through a program's current conference label. Sample programs stay outside real leagues even when conflicting annual metadata points to a real conference.
+- Verified setup creates 193 program coaching slots: 96 baseball and 97 softball. Repeated setup and synchronization retain their IDs. The unverified 2027 season admits none of those slots until its memberships exist.
+- A program slot represents school wins, without inventing a coach's name or employment. Migration regressions preserve named coach primary keys, current ownership, historical lineup references, and scoring through forward, reverse, and repeated application.
+- Commissioner controls can assign or drop a school's staff for a selected team. Managers cannot target another team. Owned named staff remain visible and droppable after a canonical program slot is created or membership is removed.
+- Owned players remain droppable after a source position becomes unknown or season membership is removed. Acquisitions still require current eligibility; moves retain roster and position checks. Frozen historical lineup IDs and points remain unchanged.
+- Staff points use one aggregate game query across the table. Independent expected arithmetic covers Decimal weights, shared named/program identities, season/sport boundaries, ties, excluded dates, and increasing program counts.
+
 ## Browser checks
 
 - Chrome checks passed at desktop width 1440 and mobile width 390, with no document-level horizontal overflow.
@@ -29,6 +38,7 @@
 - Feature checks posted an announcement, read another manager's resulting notification, listed a player, opened a preselected trade, submitted a private credit bid, processed it through the local worker, and verified the remaining budget.
 - Playoff checks configured a two-team bracket, explicitly resolved equal seeding records, processed a completed equal-score match, and recorded an audited champion decision.
 - Draft checks configured a timer and processed an expired turn through the same local worker. Synthetic timing and deliberately empty historical lineups exercise state transitions; real-stat arithmetic is covered separately by service tests.
+- Coaching checks listed all 97 softball programs, assigned a staff slot to another team through the commissioner form, and dropped that team's actual owned slot. Desktop width 1440 and mobile width 390 passed document overflow checks. Temporary review leagues and accounts were removed; their append-only audit records remain.
 - Dedicated sample leagues include fictional managers, simulated draft results, sample inboxes, trade listings, cancelled waiver history, and planned playoff brackets. Public demo reads and rejected writes preserve database state.
 
 ## Local checks
