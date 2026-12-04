@@ -1,10 +1,14 @@
 """Private, race-serialized waiver awards and complete roster transactions."""
 import datetime as dt
+import io
 from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.test import TestCase
+from django.core.management import call_command
+from django.core.management.base import CommandError
+from django.urls import reverse
 from django.utils import timezone
 
 from league.models import Conference, Player, RealTeam
@@ -138,3 +142,77 @@ class WaiverTests(TestCase):
         change_claim(one, actor=self.first, action='cancel')
         one.refresh_from_db()
         self.assertEqual(one.status, 'cancelled')
+
+    def test_faab_equal_bid_uses_priority_and_failed_claim_does_not_spend(self):
+        round = self.open(mode='faab', initial_budget=10)
+        first = submit_claim(self.a, self.players[0], actor=self.first, bid=5)
+        second = submit_claim(self.b, self.players[0], actor=self.second, bid=5)
+        self.process(round)
+        first.refresh_from_db()
+        second.refresh_from_db()
+        self.assertEqual((first.status, second.status), ('succeeded', 'failed'))
+        self.assertEqual((self.a.waiver_account.remaining, self.b.waiver_account.remaining), (5, 10))
+        self.assertEqual((self.a.waiver_account.priority, self.b.waiver_account.priority), (2, 1))
+
+    def test_private_claim_pages_actions_disabled_flag_and_csrf(self):
+        round = self.open(mode='faab')
+        claim = submit_claim(self.a, self.players[0], actor=self.first, bid=71)
+        url = reverse('competition:waivers', args=[self.league.pk])
+        self.client.force_login(self.second)
+        response = self.client.get(url)
+        self.assertEqual(response.status_code, 200)
+        self.assertNotContains(response, 'Player 0')
+        self.assertNotContains(response, '>71<')
+        action = reverse('competition:waiver_claim_action', args=[self.league.pk, claim.pk, 'cancel'])
+        self.assertEqual(self.client.post(action).status_code, 404)
+        self.client.force_login(self.stranger)
+        self.assertEqual(self.client.get(url).status_code, 404)
+        self.client.force_login(self.first)
+        self.assertContains(self.client.get(url), 'Player 0')
+        players_url = reverse('competition:players', args=[self.league.pk])
+        self.assertContains(self.client.get(players_url), '?player=')
+        self.assertNotContains(self.client.get(players_url), '>Assign</button>')
+        from django.test import Client
+        csrf_client = Client(enforce_csrf_checks=True)
+        csrf_client.force_login(self.first)
+        self.assertEqual(csrf_client.post(action).status_code, 403)
+        self.assertEqual(self.client.get(action).status_code, 405)
+        self.policy.features = {'waivers': False}
+        self.policy.save()
+        self.assertEqual(self.client.get(url).status_code, 404)
+        self.assertEqual(self.client.post(action).status_code, 404)
+
+    def test_owner_can_revise_bid_drop_and_reopen_cancelled_claim_before_deadline(self):
+        round = self.open(mode='faab')
+        claim = submit_claim(self.a, self.players[0], actor=self.first, bid=5)
+        change_claim(claim, actor=self.first, action='cancel')
+        revised = submit_claim(self.a, self.players[0], actor=self.first, bid=7)
+        self.assertEqual((revised.pk, revised.bid, revised.status), (claim.pk, 7, 'pending'))
+        self.assertEqual(round.claims.count(), 1)
+        self.assertEqual(self.a.waiver_account.remaining, 100)
+
+    def test_manual_command_authority_idempotence_and_expired_drop_recheck(self):
+        entry = add_player(self.a, self.players[0], actor=self.first)
+        round = self.open()
+        claim = submit_claim(self.a, self.players[1], actor=self.first, drop_player=self.players[0])
+        entry.released_at = timezone.now()
+        entry.save()
+        with patch('competition.waivers.timezone.now', return_value=self.deadline + dt.timedelta(seconds=1)):
+            with self.assertRaises(CommandError):
+                call_command('process_waivers', league=self.league.pk, actor='second', stdout=io.StringIO())
+            call_command('process_waivers', league=self.league.pk, actor='first', stdout=io.StringIO())
+            call_command('process_waivers', league=self.league.pk, actor='first', stdout=io.StringIO())
+        claim.refresh_from_db()
+        self.assertEqual(claim.status, 'failed')
+        self.assertFalse(self.a.roster.filter(player=self.players[1]).exists())
+        self.assertEqual(self.a.waiver_account.priority, 1)
+
+    def test_local_deadline_form_converts_timezone_and_rejects_clock_gap(self):
+        from .waiver_forms import WaiverDeadlineForm
+        data = {'mode': 'rolling', 'initial_budget': 100, 'timezone_name': 'America/New_York', 'closes_at': '2026-12-06 20:00'}
+        form = WaiverDeadlineForm(data)
+        self.assertTrue(form.is_valid(), form.errors)
+        self.assertEqual(form.cleaned_data['closes_at'].isoformat(), '2026-12-07T01:00:00+00:00')
+        for clock in ('2026-03-08 02:30', '2026-11-01 01:30', 'not a date'):
+            self.assertFalse(WaiverDeadlineForm({**data, 'closes_at': clock}).is_valid())
+        self.assertTrue(WaiverDeadlineForm({**data, 'closes_at': '2026-11-01 01:30-05:00'}).is_valid())

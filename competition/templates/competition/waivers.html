@@ -1,0 +1,24 @@
+{% extends 'competition/base.html' %}
+{% load tz %}
+{% block content %}
+<h1>Waivers</h1>
+<p><a href="{% url 'competition:players' league.id %}">Find a player</a></p>
+{% if waiver_round %}
+<p>{{ waiver_round.get_mode_display }}. Deadline: <strong>{{ local_deadline }}</strong> ({% timezone 'UTC' %}{{ waiver_round.closes_at|date:'Y-m-d H:i' }} UTC{% endtimezone %}). {% if not deadline_open %}Waiting for the commissioner to process claims.{% endif %}</p>
+{% else %}<p>No waiver deadline is open. Free agents can be added from Players.</p>{% endif %}
+{% if waiver_account %}<p>Your priority: {{ waiver_account.priority }}. Credits remaining: {{ waiver_account.remaining }}.</p>{% endif %}
+{% if waiver_config.mode == 'faab' %}<p>Highest bid wins. Equal bids use rolling priority, then your claim order. Multiple successful bids spend from the same season budget.</p>{% else %}<p>Claims follow rolling priority and your claim order. Each successful claim moves your team to the back.</p>{% endif %}
+<p>Your pending claims and bids are private. A failed claim keeps your player, credits and priority.</p>
+{% if selected_player %}<h2>Claim {{ selected_player.first_name }} {{ selected_player.last_name }}</h2>
+{% if claim_form %}<form method="post" action="{% url 'competition:waiver_submit' league.id %}">{% csrf_token %}{{ claim_form.as_p }}<button>Save claim</button></form>{% else %}<p>Claims are closed for this deadline.</p>{% endif %}{% endif %}
+<h2>Your claims</h2>
+<div class="table-wrap"><table><thead><tr><th>Order</th><th>Player</th><th>Drop if added</th><th class="number">Bid</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+{% for claim in page %}<tr><td>{{ claim.rank }}</td><td>{{ claim.player.first_name }} {{ claim.player.last_name }}</td><td>{% if claim.drop_player %}{{ claim.drop_player.first_name }} {{ claim.drop_player.last_name }}{% else %}None{% endif %}</td><td class="number">{{ claim.bid }}</td><td>{{ claim.get_status_display }}{% if claim.reason %}<small>{{ claim.reason }}</small>{% endif %}</td><td>{% if claim.status == 'pending' and deadline_open %}<a href="{% url 'competition:waivers' league.id %}?player={{ claim.player_id }}">Edit</a><form method="post" action="{% url 'competition:waiver_claim_action' league.id claim.id 'up' %}">{% csrf_token %}<button class="small">Up</button></form><form method="post" action="{% url 'competition:waiver_claim_action' league.id claim.id 'down' %}">{% csrf_token %}<button class="small">Down</button></form><form method="post" action="{% url 'competition:waiver_claim_action' league.id claim.id 'cancel' %}">{% csrf_token %}<button class="small">Cancel</button></form>{% endif %}</td></tr>
+{% empty %}<tr><td colspan="6">No claims submitted.</td></tr>{% endfor %}</tbody></table></div>
+{% include 'competition/pagination.html' %}
+<h2>Priority</h2><div class="table-wrap"><table><thead><tr><th>Order</th><th>Team</th></tr></thead><tbody>{% for account in priorities %}<tr><td>{{ forloop.counter }}</td><td>{{ account.team.name }}</td></tr>{% empty %}<tr><td colspan="2">Priority is set when the first deadline opens.</td></tr>{% endfor %}</tbody></table></div>
+{% if is_commissioner and not demo_mode %}<h2>Commissioner</h2>{% if waiver_round %}
+<form method="post" action="{% url 'competition:waiver_round_action' league.id waiver_round.id 'process' %}">{% csrf_token %}<button {% if deadline_open %}disabled{% endif %}>Process due claims</button></form>
+<form method="post" action="{% url 'competition:waiver_round_action' league.id waiver_round.id 'cancel' %}">{% csrf_token %}<button>Cancel deadline</button></form>
+{% else %}<form method="post" action="{% url 'competition:waiver_open' league.id %}">{% csrf_token %}{{ deadline_form.as_p }}<button>Open deadline</button></form>{% endif %}{% endif %}
+{% endblock %}

@@ -95,8 +95,16 @@ def submit_claim(team, player, *, actor, bid=0, drop_player=None):
     if type(bid) is not int or bid < 0 or bid > account.remaining or (round.mode == 'rolling' and bid != 0):
         raise ValidationError('Enter a whole-credit bid within your remaining budget; rolling claims use zero.')
     _validate_claim(team, player, drop_player)
-    if round.claims.filter(team=team, player=player).exists():
-        raise ValidationError('You already submitted this player for this deadline.')
+    existing = round.claims.filter(team=team, player=player).first()
+    if existing:
+        if existing.submitted_by_id != actor.pk or existing.status not in {'pending', 'cancelled'}:
+            raise ValidationError('This claim belongs to an earlier owner or has already been resolved.')
+        existing.bid, existing.drop_player = bid, drop_player
+        existing.status, existing.reason, existing.resolved_at = 'pending', '', None
+        existing.created_at = timezone.now()
+        existing.full_clean()
+        existing.save(update_fields=['bid', 'drop_player', 'status', 'reason', 'resolved_at', 'created_at'])
+        return existing
     if round.claims.filter(team=team).count() >= 100:
         raise ValidationError('A team may submit at most 100 claims per deadline.')
     rank = max(round.claims.filter(team=team).values_list('rank', flat=True), default=0) + 1
@@ -199,6 +207,9 @@ def process_round(round, *, actor):
             result['succeeded'] += 1
         claim.resolved_at = timezone.now()
         claim.save(update_fields=['status', 'reason', 'resolved_at'])
+    for priority, account in enumerate(sorted(accounts.values(), key=lambda row: (row.priority, row.team_id)), 1):
+        account.priority = priority
+    WaiverAccount.objects.bulk_update(list(accounts.values()), ['priority'])
     round.processed_at = timezone.now()
     round.save(update_fields=['processed_at'])
     _audit(league, actor, 'waiver_processed', 'Processed the waiver deadline.', after={'round': round.pk, **result})
