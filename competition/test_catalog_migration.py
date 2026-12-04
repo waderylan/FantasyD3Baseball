@@ -3,10 +3,12 @@ import copy
 import datetime
 import json
 import unittest
+from unittest.mock import patch
 
 from django.contrib.auth.hashers import check_password, make_password
 from django.db import connections
 from django.db.migrations.executor import MigrationExecutor
+from django.db.models.query import QuerySet
 from django.utils import timezone
 
 
@@ -53,6 +55,82 @@ class CatalogMigrationTests(unittest.TestCase):
         self.assertNotIn('league_pointsettings', tables)
         self.assertIn('league_hittinggamelog', tables)
         self.assertIn('league_pitchinggamelog', tables)
+
+    def test_position_change_preserves_source_slot_and_full_roster_ownership(self):
+        member = self.old('FantasyTeam').create(name='Original owner', password_hash=make_password('secret'))
+        program = self.old('RealTeam').create(name='Original college', abbreviation='OLD')
+        # This is the original database's roster shape: an OF retained in IF4
+        # plus two owned players without saved slots. Moving the OF silently
+        # drops the last pitcher, although all 18 source owners fit their slots.
+        source_slots = [('C', 'C', 1)] + [('IF', 'IF', n) for n in range(1, 4)]
+        source_slots += [('OF', 'IF', 4)]
+        source_slots += [('OF', 'OF', n) for n in range(1, 4)]
+        source_slots += [('OF', 'DH', 1), ('OF', 'BN', 1), ('OF', 'BN', 3)]
+        source_slots += [('P', 'P', n) for n in range(1, 6)] + [('P', 'BN', 4)]
+        players = []
+        for index, (position, slot_type, slot_number) in enumerate(source_slots):
+            player = self.old('Player').create(
+                first_name='Original', last_name=str(index), real_team_id=program.pk,
+                position=position, season=2026, fantasy_team_id=member.pk)
+            players.append(player)
+            self.old('RosterSlot').create(fantasy_team_id=member.pk, player_id=player.pk,
+                                         slot_type=slot_type, slot_number=slot_number)
+        # OF1-3, DH, BN1, BN3, and IF4 already account for seven OFs.
+        # The two genuinely unslotted owners are the OF in that list and a P.
+        unslotted_of = players[5]
+        self.old('RosterSlot').filter(player_id=unslotted_of.pk).delete()
+        pitcher = self.old('Player').create(first_name='Unslotted', last_name='Pitcher',
+            real_team_id=program.pk, position='P', season=2026, fantasy_team_id=member.pk)
+        players.append(pitcher)
+        for owner_number, roster_size in [(2, 8), (3, 2)]:
+            owner = self.old('FantasyTeam').create(name=f'Owner {owner_number}', password_hash='!')
+            for index in range(roster_size):
+                players.append(self.old('Player').create(
+                    first_name=f'Owner {owner_number}', last_name=str(index),
+                    real_team_id=program.pk, position='IF', season=2026, fantasy_team_id=owner.pk))
+        opponent = self.old('RealTeam').create(name='Visitor', abbreviation='VIS')
+        game = self.old('RealGame').create(date=datetime.date(2026, 3, 18),
+            home_team_id=program.pk, away_team_id=opponent.pk, source_url='https://example.org/original')
+        log = self.old('HittingGameLog').create(player_id=players[4].pk, game_id=game.pk,
+            ab=4, hits=1, doubles=2)
+
+        apps = self.migrate_forward()
+        roster = self.objects(apps, 'competition', 'RosterEntry')
+        self.assertEqual(roster.count(), 28)
+        self.assertEqual(set(roster.values_list('player_id', flat=True)), {p.pk for p in players})
+        changed_position = roster.get(player_id=players[4].pk)
+        self.assertEqual((changed_position.slot_type, changed_position.slot_number), ('IF', 4))
+        report = self.objects(apps, 'competition', 'SiteAudit').get(action='migration_import').after
+        self.assertTrue(any('retained despite current position OF' in issue for issue in report['issues']))
+        self.assertFalse(any('ownership archived only' in issue for issue in report['issues']))
+        unchanged = self.objects(apps, 'league', 'HittingGameLog').get(pk=log.pk)
+        self.assertEqual((unchanged.game_id, unchanged.player_id, unchanged.ab, unchanged.hits,
+                          unchanged.doubles), (game.pk, players[4].pk, 4, 1, 2))
+        self.assertEqual(self.objects(apps, 'league', 'RealGame').get(pk=game.pk).source_url,
+                         'https://example.org/original')
+
+    def test_import_failure_rolls_back_accounts_and_keeps_original_tables_for_retry(self):
+        member = self.old('FantasyTeam').create(name='Original owner', password_hash=make_password('secret'))
+        create = QuerySet.create
+
+        def fail_final_report(queryset, **kwargs):
+            if queryset.model._meta.label_lower == 'competition.siteaudit' and kwargs.get('action') == 'migration_import':
+                raise RuntimeError('Simulated failed import report')
+            return create(queryset, **kwargs)
+
+        with patch.object(QuerySet, 'create', fail_final_report):
+            with self.assertRaisesRegex(RuntimeError, 'Simulated failed import report'):
+                self.migrate_forward()
+        self.assertEqual(self.old('FantasyTeam').get(pk=member.pk).password_hash, member.password_hash)
+        self.assertEqual(self.objects(self.old_apps, 'auth', 'User').count(), 0)
+        self.assertEqual(self.objects(self.old_apps, 'competition', 'League').count(), 0)
+        self.assertEqual(self.objects(self.old_apps, 'competition', 'SiteAudit').count(), 0)
+        with self.connection.cursor() as cursor:
+            cursor.execute("SELECT count(*) FROM django_migrations WHERE app='competition' AND name='0006_import_single_league'")
+            self.assertEqual(cursor.fetchone()[0], 0)
+        apps = self.migrate_forward()
+        self.assertEqual(self.objects(apps, 'auth', 'User').count(), 1)
+        self.assertEqual(self.objects(apps, 'competition', 'League').count(), 1)
 
     def test_existing_facts_credentials_snapshots_and_private_boundaries_survive(self):
         commish_hash = make_password('commissioner-secret')

@@ -159,7 +159,10 @@ def import_competition(apps, schema_editor):
                        for number in range(1, limit + 1)]
         chosen = next((candidate for candidate in candidates if candidate and
                        candidate[0] in ELIGIBLE and
-                       player.position in ELIGIBLE[candidate[0]] and
+                       # Preserve a recorded slot even when the player's current
+                       # catalog position has changed. Reassigning that evidence
+                       # can displace another owner's player from a full roster.
+                       (candidate == desired or player.position in ELIGIBLE[candidate[0]]) and
                        1 <= candidate[1] <= SLOTS[candidate[0]] and
                        candidate not in occupied[team.pk]), None)
         if chosen is None:
@@ -168,6 +171,9 @@ def import_competition(apps, schema_editor):
         if desired != chosen:
             issues.append(f'Player {player.pk}: source slot {desired} unavailable; '
                           f'current ownership assigned to {chosen}. Historical snapshots unchanged.')
+        elif player.position not in ELIGIBLE[chosen[0]]:
+            issues.append(f'Player {player.pk}: source slot {chosen} retained despite current '
+                          f'position {player.position}; commissioner must review eligibility.')
         occupied[team.pk].add(chosen)
         model('competition', 'RosterEntry').create(
             league_id=imported.pk, team_id=team.pk, player_id=player.pk,
