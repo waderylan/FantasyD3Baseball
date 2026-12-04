@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       conference:
-        description: Conference slug
+        description: Conference slug or all
         required: true
-        default: liberty
+        default: all
       season:
         description: Season year
         required: true
@@ -14,8 +14,8 @@ on:
       sport:
         description: Sport
         type: choice
-        options: [baseball, softball]
-        default: baseball
+        options: [all, baseball, softball]
+        default: all
 
 permissions:
   contents: read
@@ -23,12 +23,16 @@ permissions:
 jobs:
   capture:
     runs-on: ubuntu-latest
+    strategy:
+      max-parallel: 1
+      matrix:
+        sport: ${{ fromJSON(inputs.sport == 'all' && '["baseball","softball"]' || format('["{0}"]', inputs.sport)) }}
     env:
       SECRET_KEY: capture-job-local-database-only
       DEBUG: 'True'
       CONFERENCE: ${{ inputs.conference }}
       SEASON: ${{ inputs.season }}
-      SPORT: ${{ inputs.sport }}
+      SPORT: ${{ matrix.sport }}
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
@@ -37,14 +41,14 @@ jobs:
         run: |
           uv run python manage.py migrate --noinput
           uv run python manage.py setup_catalog --season "$SEASON" --conference "$CONFERENCE" --sport "$SPORT" --sources-only
-          uv run python manage.py scrape_schedule --season "$SEASON" --conference "$CONFERENCE" --sport "$SPORT" --capture-dir captures --report schedule-report.json
+          uv run python manage.py scrape_schedule --season "$SEASON" --conference "$CONFERENCE" --sport "$SPORT" --start-date "${SEASON}-01-01" --end-date "${SEASON}-12-31" --refresh --capture-dir captures --report schedule-report.json
       - name: Export validated schedule
         if: ${{ !cancelled() }}
         run: uv run python manage.py export_schedule --season "$SEASON" --conference "$CONFERENCE" --sport "$SPORT" > schedule.json
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
-          name: conference-schedule
+          name: conference-schedule-${{ matrix.sport }}
           path: |
             schedule.json
             schedule-report.json
