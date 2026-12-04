@@ -4,7 +4,7 @@ from pathlib import Path
 from django.core import serializers
 from django.core.management.base import BaseCommand
 
-from league.models import Conference, RealTeam, Player
+from league.models import Conference, ConferenceMembership, RealTeam, Player
 
 
 class Command(BaseCommand):
@@ -19,10 +19,11 @@ class Command(BaseCommand):
         selections = [
             (Conference.objects.order_by('pk'), ('name', 'slug', 'website_url', 'calendar_url', 'softball_calendar_url', 'roster_directory_url', 'adapter')),
             (RealTeam.objects.order_by('pk'), ('name', 'abbreviation', 'sport', 'conference', 'roster_url', 'logo_url')),
+            (ConferenceMembership.objects.order_by('pk'), ('conference', 'team', 'season', 'sport', 'source_url')),
             (Player.objects.order_by('pk'), ('first_name', 'last_name', 'position', 'class_year', 'real_team', 'season', 'source_id', 'source_url', 'photo_url')),
         ]
         for queryset, desired in selections:
-            if queryset.model is Player and options['season']:
+            if queryset.model in (Player, ConferenceMembership) and options['season']:
                 queryset = queryset.filter(season=options['season'])
             known = {field.name for field in queryset.model._meta.fields}
             records.extend(json.loads(serializers.serialize('json', queryset, fields=[field for field in desired if field in known])))

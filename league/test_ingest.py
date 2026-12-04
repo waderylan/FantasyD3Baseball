@@ -8,7 +8,7 @@ from django.core.management import call_command
 from django.test import RequestFactory, SimpleTestCase, TestCase, override_settings
 
 from league import api_views
-from league.models import Conference, HittingGameLog, PitchingGameLog, Player, RealGame, RealTeam, ScheduledGame
+from league.models import Conference, ConferenceMembership, HittingGameLog, PitchingGameLog, Player, RealGame, RealTeam, ScheduledGame
 from league.transport import ingest_url, post_payload
 
 
@@ -223,12 +223,14 @@ class IngestTests(TestCase):
     def test_fixture_export_excludes_private_fields(self):
         import tempfile
         from pathlib import Path
+        ConferenceMembership.objects.create(conference=self.conference, team=self.home, season=2026)
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / 'catalog.json'
             call_command('dump_scraper_fixture', output=str(output), stdout=io.StringIO())
             data = json.loads(output.read_text(encoding='utf-8'))
             player = next(row for row in data if row['model'] == 'league.player')
             self.assertEqual(player['fields']['season'], 2026)
+            self.assertTrue(any(row['model'] == 'league.conferencemembership' for row in data))
             self.assertNotIn('fantasy_team', player['fields'])
             self.assertFalse(any('password' in key for row in data for key in row['fields']))
 
