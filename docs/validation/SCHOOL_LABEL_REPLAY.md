@@ -13,7 +13,7 @@ All 514 contexts previously failed in parsing or recovery. The 229 completed val
 
 Verified athletics-host aliases cover publisher abbreviations, school names, precise Statcrew spellings, and qualified school mascots. Generic cleanup removes sport, season, and ranking decorations and normalizes standard parenthetical state spellings. It does not use fuzzy names or choose a school by token overlap. Campus qualifiers and the known two opponents still constrain every label.
 
-The [captured regression manifest](../../league/source_fixtures/school_labels2026/manifest.json) includes 47 official contexts: 39 complete parser/calendar/independent-total checks, four explicit downstream scoring or pitching rejections, and four wrong-opponent or campus rejections. Correcting a label does not waive a different source inconsistency. NJCU roster retrieval remains unavailable; a recognized table label does not create athletes or grant draft eligibility.
+The [captured regression manifest](../../league/source_fixtures/school_labels2026/manifest.json) includes 49 official contexts: 41 complete parser/calendar/independent-total checks, four explicit downstream scoring or pitching rejections, and four wrong-opponent or campus rejections. Providence, RI, and Rhode Island labels share the verified Providence host; Charlotte labels remain separate. Correcting a label does not waive a different source inconsistency. NJCU roster retrieval remains unavailable; a recognized table label does not create athletes or grant draft eligibility.
 
 Run the captured checks without network access:
 

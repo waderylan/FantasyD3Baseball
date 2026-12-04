@@ -2060,6 +2060,102 @@
       },
       "metadata": "8fae4a195aed2f7544a5b27dd1fe9e029f229257223014e8f42012bd01b3f18f.source.json",
       "sha256": "8fae4a195aed2f7544a5b27dd1fe9e029f229257223014e8f42012bd01b3f18f"
+    },
+    {
+      "label": "Johnson & Wales (RI)",
+      "game": {
+        "away_score": 8,
+        "away_source": {
+          "aliases": [],
+          "athletics_url": "http://www.jwuathletics.com",
+          "logo_url": ""
+        },
+        "away_team_name": "Johnson & Wales",
+        "box_score_url": "https://centennial.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPeTp5wNKcYHrtF2Yu9NP5c69Q63UbFgtEOJvUvZcecISCfv9k8iPOx2MgdUD1mNDHkGFdKJyHF4AdUcLhPBTz8sxB8rF0A8%2B6FTtmOfrbtl1SfLPFiwy2ittEUyTvysMTvYNczhdpNlMCWKmFIpDpOg%3D%3D&path=baseball",
+        "date": "2026-03-14",
+        "game_number": 1,
+        "game_time": "1:30 P.M.",
+        "home_score": 12,
+        "home_source": {
+          "aliases": [
+            "Ursinus",
+            "Ursinus College",
+            "URS"
+          ],
+          "athletics_url": "https://ursinusathletics.com",
+          "logo_url": "https://centennial.org/images/2023/6/14/ursinus.png"
+        },
+        "home_team_name": "Ursinus College",
+        "source_details": {
+          "all_day": false,
+          "display_fixture_key": "v1:6e83026b75049c6f9aa438d203ff06aabd25f029befeff3e55e6f90cd0149302",
+          "event_id": "93786",
+          "event_status": "O",
+          "local_datetime": "2026-03-14T13:30:00",
+          "location_indicator": "N",
+          "neutral_hometeam": null,
+          "result_status": "W",
+          "result_text": "W 12-8",
+          "tba": false,
+          "utc_datetime": "2026-03-14T17:30:00"
+        },
+        "source_event_id": "centennial:baseball:93786",
+        "source_timezone": "ET",
+        "source_url": "https://centennial.org/calendar.aspx?path=baseball",
+        "sport": "baseball",
+        "start_time_utc": "2026-03-14T17:30:00Z",
+        "status": "FINAL"
+      },
+      "metadata": "a585d33e503aecbc48c7f9de7b8ab2d812c08c3e25e74b96eef6d084b1d4fdb1.source.json",
+      "sha256": "a585d33e503aecbc48c7f9de7b8ab2d812c08c3e25e74b96eef6d084b1d4fdb1"
+    },
+    {
+      "label": "Johnson & Wales (RI)",
+      "game": {
+        "away_score": 2,
+        "away_source": {
+          "aliases": [],
+          "athletics_url": "http://www.jwuathletics.com",
+          "logo_url": ""
+        },
+        "away_team_name": "Johnson & Wales",
+        "box_score_url": "https://centennial.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPeTp5wNKcYHrtF2Yu9NP5c69Q63UbFgtEOJvUvZcecISCfv9k8iPOx2MgdUD1mNDHkGFdKJyHF4AdUcLhPBTz8l%2BiGCIZm7kHeCFBYZzrbYpA9Mqg36QwvvJDjzCntTHKcuFCVz957YkoGZS%2FLqxdZg%3D%3D&path=baseball",
+        "date": "2026-03-14",
+        "game_number": 2,
+        "game_time": "5:00 P.M.",
+        "home_score": 5,
+        "home_source": {
+          "aliases": [
+            "Ursinus",
+            "Ursinus College",
+            "URS"
+          ],
+          "athletics_url": "https://ursinusathletics.com",
+          "logo_url": "https://centennial.org/images/2023/6/14/ursinus.png"
+        },
+        "home_team_name": "Ursinus College",
+        "source_details": {
+          "all_day": false,
+          "display_fixture_key": "v1:37b84782c29d2a6ad6ff9aabdfea58bfc3c45daf13321ac55a146b1be954f799",
+          "event_id": "93787",
+          "event_status": "O",
+          "local_datetime": "2026-03-14T17:00:00",
+          "location_indicator": "N",
+          "neutral_hometeam": null,
+          "result_status": "W",
+          "result_text": "W 5-2",
+          "tba": false,
+          "utc_datetime": "2026-03-14T21:00:00"
+        },
+        "source_event_id": "centennial:baseball:93787",
+        "source_timezone": "ET",
+        "source_url": "https://centennial.org/calendar.aspx?path=baseball",
+        "sport": "baseball",
+        "start_time_utc": "2026-03-14T21:00:00Z",
+        "status": "FINAL"
+      },
+      "metadata": "ec50a5db0ae410cd004ea2b6a9f46fb1eb604ae786d31eaa682a95dcac99ab42.source.json",
+      "sha256": "ec50a5db0ae410cd004ea2b6a9f46fb1eb604ae786d31eaa682a95dcac99ab42"
     }
   ],
   "rejected_cases": [

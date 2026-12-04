@@ -76,3 +76,14 @@ class CapturedSchoolLabelTests(SimpleTestCase):
             _team_label('Wis.-Eau Claire 6', {'UW-La Crosse': SOURCE_HOST_ALIASES['uwlathletics.com']})
         with self.assertRaises(SourceError):
             _team_label('New Jersey City 3', {'Kean University': []})
+
+    def test_providence_and_rhode_island_share_one_host_but_charlotte_stays_separate(self):
+        providence = {'Johnson & Wales': SOURCE_HOST_ALIASES['jwuathletics.com']}
+        charlotte = {'Johnson & Wales': SOURCE_HOST_ALIASES['charlotte.jwuathletics.com']}
+        for qualifier in ('RI', 'R.I.', 'Rhode Island', 'Providence'):
+            self.assertEqual(_team_label(f'Johnson & Wales ({qualifier}) 8', providence), 'Johnson & Wales')
+            with self.assertRaises(SourceError):
+                _team_label(f'Johnson & Wales ({qualifier}) 8', charlotte)
+        for qualifier in ('Charlotte', 'N.C.', 'North Carolina'):
+            with self.assertRaises(SourceError):
+                _team_label(f'Johnson & Wales ({qualifier}) 8', providence)
