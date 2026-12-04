@@ -30,6 +30,11 @@ SOURCE_HOST_ALIASES = {
     'emuroyals.com': ['East. Mennonite', 'Eastern Mennonite'],
     'unweagles.com': ['Northwestern-St Paul', 'Northwestern (Minn.)'],
     'cmsathletics.org': ['Claremont-M-S', 'Claremont-Mudd-Scripps'],
+    'washubears.com': ['Washington (Mo.)', 'Washington University in St. Louis'],
+    'cucougars.com': ['Concordia (IL)', 'Concordia Chicago'],
+    'stkatesathletics.com': ['St. Catherine', "St. Kate's"],
+    'uwwsports.com': ['Wis.-Whitewater', 'UW-Whitewater'],
+    'uwoshkoshtitans.com': ['Wis.-Oshkosh', 'UW-Oshkosh'],
 }
 
 # The official Charlotte schedule identifies the North Carolina campus.

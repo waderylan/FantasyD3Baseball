@@ -338,6 +338,89 @@
         ]
       },
       "capture": "5096b9227b20c4441f893c54d9808b94089a4b499141004e7e9d0a98deca878a-38393bbe2e3e4f89.source.json"
+    },
+    {
+      "event": "cciw:baseball:88496",
+      "date": "2026-02-21",
+      "sport": "baseball",
+      "teams": {
+        "Millikin University": [
+          "Millikin",
+          "MILLIKIN"
+        ],
+        "Washington University in St. Louis": [
+          "WashU",
+          "WASHU",
+          "Washington (Mo.)",
+          "Washington University in St. Louis"
+        ]
+      },
+      "capture": "a145e91568b2521b00f6772108da8f8bc72ba92a72f6f4949c70368fff1a9402-801737b9833d4ba1.source.json"
+    },
+    {
+      "event": "cciw:baseball:89462",
+      "date": "2026-04-13",
+      "sport": "baseball",
+      "teams": {
+        "Concordia Chicago": [
+          "Concordia (IL)",
+          "Concordia Chicago"
+        ],
+        "North Park University": [
+          "North Park",
+          "NPU"
+        ]
+      },
+      "capture": "38c16a814c6693e02b095128d728e1968769836b01dfb04118510d5f4ad1c269-35d116fcb534356c.source.json"
+    },
+    {
+      "event": "cciw:softball:88139",
+      "date": "2026-03-01",
+      "sport": "softball",
+      "teams": {
+        "St. Kate's": [
+          "St. Catherine",
+          "St. Kate's"
+        ],
+        "Illinois Wesleyan University": [
+          "Illinois Wesleyan",
+          "IWU",
+          "Ill. Wesleyan"
+        ]
+      },
+      "capture": "27dd977b77663b4be4bfc6b8f80b577991161229b2037e5ac98a91d62077e6dd-7279dda7d94cb8e1.source.json"
+    },
+    {
+      "event": "cciw:softball:87978",
+      "date": "2026-03-23",
+      "sport": "softball",
+      "teams": {
+        "UW-Oshkosh": [
+          "Wis.-Oshkosh",
+          "UW-Oshkosh"
+        ],
+        "Augustana College": [
+          "Augustana",
+          "AUGIE"
+        ]
+      },
+      "capture": "be84df0b7d27b0d8036ef6f4247157f9f9d1ae29709a41478b91630f0a4f49b8-e66aa1dcaa7ff66e.source.json"
+    },
+    {
+      "event": "cciw:softball:87974",
+      "date": "2026-04-07",
+      "sport": "softball",
+      "teams": {
+        "Augustana College": [
+          "Augustana",
+          "AUGIE"
+        ],
+        "UW-Whitewater": [
+          "Wis.-Whitewater",
+          "UW-Whitewater"
+        ]
+      },
+      "capture": "d862a19bf4ced3c66d80eb57fda8377a78b89a884376a10c9b85adafc66f4078-e963a5f946a69f34.source.json"
     }
   ]
 }
