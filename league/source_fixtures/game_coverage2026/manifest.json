@@ -687,7 +687,7 @@
           "DC",
           "DICK"
         ],
-        "Randolph-Macon ": [
+        "Randolph-Macon": [
           "ODARMC",
           "Randolph-Macon",
           "RMC"
@@ -705,7 +705,7 @@
         "parser_status": "ok"
       },
       "omitted_teams": [
-        "Randolph-Macon "
+        "Randolph-Macon"
       ],
       "skipped": 0,
       "lines": 20,
@@ -869,7 +869,7 @@
           "MILLIKIN",
           "CCIMILLIKI"
         ],
-        "LaGrange ": []
+        "LaGrange": []
       },
       "calendar_url": "https://cciw.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPU2iqzJuGrvibprNxltHfhjPahUI8ZkVc7v5QScD%2F%2Bi8y8TWu9yyX2ZlUodrOXnY6tKGygkYswK1iREVmF5Z6JdhwJtLKKTt5Hk3eYKA3XLTluyX6WmHL6xakspjGIiiz&path=baseball",
       "away_score": 4,
@@ -883,7 +883,7 @@
         "parser_status": "ok"
       },
       "omitted_teams": [
-        "LaGrange "
+        "LaGrange"
       ],
       "skipped": 0,
       "lines": 13,
@@ -903,7 +903,7 @@
           "NPU",
           "CCINPU"
         ],
-        "Huntingdon ": []
+        "Huntingdon": []
       },
       "calendar_url": "https://cciw.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPU2iqzJuGrvibprNxltHfhvE1zDJZP9bikXenIaBzl%2Bkm%2FPsjh3RicyxYCvxbZtyu7tGnOXsDHXx7OYowqvj4OziGgpXiRwX7s%2FI4kSj%2FNwg%3D&path=baseball",
       "away_score": 7,
@@ -917,7 +917,7 @@
         "parser_status": "ok"
       },
       "omitted_teams": [
-        "Huntingdon "
+        "Huntingdon"
       ],
       "skipped": 0,
       "lines": 21,
@@ -980,7 +980,7 @@
       "status": "error",
       "sport": "baseball",
       "teams": {
-        "Central ": [],
+        "Central": [],
         "Augustana College": [
           "Augustana",
           "AUGIE",
@@ -1011,7 +1011,7 @@
       "status": "error",
       "sport": "baseball",
       "teams": {
-        "Grinnell ": [],
+        "Grinnell": [],
         "Augustana College": [
           "Augustana",
           "AUGIE",
@@ -1039,7 +1039,7 @@
       "event": "empire8:baseball:77278",
       "url": "https://empire8.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPxSVPlhcF7lBb2QyBsuA8UCG6z%2F%2F6bYdBDHiCZJwvNgzwkwMVMYn9E9yDcvMtLBt5GE2coVBUeLuHnvgf7dk3voEh1BNfW5aq1Q4TjpFyJEgEq2RU3rpoxuFSmYECLplg&path=baseball",
       "date": "2026-02-20",
-      "status": "error",
+      "status": "ok",
       "sport": "baseball",
       "teams": {
         "Adrian College": [],
@@ -1062,7 +1062,11 @@
         "error": "Unmatched players; game not imported: EMPBRK Brenden Pajak; EMPBRK Brenden Pajak",
         "parser_status": "ok"
       },
-      "error": "Unmatched players; game not imported: EMPBRK Brenden Pajak; EMPBRK Brenden Pajak",
+      "omitted_teams": [
+        "Adrian College"
+      ],
+      "skipped": 0,
+      "lines": 25,
       "parsed_hitting_rows": 35,
       "parsed_pitching_rows": 10
     },
@@ -1676,7 +1680,7 @@
       "status": "ok",
       "sport": "baseball",
       "teams": {
-        "St. Lawrence ": [
+        "St. Lawrence": [
           "SLU",
           "St. Lawrence",
           "St Lawrence"
@@ -1699,7 +1703,7 @@
         "parser_status": "ok"
       },
       "omitted_teams": [
-        "St. Lawrence "
+        "St. Lawrence"
       ],
       "skipped": 0,
       "lines": 14,
@@ -1890,7 +1894,7 @@
       "event": "newmac:baseball:74611",
       "url": "https://newmacsports.com/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBR7ppFKzUnRsPqOxn329u0DNmtgX6BUR1jls6PhjJgj%2BisuQITRX6gC7jQTIvRCn0O7xXH%2FaKE4Am0G8w9%2FjTTY8PJGkQfQ00HhvSOcm54c6s%3D&path=baseball",
       "date": "2026-02-21",
-      "status": "error",
+      "status": "ok",
       "sport": "baseball",
       "teams": {
         "Stevens": [],
@@ -1912,7 +1916,11 @@
         "error": "Unmatched players; game not imported: SALVE L. Ortiz; SALVE L. Ortiz",
         "parser_status": "ok"
       },
-      "error": "Unmatched players; game not imported: SALVE L. Ortiz; SALVE L. Ortiz",
+      "omitted_teams": [
+        "Stevens"
+      ],
+      "skipped": 0,
+      "lines": 23,
       "parsed_hitting_rows": 39,
       "parsed_pitching_rows": 11
     },
@@ -1956,7 +1964,7 @@
       "event": "newmac:baseball:74537",
       "url": "https://newmacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPV7mtx%2BT1%2FhOz3E2YtC%2FVlFQWXNXaOVb9cwRKdYt%2Bxw5Oj%2B50bIi2dnbTIki7TsAk7l4fkz7uk27fixzL%2FePczscxDC1QN8ykAPSAxVes%2Bnc%3D&path=baseball",
       "date": "2026-02-28",
-      "status": "error",
+      "status": "ok",
       "sport": "baseball",
       "teams": {
         "Babson College": [
@@ -1979,7 +1987,11 @@
         "error": "Unmatched players; game not imported: BAB Robert Christensen",
         "parser_status": "ok"
       },
-      "error": "Unmatched players; game not imported: BAB Robert Christensen",
+      "omitted_teams": [
+        "Trinity (Texas)"
+      ],
+      "skipped": 0,
+      "lines": 19,
       "parsed_hitting_rows": 29,
       "parsed_pitching_rows": 7
     },
@@ -2155,7 +2167,7 @@
       "event": "odac:baseball:161757",
       "url": "https://odaconline.com/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBR1V%2Bde158dGQlfvlNpMhNrqT2CoCxPJSckN%2FD%2FioHiNSviuBalY7lOWQxitY7sLrZznUqG7mF84O3HMTmEyl9Cz5T479ozbSZW8%2FbpQvQPvXXnFokg3dUH9qrVZ2Wocon&path=baseball",
       "date": "2026-02-10",
-      "status": "error",
+      "status": "ok",
       "sport": "baseball",
       "teams": {
         "Eastern Mennonite University": [
@@ -2195,7 +2207,11 @@
           }
         ]
       },
-      "error": "Unmatched players; game not imported: ODAEMU Hady Bruno",
+      "omitted_teams": [
+        "Christopher Newport University"
+      ],
+      "skipped": 0,
+      "lines": 34,
       "parsed_hitting_rows": 39,
       "parsed_pitching_rows": 16
     },
@@ -2563,7 +2579,7 @@
           "Ursinus College",
           "URS"
         ],
-        "Catholic ": [
+        "Catholic": [
           "X4120B174",
           "Catholic"
         ]
@@ -2580,7 +2596,7 @@
         "parser_status": "ok"
       },
       "omitted_teams": [
-        "Catholic "
+        "Catholic"
       ],
       "skipped": 0,
       "lines": 13,
@@ -2600,7 +2616,7 @@
           "Ursinus College",
           "URS"
         ],
-        "Catholic ": [
+        "Catholic": [
           "X4120B174",
           "Catholic"
         ]
@@ -2617,7 +2633,7 @@
         "parser_status": "ok"
       },
       "omitted_teams": [
-        "Catholic "
+        "Catholic"
       ],
       "skipped": 0,
       "lines": 16,
@@ -3852,7 +3868,7 @@
       "status": "ok",
       "sport": "softball",
       "teams": {
-        "Swarthmore ": [
+        "Swarthmore": [
           "SWAT",
           "Swarthmore"
         ],
@@ -3873,7 +3889,7 @@
         "parser_status": "ok"
       },
       "omitted_teams": [
-        "Swarthmore "
+        "Swarthmore"
       ],
       "skipped": 0,
       "lines": 15,
@@ -3998,7 +4014,7 @@
       "status": "ok",
       "sport": "softball",
       "teams": {
-        "Swarthmore ": [
+        "Swarthmore": [
           "SWAT",
           "Swarthmore"
         ],
@@ -4019,7 +4035,7 @@
         "parser_status": "ok"
       },
       "omitted_teams": [
-        "Swarthmore "
+        "Swarthmore"
       ],
       "skipped": 0,
       "lines": 19,
@@ -4610,7 +4626,7 @@
     }
   ],
   "baseline_source_revision": "77caba0",
-  "current_source_revision": "9114380",
+  "current_source_revision": "144537b",
   "current_discovery": [
     {
       "conference": "centennial",
@@ -4638,9 +4654,9 @@
     },
     {
       "conference": "liberty",
-      "scheduled": 345,
-      "finished": 296,
-      "with_boxscore": 295,
+      "scheduled": 344,
+      "finished": 295,
+      "with_boxscore": 294,
       "source_errors": [],
       "sport": "baseball"
     },
