@@ -1,0 +1,152 @@
+"""Recover alternate box scores from matching official school schedule rows.
+
+Recovery never changes the conference fixture's opponents, date, score, or
+doubleheader number. The caller must still validate the recovered box score.
+"""
+import datetime as dt
+import re
+from urllib.parse import urljoin, urlsplit, urlunsplit
+
+from bs4 import BeautifulSoup
+
+from league.catalog_sources import CONFERENCES, conference_teams, school_aliases
+from league.sources import SourceError, canonical_url, fetch_source, normalize_name
+
+
+def _school_keys(values):
+    keys = set()
+    for value in values:
+        keys.add(normalize_name(value))
+        # Institutional nouns differ between the calendar and school schedule;
+        # geographic qualifiers and Saint/State remain part of the identity.
+        words = re.findall(r'[a-z0-9]+', str(value).lower())
+        keys.add(''.join(word for word in words if word not in {'the', 'of', 'college', 'university'}))
+    return keys - {''}
+
+
+def _school_urls(game, side):
+    metadata = game.get(side + '_source') or {}
+    urls = []
+    expected = _school_keys([game[side + '_team_name'], *metadata.get('aliases', [])])
+    for slug in CONFERENCES:
+        for name, abbreviation, domain in conference_teams(slug, game['sport']):
+            if expected & _school_keys([name, *school_aliases(name, abbreviation)]):
+                urls.append('https://' + domain)
+    if metadata.get('athletics_url'):
+        urls.append(metadata['athletics_url'])
+    result = []
+    for url in urls:
+        try:
+            parsed = urlsplit(canonical_url(url))
+            schedule = urlunsplit((parsed.scheme, parsed.netloc,
+                                   f'/sports/{game["sport"]}/schedule/{game["date"].year}', 'grid=true', ''))
+        except (SourceError, ValueError):
+            continue
+        if schedule not in result:
+            result.append(schedule)
+    return result
+
+
+def _schedule_time(value):
+    text = value.strip().lower().replace('.', '').replace(' ', '')
+    if text in {'noon', '12noon'}:
+        return dt.time(12)
+    for pattern in ('%I:%M%p', '%I%p'):
+        try:
+            return dt.datetime.strptime(text, pattern).time()
+        except ValueError:
+            pass
+    return None
+
+
+def parse_school_schedule(content, *, source_url, season, sport):
+    """Read Sidearm's explicit grid fields without guessing card layouts."""
+    if sport not in {'baseball', 'softball'}:
+        raise SourceError('Recovery sport must be baseball or softball.')
+    soup = BeautifulSoup(content, 'html.parser')
+    headings = ' '.join(tag.get_text(' ', strip=True) for tag in soup.select('title,h1,h2'))
+    if not re.search(rf'\b{season}\b.*\b{sport}\b.*\bschedule\b', headings, re.I):
+        raise SourceError(f'School source does not identify the {season} {sport} schedule.')
+    records = []
+    for table in soup.select('table'):
+        headers = [cell.get_text(' ', strip=True).lower() for cell in table.select('thead tr:last-child th')]
+        required = {'date', 'time', 'at', 'opponent', 'result', 'links'}
+        if not required <= set(headers):
+            continue
+        if len(headers) != len(set(headers)):
+            raise SourceError('School schedule contains duplicate grid headers.')
+        index = {value: number for number, value in enumerate(headers)}
+        for row in table.select('tr.sidearm-schedule-game'):
+            cells = row.find_all(['td', 'th'], recursive=False)
+            if len(cells) != len(headers):
+                raise SourceError('School schedule row/header alignment changed.')
+            result = cells[index['result']].get_text(' ', strip=True)
+            match = re.fullmatch(r'([WLT]),\s*(\d+)\s*-\s*(\d+)(?:\s*\([^)]*\))?', result, re.I)
+            if not match:
+                # Canceled, postponed, upcoming, and unfinished rows have no
+                # complete final score and cannot authorize recovery.
+                continue
+            date_text = cells[index['date']].get_text(' ', strip=True)
+            date_match = re.fullmatch(r'([A-Za-z]+ \d{1,2}, \d{4})(?:\s*\([A-Za-z]+\))?', date_text)
+            if not date_match:
+                raise SourceError(f'School schedule has an unsupported date {date_text!r}.')
+            try:
+                date = dt.datetime.strptime(date_match.group(1), '%B %d, %Y').date()
+            except ValueError as exc:
+                raise SourceError(f'School schedule has an invalid date {date_text!r}.') from exc
+            if date.year != season:
+                raise SourceError('School schedule row is outside the requested season.')
+            school_score, opponent_score = int(match.group(2)), int(match.group(3))
+            decision = match.group(1).upper()
+            if decision != ('W' if school_score > opponent_score else 'L' if school_score < opponent_score else 'T'):
+                raise SourceError('School schedule decision conflicts with its final score.')
+            links = cells[index['links']].select('.sidearm-schedule-game-links-boxscore a[href]')
+            urls = list(dict.fromkeys(canonical_url(urljoin(source_url, link['href'])) for link in links))
+            if len(urls) > 1:
+                raise SourceError('School schedule row lists conflicting box scores.')
+            records.append({'date': date, 'time': cells[index['time']].get_text(' ', strip=True),
+                            'at': cells[index['at']].get_text(' ', strip=True).lower(),
+                            'opponent': cells[index['opponent']].get_text(' ', strip=True),
+                            'school_score': school_score, 'opponent_score': opponent_score,
+                            'box_score_url': urls[0] if urls else ''})
+    if not records:
+        raise SourceError('No completed school schedule grid rows found.')
+    return records
+
+
+def recover_boxscore(game, *, capture_dir=None):
+    """Return a uniquely verified alternate URL and provenance, or None."""
+    if game.get('sport') not in {'baseball', 'softball'} or any(game.get(side + '_score') is None for side in ('away', 'home')):
+        return None
+    failed_url = canonical_url(game['box_score_url']) if game.get('box_score_url') else ''
+    for side, other_side in (('home', 'away'), ('away', 'home')):
+        metadata = game.get(other_side + '_source') or {}
+        opponent_keys = _school_keys([game[other_side + '_team_name'], *metadata.get('aliases', [])])
+        for schedule_url in _school_urls(game, side):
+            try:
+                rows = parse_school_schedule(fetch_source(schedule_url, capture_dir=capture_dir), source_url=schedule_url,
+                                             season=game['date'].year, sport=game['sport'])
+            except SourceError:
+                continue
+            same_day = [row for row in rows if row['date'] == game['date'] and _school_keys([row['opponent']]) & opponent_keys]
+            if len(same_day) > 1:
+                times = [_schedule_time(row['time']) for row in same_day]
+                if None in times or len(times) != len(set(times)):
+                    # An ambiguous start time cannot establish a DH ordinal.
+                    continue
+                same_day.sort(key=lambda row: _schedule_time(row['time']))
+            for number, row in enumerate(same_day, 1):
+                if number != game['game_number']:
+                    continue
+                if row['at'] not in {side, 'neutral'}:
+                    continue
+                if (row['school_score'], row['opponent_score']) != (game[side + '_score'], game[other_side + '_score']):
+                    continue
+                url = row['box_score_url']
+                if not url or url == failed_url:
+                    continue
+                evidence = {'schedule_url': schedule_url, 'school': game[side + '_team_name'],
+                            'date': row['date'].isoformat(), 'opponent': row['opponent'], 'game_number': number,
+                            'school_score': row['school_score'], 'opponent_score': row['opponent_score']}
+                return {'box_score_url': url, 'provenance': [evidence]}
+    return None
