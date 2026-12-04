@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://athletics.carthage.edu/sports/baseball",
+  "fetched_at": "2026-12-04T18:47:03.790677+00:00",
+  "sha256": "d5156b76c79c93daa1172a5b2ae36b9e84eaeaf5dd194cba27ba78da4a0099d9",
+  "file": "d5156b76c79c93daa1172a5b2ae36b9e84eaeaf5dd194cba27ba78da4a0099d9.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "metadata_file": "d5156b76c79c93daa1172a5b2ae36b9e84eaeaf5dd194cba27ba78da4a0099d9-2831fbbf43e3d8af.source.json"
+}

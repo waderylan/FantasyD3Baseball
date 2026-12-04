@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://centennial.org/standings.aspx?path=baseball",
+  "fetched_at": "2026-12-04T18:49:10.156435+00:00",
+  "sha256": "9b251a33728e1b3ffb584b3e0a26d6139a5848a5f6b4077550746e2d1198c0d1",
+  "file": "9b251a33728e1b3ffb584b3e0a26d6139a5848a5f6b4077550746e2d1198c0d1.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "metadata_file": "9b251a33728e1b3ffb584b3e0a26d6139a5848a5f6b4077550746e2d1198c0d1-85b96eca10ef80b3.source.json"
+}

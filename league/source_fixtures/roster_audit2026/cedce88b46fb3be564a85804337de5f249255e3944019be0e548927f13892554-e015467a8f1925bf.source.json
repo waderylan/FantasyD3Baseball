@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://athletics.millikin.edu/roster.aspx?path=baseball&season=2026",
+  "fetched_at": "2026-12-04T18:46:59.784969+00:00",
+  "sha256": "cedce88b46fb3be564a85804337de5f249255e3944019be0e548927f13892554",
+  "file": "cedce88b46fb3be564a85804337de5f249255e3944019be0e548927f13892554.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "metadata_file": "cedce88b46fb3be564a85804337de5f249255e3944019be0e548927f13892554-e015467a8f1925bf.source.json"
+}

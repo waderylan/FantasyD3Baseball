@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://libertyleagueathletics.com/standings.aspx?path=baseball",
+  "fetched_at": "2026-12-04T18:45:38.930201+00:00",
+  "sha256": "b98b7d5bdd74556c193acda8a764a64db9e25606d212baed4c429f814a1ba329",
+  "file": "b98b7d5bdd74556c193acda8a764a64db9e25606d212baed4c429f814a1ba329.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "metadata_file": "b98b7d5bdd74556c193acda8a764a64db9e25606d212baed4c429f814a1ba329-eb2db9072e11c35b.source.json"
+}

@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://nescac.com/standings.aspx?path=softball",
+  "fetched_at": "2026-12-04T18:49:11.638273+00:00",
+  "sha256": "666194cd1ba0f78a1dd8a2342d1fbc156f14d4fbb0a2ebc3edfb1de092c6d469",
+  "file": "666194cd1ba0f78a1dd8a2342d1fbc156f14d4fbb0a2ebc3edfb1de092c6d469.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "metadata_file": "666194cd1ba0f78a1dd8a2342d1fbc156f14d4fbb0a2ebc3edfb1de092c6d469-bed3514c33ef8d1f.source.json"
+}

@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://newmacsports.com/standings.aspx?path=baseball",
+  "fetched_at": "2026-12-04T18:49:13.078773+00:00",
+  "sha256": "c7218bc6cb7a7f7a425d9a42e964aa27efc2f3b762a16f649e699afa2de11004",
+  "file": "c7218bc6cb7a7f7a425d9a42e964aa27efc2f3b762a16f649e699afa2de11004.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "metadata_file": "c7218bc6cb7a7f7a425d9a42e964aa27efc2f3b762a16f649e699afa2de11004-f84639dd6d12aae3.source.json"
+}

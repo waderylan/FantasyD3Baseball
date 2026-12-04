@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://centennial.org/standings.aspx?path=softball",
+  "fetched_at": "2026-12-04T18:45:50.368960+00:00",
+  "sha256": "b51d17cd5e1cddb5fbf3eea1d55f42c509de5c777102da8e1fc698f71db940a7",
+  "file": "b51d17cd5e1cddb5fbf3eea1d55f42c509de5c777102da8e1fc698f71db940a7.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "metadata_file": "b51d17cd5e1cddb5fbf3eea1d55f42c509de5c777102da8e1fc698f71db940a7-a3d0d8d1fea8ca05.source.json"
+}

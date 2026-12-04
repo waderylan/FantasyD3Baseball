@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://athletics.wheaton.edu/sports/baseball/roster/2026",
+  "fetched_at": "2026-12-04T18:47:00.712207+00:00",
+  "sha256": "a3b7248bf167efdc40d3301cb0477a85f38a6bbc173e5fd2d92a83cd927532fd",
+  "file": "a3b7248bf167efdc40d3301cb0477a85f38a6bbc173e5fd2d92a83cd927532fd.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "metadata_file": "a3b7248bf167efdc40d3301cb0477a85f38a6bbc173e5fd2d92a83cd927532fd-a3f950178d8e30fd.source.json"
+}

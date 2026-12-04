@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://empire8.com/standings.aspx?path=baseball",
+  "fetched_at": "2026-12-04T18:46:01.852329+00:00",
+  "sha256": "a46d2b881ac6620b2030c7656e02f01ecbd6cc1f7b1a0dd0df7dc9ea56466233",
+  "file": "a46d2b881ac6620b2030c7656e02f01ecbd6cc1f7b1a0dd0df7dc9ea56466233.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "metadata_file": "a46d2b881ac6620b2030c7656e02f01ecbd6cc1f7b1a0dd0df7dc9ea56466233-7f9b011030e4e288.source.json"
+}

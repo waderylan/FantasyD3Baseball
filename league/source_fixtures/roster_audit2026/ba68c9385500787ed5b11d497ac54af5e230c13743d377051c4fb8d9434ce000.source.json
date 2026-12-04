@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://newmacsports.com/standings.aspx?path=softball",
+  "fetched_at": "2026-12-04T18:49:10.041112+00:00",
+  "sha256": "ba68c9385500787ed5b11d497ac54af5e230c13743d377051c4fb8d9434ce000",
+  "file": "ba68c9385500787ed5b11d497ac54af5e230c13743d377051c4fb8d9434ce000.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "metadata_file": "ba68c9385500787ed5b11d497ac54af5e230c13743d377051c4fb8d9434ce000-76d79699d0e1771d.source.json"
+}

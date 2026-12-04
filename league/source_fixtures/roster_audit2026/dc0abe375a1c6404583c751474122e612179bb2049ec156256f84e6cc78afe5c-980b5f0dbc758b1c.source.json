@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://athletics.carthage.edu/sports/softball/roster",
+  "fetched_at": "2026-12-04T18:47:10.305201+00:00",
+  "sha256": "dc0abe375a1c6404583c751474122e612179bb2049ec156256f84e6cc78afe5c",
+  "file": "dc0abe375a1c6404583c751474122e612179bb2049ec156256f84e6cc78afe5c.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "metadata_file": "dc0abe375a1c6404583c751474122e612179bb2049ec156256f84e6cc78afe5c-980b5f0dbc758b1c.source.json"
+}

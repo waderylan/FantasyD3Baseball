@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://gopios.com/sports/baseball/roster/2026",
+  "fetched_at": "2026-12-04T18:49:10.745845+00:00",
+  "sha256": "a0b5f1082f5a7d3159ebc76ea0cd6cf213a4f979c8ee985eb02d44fb9d06c85f",
+  "file": "a0b5f1082f5a7d3159ebc76ea0cd6cf213a4f979c8ee985eb02d44fb9d06c85f.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "metadata_file": "a0b5f1082f5a7d3159ebc76ea0cd6cf213a4f979c8ee985eb02d44fb9d06c85f-afe5b7986c5baf27.source.json"
+}

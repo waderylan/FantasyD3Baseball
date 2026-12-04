@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://littleeast.com/standings.aspx?path=baseball",
+  "fetched_at": "2026-12-04T18:49:13.186584+00:00",
+  "sha256": "f42780d9079908516e5e00d5942cc21efa8d93e1f0d0c9b9b4b461d16dcbc183",
+  "file": "f42780d9079908516e5e00d5942cc21efa8d93e1f0d0c9b9b4b461d16dcbc183.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "metadata_file": "f42780d9079908516e5e00d5942cc21efa8d93e1f0d0c9b9b4b461d16dcbc183-fef55c657f12abff.source.json"
+}

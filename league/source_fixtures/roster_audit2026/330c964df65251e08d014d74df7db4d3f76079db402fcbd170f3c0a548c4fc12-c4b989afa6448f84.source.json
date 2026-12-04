@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://athletics.carthage.edu/roster.aspx?path=softball&season=2026",
+  "fetched_at": "2026-12-04T18:47:07.820290+00:00",
+  "sha256": "330c964df65251e08d014d74df7db4d3f76079db402fcbd170f3c0a548c4fc12",
+  "file": "330c964df65251e08d014d74df7db4d3f76079db402fcbd170f3c0a548c4fc12.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "metadata_file": "330c964df65251e08d014d74df7db4d3f76079db402fcbd170f3c0a548c4fc12-c4b989afa6448f84.source.json"
+}

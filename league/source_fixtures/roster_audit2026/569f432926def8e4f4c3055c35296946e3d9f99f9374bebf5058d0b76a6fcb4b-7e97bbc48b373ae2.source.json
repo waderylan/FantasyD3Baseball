@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://athletics.carthage.edu/roster.aspx?path=baseball&season=2026",
+  "fetched_at": "2026-12-04T18:47:01.864321+00:00",
+  "sha256": "569f432926def8e4f4c3055c35296946e3d9f99f9374bebf5058d0b76a6fcb4b",
+  "file": "569f432926def8e4f4c3055c35296946e3d9f99f9374bebf5058d0b76a6fcb4b.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "metadata_file": "569f432926def8e4f4c3055c35296946e3d9f99f9374bebf5058d0b76a6fcb4b-7e97bbc48b373ae2.source.json"
+}

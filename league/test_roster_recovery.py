@@ -90,3 +90,67 @@ class RosterRecoveryTests(SimpleTestCase):
             with self.assertRaises(SourceError):
                 recover_roster(athletics_url='https://example.edu', season=2026, sport='softball')
         render.assert_not_called()
+
+
+class CapturedRosterAuditTests(SimpleTestCase):
+    @classmethod
+    def setUpClass(cls):
+        import json
+        from pathlib import Path
+        super().setUpClass()
+        cls.root = Path(__file__).parent / 'source_fixtures' / 'roster_audit2026'
+        cls.manifest = json.loads((cls.root / 'manifest.json').read_text(encoding='utf-8'))
+
+    def captured_fetch(self, url, **kwargs):
+        from league.sources import canonical_url, read_capture
+        captures = {canonical_url(key): value for key, value in self.manifest['captures'].items()}
+        entry = captures.get(canonical_url(url))
+        if entry is None:
+            raise SourceError('No captured official response; network disabled during replay.')
+        return read_capture(self.root / entry['metadata'])[0]
+
+    def test_all_captures_preserve_response_digests_and_redirect_destinations(self):
+        from league.sources import canonical_url, read_capture
+        for url, entry in self.manifest['captures'].items():
+            with self.subTest(url=url):
+                content, metadata = read_capture(self.root / entry['metadata'])
+                self.assertTrue(content)
+                self.assertEqual(canonical_url(metadata['url']), canonical_url(entry['final_url']))
+
+    def test_every_membership_replays_from_its_official_sport_and_season_standings(self):
+        from league.catalog_discovery import parse_standings
+        audit = self.manifest['audit']
+        self.assertEqual(len(audit['memberships']), 20)
+        self.assertEqual(sum(len(case['members']) for case in audit['memberships']), 193)
+        for case in audit['memberships']:
+            with self.subTest(conference=case['conference'], sport=case['sport']):
+                self.assertEqual(case['status'], 'verified')
+                members = parse_standings(self.captured_fetch(case['url']), source_url=case['url'],
+                                          season=2026, sport=case['sport'])
+                self.assertEqual([member['label'] for member in members], case['members'])
+
+    def test_all_published_rosters_replay_with_exact_identity_counts_and_pending_positions(self):
+        from league.catalog_sources import ROSTER_POSITION_CORRECTIONS
+        audit = self.manifest['audit']
+        self.assertEqual(len(audit['sources']), 193)
+        self.assertEqual(audit['summary'], {'memberships_verified': 193, 'rosters_verified': 187,
+                         'rosters_with_pending_positions': 4, 'rosters_blocked': 2})
+        pending = []
+        with patch('league.roster_recovery.fetch_source', side_effect=self.captured_fetch):
+            for source in audit['sources']:
+                with self.subTest(team=source['team'], sport=source['sport']):
+                    if source['status'] == 'blocked':
+                        self.assertEqual(source['team'], 'NJANJCU')
+                        self.assertIn('2026', source['error'])
+                        continue
+                    corrections = ROSTER_POSITION_CORRECTIONS.get((source['team'], source['sport'], 2026), {})
+                    records = parse_roster_with_biographies(self.captured_fetch(source['url']),
+                        source_url=source['url'], season=2026, sport=source['sport'],
+                        position_overrides={key: value['position'] for key, value in corrections.items()},
+                        allow_unknown_positions=True)
+                    self.assertEqual(len(records), source['players'])
+                    actual = [record['source_id'] for record in records if record['position'] == 'UNK']
+                    self.assertEqual(actual, [record['source_id'] for record in source['pending_positions']])
+                    pending.extend((source['team'], source['sport'], value) for value in actual)
+        self.assertEqual(len(pending), 6)
+        self.assertEqual({value[2] for value in pending}, {'12068', '17479', '17401', '17403', '17410', '17004'})

@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://nescac.com/standings.aspx?path=baseball",
+  "fetched_at": "2026-12-04T18:45:42.384942+00:00",
+  "sha256": "a14af9ac920090ac1207c1e52a6a73bd0c7cbd53bbab120908ab5e6aab96c292",
+  "file": "a14af9ac920090ac1207c1e52a6a73bd0c7cbd53bbab120908ab5e6aab96c292.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "metadata_file": "a14af9ac920090ac1207c1e52a6a73bd0c7cbd53bbab120908ab5e6aab96c292-0447814a2ab91f5e.source.json"
+}

@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://athletics.carthage.edu/sports/baseball/roster",
+  "fetched_at": "2026-12-04T18:47:05.472692+00:00",
+  "sha256": "c0f20a2f9eacb054093b980f90208a1ac4d5440eadf3a203adf46aff7ba1d01b",
+  "file": "c0f20a2f9eacb054093b980f90208a1ac4d5440eadf3a203adf46aff7ba1d01b.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "metadata_file": "c0f20a2f9eacb054093b980f90208a1ac4d5440eadf3a203adf46aff7ba1d01b-26804b6f342ea7d3.source.json"
+}

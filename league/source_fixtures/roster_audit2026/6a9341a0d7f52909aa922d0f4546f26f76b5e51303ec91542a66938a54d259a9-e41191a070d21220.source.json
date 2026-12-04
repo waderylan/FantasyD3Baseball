@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://njacsports.com/standings.aspx?path=baseball",
+  "fetched_at": "2026-12-04T18:46:03.624845+00:00",
+  "sha256": "6a9341a0d7f52909aa922d0f4546f26f76b5e51303ec91542a66938a54d259a9",
+  "file": "6a9341a0d7f52909aa922d0f4546f26f76b5e51303ec91542a66938a54d259a9.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "metadata_file": "6a9341a0d7f52909aa922d0f4546f26f76b5e51303ec91542a66938a54d259a9-e41191a070d21220.source.json"
+}

@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://libertyleagueathletics.com/standings.aspx?path=softball",
+  "fetched_at": "2026-12-04T18:45:39.618129+00:00",
+  "sha256": "bea01543ee6445162e592e18c1507e3877186d3288323aa0575024f58fcd4429",
+  "file": "bea01543ee6445162e592e18c1507e3877186d3288323aa0575024f58fcd4429.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "metadata_file": "bea01543ee6445162e592e18c1507e3877186d3288323aa0575024f58fcd4429-49da297e5ecdf721.source.json"
+}

@@ -1,5 +1,6 @@
 """Read-only, repeatable official membership and roster source audit."""
 import datetime as dt
+import hashlib
 import json
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
@@ -41,6 +42,8 @@ class Command(BaseCommand):
             raise CommandError('Unknown conference selection.')
         sports = ['baseball', 'softball'] if options['sport'] == 'all' else [options['sport']]
         report = {'schema': 1, 'season': season, 'started_at': dt.datetime.now(dt.timezone.utc).isoformat(),
+                  'parser_sha256': hashlib.sha256((Path(__file__).resolve().parents[2] / 'sources.py').read_bytes()).hexdigest(),
+                  'recovery_sha256': hashlib.sha256((Path(__file__).resolve().parents[2] / 'roster_recovery.py').read_bytes()).hexdigest(),
                   'allow_unknown_positions': options['allow_unknown_positions'], 'memberships': [], 'sources': [], 'failures': 0}
         jobs = []
         for slug in selected:
