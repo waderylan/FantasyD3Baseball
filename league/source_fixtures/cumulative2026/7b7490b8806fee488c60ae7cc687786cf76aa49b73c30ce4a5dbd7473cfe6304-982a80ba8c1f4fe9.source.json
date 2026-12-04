@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "url": "https://nescac.com/stats.aspx?path=softball&year=2026",
+  "fetched_at": "2026-12-04T18:11:37.353236+00:00",
+  "sha256": "7b7490b8806fee488c60ae7cc687786cf76aa49b73c30ce4a5dbd7473cfe6304",
+  "file": "7b7490b8806fee488c60ae7cc687786cf76aa49b73c30ce4a5dbd7473cfe6304.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "requested_url": "https://nescac.com/stats.aspx?path=softball&year=2026",
+  "transport": "http",
+  "metadata_file": "7b7490b8806fee488c60ae7cc687786cf76aa49b73c30ce4a5dbd7473cfe6304-982a80ba8c1f4fe9.source.json"
+}

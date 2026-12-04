@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "url": "https://odaconline.com/stats.aspx?path=softball&year=2026",
+  "fetched_at": "2026-12-04T21:47:21.772549+00:00",
+  "sha256": "0b426aaf507ebadbd017098a7be25dafaac424016f1c4c457053f8bee24b2a4e",
+  "file": "0b426aaf507ebadbd017098a7be25dafaac424016f1c4c457053f8bee24b2a4e.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "requested_url": "https://odaconline.com/stats.aspx?path=softball&year=2026",
+  "transport": "http",
+  "metadata_file": "0b426aaf507ebadbd017098a7be25dafaac424016f1c4c457053f8bee24b2a4e-2d056fa87f00c013.source.json"
+}

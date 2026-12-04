@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "url": "https://cciw.org/stats.aspx?path=baseball&year=2026",
+  "fetched_at": "2026-12-04T21:46:33.374695+00:00",
+  "sha256": "a1493a18f1b25e608f67831fa97e381ca93fe4c1f5c9f787c6eb0e2e23b8a86e",
+  "file": "a1493a18f1b25e608f67831fa97e381ca93fe4c1f5c9f787c6eb0e2e23b8a86e.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "requested_url": "https://cciw.org/stats.aspx?path=baseball&year=2026",
+  "transport": "http",
+  "metadata_file": "a1493a18f1b25e608f67831fa97e381ca93fe4c1f5c9f787c6eb0e2e23b8a86e-c853e61cd5c6ec0c.source.json"
+}

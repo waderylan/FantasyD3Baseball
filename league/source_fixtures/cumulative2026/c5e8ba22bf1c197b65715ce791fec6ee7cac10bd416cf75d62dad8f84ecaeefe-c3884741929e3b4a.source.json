@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "url": "https://cciw.org/stats.aspx?path=softball&year=2026",
+  "fetched_at": "2026-12-04T21:46:36.470652+00:00",
+  "sha256": "c5e8ba22bf1c197b65715ce791fec6ee7cac10bd416cf75d62dad8f84ecaeefe",
+  "file": "c5e8ba22bf1c197b65715ce791fec6ee7cac10bd416cf75d62dad8f84ecaeefe.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "requested_url": "https://cciw.org/stats.aspx?path=softball&year=2026",
+  "transport": "http",
+  "metadata_file": "c5e8ba22bf1c197b65715ce791fec6ee7cac10bd416cf75d62dad8f84ecaeefe-c3884741929e3b4a.source.json"
+}

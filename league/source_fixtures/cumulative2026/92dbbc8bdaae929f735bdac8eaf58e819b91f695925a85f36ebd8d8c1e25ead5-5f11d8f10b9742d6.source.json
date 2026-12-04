@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "url": "https://newmacsports.com/stats.aspx?path=baseball&year=2026",
+  "fetched_at": "2026-12-04T18:11:24.089496+00:00",
+  "sha256": "92dbbc8bdaae929f735bdac8eaf58e819b91f695925a85f36ebd8d8c1e25ead5",
+  "file": "92dbbc8bdaae929f735bdac8eaf58e819b91f695925a85f36ebd8d8c1e25ead5.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "requested_url": "https://newmacsports.com/stats.aspx?path=baseball&year=2026",
+  "transport": "http",
+  "metadata_file": "92dbbc8bdaae929f735bdac8eaf58e819b91f695925a85f36ebd8d8c1e25ead5-5f11d8f10b9742d6.source.json"
+}

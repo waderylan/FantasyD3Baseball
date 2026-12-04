@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "url": "https://njacsports.com/stats.aspx?path=baseball&year=2026",
+  "fetched_at": "2026-12-04T21:47:07.587778+00:00",
+  "sha256": "a723c5d6573fa78caa48436e59b6cccb3aeacc665d39b300acf52124bf592215",
+  "file": "a723c5d6573fa78caa48436e59b6cccb3aeacc665d39b300acf52124bf592215.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "requested_url": "https://njacsports.com/stats.aspx?path=baseball&year=2026",
+  "transport": "http",
+  "metadata_file": "a723c5d6573fa78caa48436e59b6cccb3aeacc665d39b300acf52124bf592215-c5ace3c6bfff716b.source.json"
+}

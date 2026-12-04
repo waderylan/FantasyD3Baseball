@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "url": "https://libertyleagueathletics.com/stats.aspx?path=baseball&year=2026",
+  "fetched_at": "2026-12-04T18:07:46.871036+00:00",
+  "sha256": "96ade92e8e55e94e233904f80344f02b9762e6065fc1f46f9b11721d9da68b20",
+  "file": "96ade92e8e55e94e233904f80344f02b9762e6065fc1f46f9b11721d9da68b20.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "requested_url": "https://libertyleagueathletics.com/stats.aspx?path=baseball&year=2026",
+  "transport": "http",
+  "metadata_file": "96ade92e8e55e94e233904f80344f02b9762e6065fc1f46f9b11721d9da68b20-245fbbe89a18c25e.source.json"
+}

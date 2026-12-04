@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "url": "https://littleeast.com/stats.aspx?path=baseball&year=2026",
+  "fetched_at": "2026-12-04T21:46:53.459970+00:00",
+  "sha256": "331c1a6bfaf1d803f418ce0c7ef59448a29cb3ad7883b7cbdf456a200ca22216",
+  "file": "331c1a6bfaf1d803f418ce0c7ef59448a29cb3ad7883b7cbdf456a200ca22216.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "requested_url": "https://littleeast.com/stats.aspx?path=baseball&year=2026",
+  "transport": "http",
+  "metadata_file": "331c1a6bfaf1d803f418ce0c7ef59448a29cb3ad7883b7cbdf456a200ca22216-091d5f3ae839b232.source.json"
+}

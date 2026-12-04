@@ -6,7 +6,8 @@ from pathlib import Path
 from django.core.management.base import BaseCommand, CommandError
 from django.db.models import Sum
 
-from league.ingestion import resolve_team, selected_conferences
+from league.cumulative_audit import resolve_cumulative_team
+from league.ingestion import selected_conferences
 from league.models import ConferenceMembership, HittingGameLog, PitchingGameLog
 from league.sources import SourceError, fetch_source, parse_season_totals
 
@@ -24,6 +25,7 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         season = options['season']
         report = {'schema': 1, 'season': season, 'sport': options['sport'], 'conferences': [], 'failures': 0}
+        Path(options['report']).parent.mkdir(parents=True, exist_ok=True)
         try:
             conferences = selected_conferences(options['conference'])
         except SourceError as exc:
@@ -37,7 +39,9 @@ class Command(BaseCommand):
                 expected_ids = set(ConferenceMembership.objects.filter(conference=conference, season=season, sport=options['sport']).values_list('team_id', flat=True))
                 seen_ids = set()
                 for team_name in published['hitting']:
-                    team = resolve_team(team_name, sport=options['sport'])
+                    team = resolve_cumulative_team(team_name, conference=conference, sport=options['sport'], season=season)
+                    if team.pk in seen_ids:
+                        raise SourceError(f'Multiple cumulative names resolve to {team.abbreviation}.')
                     seen_ids.add(team.pk)
                     entry = {'team': team.abbreviation, 'differences': []}
                     for kind, model in [('hitting', HittingGameLog), ('pitching', PitchingGameLog)]:

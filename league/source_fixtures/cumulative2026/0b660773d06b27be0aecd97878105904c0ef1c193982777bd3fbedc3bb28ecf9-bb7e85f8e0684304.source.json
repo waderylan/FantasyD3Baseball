@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "url": "https://empire8.com/stats.aspx?path=baseball&year=2026",
+  "fetched_at": "2026-12-04T21:46:42.655286+00:00",
+  "sha256": "0b660773d06b27be0aecd97878105904c0ef1c193982777bd3fbedc3bb28ecf9",
+  "file": "0b660773d06b27be0aecd97878105904c0ef1c193982777bd3fbedc3bb28ecf9.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "requested_url": "https://empire8.com/stats.aspx?path=baseball&year=2026",
+  "transport": "http",
+  "metadata_file": "0b660773d06b27be0aecd97878105904c0ef1c193982777bd3fbedc3bb28ecf9-bb7e85f8e0684304.source.json"
+}

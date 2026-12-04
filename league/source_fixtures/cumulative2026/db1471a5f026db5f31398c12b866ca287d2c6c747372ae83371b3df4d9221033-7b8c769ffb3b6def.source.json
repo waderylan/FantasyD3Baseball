@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "url": "https://centennial.org/stats.aspx?path=softball&year=2026",
+  "fetched_at": "2026-12-04T18:11:43.087366+00:00",
+  "sha256": "db1471a5f026db5f31398c12b866ca287d2c6c747372ae83371b3df4d9221033",
+  "file": "db1471a5f026db5f31398c12b866ca287d2c6c747372ae83371b3df4d9221033.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "requested_url": "https://centennial.org/stats.aspx?path=softball&year=2026",
+  "transport": "http",
+  "metadata_file": "db1471a5f026db5f31398c12b866ca287d2c6c747372ae83371b3df4d9221033-7b8c769ffb3b6def.source.json"
+}

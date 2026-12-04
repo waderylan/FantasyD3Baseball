@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "url": "https://wiacsports.com/stats.aspx?path=baseball&year=2026",
+  "fetched_at": "2026-12-04T21:47:26.476377+00:00",
+  "sha256": "f6013249b7d7c2ca3822bf3562b0ea2236a1b6475ee51016c2c56c3309af1fda",
+  "file": "f6013249b7d7c2ca3822bf3562b0ea2236a1b6475ee51016c2c56c3309af1fda.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "requested_url": "https://wiacsports.com/stats.aspx?path=baseball&year=2026",
+  "transport": "http",
+  "metadata_file": "f6013249b7d7c2ca3822bf3562b0ea2236a1b6475ee51016c2c56c3309af1fda-9391f0fb34d360e5.source.json"
+}

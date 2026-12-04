@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "url": "https://littleeast.com/stats.aspx?path=softball&year=2026",
+  "fetched_at": "2026-12-04T21:46:57.124512+00:00",
+  "sha256": "1b86f1322f5a5319e031be420425a71f62f24b0eff350995ac9a33dbe7b7e6de",
+  "file": "1b86f1322f5a5319e031be420425a71f62f24b0eff350995ac9a33dbe7b7e6de.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "requested_url": "https://littleeast.com/stats.aspx?path=softball&year=2026",
+  "transport": "http",
+  "metadata_file": "1b86f1322f5a5319e031be420425a71f62f24b0eff350995ac9a33dbe7b7e6de-7af7b1de6d887745.source.json"
+}

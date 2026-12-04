@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "url": "https://empire8.com/stats.aspx?path=softball&year=2026",
+  "fetched_at": "2026-12-04T21:46:46.430613+00:00",
+  "sha256": "5433670c636ec7a053819dd65208db5cf01d6b68f5d5e837301a13bf19b43774",
+  "file": "5433670c636ec7a053819dd65208db5cf01d6b68f5d5e837301a13bf19b43774.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "requested_url": "https://empire8.com/stats.aspx?path=softball&year=2026",
+  "transport": "http",
+  "metadata_file": "5433670c636ec7a053819dd65208db5cf01d6b68f5d5e837301a13bf19b43774-92497080bc703fc1.source.json"
+}

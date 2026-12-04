@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "url": "https://odaconline.com/stats.aspx?path=baseball&year=2026",
+  "fetched_at": "2026-12-04T21:47:16.182457+00:00",
+  "sha256": "d322aca6e063e2896c6594ca1d9bcebd10031f8996f4ba0e33c2320ef1f5b819",
+  "file": "d322aca6e063e2896c6594ca1d9bcebd10031f8996f4ba0e33c2320ef1f5b819.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "requested_url": "https://odaconline.com/stats.aspx?path=baseball&year=2026",
+  "transport": "http",
+  "metadata_file": "d322aca6e063e2896c6594ca1d9bcebd10031f8996f4ba0e33c2320ef1f5b819-c31e4586164f6194.source.json"
+}

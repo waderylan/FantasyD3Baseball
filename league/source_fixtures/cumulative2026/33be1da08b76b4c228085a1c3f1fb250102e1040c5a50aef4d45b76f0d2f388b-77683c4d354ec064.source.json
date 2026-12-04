@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "url": "https://centennial.org/stats.aspx?path=baseball&year=2026",
+  "fetched_at": "2026-12-04T18:11:16.853594+00:00",
+  "sha256": "33be1da08b76b4c228085a1c3f1fb250102e1040c5a50aef4d45b76f0d2f388b",
+  "file": "33be1da08b76b4c228085a1c3f1fb250102e1040c5a50aef4d45b76f0d2f388b.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "requested_url": "https://centennial.org/stats.aspx?path=baseball&year=2026",
+  "transport": "http",
+  "metadata_file": "33be1da08b76b4c228085a1c3f1fb250102e1040c5a50aef4d45b76f0d2f388b-77683c4d354ec064.source.json"
+}

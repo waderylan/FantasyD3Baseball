@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "url": "https://wiacsports.com/stats.aspx?path=softball&year=2026",
+  "fetched_at": "2026-12-04T21:47:30.070159+00:00",
+  "sha256": "67cbe69e19d61a183e2964b2dfea433afe848b3d026c55a0febc6315401df9ad",
+  "file": "67cbe69e19d61a183e2964b2dfea433afe848b3d026c55a0febc6315401df9ad.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "requested_url": "https://wiacsports.com/stats.aspx?path=softball&year=2026",
+  "transport": "http",
+  "metadata_file": "67cbe69e19d61a183e2964b2dfea433afe848b3d026c55a0febc6315401df9ad-43077026bbed47e7.source.json"
+}

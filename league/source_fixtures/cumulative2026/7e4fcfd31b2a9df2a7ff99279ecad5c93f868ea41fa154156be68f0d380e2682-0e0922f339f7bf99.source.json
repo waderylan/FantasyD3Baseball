@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "url": "https://newmacsports.com/stats.aspx?path=softball&year=2026",
+  "fetched_at": "2026-12-04T18:11:48.458331+00:00",
+  "sha256": "7e4fcfd31b2a9df2a7ff99279ecad5c93f868ea41fa154156be68f0d380e2682",
+  "file": "7e4fcfd31b2a9df2a7ff99279ecad5c93f868ea41fa154156be68f0d380e2682.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "requested_url": "https://newmacsports.com/stats.aspx?path=softball&year=2026",
+  "transport": "http",
+  "metadata_file": "7e4fcfd31b2a9df2a7ff99279ecad5c93f868ea41fa154156be68f0d380e2682-0e0922f339f7bf99.source.json"
+}
