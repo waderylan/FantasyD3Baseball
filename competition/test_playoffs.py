@@ -294,8 +294,9 @@ class PlayoffServiceTests(TestCase):
         from .playoff_demo import seed_sample_playoffs
         call_command('seed_demo', stdout=io.StringIO())
         demo = League.objects.get(sport='baseball', policy__is_demo=True)
+        before = list(PlayoffTournament.objects.filter(league=demo).values())
         CoachRosterEntry.objects.filter(league=demo).delete()
         coach = Coach.objects.create(real_team=self.school, first_name='Real', last_name='Coach')
         CoachRosterEntry.objects.create(league=demo, team=demo.teams.first(), coach=coach)
         with self.assertRaises(ValidationError):seed_sample_playoffs(demo)
-        self.assertFalse(PlayoffTournament.objects.filter(league=demo).exists())
+        self.assertEqual(list(PlayoffTournament.objects.filter(league=demo).values()), before)
