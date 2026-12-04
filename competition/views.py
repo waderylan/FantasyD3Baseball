@@ -219,14 +219,21 @@ def player_detail(request, league, player_id):
 @member
 @require_POST
 def player_action(request, league, player_id, action):
-    player = get_object_or_404(services.eligible_players(league), pk=player_id)
     target_team = request.team
     if request.POST.get('team_id'):
         if league.commissioner_id != request.user.pk:
             raise PermissionDenied
-        target_team = get_object_or_404(league.teams, pk=posted_id(request, 'team_id'))
+        target_team = league.teams.filter(pk=posted_id(request, 'team_id')).first()
     if target_team is None:
         raise PermissionDenied
+    if action in {'drop', 'move'}:
+        entry = get_object_or_404(target_team.roster.select_related('player'), league=league,
+                                 player_id=player_id, released_at__isnull=True)
+        player = entry.player
+    elif action == 'add':
+        player = get_object_or_404(services.eligible_players(league), pk=player_id)
+    else:
+        raise Http404
     try:
         if action == 'add':
             services.add_player(target_team, player, actor=request.user)
