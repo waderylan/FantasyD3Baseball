@@ -51,6 +51,7 @@ PLAYER_NAME_ALIASES = {
     ('TRICT', 'baseball', 2026): {
         'timmydomizio': {'source_id': '14224', 'source_url': 'https://bantamsports.com/sports/baseball/roster/timothy-domizio/14224'},
         'quinnsotero': {'source_id': '14243', 'source_url': 'https://bantamsports.com/sports/baseball/roster/quintin-sotero/14243'},
+        'aidanpotholm': {'source_id': '14292', 'source_url': 'https://bantamsports.com/sports/baseball/roster/aiden-potholm/14292'},
     },
     ('BATES', 'baseball', 2026): {
         'diegosarabia': {'source_id': '17228', 'source_url': 'https://gobatesbobcats.com/sports/baseball/roster/diego-r-sarabia/17228'},
@@ -67,6 +68,9 @@ PLAYER_NAME_ALIASES = {
     },
     ('EMPBRK', 'baseball', 2026): {
         'brendenpajak': {'source_id': '16245', 'source_url': 'https://gobrockport.com/sports/baseball/roster/brendan-pajak/16245'},
+    },
+    ('ODAEMU', 'baseball', 2026): {
+        'hadybruno': {'source_id': '4295', 'source_url': 'https://emuroyals.com/sports/baseball/roster/hadikell-bruno/4295'},
     },
     ('JHU', 'baseball', 2026): {
         'mikebaturin': {'source_id': '21448', 'source_url': 'https://hopkinssports.com/sports/baseball/roster/michael-baturin/21448'},

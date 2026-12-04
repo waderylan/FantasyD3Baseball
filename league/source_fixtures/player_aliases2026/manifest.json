@@ -54,6 +54,22 @@
     "https://gobrockport.com/sports/baseball/stats/2026": {
       "metadata": "2a87662379f8717e9d057f741144070f1ff9380afc0ecf0dde3de2b9245682b1-441b3b1f07212cb6.source.json",
       "final_url": "https://gobrockport.com/sports/baseball/stats/2026"
+    },
+    "https://bantamsports.com/sports/baseball/roster/aiden-potholm/14292": {
+      "metadata": "03fb645d1fbc9d6c6848918dc5f3b27533ac84957159406e8f0d69b0bd54db40-6eb2479c8211b016.source.json",
+      "final_url": "https://bantamsports.com/sports/baseball/roster/aiden-potholm/14292"
+    },
+    "https://bantamsports.com/sports/baseball/stats/2026/tufts-university/boxscore/10612": {
+      "metadata": "c58cb26854788af7950637714e9ce763281da17bc557434ad647622a6675eb03-befb6a0b55e9d358.source.json",
+      "final_url": "https://bantamsports.com/sports/baseball/stats/2026/tufts-university/boxscore/10612"
+    },
+    "https://emuroyals.com/sports/baseball/roster/hadikell-bruno/4295": {
+      "metadata": "8cc9084d96727b6df9f63a26e2a2b692817e89f322d95393ff31692ec5b84a7c-bdd9fea457d4a19a.source.json",
+      "final_url": "https://emuroyals.com/sports/baseball/roster/hadikell-bruno/4295"
+    },
+    "https://emuroyals.com/news/2026/4/7/baseball-diamond-royals-drop-odac-heartbreaker-at-washington-lee.aspx": {
+      "metadata": "b5451e320b922850093efdb766ab6e5f187be2170e8624cc6931339d2b594438-7459d6faaecd2436.source.json",
+      "final_url": "https://emuroyals.com/news/2026/4/7/baseball-diamond-royals-drop-odac-heartbreaker-at-washington-lee.aspx"
     }
   },
   "cases": [
@@ -206,6 +222,48 @@
       "proof_urls": [
         "https://gobrockport.com/sports/baseball/roster/brendan-pajak/16245",
         "https://gobrockport.com/sports/baseball/stats/2026"
+      ]
+    },
+    {
+      "team": "TRICT",
+      "first_name": "Aiden",
+      "last_name": "Potholm",
+      "source_id": "14292",
+      "source_url": "https://bantamsports.com/sports/baseball/roster/aiden-potholm/14292",
+      "aliases": [
+        {
+          "first_name": "Aidan",
+          "last_name": "Potholm"
+        }
+      ],
+      "proof_urls": [
+        "https://bantamsports.com/sports/baseball/roster/aiden-potholm/14292",
+        "https://bantamsports.com/sports/baseball/stats/2026/tufts-university/boxscore/10612"
+      ],
+      "proof_text": [
+        "Aidan Potholm",
+        "Potholm, Aiden"
+      ]
+    },
+    {
+      "team": "ODAEMU",
+      "first_name": "Hadikell",
+      "last_name": "Bruno",
+      "source_id": "4295",
+      "source_url": "https://emuroyals.com/sports/baseball/roster/hadikell-bruno/4295",
+      "aliases": [
+        {
+          "first_name": "Hady",
+          "last_name": "Bruno"
+        }
+      ],
+      "proof_urls": [
+        "https://emuroyals.com/sports/baseball/roster/hadikell-bruno/4295",
+        "https://emuroyals.com/news/2026/4/7/baseball-diamond-royals-drop-odac-heartbreaker-at-washington-lee.aspx"
+      ],
+      "proof_text": [
+        "Hady Bruno",
+        "Hadikell Bruno"
       ]
     }
   ]
