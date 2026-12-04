@@ -33,6 +33,8 @@ def member(view):
             return view(request, league, *args, **kwargs)
         if not request.user.is_authenticated:
             return redirect_to_login(request.get_full_path())
+        if getattr(request, 'demo_mode', False):
+            return redirect('competition:overview', league_id=request.demo_league_id)
         team = league.teams.filter(owner=request.user).first()
         if team is None and league.commissioner_id != request.user.pk and not request.user.is_superuser:
             raise Http404('League not found.')
@@ -348,7 +350,7 @@ def revoke_invitation(request, league, invitation_id):
 
 @member
 def trades(request, league):
-    if getattr(request, 'demo_mode', False):
+    if getattr(request, 'demo_mode', False) or getattr(request, 'inspection_mode', False):
         return render_league(request, 'trades', trades=Trade.objects.filter(league=league).select_related('sender', 'receiver').prefetch_related('items__player'))
     if request.team is None:
         raise PermissionDenied
@@ -378,7 +380,7 @@ def trade_action(request, league, trade_id, action):
 
 @member
 def disputes(request, league):
-    if getattr(request, 'demo_mode', False):
+    if getattr(request, 'demo_mode', False) or getattr(request, 'inspection_mode', False):
         return render_league(request, 'disputes', disputes=StatDispute.objects.filter(league=league).select_related('player', 'game__home_team', 'game__away_team', 'team'))
     if request.team is None:
         raise PermissionDenied

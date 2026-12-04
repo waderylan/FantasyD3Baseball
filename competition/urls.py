@@ -7,7 +7,7 @@ from . import management_views as management
 
 app_name = 'competition'
 urlpatterns = [
-    path('', views.leagues, name='leagues'),
+    path('leagues/', views.leagues, name='leagues'),
     path('register/', views.register, name='register'),
     path('login/', AccountLoginView.as_view(), name='login'),
     path('logout/', auth_views.LogoutView.as_view(), name='logout'),
@@ -45,3 +45,6 @@ urlpatterns = [
 
 from .preparation_urls import urlpatterns as preparation_patterns
 urlpatterns += preparation_patterns
+
+from .landing_urls import urlpatterns as landing_patterns
+urlpatterns = landing_patterns + urlpatterns

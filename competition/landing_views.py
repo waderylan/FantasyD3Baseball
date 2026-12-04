@@ -17,9 +17,9 @@ def catalog_coverage(params):
     if sport not in dict(SPORTS):
         sport = 'baseball'
     # A historical membership, not a school's current conference, determines scope.
-    memberships = ConferenceMembership.objects.filter(sport=sport, team__sport=sport)
+    memberships = ConferenceMembership.objects.filter(sport=sport, team__sport=sport, conference__is_sample=False)
     seasons = sorted(set(memberships.values_list('season', flat=True)) |
-                     set(Player.objects.filter(real_team__sport=sport).values_list('season', flat=True)), reverse=True)
+                     set(Player.objects.filter(real_team__sport=sport, real_team__conference__is_sample=False).values_list('season', flat=True)), reverse=True)
     default_season = seasons[0] if seasons else timezone.localdate().year
     raw_season = params.get('season', '')
     season = int(raw_season) if (raw_season.isascii() and raw_season.isdigit() and

@@ -60,10 +60,13 @@ class Command(BaseCommand):
 
     def _catalog(self, sport):
         conference, created = Conference.objects.get_or_create(slug=f'fantasy-d3-sample-{sport}', defaults={
-            'name': f'Sample {sport.title()} Conference', 'website_url': CATALOG_MARKER + sport,
+            'name': f'Sample {sport.title()} Conference', 'website_url': CATALOG_MARKER + sport, 'is_sample': True,
         })
         if conference.website_url != CATALOG_MARKER + sport:
             raise CommandError('The reserved sample conference is in use. No changes were committed.')
+        if not conference.is_sample:
+            conference.is_sample = True
+            conference.save(update_fields=['is_sample'])
         schools = []
         for index, name in enumerate(SCHOOLS):
             school, _ = RealTeam.objects.get_or_create(name=name, sport=sport, defaults={

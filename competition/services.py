@@ -67,7 +67,7 @@ def _conference_ids(conference_ids):
         selected = {int(pk) for pk in conference_ids}
     except (TypeError, ValueError):
         raise ValidationError('Select valid conferences.')
-    if not selected or Conference.objects.filter(pk__in=selected).count() != len(selected):
+    if not selected or Conference.objects.filter(pk__in=selected, is_sample=False).count() != len(selected):
         raise ValidationError('Select at least one valid conference.')
     return selected
 

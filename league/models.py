@@ -10,6 +10,7 @@ class Conference(models.Model):
     softball_calendar_url = models.URLField(max_length=500, blank=True)
     roster_directory_url = models.URLField(max_length=500, blank=True)
     adapter = models.CharField(max_length=30, default='sidearm')
+    is_sample = models.BooleanField(default=False)
 
     class Meta:
         ordering = ['name']
