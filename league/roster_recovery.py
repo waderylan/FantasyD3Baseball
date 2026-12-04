@@ -53,7 +53,7 @@ def biography_position(content, *, source_url, season, sport, player_name):
     if len(normalized) != 1:
         raise SourceError(f'Biography has no unique explicit {season} position or staff role.')
     value = values[0]
-    if value.casefold() in STAFF_ROLES:
+    if value.casefold() in STAFF_ROLES or re.search(r'\b(?:assistant|asst|coach|manager|mgr|staff)\b', value, re.I):
         return {'role': 'staff', 'value': value, 'source_url': source_url, 'season': season}
     return {'role': 'player', 'value': value, 'position': parse_position(value),
             'source_url': source_url, 'season': season}

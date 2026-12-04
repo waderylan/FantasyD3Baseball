@@ -89,8 +89,9 @@ class StatisticsSupplementTests(TestCase):
     def test_staff_biography_cannot_be_imported_as_unknown(self):
         identity = next(row for row in self.identities if row['source_id'] == '14234')
         bio = b'''<title>2026 Baseball Roster</title><h2 class="sidearm-roster-player-heading"><span class="sidearm-roster-player-name">Jordan Meirowitz</span></h2><div class="sidearm-roster-player-fields"><span class="sidearm-roster-player-field-label">Position</span><span>Manager</span></div>'''
-        with patch('league.roster_supplements.fetch_source', return_value=bio), self.assertRaisesMessage(SourceError, 'staff role'):
-            supplement_records(self.team, [identity], season=2026, allow_unknown_positions=True)
+        for role in (b'Manager', b'Assistant Coach'):
+            with self.subTest(role=role), patch('league.roster_supplements.fetch_source', return_value=bio.replace(b'Manager', role)), self.assertRaisesMessage(SourceError, 'staff role'):
+                supplement_records(self.team, [identity], season=2026, allow_unknown_positions=True)
         self.assertFalse(Player.objects.exists())
 
     def test_invalid_later_record_rolls_back_complete_team_supplement(self):
