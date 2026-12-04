@@ -1,26 +1,26 @@
 # 2026 bounded game-source coverage
 
-- Observed December 4, 2026: **100 finished games checked, 94 box scores parsed, 81 games validated, and 19 rejected.** Baseball validated 40/50; softball validated 41/50.
+- Observed December 4, 2026: **100 finished games checked, 94 box scores parsed, 85 games validated, and 15 rejected.** Baseball validated 44/50; softball validated 41/50.
 - Scope: ten official conference feeds for each sport, January 1 through December 31, 2026. The sample selects the earliest five final events per feed, ordered by date and source event ID.
-- Valid calendars contain 6,090 scheduled events, 5,676 finals, and 5,665 finals with a box-score URL. Seven additional finished events have missing opponent identities and remain separate reported errors. Counts are per feed; the same physical game can appear in multiple conferences.
+- Valid calendars contain 6,088 scheduled events, 5,675 finals, and 5,664 finals with a box-score URL. Seven additional finished events have missing opponent identities and remain separate reported errors. Counts are per feed; the same physical game can appear in multiple conferences.
 - The isolated database contains 193 program memberships, 191 verified roster sources, and 5,816 players. Six players retain unresolved `UNK` positions and remain ineligible for drafting. NJCU baseball and softball rosters remain unavailable.
-- The 81 validated games prepared 1,425 hitting/pitching player-log rows for teams in the selected conference memberships. External opponent teams remain explicit omissions from imported player lines.
+- The 85 validated games prepared 1,507 hitting/pitching player-log rows for teams in the selected conference memberships. External opponent teams remain explicit omissions from imported player lines.
 - Recovery found one alternate URL for WIAC baseball `70121`. Both primary and recovered boxes contain the same contradictory Trinity pitching totals; validated recoveries remain zero.
 
 | Conference | Sport | Scheduled | Final | Final URL | Checked | Parsed | Validated | Rejected | Calendar errors |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| centennial | baseball | 339 | 307 | 307 | 5 | 5 | 4 | 1 | 0 |
-| cciw | baseball | 278 | 273 | 272 | 5 | 4 | 2 | 3 | 0 |
-| empire8 | baseball | 273 | 240 | 237 | 5 | 5 | 4 | 1 | 0 |
+| centennial | baseball | 339 | 307 | 307 | 5 | 5 | 5 | 0 | 0 |
+| cciw | baseball | 278 | 273 | 272 | 5 | 4 | 3 | 2 | 0 |
+| empire8 | baseball | 273 | 239 | 236 | 5 | 5 | 4 | 1 | 0 |
 | liberty | baseball | 344 | 295 | 294 | 5 | 5 | 5 | 0 | 0 |
-| littleeast | baseball | 306 | 274 | 274 | 5 | 5 | 2 | 3 | 0 |
+| littleeast | baseball | 306 | 274 | 274 | 5 | 5 | 4 | 1 | 0 |
 | nescac | baseball | 288 | 271 | 271 | 5 | 5 | 5 | 0 | 0 |
 | newmac | baseball | 295 | 268 | 268 | 5 | 5 | 5 | 0 | 0 |
 | njac | baseball | 315 | 314 | 314 | 5 | 5 | 4 | 1 | 0 |
 | odac | baseball | 371 | 338 | 338 | 5 | 5 | 5 | 0 | 0 |
 | wiac | baseball | 219 | 219 | 218 | 5 | 4 | 4 | 1 | 0 |
 | centennial | softball | 309 | 279 | 279 | 5 | 3 | 2 | 3 | 0 |
-| cciw | softball | 292 | 284 | 279 | 5 | 5 | 3 | 2 | 0 |
+| cciw | softball | 290 | 284 | 279 | 5 | 5 | 3 | 2 | 2 |
 | empire8 | softball | 332 | 310 | 310 | 5 | 5 | 5 | 0 | 0 |
 | liberty | softball | 268 | 237 | 237 | 5 | 4 | 3 | 2 | 0 |
 | littleeast | softball | 313 | 269 | 269 | 5 | 5 | 5 | 0 | 1 |
@@ -29,16 +29,16 @@
 | njac | softball | 305 | 305 | 305 | 5 | 5 | 5 | 0 | 0 |
 | odac | softball | 338 | 330 | 330 | 5 | 5 | 5 | 0 | 5 |
 | wiac | softball | 265 | 265 | 265 | 5 | 5 | 4 | 1 | 0 |
-| **Total** | **Both** | **6090** | **5676** | **5665** | **100** | **94** | **81** | **19** | **7** |
+| **Total** | **Both** | **6088** | **5675** | **5664** | **100** | **94** | **85** | **15** | **7** |
 
 ## Evidence and validation
 
 - The [sample manifest](../../league/source_fixtures/game_coverage2026/manifest.json) records event IDs, dates, final scores, team aliases, source and recovery URLs, parser outcomes, and complete roster-preparation outcomes.
 - The fixture directory retains 166 public official responses, including every sampled box score, recovery inputs, all 20 calendar pages, and all 20 full-year calendar API payloads. Capture metadata records source URL, retrieval time, content type, and SHA-256. Bodies use deterministic gzip compression.
-- Validation passed **11 tests in 55.223 seconds**, process exit 0: eight game-coverage tests and three player-alias evidence tests. Coverage checks replay all 100 parser outcomes, compare player aggregates against independently read publisher totals for all 94 accepted boxes, verify both calendar scores, preserve date/opponent rejection guards, and pin all seven malformed calendar events. The tests run offline with isolated test data.
+- Validation passed **11 tests in 56.672 seconds**, process exit 0: eight game-coverage tests and three player-alias evidence tests. Coverage checks replay all 100 parser outcomes, compare player aggregates against independently read publisher totals for all 94 accepted boxes, verify both calendar scores, preserve date/opponent rejection guards, and pin all seven malformed calendar events. The tests run offline with isolated test data.
 - Alias evidence verifies 22 exact display-name aliases for 21 athletes using 36 captured official responses, including team, sport, and season isolation.
 - The independent totals reader extracts published HTML totals directly and parses integer statistics and pitching outs without the adapter's totals or number-parsing helpers.
-- Six sampled boxes fail source parsing or cross-checks; 13 more fail complete roster identity preparation. All 19 remain rejected. Recognized school aliases and player abbreviations do not authorize guessing missing players or contradictory statistics.
+- Six sampled boxes fail source parsing or cross-checks; 9 more fail complete roster identity preparation. All 15 remain rejected. Recognized school aliases and player abbreviations do not authorize guessing missing players or contradictory statistics.
 
 ## Reproduce locally
 
@@ -62,8 +62,8 @@ uv run python manage.py scrape_stats --conference all --season 2026 --sport soft
 uv run python manage.py test league.test_game_coverage league.test_player_alias_evidence --settings=fantasy_baseball.test_settings --verbosity 1
 ```
 
-- Setup, migration, cache restoration, and regression tests exit 0. Each roster sync exits 1 for its unresolved NJCU source. Baseball exits 1 for 10 sampled game failures. Softball exits 1 for nine sampled game failures plus seven calendar errors. Nonzero exits must remain visible when automating these commands.
-- The game commands use `--dry-run`: the reported 81 games pass source, score, roster, and payload validation without importing those game rows. Reports and databases remain under ignored `.local/`.
+- Setup, migration, cache restoration, and regression tests exit 0. Each roster sync exits 1 for its unresolved NJCU source. Baseball exits 1 for 6 sampled game failures. Softball exits 1 for nine sampled game failures plus seven calendar errors. Nonzero exits must remain visible when automating these commands.
+- The game commands use `--dry-run`: the reported 85 games pass source, score, roster, and payload validation without importing those game rows. Reports and databases remain under ignored `.local/`.
 
 ## Rejected sampled games
 
@@ -72,13 +72,9 @@ uv run python manage.py test league.test_game_coverage league.test_player_alias_
 
 | Event | Rejection |
 | --- | --- |
-| `centennial:baseball:92421` | Unmatched players; game not imported: DICK J. Cantalupo; DICK J. Cantalupo |
-| `cciw:baseball:88586` | Unmatched players; game not imported: CCINPU L. Lee; CCINPU L. Lee |
 | `cciw:baseball:88304` | Unmatched players; game not imported: CCIAUGIE Zach Quimby; CCIAUGIE Ryan Sigale; CCIAUGIE Ryan Sigale |
 | `cciw:baseball:88334` | Box score date 1926-02-15 differs from calendar date 2026-02-14. |
 | `empire8:baseball:77279` | Unmatched players; game not imported: EMPBRK Jase Rutkowski; EMPBRK John Pierson; EMPBRK Jase Rutkowski; EMPBRK John Pierson |
-| `littleeast:baseball:61036` | Unmatched players; game not imported: LITCASTLET Jr Raby |
-| `littleeast:baseball:61068` | Unmatched players; game not imported: LITCASTLET Jr Raby |
 | `littleeast:baseball:61268` | Unmatched players; game not imported: LITUMASSDA M. Maselli |
 | `njac:baseball:109461` | Unmatched players; game not imported: NJAWPU G. DeNardo; NJAWPU G. DeNardo |
 | `wiac:baseball:70121` | Trinity (TX) pitching runs: parsed 3, source total 4. |
@@ -98,11 +94,13 @@ uv run python manage.py test league.test_game_coverage league.test_player_alias_
 
 | Conference | Event | Date | Rejection |
 | --- | --- | --- | --- |
+| cciw | 88185 | 2026-03-25 | Final calendar event 88185 is missing its final scores. |
+| cciw | 88186 | 2026-03-25 | Final calendar event 88186 is missing its final scores. |
 | littleeast | 61615 | 2026-03-14 | Finished calendar event 61615 is missing its away participant identity. |
-| newmac | 75111 | 2026-03-16 | Finished calendar event 75111 is missing its away participant identity. |
+| newmac | 75111 | 2026-03-16 | Finished calendar event 75111 is missing its home participant identity. |
 | odac | 161303 | 2026-03-02 | Finished calendar event 161303 is missing its home participant identity. |
 | odac | 161304 | 2026-03-02 | Finished calendar event 161304 is missing its home participant identity. |
-| odac | 161323 | 2026-03-06 | Finished calendar event 161323 is missing its away participant identity. |
+| odac | 161323 | 2026-03-06 | Finished calendar event 161323 is missing its home participant identity. |
 | odac | 164339 | 2026-05-28 | Finished calendar event 164339 is missing its away participant identity. |
 | odac | 164344 | 2026-05-29 | Finished calendar event 164344 is missing its away participant identity. |
 
@@ -111,5 +109,5 @@ uv run python manage.py test league.test_game_coverage league.test_player_alias_
 - Five checked games per feed establish sampled behavior. They do not establish full-season import completeness, complete school-schedule coverage, or agreement with independently published cumulative statistics.
 - Calendar totals measure the configured conference feeds. Finals without a box-score URL and the seven malformed fixtures remain unresolved; calendar discovery alone does not prove complete game coverage.
 - Independent totals comparisons cover columns actually published in each table. They do not independently establish every statistic derived from batting notes or play-by-play.
-- 13 sampled games still contain unresolved roster identities. The two NJCU rosters and six unresolved player positions also remain coverage gaps.
-- These checks do not establish successful application of all sampled games to an existing populated database. The 19 rejected games require verified source or identity evidence before import.
+- 9 sampled games still contain unresolved roster identities. The two NJCU rosters and six unresolved player positions also remain coverage gaps.
+- These checks do not establish successful application of all sampled games to an existing populated database. The 15 rejected games require verified source or identity evidence before import.

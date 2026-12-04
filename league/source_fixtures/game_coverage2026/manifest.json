@@ -717,7 +717,7 @@
       "event": "centennial:baseball:92421",
       "url": "https://centennial.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUP9IU7OfcrbmxpL4T6n7f6icvK38ERBL09MbNwONZoO6Xv1ru0jBjK%2Fv8I9EeyVT9A8Fu9wWPUsI%2BXE2ItRcih3pajqrGVSVZlKJyeE4IAwpoXcnoCl7oARkAWA7qTxt2G&path=baseball",
       "date": "2026-02-20",
-      "status": "error",
+      "status": "ok",
       "sport": "baseball",
       "teams": {
         "Stevens": [],
@@ -740,7 +740,11 @@
         "error": "Unmatched players; game not imported: DICK J. Cantalupo; DICK J. Cantalupo",
         "parser_status": "ok"
       },
-      "error": "Unmatched players; game not imported: DICK J. Cantalupo; DICK J. Cantalupo",
+      "omitted_teams": [
+        "Stevens"
+      ],
+      "skipped": 0,
+      "lines": 16,
       "parsed_hitting_rows": 26,
       "parsed_pitching_rows": 6
     },
@@ -791,17 +795,17 @@
       "status": "ok",
       "sport": "baseball",
       "teams": {
-        "Berry (Ga.)": [],
         "Swarthmore College": [
           "Swarthmore",
           "Swarthmore College",
           "SWA",
           "SWAT"
-        ]
+        ],
+        "Berry (Ga.)": []
       },
       "calendar_url": "https://centennial.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUP5JSLSb0KRHR74bGndOhgMTOpI7YyMJG2JjG5xXHnAyPYhKxT7pf4JSbTAlASpLEHRoZ9Toos3t%2FzDXtsOA8Xtqd5mHfERK1rDfw5%2BTJVKQI%3D&path=baseball",
-      "away_score": 11,
-      "home_score": 8,
+      "away_score": 8,
+      "home_score": 11,
       "capture": "b5a6d516cf3b830b549e859103ef6642d2cea72f61f17136894831bd530d26eb-ca2b781fc2041de7.source.json",
       "parser_status": "ok",
       "baseline": {
@@ -929,7 +933,7 @@
       "event": "cciw:baseball:88586",
       "url": "https://cciw.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPU2iqzJuGrvibprNxltHfhvE1zDJZP9bikXenIaBzl%2Bkm%2FPsjh3RicyxYCvxbZtyu7tGnOXsDHXx7OYowqvj4O5Q0pybVU4JpzT9Ag0CqQ88%3D&path=baseball",
       "date": "2026-02-13",
-      "status": "error",
+      "status": "ok",
       "sport": "baseball",
       "teams": {
         "North Carolina Wesleyan": [
@@ -968,7 +972,11 @@
           }
         ]
       },
-      "error": "Unmatched players; game not imported: CCINPU L. Lee; CCINPU L. Lee",
+      "omitted_teams": [
+        "North Carolina Wesleyan"
+      ],
+      "skipped": 0,
+      "lines": 24,
       "parsed_hitting_rows": 39,
       "parsed_pitching_rows": 10
     },
@@ -1214,16 +1222,16 @@
       "status": "ok",
       "sport": "baseball",
       "teams": {
-        "Hanover": [],
         "Hobart College": [
           "Hobart",
           "HBRT",
           "HOB"
-        ]
+        ],
+        "Hanover": []
       },
       "calendar_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPoyf2LnYAFOM6%2FadL87PNISAiXSmYhOuLeKARVGRX3B0w1%2Bp5nfM3uytOHrE0hSfU3DdsBOr0YdzGGFCyu0NmDyqxmjeIlmwpd6BEmQM%2BvxHOnT2je7N4v4mv962Czt%2FR&path=baseball",
-      "away_score": 3,
-      "home_score": 11,
+      "away_score": 11,
+      "home_score": 3,
       "capture": "fd34cfb74ae10e906a0fb3a176cd76bd47ffce05332adfa6e96f3b4f4c80c277-1fb79fdf159194ec.source.json",
       "parser_status": "ok",
       "baseline": {
@@ -1248,16 +1256,16 @@
       "status": "ok",
       "sport": "baseball",
       "teams": {
-        "Hanover": [],
         "Hobart College": [
           "Hobart",
           "HBRT",
           "HOB"
-        ]
+        ],
+        "Hanover": []
       },
       "calendar_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPoyf2LnYAFOM6%2FadL87PNISAiXSmYhOuLeKARVGRX3B0w1%2Bp5nfM3uytOHrE0hSfU7FnbHDt5NqZR1VcK94WWiuPr9shuvOjpzSSD%2FOEx1V%2F4QGlV84xK4VVWexlcsLs8&path=baseball",
-      "away_score": 3,
-      "home_score": 5,
+      "away_score": 5,
+      "home_score": 3,
       "capture": "8207ca49860f3777b1dde85daba139695aafd38adaa960e70fef2791e7bb9f84-aeaa69d5d585b1f6.source.json",
       "parser_status": "ok",
       "baseline": {
@@ -1387,7 +1395,7 @@
       "event": "littleeast:baseball:61036",
       "url": "https://littleeast.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPtrkJai4yqdSFT6NCHPJI7bJy5qu%2BNT5rTwbh7alJjnteIe6zciY0iR2jzntxVI5S%2FfaEa6Ihk39iOZCFlSKYYGPohsvNW5o%2B7GIwx2iTD3Q1icI7cjF6rlw2vpjO3usP&path=baseball",
       "date": "2026-02-20",
-      "status": "error",
+      "status": "ok",
       "sport": "baseball",
       "teams": {
         "Brandeis University": [],
@@ -1412,7 +1420,11 @@
         "error": "Unmatched players; game not imported: LITCASTLET Jr Raby",
         "parser_status": "ok"
       },
-      "error": "Unmatched players; game not imported: LITCASTLET Jr Raby",
+      "omitted_teams": [
+        "Brandeis University"
+      ],
+      "skipped": 0,
+      "lines": 26,
       "parsed_hitting_rows": 37,
       "parsed_pitching_rows": 13
     },
@@ -1475,10 +1487,9 @@
       "event": "littleeast:baseball:61068",
       "url": "https://littleeast.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPtrkJai4yqdSFT6NCHPJI7bJy5qu%2BNT5rTwbh7alJjnteIe6zciY0iR2jzntxVI5SWd%2BSxM9ztE2jEe4JE0Hw8hL3SYMAvTzctZrNMLaK%2BNc%3D&path=baseball",
       "date": "2026-02-21",
-      "status": "error",
+      "status": "ok",
       "sport": "baseball",
       "teams": {
-        "The City College of New York": [],
         "Vermont State University Castleton": [
           "VTSU Castleton",
           "castleton",
@@ -1486,11 +1497,12 @@
           "Vermont State Castleton",
           "LITCASTLET",
           "Vermont State University Castleton"
-        ]
+        ],
+        "The City College of New York": []
       },
       "calendar_url": "https://littleeast.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPtrkJai4yqdSFT6NCHPJI7bJy5qu%2BNT5rTwbh7alJjnteIe6zciY0iR2jzntxVI5SWd%2BSxM9ztE2jEe4JE0Hw8hL3SYMAvTzctZrNMLaK%2BNc%3D&path=baseball",
-      "away_score": 12,
-      "home_score": 15,
+      "away_score": 15,
+      "home_score": 12,
       "capture": "7b0f8b87ee88f5d14f669ddb6b7fa16d57a95ac2e3400a49714566c890e79364-2c197ac73968bef4.source.json",
       "parser_status": "ok",
       "baseline": {
@@ -1514,7 +1526,11 @@
           }
         ]
       },
-      "error": "Unmatched players; game not imported: LITCASTLET Jr Raby",
+      "omitted_teams": [
+        "The City College of New York"
+      ],
+      "skipped": 0,
+      "lines": 16,
       "parsed_hitting_rows": 31,
       "parsed_pitching_rows": 9
     },
@@ -1860,19 +1876,19 @@
       "status": "ok",
       "sport": "baseball",
       "teams": {
-        "Dickinson College": [
-          "DICK",
-          "Dickinson"
-        ],
         "Salve Regina": [
           "Salve Regina",
           "Salve",
           "SALVE"
+        ],
+        "Dickinson College": [
+          "DICK",
+          "Dickinson"
         ]
       },
       "calendar_url": "https://newmacsports.com/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBR7ppFKzUnRsPqOxn329u0DNmtgX6BUR1jls6PhjJgj%2BisuQITRX6gC7jQTIvRCn0Ok5eJmJMHoCF25EoJ%2F3EryRRTXAls51bQLREkoMX0kCg%3D&path=baseball",
-      "away_score": 0,
-      "home_score": 16,
+      "away_score": 16,
+      "home_score": 0,
       "capture": "7a13dcf06b129dafa441da1cd7a4f2bf46cd17463cd1335115f6fdff6beb5f9e-62ec26096598a70d.source.json",
       "parser_status": "ok",
       "baseline": {
@@ -1897,16 +1913,16 @@
       "status": "ok",
       "sport": "baseball",
       "teams": {
-        "Stevens": [],
         "Salve Regina": [
           "Salve Regina",
           "Salve",
           "SALVE"
-        ]
+        ],
+        "Stevens": []
       },
       "calendar_url": "https://newmacsports.com/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBR7ppFKzUnRsPqOxn329u0DNmtgX6BUR1jls6PhjJgj%2BisuQITRX6gC7jQTIvRCn0O7xXH%2FaKE4Am0G8w9%2FjTTY8PJGkQfQ00HhvSOcm54c6s%3D&path=baseball",
-      "away_score": 4,
-      "home_score": 19,
+      "away_score": 19,
+      "home_score": 4,
       "capture": "e53b9e68b0bfd49345ce32155baab802332b9cc11100811ef84f933f85395243-5bffb6f899f34b43.source.json",
       "parser_status": "ok",
       "baseline": {
@@ -3015,16 +3031,16 @@
       "status": "ok",
       "sport": "softball",
       "teams": {
-        "Emmanuel College (Mass.)": [],
         "St. John Fisher University": [
           "St. John Fisher",
           "Fisher",
           "EMPFISHER"
-        ]
+        ],
+        "Emmanuel College (Mass.)": []
       },
       "calendar_url": "https://empire8.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPU2iqzJuGrvibprNxltHfhmiwtzVsSB9BQV3h2oaGX1ZRoTi9qdBHcoC1GsPjTDD%2BwHza8AZQa8VCSy4hu40GbbFFl4gf7Y4C2AthdjvDy87KZ7PCVfzuQMYu1scwRGPx&path=softball",
-      "away_score": 3,
-      "home_score": 6,
+      "away_score": 6,
+      "home_score": 3,
       "capture": "2110375d9bd424c723fa8f6b9a163ebadba40a00dd741bdf9b2c45af942941d4-16c3f830be78fbbf.source.json",
       "parser_status": "ok",
       "baseline": {
@@ -3049,16 +3065,16 @@
       "status": "ok",
       "sport": "softball",
       "teams": {
-        "Alma College": [],
         "St. John Fisher University": [
           "St. John Fisher",
           "Fisher",
           "EMPFISHER"
-        ]
+        ],
+        "Alma College": []
       },
       "calendar_url": "https://empire8.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPU2iqzJuGrvibprNxltHfhmiwtzVsSB9BQV3h2oaGX1ZRoTi9qdBHcoC1GsPjTDD%2BLlPJeqVI8Zv354QYO2uqgFWE8uI47VjMAi5ylgEYFZPDHZ%2Bqt4EnkQp7pq%2BJx93d&path=softball",
-      "away_score": 17,
-      "home_score": 12,
+      "away_score": 12,
+      "home_score": 17,
       "capture": "28186d72c24e4cc6dbf28e0cc53d29aa28d567b9e620bd47584e03249d928a10-7e7d0832e1f35899.source.json",
       "parser_status": "ok",
       "baseline": {
@@ -3322,17 +3338,17 @@
       "status": "ok",
       "sport": "softball",
       "teams": {
-        "College of St. Scholastica": [],
         "Rhode Island College": [
           "Rhode Island College",
           "RIC",
           "LITRIC",
           "Rhode Island"
-        ]
+        ],
+        "College of St. Scholastica": []
       },
       "calendar_url": "https://littleeast.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUP%2Fb%2FAp%2FNRFEpKN4bsgxRgCyBOcedCUptiIFpQgGghRkS8%2F%2FQQnAj2LcO3hHMOcCvIXA9iA5qD2szG%2BL3rozz%2B1W%2Beqk7i64503rZtwqxxvPCia7cL0z6%2FVmmSP8eZ3SnV&path=softball",
-      "away_score": 3,
-      "home_score": 8,
+      "away_score": 8,
+      "home_score": 3,
       "capture": "b6dbe4b1953b65296e5f9ddbda35bbf6e5cba84261637185c92ffb4cccd251c5-e9ccba45815c29b8.source.json",
       "parser_status": "ok",
       "baseline": {
@@ -3392,21 +3408,21 @@
       "status": "ok",
       "sport": "softball",
       "teams": {
-        "North Central College": [
-          "CCINCC",
-          "North Central",
-          "NCC"
-        ],
         "Rhode Island College": [
           "Rhode Island College",
           "RIC",
           "LITRIC",
           "Rhode Island"
+        ],
+        "North Central College": [
+          "CCINCC",
+          "North Central",
+          "NCC"
         ]
       },
       "calendar_url": "https://littleeast.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUP%2Fb%2FAp%2FNRFEpKN4bsgxRgCyBOcedCUptiIFpQgGghRkS8%2F%2FQQnAj2LcO3hHMOcCvIIc82e7jSxRbZAuVnPBQnPPL35tI5cONkMuji5F%2B73PN8eb8YNJEP48sX2py%2B5AxR&path=softball",
-      "away_score": 3,
-      "home_score": 4,
+      "away_score": 4,
+      "home_score": 3,
       "capture": "9c96620489b317416b33469b17ea0a1ec91207a7caeae592fea292a6af893ce7-1ce99be0fc6b49b7.source.json",
       "parser_status": "ok",
       "baseline": {
@@ -3647,18 +3663,18 @@
       "status": "ok",
       "sport": "softball",
       "teams": {
-        "Mary Baldwin University": [
-          "X4D9847EE"
-        ],
         "Tufts": [
           "Tufts",
           "tufts",
           "TUFTS"
+        ],
+        "Mary Baldwin University": [
+          "X4D9847EE"
         ]
       },
       "calendar_url": "https://nescac.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPNfp4llUO2sSDIOiOzv1uQ%2FBii00qkz1ainpwPCYcI%2F68upRUd08Tg6VkO3YeHCZJiHRSBEMelt6mPa8afzUiCwlK9RJlbLiidOBG3m%2F%2BeASs8Vr25IZQQmJOaIz66g4g&path=softball",
-      "away_score": 2,
-      "home_score": 11,
+      "away_score": 11,
+      "home_score": 2,
       "capture": "406f50adc2ec1dbf6a1d28703264be1c77d4ecf394953bc2b63aa13a741c9d1c-e22065ada437acaf.source.json",
       "parser_status": "ok",
       "baseline": {
@@ -3683,21 +3699,21 @@
       "status": "ok",
       "sport": "softball",
       "teams": {
-        "Simmons University": [
-          "Simmons",
-          "Simmons University",
-          "simmons"
-        ],
         "Clark University": [
           "Clark",
           "Clark University",
           "clark",
           "CLARK"
+        ],
+        "Simmons University": [
+          "Simmons",
+          "Simmons University",
+          "simmons"
         ]
       },
       "calendar_url": "https://newmacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPdl5QUgStYlPMHiIAcZvArdUbxKZWPBZLa7ZvLGUFaCujngMOekitavkeNjxnDwM1h%2FIxe21J58ZpuL1P3UNKTl%2BF10jWeKOBeKg2rwReiKGuEAqKsHjj2wI8ePQCVukX&path=softball",
-      "away_score": 2,
-      "home_score": 0,
+      "away_score": 0,
+      "home_score": 2,
       "capture": "6ea3b77a1656e2538cd6e409b9f88b30c73888e912d0283a3a9c9273c1199456-73afbe88c28b9cc7.source.json",
       "parser_status": "ok",
       "baseline": {
@@ -3796,17 +3812,17 @@
       "status": "ok",
       "sport": "softball",
       "teams": {
-        "Bluffton University": [],
         "Clark University": [
           "Clark",
           "Clark University",
           "clark",
           "CLARK"
-        ]
+        ],
+        "Bluffton University": []
       },
       "calendar_url": "https://newmacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPdl5QUgStYlPMHiIAcZvArdUbxKZWPBZLa7ZvLGUFaCujngMOekitavkeNjxnDwM1O07gHKMsiXw4EenjWO4%2Fy7FVHi4pB6liErax7Ws237xMQ%2F3zWaILQQ07Gz6s2lvD&path=softball",
-      "away_score": 3,
-      "home_score": 7,
+      "away_score": 7,
+      "home_score": 3,
       "capture": "d91cb53eea5af59edae1410d66942a10afb2f9c6077fa66a203000115dcd6899-5768e1413d0506fa.source.json",
       "parser_status": "ok",
       "baseline": {
@@ -4014,18 +4030,18 @@
       "status": "ok",
       "sport": "softball",
       "teams": {
-        "Swarthmore": [
-          "SWAT",
-          "Swarthmore"
-        ],
         "TCNJ": [
           "TCNJ",
           "NJATCNJ"
+        ],
+        "Swarthmore": [
+          "SWAT",
+          "Swarthmore"
         ]
       },
       "calendar_url": "https://njacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPLIltQIpIkX2FinI2lKdZ4420gtcfDNw2EaYE5ro0us6s1d5krqyIpGh3JnXndrJRfA31BhX3A7cqXRAyGFGIv1qFkUB9lDoVQ6tIGMGFU7Y%3D&path=softball",
-      "away_score": 5,
-      "home_score": 4,
+      "away_score": 4,
+      "home_score": 5,
       "capture": "1b67fb55ddd0ee6dc9d57f23856aaa488aaeb25f123c8fdbe726ae644c95dc0c-34b5340ffa695093.source.json",
       "parser_status": "ok",
       "baseline": {
@@ -4633,7 +4649,7 @@
     }
   ],
   "baseline_source_revision": "77caba0",
-  "current_source_revision": "144537b",
+  "current_source_revision": "645d2ae",
   "current_discovery": [
     {
       "conference": "centennial",
@@ -4641,6 +4657,7 @@
       "finished": 307,
       "with_boxscore": 307,
       "source_errors": [],
+      "schedule_snapshot": {},
       "sport": "baseball"
     },
     {
@@ -4649,14 +4666,16 @@
       "finished": 273,
       "with_boxscore": 272,
       "source_errors": [],
+      "schedule_snapshot": {},
       "sport": "baseball"
     },
     {
       "conference": "empire8",
       "scheduled": 273,
-      "finished": 240,
-      "with_boxscore": 237,
+      "finished": 239,
+      "with_boxscore": 236,
       "source_errors": [],
+      "schedule_snapshot": {},
       "sport": "baseball"
     },
     {
@@ -4665,6 +4684,7 @@
       "finished": 295,
       "with_boxscore": 294,
       "source_errors": [],
+      "schedule_snapshot": {},
       "sport": "baseball"
     },
     {
@@ -4673,6 +4693,7 @@
       "finished": 274,
       "with_boxscore": 274,
       "source_errors": [],
+      "schedule_snapshot": {},
       "sport": "baseball"
     },
     {
@@ -4681,6 +4702,7 @@
       "finished": 271,
       "with_boxscore": 271,
       "source_errors": [],
+      "schedule_snapshot": {},
       "sport": "baseball"
     },
     {
@@ -4689,6 +4711,7 @@
       "finished": 268,
       "with_boxscore": 268,
       "source_errors": [],
+      "schedule_snapshot": {},
       "sport": "baseball"
     },
     {
@@ -4697,6 +4720,7 @@
       "finished": 314,
       "with_boxscore": 314,
       "source_errors": [],
+      "schedule_snapshot": {},
       "sport": "baseball"
     },
     {
@@ -4705,6 +4729,7 @@
       "finished": 338,
       "with_boxscore": 338,
       "source_errors": [],
+      "schedule_snapshot": {},
       "sport": "baseball"
     },
     {
@@ -4713,6 +4738,7 @@
       "finished": 219,
       "with_boxscore": 218,
       "source_errors": [],
+      "schedule_snapshot": {},
       "sport": "baseball"
     },
     {
@@ -4721,14 +4747,31 @@
       "finished": 279,
       "with_boxscore": 279,
       "source_errors": [],
+      "schedule_snapshot": {},
       "sport": "softball"
     },
     {
       "conference": "cciw",
-      "scheduled": 292,
+      "scheduled": 290,
       "finished": 284,
       "with_boxscore": 279,
-      "source_errors": [],
+      "source_errors": [
+        {
+          "source_id": 88185,
+          "date": "2026-03-25T13:00:00",
+          "record_index": 116,
+          "source_url": "https://cciw.org/calendar.aspx?path=softball",
+          "error": "Final calendar event 88185 is missing its final scores."
+        },
+        {
+          "source_id": 88186,
+          "date": "2026-03-25T15:00:00",
+          "record_index": 118,
+          "source_url": "https://cciw.org/calendar.aspx?path=softball",
+          "error": "Final calendar event 88186 is missing its final scores."
+        }
+      ],
+      "schedule_snapshot": {},
       "sport": "softball"
     },
     {
@@ -4737,6 +4780,7 @@
       "finished": 310,
       "with_boxscore": 310,
       "source_errors": [],
+      "schedule_snapshot": {},
       "sport": "softball"
     },
     {
@@ -4745,6 +4789,7 @@
       "finished": 237,
       "with_boxscore": 237,
       "source_errors": [],
+      "schedule_snapshot": {},
       "sport": "softball"
     },
     {
@@ -4761,6 +4806,7 @@
           "error": "Finished calendar event 61615 is missing its away participant identity."
         }
       ],
+      "schedule_snapshot": {},
       "sport": "softball"
     },
     {
@@ -4769,6 +4815,7 @@
       "finished": 293,
       "with_boxscore": 293,
       "source_errors": [],
+      "schedule_snapshot": {},
       "sport": "softball"
     },
     {
@@ -4782,9 +4829,10 @@
           "date": "2026-03-16T10:00:00",
           "record_index": 65,
           "source_url": "https://newmacsports.com/calendar.aspx?path=softball",
-          "error": "Finished calendar event 75111 is missing its away participant identity."
+          "error": "Finished calendar event 75111 is missing its home participant identity."
         }
       ],
+      "schedule_snapshot": {},
       "sport": "softball"
     },
     {
@@ -4793,6 +4841,7 @@
       "finished": 305,
       "with_boxscore": 305,
       "source_errors": [],
+      "schedule_snapshot": {},
       "sport": "softball"
     },
     {
@@ -4820,7 +4869,7 @@
           "date": "2026-03-06T13:30:00",
           "record_index": 75,
           "source_url": "https://odaconline.com/calendar.aspx?path=softball",
-          "error": "Finished calendar event 161323 is missing its away participant identity."
+          "error": "Finished calendar event 161323 is missing its home participant identity."
         },
         {
           "source_id": 164339,
@@ -4837,6 +4886,7 @@
           "error": "Finished calendar event 164344 is missing its away participant identity."
         }
       ],
+      "schedule_snapshot": {},
       "sport": "softball"
     },
     {
@@ -4845,6 +4895,7 @@
       "finished": 265,
       "with_boxscore": 265,
       "source_errors": [],
+      "schedule_snapshot": {},
       "sport": "softball"
     }
   ]
