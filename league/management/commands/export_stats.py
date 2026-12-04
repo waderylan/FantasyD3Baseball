@@ -26,7 +26,7 @@ def _player_log(log, fields):
 
 
 def game_payload(game):
-    return {'date': game.date.isoformat(), 'home_team': game.home_team.abbreviation,
+    return {'date': game.date.isoformat(), 'sport': game.home_team.sport, 'home_team': game.home_team.abbreviation,
             'away_team': game.away_team.abbreviation, 'game_number': game.game_number,
             'source_url': game.source_url, 'winner': game.winner.abbreviation if game.winner_id else None,
             'replace_logs': True,
@@ -41,6 +41,7 @@ class Command(BaseCommand):
         parser.add_argument('--start-date', required=True)
         parser.add_argument('--end-date', required=True)
         parser.add_argument('--conference', help='Optional conference slug.')
+        parser.add_argument('--sport', choices=('baseball', 'softball'), default='baseball')
         parser.add_argument('--send', action='store_true')
         parser.add_argument('--url', default=os.environ.get('INGEST_URL', ''))
         parser.add_argument('--secret', default=os.environ.get('INGEST_SECRET', ''))
@@ -50,11 +51,11 @@ class Command(BaseCommand):
         start, end = _parse_date(options['start_date']), _parse_date(options['end_date'])
         if end < start:
             raise CommandError('End date must be on or after start date.')
-        games = RealGame.objects.filter(date__range=(start, end)).select_related('home_team', 'away_team', 'winner').prefetch_related(
+        games = RealGame.objects.filter(date__range=(start, end), home_team__sport=options['sport']).select_related('home_team', 'away_team', 'winner').prefetch_related(
             'hitting_logs__player__real_team', 'pitching_logs__player__real_team').order_by('date', 'game_number', 'pk')
         if options['conference']:
             games = games.filter(Q(home_team__conference__slug=options['conference']) | Q(away_team__conference__slug=options['conference']))
-        payload = {'games': [game_payload(game) for game in games]}
+        payload = {'sport': options['sport'], 'games': [game_payload(game) for game in games]}
         if not options['send']:
             self.stdout.write(json.dumps(payload, indent=2))
             return

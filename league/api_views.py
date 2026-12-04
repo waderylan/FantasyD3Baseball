@@ -82,19 +82,25 @@ def canonical_source_url(value):
     return urlunsplit((parts.scheme.lower(), parts.netloc.lower(), parts.path, urlencode(query), ''))
 
 
-def _team(abbreviation, label):
+def _sport(value):
+    if value not in ('baseball', 'softball'):
+        _error('Sport must be baseball or softball.')
+    return value
+
+
+def _team(abbreviation, label, sport='baseball'):
     abbreviation = _text(abbreviation, label, 10)
     try:
-        return RealTeam.objects.get(abbreviation=abbreviation)
+        return RealTeam.objects.get(abbreviation=abbreviation, sport=sport)
     except RealTeam.DoesNotExist:
         _error(f'{label}: unknown team {abbreviation}. Import its roster first.')
 
 
-def _player(data, game_date, participants, label):
+def _player(data, game_date, participants, label, sport):
     data = _object(data, label)
     first = _text(data.get('player_first_name'), f'{label}.player_first_name', 50)
     last = _text(data.get('player_last_name'), f'{label}.player_last_name', 50)
-    team = _team(data.get('player_team'), f'{label}.player_team')
+    team = _team(data.get('player_team'), f'{label}.player_team', sport)
     if team.pk not in participants:
         _error(f'{label}: player team is not playing in this game.')
     season = _integer(data.get('player_season', game_date.year), f'{label}.player_season', 1900, 2200)
@@ -108,14 +114,14 @@ def _player(data, game_date, participants, label):
         _error(f'{label}: player identity is ambiguous; fix the catalog before importing.')
 
 
-def _logs(data, key, model, date, participants, label):
+def _logs(data, key, model, date, participants, label, sport):
     values = data.get(key, [])
     if not isinstance(values, list) or len(values) > 1000:
         _error(f'{label}.{key} must be a list of at most 1000 logs.')
     parsed, seen = [], set()
     for index, raw in enumerate(values):
         prefix = f'{label}.{key}[{index}]'
-        player = _player(raw, date, participants, prefix)
+        player = _player(raw, date, participants, prefix, sport)
         if player.pk in seen:
             _error(f'{prefix}: duplicate player log.')
         seen.add(player.pk)
@@ -137,20 +143,21 @@ def _logs(data, key, model, date, participants, label):
 
 def _validated_game(raw, label):
     raw = _object(raw, label)
+    sport = _sport(raw.get('sport', 'baseball'))
     date = _date(raw.get('date'), f'{label}.date')
-    home = _team(raw.get('home_team'), f'{label}.home_team')
-    away = _team(raw.get('away_team'), f'{label}.away_team')
+    home = _team(raw.get('home_team'), f'{label}.home_team', sport)
+    away = _team(raw.get('away_team'), f'{label}.away_team', sport)
     if home == away:
         _error(f'{label}: home and away teams must differ.')
     number = _integer(raw.get('game_number', 1), f'{label}.game_number', 1, 20)
     source_url = canonical_source_url(raw.get('source_url'))
     participants = {home.pk, away.pk}
-    hitting = _logs(raw, 'hitting_logs', HittingGameLog, date, participants, label)
-    pitching = _logs(raw, 'pitching_logs', PitchingGameLog, date, participants, label)
+    hitting = _logs(raw, 'hitting_logs', HittingGameLog, date, participants, label, sport)
+    pitching = _logs(raw, 'pitching_logs', PitchingGameLog, date, participants, label, sport)
     winning = [player.real_team_id for player, stats in pitching if stats['win']]
     if len(winning) > 1:
         _error(f'{label}: a game cannot have multiple winning pitchers.')
-    winner = _team(raw['winner'], f'{label}.winner').pk if raw.get('winner') else (winning[0] if winning else None)
+    winner = _team(raw['winner'], f'{label}.winner', sport).pk if raw.get('winner') else (winning[0] if winning else None)
     if winner is not None and winner not in participants:
         _error(f'{label}: winner must be a participating team.')
     if winning and winner != winning[0]:
@@ -183,7 +190,11 @@ def _authorize_and_parse(request, key):
         return None, JsonResponse({'error': 'Payload is too large.'}, status=413)
     if not isinstance(payload, dict) or not isinstance(payload.get(key), list) or len(payload[key]) > MAX_RECORDS:
         return None, JsonResponse({'error': f'Payload must contain a {key} list of at most {MAX_RECORDS} records.'}, status=400)
-    return payload[key], None
+    sport = payload.get('sport', 'baseball')
+    if sport not in ('baseball', 'softball'):
+        return None, JsonResponse({'error': 'Sport must be baseball or softball.'}, status=400)
+    return [{**record, 'sport': record.get('sport', sport)} if isinstance(record, dict) else record
+            for record in payload[key]], None
 
 
 @csrf_exempt
@@ -239,6 +250,7 @@ def ingest(request):
 def _validated_schedule(raw, label):
     from .models import Conference
     raw = _object(raw, label)
+    sport = _sport(raw.get('sport', 'baseball'))
     date = _date(raw.get('date'), f'{label}.date')
     event_id = _text(raw.get('source_event_id'), f'{label}.source_event_id', 200)
     status = _text(raw.get('status'), f'{label}.status', 12)
@@ -252,7 +264,7 @@ def _validated_schedule(raw, label):
             _error(f'{label}: unknown conference.')
         if not event_id.startswith(f'{conference.slug}:'):
             _error(f'{label}: source_event_id must start with the conference slug and a colon.')
-    result = {'date': date, 'conference': conference, 'status': status,
+    result = {'date': date, 'conference': conference, 'status': status, 'sport': sport,
               'game_number': _integer(raw.get('game_number', 1), f'{label}.game_number', 1, 20),
               'away_team_name': _text(raw.get('away_team_name'), f'{label}.away_team_name'),
               'home_team_name': _text(raw.get('home_team_name'), f'{label}.home_team_name'),
@@ -286,6 +298,8 @@ def ingest_schedule(request):
                 existing = ScheduledGame.objects.select_for_update().filter(source_event_id=event_id).first()
                 if existing and existing.conference_id != (defaults['conference'].pk if defaults['conference'] else None):
                     _error('Schedule event ID belongs to a different conference.')
+                if existing and existing.sport != defaults['sport']:
+                    _error('Schedule event ID belongs to a different sport.')
                 ScheduledGame.objects.update_or_create(source_event_id=event_id, defaults=defaults)
     except ValidationError as exc:
         return JsonResponse({'error': ' '.join(exc.messages)}, status=400)

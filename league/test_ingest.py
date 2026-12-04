@@ -154,6 +154,26 @@ class IngestTests(TestCase):
         payload['games'][0]['hitting_logs'][0]['player_season'] = 2025
         self.assertRejected(payload)
 
+    def test_softball_and_baseball_abbreviations_resolve_separately(self):
+        home = RealTeam.objects.create(name='Home', abbreviation='HOM', conference=self.conference, sport='softball')
+        away = RealTeam.objects.create(name='Away', abbreviation='AWY', conference=self.conference, sport='softball')
+        player = Player.objects.create(first_name=self.player.first_name, last_name=self.player.last_name,
+                                        position='IF', real_team=home, season=2026)
+        pitcher = Player.objects.create(first_name=self.pitcher.first_name, last_name=self.pitcher.last_name,
+                                         position='P', real_team=away, season=2026)
+        payload = self.payload()
+        payload['sport'] = 'softball'
+        self.assertEqual(self.post(payload).status_code, 200)
+        game = RealGame.objects.get()
+        self.assertEqual((game.home_team_id, game.away_team_id), (home.pk, away.pk))
+        self.assertEqual(HittingGameLog.objects.get().player_id, player.pk)
+        self.assertEqual(PitchingGameLog.objects.get().player_id, pitcher.pk)
+
+    def test_rejects_unknown_sport(self):
+        payload = self.payload()
+        payload['sport'] = 'basketball'
+        self.assertRejected(payload)
+
     def test_rejects_bad_dates_and_game_numbers(self):
         for key, value in (('date', '2026-02-30'), ('date', '20260320'), ('game_number', '1'), ('game_number', 0)):
             payload = self.payload()

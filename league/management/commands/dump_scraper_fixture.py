@@ -17,9 +17,9 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         records = []
         selections = [
-            (Conference.objects.order_by('pk'), ('name', 'slug', 'website_url', 'calendar_url', 'roster_directory_url', 'adapter')),
-            (RealTeam.objects.order_by('pk'), ('name', 'abbreviation', 'conference', 'roster_url')),
-            (Player.objects.order_by('pk'), ('first_name', 'last_name', 'position', 'class_year', 'real_team', 'season', 'source_id', 'source_url')),
+            (Conference.objects.order_by('pk'), ('name', 'slug', 'website_url', 'calendar_url', 'softball_calendar_url', 'roster_directory_url', 'adapter')),
+            (RealTeam.objects.order_by('pk'), ('name', 'abbreviation', 'sport', 'conference', 'roster_url', 'logo_url')),
+            (Player.objects.order_by('pk'), ('first_name', 'last_name', 'position', 'class_year', 'real_team', 'season', 'source_id', 'source_url', 'photo_url')),
         ]
         for queryset, desired in selections:
             if queryset.model is Player and options['season']:

@@ -11,6 +11,11 @@ on:
         description: Season year
         required: true
         default: '2026'
+      sport:
+        description: Sport
+        type: choice
+        options: [baseball, softball]
+        default: baseball
       start_date:
         description: Start date (YYYY-MM-DD)
         required: true
@@ -25,9 +30,11 @@ jobs:
   capture:
     runs-on: ubuntu-latest
     env:
-      DJANGO_SETTINGS_MODULE: fantasy_baseball.test_settings
+      SECRET_KEY: capture-job-local-database-only
+      DEBUG: 'True'
       CONFERENCE: ${{ inputs.conference }}
       SEASON: ${{ inputs.season }}
+      SPORT: ${{ inputs.sport }}
       START_DATE: ${{ inputs.start_date }}
       END_DATE: ${{ inputs.end_date }}
     steps:
@@ -38,10 +45,10 @@ jobs:
       - name: Capture rosters and game logs
         run: |
           uv run python manage.py migrate --noinput
-          uv run python manage.py setup_catalog --season "$SEASON" --conference "$CONFERENCE"
-          uv run python manage.py sync_rosters --season "$SEASON" --conference "$CONFERENCE" --capture-dir captures
-          uv run python manage.py scrape_stats --season "$SEASON" --conference "$CONFERENCE" --start-date "$START_DATE" --end-date "$END_DATE" --capture-dir captures
-          uv run python manage.py export_stats --conference "$CONFERENCE" --start-date "$START_DATE" --end-date "$END_DATE" > stats.json
+          uv run python manage.py setup_catalog --season "$SEASON" --conference "$CONFERENCE" --sport "$SPORT"
+          uv run python manage.py sync_rosters --season "$SEASON" --conference "$CONFERENCE" --sport "$SPORT" --capture-dir captures
+          uv run python manage.py scrape_stats --season "$SEASON" --conference "$CONFERENCE" --sport "$SPORT" --start-date "$START_DATE" --end-date "$END_DATE" --capture-dir captures
+          uv run python manage.py export_stats --conference "$CONFERENCE" --sport "$SPORT" --start-date "$START_DATE" --end-date "$END_DATE" > stats.json
       - uses: actions/upload-artifact@v4
         with:
           name: conference-stats

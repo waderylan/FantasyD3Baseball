@@ -14,7 +14,7 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
 def ingest_url(base_url, endpoint):
     try:
         parsed = urlsplit(base_url)
-        port = parsed.port
+        parsed.port
     except ValueError as exc:
         raise ValueError('Invalid ingest URL.') from exc
     if (not parsed.hostname or parsed.username or parsed.password or parsed.query or parsed.fragment
@@ -49,5 +49,7 @@ def post_payload(base_url, secret, payload, endpoint='/api/ingest/'):
         raise RuntimeError(f'Ingest returned HTTP {exc.code}; no redirect was followed.') from exc
     except urllib.error.URLError as exc:
         raise RuntimeError('Could not reach ingest server.') from exc
+    except (TimeoutError, OSError) as exc:
+        raise RuntimeError('Ingest connection failed or timed out.') from exc
     except (json.JSONDecodeError, UnicodeDecodeError) as exc:
         raise RuntimeError('Ingest server returned invalid JSON.') from exc

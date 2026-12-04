@@ -11,6 +11,11 @@ on:
         description: Season year
         required: true
         default: '2026'
+      sport:
+        description: Sport
+        type: choice
+        options: [baseball, softball]
+        default: baseball
 
 permissions:
   contents: read
@@ -19,9 +24,11 @@ jobs:
   capture:
     runs-on: ubuntu-latest
     env:
-      DJANGO_SETTINGS_MODULE: fantasy_baseball.test_settings
+      SECRET_KEY: capture-job-local-database-only
+      DEBUG: 'True'
       CONFERENCE: ${{ inputs.conference }}
       SEASON: ${{ inputs.season }}
+      SPORT: ${{ inputs.sport }}
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
@@ -29,9 +36,9 @@ jobs:
       - name: Capture season schedule
         run: |
           uv run python manage.py migrate --noinput
-          uv run python manage.py setup_catalog --season "$SEASON" --conference "$CONFERENCE"
-          uv run python manage.py scrape_schedule --season "$SEASON" --conference "$CONFERENCE" --capture-dir captures
-          uv run python manage.py export_schedule --season "$SEASON" --conference "$CONFERENCE" > schedule.json
+          uv run python manage.py setup_catalog --season "$SEASON" --conference "$CONFERENCE" --sport "$SPORT"
+          uv run python manage.py scrape_schedule --season "$SEASON" --conference "$CONFERENCE" --sport "$SPORT" --capture-dir captures
+          uv run python manage.py export_schedule --season "$SEASON" --conference "$CONFERENCE" --sport "$SPORT" > schedule.json
       - uses: actions/upload-artifact@v4
         with:
           name: conference-schedule
