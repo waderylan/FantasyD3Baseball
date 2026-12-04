@@ -76,16 +76,20 @@ def _conference_ids(conference_ids):
 def eligible_players(league):
     """Catalog players in this league's season and selected conferences."""
     memberships = ConferenceMembership.objects.filter(team_id=OuterRef('real_team_id'), season=league.season, sport=league.sport)
+    # The single conference field supports unconfigured legacy fixtures only.
+    # Any annual history disables that fallback, including a different year.
+    history = ConferenceMembership.objects.filter(team_id=OuterRef('real_team_id'))
     return Player.objects.filter(season=league.season, real_team__sport=league.sport).exclude(position='UNK').annotate(
-        _has_membership=Exists(memberships),
+        _has_membership=Exists(history),
         _selected_membership=Exists(memberships.filter(conference__in=league.conferences.all())),
     ).filter(Q(_selected_membership=True) | Q(_has_membership=False, real_team__conference__in=league.conferences.all())).select_related('real_team')
 
 
 def eligible_coaches(league):
     memberships = ConferenceMembership.objects.filter(team_id=OuterRef('real_team_id'), season=league.season, sport=league.sport)
+    history = ConferenceMembership.objects.filter(team_id=OuterRef('real_team_id'))
     return Coach.objects.filter(real_team__sport=league.sport).annotate(
-        _has_membership=Exists(memberships),
+        _has_membership=Exists(history),
         _selected_membership=Exists(memberships.filter(conference__in=league.conferences.all())),
     ).filter(Q(_selected_membership=True) | Q(_has_membership=False, real_team__conference__in=league.conferences.all())).select_related('real_team')
 
