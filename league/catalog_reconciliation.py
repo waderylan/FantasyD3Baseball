@@ -63,6 +63,8 @@ POLICIES = {
     'competition.statoverride': ('league_id', 'game_id', 'stat_type'),
     'competition.watchedplayer': ('league_id', 'owner_id'),
     'competition.draftqueueitem': ('team_id',),
+    'competition.tradelisting': ('team_id',),
+    'competition.waiverclaim': ('round_id', 'team_id', 'submitted_by_id'),
 }
 DEDUPLICATE = {'league.hittinggamelog', 'league.pitchinggamelog',
                'competition.statoverride', 'competition.watchedplayer'}
@@ -75,6 +77,8 @@ LEAGUE_PATHS = {
     'competition.statoverride': 'league_id',
     'competition.watchedplayer': 'league_id',
     'competition.draftqueueitem': 'team__league_id',
+    'competition.tradelisting': 'league_id',
+    'competition.waiverclaim': 'league_id',
 }
 
 
@@ -165,13 +169,18 @@ def reference_plan(players, target):
         groups = defaultdict(list)
         for row in rows:
             key_fields = POLICIES[label]
+            if label == 'competition.waiverclaim':
+                if field == 'drop_player_id':
+                    key_fields = None
+                elif row.drop_player_id in ids:
+                    conflicts.append(f'Waiver claim {row.pk} would add and drop the same athlete.')
             key = tuple(getattr(row, key) for key in key_fields) if key_fields else ('pk', row.pk)
             groups[key].append(row)
         for group in groups.values():
             # Prefer the existing canonical reference, otherwise preserve oldest PK.
-            group.sort(key=lambda row: (row.player_id != target.pk, row.pk))
+            group.sort(key=lambda row: (getattr(row, field) != target.pk, row.pk))
             keeper = group[0]
-            if keeper.player_id != target.pk:
+            if getattr(keeper, field) != target.pk:
                 transfers.append({'model': label, 'id': keeper.pk, 'field': field})
             for duplicate in group[1:]:
                 if label in DEDUPLICATE and _same_payload(snapshot(keeper), snapshot(duplicate)):

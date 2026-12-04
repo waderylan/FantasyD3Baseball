@@ -123,6 +123,34 @@ class CatalogReconciliationTests(TestCase):
         self.assertEqual(audit.before['redundant_rows'][0]['row'], original)
         self.assertEqual(audit.before['redundant_rows'][0]['kept_id'], keep.pk)
 
+    def test_new_feature_references_keep_claim_bids_and_both_player_roles(self):
+        from competition.community_models import TradeListing
+        from competition.waiver_models import WaiverClaim, WaiverRound
+        round = WaiverRound.objects.create(league=self.league, closes_at=timezone.now(), mode='faab')
+        acquire = WaiverClaim.objects.create(league=self.league, round=round, team=self.team,
+            submitted_by=self.other, player=self.benjamin, drop_player=self.sergio, rank=1, bid=37)
+        drop = WaiverClaim.objects.create(league=self.league, round=round, team=self.team,
+            submitted_by=self.other, player=self.boucher, drop_player=self.benjamin, rank=2, bid=11)
+        listing = TradeListing.objects.create(league=self.league, team=self.team, player=self.benjamin, note='Private manager note')
+        ids = acquire.pk, drop.pk, listing.pk
+        self.apply()
+        acquire.refresh_from_db(); drop.refresh_from_db(); listing.refresh_from_db()
+        self.assertEqual((acquire.pk, drop.pk, listing.pk), ids)
+        self.assertEqual((acquire.player_id, acquire.bid, drop.drop_player_id, drop.bid, listing.player_id),
+                         (self.ben.pk, 37, self.ben.pk, 11, self.ben.pk))
+
+    def test_identity_merge_rejects_conflicting_claims_or_self_drops_atomically(self):
+        from competition.waiver_models import WaiverClaim, WaiverRound
+        round = WaiverRound.objects.create(league=self.league, closes_at=timezone.now(), mode='faab')
+        claim = WaiverClaim.objects.create(league=self.league, round=round, team=self.team,
+            submitted_by=self.other, player=self.benjamin, drop_player=self.ben, rank=1, bid=37)
+        before = snapshot(claim)
+        with self.assertRaises(ValidationError):
+            self.apply()
+        claim.refresh_from_db()
+        self.assertEqual(snapshot(claim), before)
+        self.assertTrue(Player.objects.filter(pk=self.benjamin.pk).exists())
+
     def test_conflicting_stats_roll_back_entire_scope(self):
         HittingGameLog.objects.create(player=self.ben, game=self.game, ab=3, hits=1)
         HittingGameLog.objects.create(player=self.benjamin, game=self.game, ab=3, hits=2)
