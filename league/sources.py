@@ -294,13 +294,23 @@ def parse_calendar_json(content, *, conference_slug, source_url, start, end, spo
                 continue
             if key in deduped:
                 old = deduped[key]
-                identity_fields = ('date', 'away_team_name', 'home_team_name', 'away_score', 'home_score')
-                if any(old[field] != item[field] for field in identity_fields):
+                identity_fields = ('date', 'away_team_name', 'home_team_name', 'away_score', 'home_score', 'status')
+                old_time, new_time = _time_key(old['game_time']), _time_key(item['game_time'])
+                utc_conflict = old.get('start_time_utc') and item.get('start_time_utc') and old['start_time_utc'] != item['start_time_utc']
+                local_time_conflict = (old.get('source_timezone') == item.get('source_timezone') and old_time != dt.time.max
+                                       and new_time != dt.time.max and old_time != new_time)
+                if any(old[field] != item[field] for field in identity_fields) or utc_conflict or local_time_conflict:
                     del deduped[key]
                     quarantined.add(key)
                     raise SourceError(f'Conflicting paired calendar events: {key}.')
                 if not old['box_score_url']:
                     old['box_score_url'] = item['box_score_url']
+                for side in ('away', 'home'):
+                    old_metadata, new_metadata = old[side + '_source'], item[side + '_source']
+                    old_metadata['aliases'] = list(dict.fromkeys([*old_metadata['aliases'], *new_metadata['aliases']]))
+                    for field in ('athletics_url', 'logo_url'):
+                        if not old_metadata.get(field):
+                            old_metadata[field] = new_metadata.get(field, '')
             else:
                 deduped[key] = item
         except (SourceError, KeyError, TypeError, ValueError) as exc:
@@ -317,10 +327,28 @@ def parse_calendar_json(content, *, conference_slug, source_url, start, end, spo
     for key, game in list(deduped.items()):
         if game['status'] != 'FINAL' or not game['box_score_url'] or _time_key(game['game_time']) == dt.time.max:
             continue
-        fingerprint = (game['date'], normalize_name(game['home_team_name']), normalize_name(game['away_team_name']),
-                       _time_key(game['game_time']), game['home_score'], game['away_score'], game['box_score_url'])
+        team_scores = tuple(sorted([(normalize_name(game['home_team_name']), game['home_score']),
+                                    (normalize_name(game['away_team_name']), game['away_score'])]))
+        fingerprint = (game['date'], team_scores, _time_key(game['game_time']), game['box_score_url'])
         if fingerprint in identical:
             kept = identical[fingerprint]
+            def explicit_home(item):
+                details = item.get('source_details', {})
+                return details.get('location_indicator') != 'N' or details.get('neutral_hometeam') is not None
+            if kept['home_team_name'] != game['home_team_name'] and explicit_home(kept) and explicit_home(game):
+                failure = SourceError('Duplicate source URL has conflicting explicit home/away assignments.')
+                if errors is None:
+                    raise failure
+                for conflict in [kept, game]:
+                    errors.append({'source_id': conflict['source_details']['event_id'], 'date': conflict['date'].isoformat(),
+                                   'source_url': source_url, 'error': str(failure)})
+                deduped.pop(kept['source_event_id'], None)
+                deduped.pop(key, None)
+                continue
+            if not explicit_home(kept) and explicit_home(game):
+                original_key = kept['source_event_id']
+                kept.update(game)
+                kept['source_event_id'] = original_key
             kept['duplicate_source_event_ids'] = list(dict.fromkeys([*kept.get('duplicate_source_event_ids', []), key]))
             del deduped[key]
         else:
@@ -330,6 +358,24 @@ def parse_calendar_json(content, *, conference_slug, source_url, start, end, spo
         group = (game['date'], *sorted([normalize_name(game['home_team_name']), normalize_name(game['away_team_name'])]))
         groups[group] = groups.get(group, 0) + 1
         game['game_number'] = groups[group]
+        if game['status'] == 'FINAL' and game.get('start_time_utc') and _time_key(game['game_time']) != dt.time.max:
+            host_scores = []
+            for side in ('away', 'home'):
+                host = (urllib.parse.urlsplit(game[side + '_source']['athletics_url']).hostname or '').lower().removeprefix('www.')
+                if host and game[side + '_score'] is not None:
+                    host_scores.append((host, game[side + '_score']))
+            if len(host_scores) == 2 and host_scores[0][0] != host_scores[1][0]:
+                facts = [sport, game['start_time_utc'].isoformat(), game['game_number'], sorted(host_scores)]
+                game['source_details']['display_fixture_key'] = 'v1:' + hashlib.sha256(json.dumps(facts, separators=(',', ':')).encode()).hexdigest()
+    display_groups = {}
+    for game in deduped.values():
+        display_key = game.get('source_details', {}).get('display_fixture_key')
+        if display_key:
+            display_groups.setdefault(display_key, []).append(game)
+    for games in display_groups.values():
+        if len(games) > 1:
+            for game in games:
+                game['source_details'].pop('display_fixture_key', None)
     return list(deduped.values())
 
 
@@ -343,8 +389,11 @@ def _calendar_event(event, *, conference_slug, source_url, start, end, sport):
         event_id = _number(event['id'], 'event id')
         if indicator not in ('H', 'A', 'N'):
             raise SourceError(f'Unknown location indicator {indicator!r}.')
-        # The source designates school as the home side for neutral fixtures.
-        away, home = (school, opponent) if indicator == 'A' else (opponent, school)
+        neutral_home = event.get('neutral_hometeam')
+        if neutral_home is not None and not isinstance(neutral_home, bool):
+            raise SourceError('Neutral home-team designation must be true, false, or null.')
+        school_is_away = indicator == 'A' or (indicator == 'N' and neutral_home is False)
+        away, home = (school, opponent) if school_is_away else (opponent, school)
         away_name, home_name = away['title'], home['title']
     except (KeyError, TypeError, ValueError) as exc:
         raise SourceError(f'Invalid calendar game record: {exc}') from exc
@@ -354,11 +403,32 @@ def _calendar_event(event, *, conference_slug, source_url, start, end, sport):
     school_score = result.get('team_score')
     opponent_score = result.get('opponent_score')
     home_score = away_score = None
+    if (school_score in (None, '')) != (opponent_score in (None, '')):
+        raise SourceError(f'Calendar event {event_id} has only one score.')
     if school_score not in (None, '') and opponent_score not in (None, ''):
         school_score = _number(school_score, 'school score')
         opponent_score = _number(opponent_score, 'opponent score')
-        away_score, home_score = (school_score, opponent_score) if indicator == 'A' else (opponent_score, school_score)
-    status = {'C': 'CANCELLED', 'P': 'POSTPONED'}.get(event.get('status'), 'FINAL' if home_score is not None else 'UPCOMING')
+        away_score, home_score = (school_score, opponent_score) if school_is_away else (opponent_score, school_score)
+    result_status = result.get('status')
+    notes = ' '.join(str(value) for value in [event.get('result_text'), result.get('prescore_info'), result.get('postscore_info')] if value)
+    if event.get('status') == 'C' or re.search(r'\bcancell?ed\b', notes, re.I):
+        status = 'CANCELLED'
+    elif event.get('status') == 'P' or re.search(r'\b(?:postponed|ppd|moved to|rescheduled to)\b', notes, re.I):
+        status = 'POSTPONED'
+    elif re.search(r'\b(?:suspended|halted)\b', notes, re.I):
+        status = 'SUSPENDED'
+    elif result_status == 'I' or re.search(r'\bin progress\b', notes, re.I):
+        status = 'IN_PROGRESS'
+    elif result_status in {'W', 'L', 'T'}:
+        if home_score is None or away_score is None:
+            raise SourceError(f'Final calendar event {event_id} is missing its final scores.')
+        status = 'FINAL'
+    elif home_score is not None and (home_score or away_score or (result.get('boxscore') or {}).get('url')):
+        status = 'FINAL'
+    else:
+        # Publishers sometimes initialize an upcoming scoreboard to 0-0.
+        # Scores alone cannot establish that this game has finished.
+        status = 'UPCOMING'
     unresolved = []
     names = {'away': away_name, 'home': home_name}
     for side, name in names.items():
@@ -381,10 +451,26 @@ def _calendar_event(event, *, conference_slug, source_url, start, end, sport):
     # Their paired event IDs identify one fixture without collapsing a DH.
     identity = min(event_id, _number(other_id, 'opponent event id')) if other_id else event_id
     key = f'{conference_slug}:{sport}:{identity}'
+    start_time_utc = None
+    if event.get('date_utc') and not event.get('tba') and not event.get('all_day'):
+        try:
+            start_time_utc = dt.datetime.fromisoformat(event['date_utc'].replace('Z', '+00:00'))
+            if start_time_utc.tzinfo is None:
+                start_time_utc = start_time_utc.replace(tzinfo=dt.timezone.utc)
+            start_time_utc = start_time_utc.astimezone(dt.timezone.utc)
+        except (TypeError, AttributeError, ValueError) as exc:
+            raise SourceError(f'Invalid UTC start time for calendar event {event_id}.') from exc
     item = {'source_event_id': key, 'date': date, 'away_team_name': away_name,
             'home_team_name': home_name, 'game_time': event.get('time') or '',
             'away_score': away_score, 'home_score': home_score, 'status': status,
-            'box_score_url': box_url, 'game_number': 1, 'sport': sport}
+            'box_score_url': box_url, 'game_number': 1, 'sport': sport,
+            'source_url': canonical_url(source_url), 'source_timezone': event.get('timezone') or '',
+            'start_time_utc': start_time_utc,
+            'source_details': {'event_id': str(event_id), 'event_status': event.get('status'),
+                               'result_status': result_status, 'result_text': event.get('result_text') or '',
+                               'local_datetime': event.get('date'), 'utc_datetime': event.get('date_utc'),
+                               'location_indicator': indicator, 'neutral_hometeam': event.get('neutral_hometeam'),
+                               'tba': bool(event.get('tba')), 'all_day': bool(event.get('all_day'))}}
     if unresolved:
         item['unresolved_sides'] = unresolved
     for side, source_team in [('away', away), ('home', home)]:

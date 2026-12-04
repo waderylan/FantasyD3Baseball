@@ -103,14 +103,39 @@ def validate_game_totals(parsed, game):
                 raise SourceError(f'{team} box-score runs {runs} differ from calendar final score {score}.')
 
 
+def schedule_snapshot_plan(conference, games, *, sport, start, end, source_errors=None, allow_empty=False):
+    seen = [game['source_event_id'] for game in games]
+    stale = ScheduledGame.objects.filter(conference=conference, sport=sport, date__range=(start, end)).exclude(source_event_id__in=seen).exclude(status='REMOVED')
+    count = stale.count()
+    blocked = 'quarantined_source_records' if source_errors else 'empty_snapshot_requires_explicit_allow_empty' if not games and count and not allow_empty else ''
+    return {'would_remove': count, 'removals_blocked': blocked}
+
+
 @transaction.atomic
-def store_schedule(conference, games):
+def store_schedule(conference, games, *, sport=None, start=None, end=None, complete=False, source_errors=None, allow_empty=False):
+    games = list(games)
+    if complete and (sport not in {'baseball', 'softball'} or not isinstance(start, dt.date)
+                     or not isinstance(end, dt.date) or start > end or start.year != end.year):
+        raise SourceError('A complete schedule snapshot requires an explicit sport and ordered single-season date window.')
     created = updated = 0
+    seen = set()
     for game in games:
         event_id = game['source_event_id']
+        if event_id in seen:
+            raise SourceError(f'Duplicate schedule source event {event_id}.')
+        seen.add(event_id)
+        if not event_id.startswith(f'{conference.slug}:{game["sport"]}:'):
+            raise SourceError(f'Schedule event {event_id} does not match its conference and sport.')
+        if complete and (game['sport'] != sport or not start <= game['date'] <= end):
+            raise SourceError(f'Schedule event {event_id} lies outside the complete snapshot scope.')
         if any(not isinstance(game.get(side + '_team_name'), str) or not game[side + '_team_name'].strip() for side in ('away', 'home')):
             raise SourceError(f'Schedule event {event_id} has an invalid participant identity.')
+        existing = ScheduledGame.objects.filter(source_event_id=event_id).first()
+        if existing and (existing.conference_id != conference.pk or existing.sport != game['sport'] or existing.date.year != game['date'].year):
+            raise SourceError(f'Schedule event {event_id} conflicts with an existing conference, sport, or season.')
         fields = {key: value for key, value in game.items() if key not in ('away_source', 'home_source', 'unresolved_sides', 'duplicate_source_event_ids')}
+        if game.get('duplicate_source_event_ids'):
+            fields['source_details'] = {**fields.get('source_details', {}), 'duplicate_source_event_ids': game['duplicate_source_event_ids']}
         scheduled, is_new = ScheduledGame.objects.update_or_create(
             source_event_id=event_id, defaults={**fields, 'conference': conference},
         )
@@ -130,7 +155,16 @@ def store_schedule(conference, games):
             team.save(update_fields=['aliases', 'logo_url'])
         created += is_new
         updated += not is_new
-    return {'created': created, 'updated': updated}
+    removed = 0
+    blocked = ''
+    if complete:
+        plan = schedule_snapshot_plan(conference, games, sport=sport, start=start, end=end, source_errors=source_errors, allow_empty=allow_empty)
+        stale = ScheduledGame.objects.filter(conference=conference, sport=sport, date__range=(start, end)).exclude(source_event_id__in=seen).exclude(status='REMOVED')
+        blocked = plan['removals_blocked']
+        if not blocked:
+            from django.utils import timezone
+            removed = stale.update(status='REMOVED', last_updated=timezone.now())
+    return {'created': created, 'updated': updated, 'removed': removed, 'removals_blocked': blocked}
 
 
 def prepare_game_logs(parsed, *, game_date, sport, imported_teams=None, team_sources=None):

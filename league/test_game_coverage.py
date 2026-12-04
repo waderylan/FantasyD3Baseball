@@ -48,7 +48,7 @@ class ConferenceGameCoverageTests(SimpleTestCase):
                 self.assertIsInstance(events, list)
                 self.assertGreater(len(events), 0)
 
-    def test_seven_real_missing_opponents_remain_explicit_calendar_errors(self):
+    def test_nine_real_calendar_failures_remain_explicit(self):
         expected = {'littleeast': {61615}, 'newmac': {75111}, 'odac': {161303, 161304, 161323, 164339, 164344}}
         captures = self.manifest['captures']
         for feed in self.manifest['discovery']:
@@ -59,15 +59,16 @@ class ConferenceGameCoverageTests(SimpleTestCase):
                 errors = []
                 games = parse_calendar_json(content, **options, errors=errors)
                 missing = expected.get(feed['conference'], set()) if feed['sport'] == 'softball' else set()
-                self.assertEqual({error['source_id'] for error in errors}, missing)
+                missing_scores = {88185, 88186} if (feed['conference'], feed['sport']) == ('cciw', 'softball') else set()
+                self.assertEqual({error['source_id'] for error in errors}, missing | missing_scores)
                 duplicates = feed.get('duplicate_events', 0)
                 self.assertEqual(sum(len(game.get('duplicate_source_event_ids', [])) for game in games), duplicates)
-                self.assertEqual(len(games), feed['scheduled'] - len(missing) - duplicates)
+                self.assertEqual(len(games), feed['scheduled'] - len(missing) - len(missing_scores) - duplicates)
                 self.assertEqual(sum(game['status'] == 'FINAL' for game in games), feed['finished'] - len(missing) - duplicates)
                 for game in games:
                     self.assertTrue(game['away_team_name'])
                     self.assertTrue(game['home_team_name'])
-                if missing:
+                if missing or missing_scores:
                     with self.assertRaises(SourceError):
                         parse_calendar_json(content, **options)
 

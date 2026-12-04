@@ -4,7 +4,7 @@ from pathlib import Path
 
 from django.core.management.base import BaseCommand, CommandError
 
-from league.ingestion import date_argument, discover_games, selected_conferences, store_schedule
+from league.ingestion import date_argument, discover_games, schedule_snapshot_plan, selected_conferences, store_schedule
 from league.sources import SourceError
 
 
@@ -14,13 +14,14 @@ class Command(BaseCommand):
     def add_arguments(self, parser):
         parser.add_argument('--conference', action='append')
         parser.add_argument('--season', type=int, default=dt.date.today().year)
-        parser.add_argument('--sport', choices=['baseball', 'softball'], default='baseball')
+        parser.add_argument('--sport', choices=['baseball', 'softball', 'all'], default='baseball')
         parser.add_argument('--start-date')
         parser.add_argument('--end-date')
         parser.add_argument('--capture-dir')
         parser.add_argument('--report')
         parser.add_argument('--dry-run', action='store_true')
         parser.add_argument('--refresh', action='store_true')
+        parser.add_argument('--allow-empty-snapshot', action='store_true', help='Allow a complete empty feed to retire existing schedules in its explicit scope.')
 
     def handle(self, *args, **options):
         try:
@@ -33,15 +34,21 @@ class Command(BaseCommand):
         except (SourceError, ValueError) as exc:
             raise CommandError(str(exc)) from exc
         report = {'season': season, 'sport': options['sport'], 'dry_run': options['dry_run'], 'sources': [], 'failures': 0}
-        for conference in conferences:
-            item = {'conference': conference.slug}
+        sports = ['baseball', 'softball'] if options['sport'] == 'all' else [options['sport']]
+        for conference, sport in [(conference, sport) for conference in conferences for sport in sports]:
+            item = {'conference': conference.slug, 'sport': sport}
             try:
                 source_errors = []
-                games = discover_games(conference, sport=options['sport'], start=start, end=end, capture_dir=options['capture_dir'], refresh=options['refresh'], source_errors=source_errors)
-                result = {} if options['dry_run'] else store_schedule(conference, games)
+                games = discover_games(conference, sport=sport, start=start, end=end, capture_dir=options['capture_dir'], refresh=options['refresh'], source_errors=source_errors)
+                snapshot_options = {'sport': sport, 'start': start, 'end': end, 'source_errors': source_errors,
+                                    'allow_empty': options['allow_empty_snapshot']}
+                result = schedule_snapshot_plan(conference, games, **snapshot_options) if options['dry_run'] else store_schedule(conference, games, complete=True, **snapshot_options)
                 item.update(status='needs_review' if source_errors else 'ok', games=len(games), source_errors=source_errors, **result)
                 report['failures'] += len(source_errors)
-                self.stdout.write(f'{conference.name}: {len(games)} games validated.')
+                if result.get('removals_blocked') and not source_errors:
+                    report['failures'] += 1
+                    item['status'] = 'needs_review'
+                self.stdout.write(f'{conference.name} {sport}: {len(games)} games validated.')
             except SourceError as exc:
                 item.update(status='error', error=str(exc))
                 report['failures'] += 1

@@ -4467,8 +4467,11 @@
       "calendar_url": "https://empire8.com/calendar.aspx?path=baseball",
       "calendar_api_url": "https://empire8.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01",
       "scheduled": 273,
-      "finished": 240,
-      "with_boxscore": 237
+      "finished": 239,
+      "with_boxscore": 236,
+      "in_progress_events": [
+        78460
+      ]
     },
     {
       "conference": "liberty",
@@ -4550,7 +4553,11 @@
       "calendar_api_url": "https://cciw.org/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=22&start=2026-01-01",
       "scheduled": 292,
       "finished": 284,
-      "with_boxscore": 279
+      "with_boxscore": 279,
+      "missing_final_score_events": [
+        88185,
+        88186
+      ]
     },
     {
       "conference": "empire8",

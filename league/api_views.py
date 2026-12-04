@@ -65,10 +65,10 @@ def _date(value, label):
     return parsed
 
 
-def canonical_source_url(value):
+def canonical_source_url(value, *, maximum=500):
     if value in (None, ''):
         return None
-    value = _text(value, 'source URL', maximum=500)
+    value = _text(value, 'source URL', maximum=maximum)
     try:
         parts = urlsplit(value)
         valid = parts.scheme.lower() in ('http', 'https') and parts.hostname and not parts.username and not parts.password
@@ -260,7 +260,7 @@ def _validated_schedule(raw, label):
     date = _date(raw.get('date'), f'{label}.date')
     event_id = _text(raw.get('source_event_id'), f'{label}.source_event_id', 200)
     status = _text(raw.get('status'), f'{label}.status', 12)
-    if status not in {'UPCOMING', 'FINAL', 'POSTPONED', 'CANCELLED'}:
+    if status not in dict(ScheduledGame._meta.get_field('status').choices):
         _error(f'{label}: unknown game status.')
     conference = None
     if raw.get('conference'):
@@ -270,6 +270,9 @@ def _validated_schedule(raw, label):
             _error(f'{label}: unknown conference.')
         if not event_id.startswith(f'{conference.slug}:'):
             _error(f'{label}: source_event_id must start with the conference slug and a colon.')
+        parts = event_id.split(':')
+        if len(parts) > 1 and parts[1] in {'baseball', 'softball'} and parts[1] != sport:
+            _error(f'{label}: event ID sport differs from its payload sport.')
     result = {'date': date, 'conference': conference, 'status': status, 'sport': sport,
               'game_number': _integer(raw.get('game_number', 1), f'{label}.game_number', 1, 20),
               'away_team_name': _text(raw.get('away_team_name'), f'{label}.away_team_name'),
@@ -282,8 +285,28 @@ def _validated_schedule(raw, label):
         result[field] = None if raw.get(field) is None else _integer(raw[field], f'{label}.{field}', 0, 1000)
     if status == 'FINAL' and (result['away_score'] is None or result['home_score'] is None):
         _error(f'{label}: final games require both scores.')
-    if 'source_url' in {f.name for f in ScheduledGame._meta.fields}:
-        result['source_url'] = canonical_source_url(raw.get('source_url')) or ''
+    if 'source_url' in raw:
+        result['source_url'] = canonical_source_url(_text(raw['source_url'], f'{label}.source_url', 1200, optional=True), maximum=1200) or ''
+    if 'source_timezone' in raw:
+        result['source_timezone'] = _text(raw['source_timezone'], f'{label}.source_timezone', 40, optional=True)
+    if 'start_time_utc' in raw:
+        result['start_time_utc'] = None
+        if raw['start_time_utc'] is not None:
+            try:
+                value = datetime.datetime.fromisoformat(raw['start_time_utc'].replace('Z', '+00:00'))
+                if value.tzinfo is None:
+                    raise ValueError('UTC start requires an explicit offset.')
+                result['start_time_utc'] = value.astimezone(datetime.timezone.utc)
+            except (ValueError, TypeError, AttributeError):
+                _error(f'{label}: start_time_utc must be a valid timestamp with an explicit offset.')
+    if 'source_details' in raw:
+        details = _object(raw['source_details'], f'{label}.source_details')
+        try:
+            if len(json.dumps(details, allow_nan=False)) > 16000:
+                _error(f'{label}: source details exceed 16000 characters.')
+        except (TypeError, ValueError):
+            _error(f'{label}: source details must contain valid JSON values.')
+        result['source_details'] = details
     return event_id, result
 
 
@@ -306,6 +329,8 @@ def ingest_schedule(request):
                     _error('Schedule event ID belongs to a different conference.')
                 if existing and existing.sport != defaults['sport']:
                     _error('Schedule event ID belongs to a different sport.')
+                if existing and existing.date.year != defaults['date'].year:
+                    _error('Schedule event ID belongs to a different season.')
                 ScheduledGame.objects.update_or_create(source_event_id=event_id, defaults=defaults)
     except ValidationError as exc:
         return JsonResponse({'error': ' '.join(exc.messages)}, status=400)

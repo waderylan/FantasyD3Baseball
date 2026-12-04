@@ -40,7 +40,9 @@ class Command(BaseCommand):
              'date': game.date.isoformat(), 'game_number': game.game_number, 'sport': game.sport,
              'away_team_name': game.away_team_name, 'home_team_name': game.home_team_name,
              'game_time': game.game_time, 'away_score': game.away_score, 'home_score': game.home_score,
-             'status': game.status, 'box_score_url': game.box_score_url, 'source_url': getattr(game, 'source_url', '')}
+             'status': game.status, 'box_score_url': game.box_score_url, 'source_url': game.source_url,
+             'source_timezone': game.source_timezone, 'start_time_utc': game.start_time_utc.isoformat() if game.start_time_utc else None,
+             'source_details': game.source_details}
             for game in games]}
         if not options['send']:
             self.stdout.write(json.dumps(payload, indent=2))

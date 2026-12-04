@@ -231,6 +231,9 @@ GAME_STATUS_CHOICES = [
     ('FINAL',     'Final'),
     ('POSTPONED', 'Postponed'),
     ('CANCELLED', 'Cancelled'),
+    ('IN_PROGRESS', 'In progress'),
+    ('SUSPENDED', 'Suspended'),
+    ('REMOVED', 'Removed from source'),
 ]
 
 
@@ -250,6 +253,10 @@ class ScheduledGame(models.Model):
     status          = models.CharField(max_length=12, choices=GAME_STATUS_CHOICES, default='UPCOMING')
     source_event_id = models.CharField(max_length=200, unique=True)
     box_score_url   = models.URLField(max_length=500, blank=True, default='')
+    source_url = models.URLField(max_length=1200, blank=True, default='')
+    source_timezone = models.CharField(max_length=40, blank=True, default='')
+    start_time_utc = models.DateTimeField(null=True, blank=True)
+    source_details = models.JSONField(default=dict, blank=True)
     last_updated    = models.DateTimeField(auto_now=True)
 
     class Meta:
