@@ -48,7 +48,8 @@ def inbox(request, league):
     if not operations.feature_enabled(league, 'notifications'):
         raise Http404('Notifications are disabled.')
     if getattr(request, 'demo_mode', False):
-        return render_league(request, 'inbox', page=[], announcements=[], readonly=True)
+        return render_league(request, 'inbox', page=Notification.objects.filter(league=league, recipient=request.team.owner),
+            announcements=Announcement.objects.filter(league=league), readonly=True)
     if request.team is None:
         raise Http404('Join this league to use its inbox.')
     preference = NotificationPreference.objects.filter(league=league, owner=request.user).first()

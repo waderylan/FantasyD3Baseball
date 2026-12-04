@@ -107,6 +107,14 @@ class Command(BaseCommand):
                 raise CommandError('The demo contains non-sample owners. No changes were committed.')
             if not reset:
                 return existing
+            from competition.community_models import Announcement, Notification, TradeListing, TradeNeed
+            from competition.waiver_models import WaiverRound, WaiverSettings
+            Announcement.objects.filter(league=existing).delete()
+            Notification.objects.filter(league=existing).delete()
+            TradeListing.objects.filter(league=existing).delete()
+            TradeNeed.objects.filter(team__league=existing).delete()
+            WaiverRound.objects.filter(league=existing).delete()
+            WaiverSettings.objects.filter(league=existing).delete()
             # DraftPick protects its team. Remove only this league's picks first.
             DraftPick.objects.filter(draft__league=existing).delete()
             Draft.objects.filter(league=existing).delete()
@@ -190,5 +198,7 @@ class Command(BaseCommand):
         trade = Trade.objects.create(league=league, sender=teams[0], receiver=teams[1])
         TradeItem.objects.create(trade=trade, player=rosters[teams[0].pk][-1].player, direction='give')
         TradeItem.objects.create(trade=trade, player=rosters[teams[1].pk][-1].player, direction='receive')
+        from competition.demo_extensions import seed_community_examples
+        seed_community_examples(league)
         Activity.objects.create(league=league, kind='demo', description='Sample league prepared with fictional teams, draft results, and three weeks of statistics.', created_at=acquired_at)
         return league

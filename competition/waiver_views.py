@@ -29,8 +29,9 @@ def waiver_page(request, league):
     config = WaiverSettings.objects.filter(league=league).first()
     claims = WaiverClaim.objects.none()
     account = None
-    if request.team and request.user.is_authenticated:
-        claims = WaiverClaim.objects.filter(league=league, team=request.team, submitted_by=request.user).select_related('player', 'drop_player', 'round').order_by('-round__closes_at', 'rank', 'pk')
+    if request.team and (request.user.is_authenticated or getattr(request, 'demo_mode', False)):
+        claim_owner = request.team.owner if getattr(request, 'demo_mode', False) else request.user
+        claims = WaiverClaim.objects.filter(league=league, team=request.team, submitted_by=claim_owner).select_related('player', 'drop_player', 'round').order_by('-round__closes_at', 'rank', 'pk')
         account = WaiverAccount.objects.filter(league=league, team=request.team).first()
     selected = None
     form = None

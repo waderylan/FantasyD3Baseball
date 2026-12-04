@@ -70,6 +70,24 @@ class PublicDemoTests(TestCase):
         self.assertNotContains(response, '/move/')
         self.assertNotContains(response, 'nav-logout')
 
+    def test_sample_inbox_trade_block_and_waivers_are_scoped_and_read_only(self):
+        from .community_models import Notification, TradeListing
+        from .waiver_models import WaiverClaim
+        before = (Notification.objects.count(), TradeListing.objects.count(), WaiverClaim.objects.count())
+        response = self.client.get(self.url('inbox'))
+        self.assertContains(response, 'Sample notifications')
+        self.assertNotContains(response, 'Mark all read')
+        self.assertEqual({item.recipient_id for item in response.context['page']}, {self.team.owner_id})
+        response = self.client.get(self.url('trade_block'))
+        self.assertContains(response, 'Open to an offer')
+        self.assertNotContains(response, 'List player')
+        response = self.client.get(self.url('waivers'))
+        self.assertEqual({item.team_id for item in response.context['page']}, {self.team.pk})
+        self.assertNotContains(response, '__demo_')
+        for route in ('inbox', 'read_notifications', 'trade_block', 'waiver_open', 'waiver_submit'):
+            self.assertEqual(self.client.post(self.url(route), {}).status_code, 403)
+        self.assertEqual(before, (Notification.objects.count(), TradeListing.objects.count(), WaiverClaim.objects.count()))
+
     def test_other_unsafe_methods_are_blocked(self):
         self.enter()
         for method in ('put', 'patch', 'delete'):
