@@ -1,0 +1,7 @@
+# Reviewed 2026 identity evidence
+
+- The captured Union program is the official Vassar game program for the March 29, 2026 doubleheader. Page 2 lists Benjamin Raphael as #5, junior, IF, 6-1, R/R, Briarcliff Manor, N.Y., Briarcliff. Union's captured 2026 roster lists Ben Raphael with the same profile and source ID `18738`. This establishes the reviewed nickname mapping. The program preserves the original PDF bytes inside gzip.
+- St. Lawrence's February 19, 2026 season preview names Lukas Sharrock among its sophomore returners. Preserve his 2026 identity despite his omission from the currently published roster. This evidence does not establish a missing biography ID, departure date, or statistics.
+- Bard's captured complete 2026 roster contains one Sergio Hormazabal, #19, first year, utility, source ID `7966`; utility normalizes to `IF`. It also contains Charles-Antoine Boucher, #5, sophomore, OF, source ID `7938`. Those full roster captures already reside in `../roster_audit2026/` and are pinned by SHA-256 in the reconciliation rules.
+- The legacy Sergio repair accepts only the observed IF/FY plus OF/blank split. The canonical IF/FY row receives the official biography identity; nonconflicting references move to it. Other duplicate patterns require further review.
+- `manifest.json` records official URLs, response URLs, capture timestamps, original response hashes, and the compared profile. No private database, account, ownership record, or locally assigned player ID is bundled here.

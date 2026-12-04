@@ -55,3 +55,16 @@ uv run python manage.py test league.test_catalog_permissions league.test_catalog
 ```
 
 - Do not run remote send/export flags as part of this local workflow. Read each command's `--help` when working on a newer checkout to confirm its current arguments.
+
+- Repair the reviewed legacy 2026 Liberty baseball identities before retrying a roster import blocked by duplicate names. The reconciliation CLI previews by default and requires an explicit season, sport, and conference. Inspect the full plan, back up the configured database, then apply with an existing active staff superuser username:
+
+```powershell
+uv run python manage.py reconcile_catalog --season 2026 --sport baseball --conference liberty --report .local/catalog-run/identity-preview.json
+uv run python manage.py backup_catalog --output .local/catalog-run/before-identity-reconciliation.sqlite3
+uv run python manage.py reconcile_catalog --season 2026 --sport baseball --conference liberty --apply --actor rwade --report .local/catalog-run/identity-applied.json
+uv run python manage.py reconcile_catalog --season 2026 --sport baseball --conference liberty --dry-run --report .local/catalog-run/identity-after.json
+uv run python manage.py test league.test_catalog_reconciliation
+```
+
+- Reconciliation applies only the reviewed evidence rules in `league/catalog_reconciliation.py`. It merges the legacy Sergio split, attaches Bard's official identities, and reconciles Union's Ben/Benjamin nickname. New ambiguous names, conflicting official IDs, overlapping ownership, incompatible live slots, conflicting statistics, and historical lineup/draft collisions stop the entire transaction. A normal league commissioner cannot apply a plan. Original merged player rows, identical redundant statistics, source hashes, and every reference mapping remain in protected `SiteAudit` records.
+- A current roster omission alone never authorizes deleting a player. The report preserves St. Lawrence's Lukas Sharrock because an official 2026 preview names him among returning sophomores; it does not infer a biography ID or departure date. His current-roster comparison remains a separate unresolved coverage item. An empty reconciliation change list proves the reviewed identity corrections are complete, not that all roster or season statistics audits pass.

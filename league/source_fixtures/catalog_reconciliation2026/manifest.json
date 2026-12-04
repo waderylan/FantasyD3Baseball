@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "season": 2026,
+  "sport": "baseball",
+  "captures": [
+    {
+      "url": "https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/vassarathletics.com/documents/2026/3/28/Union.pdf",
+      "final_url": "https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/vassarathletics.com/documents/2026/3/28/Union.pdf",
+      "fetched_at": "2026-12-04T19:09:59.211106+00:00",
+      "content_type": "application/pdf",
+      "sha256": "832441ac450161c783129f44329485d856019c844a0edf28056b576971fb4fc9",
+      "file": "union-2026-program.pdf.gz",
+      "bytes": 534968
+    },
+    {
+      "url": "https://saintsathletics.com/news/2026/2/19/season-preview-veteran-core-leads-saints-baseball-into-the-2026-season-opener-versus-bates.aspx",
+      "final_url": "https://saintsathletics.com/news/2026/2/19/season-preview-veteran-core-leads-saints-baseball-into-the-2026-season-opener-versus-bates.aspx",
+      "fetched_at": "2026-12-04T19:10:01.179726+00:00",
+      "content_type": "text/html; charset=utf-8",
+      "sha256": "d82f23974159d3b3633e0bb239a2c888572bc14a99ce8e847bc65a4d3d459ee2",
+      "file": "slu-2026-preview.html.gz",
+      "bytes": 373104
+    }
+  ],
+  "findings": [
+    {
+      "identity": "Ben / Benjamin Raphael",
+      "program": {
+        "name": "Benjamin Raphael",
+        "number": 5,
+        "class": "Jr.",
+        "position": "IF",
+        "height": "6-1",
+        "bats_throws": "R/R",
+        "hometown": "Briarcliff Manor, N.Y.",
+        "high_school": "Briarcliff"
+      },
+      "captured_roster": {
+        "name": "Ben Raphael",
+        "source_id": "18738",
+        "sha256": "d3b82c96274d5fba705d4464b6042864fb3a7427b890305c59d4039f82f4bb72"
+      },
+      "conclusion": "Same #5 and matching profile in two official 2026 publications; merge reviewed name-only Benjamin identity into official Ben identity."
+    },
+    {
+      "identity": "Lukas Sharrock",
+      "article_date": "2026-02-19",
+      "article_assertion": "Listed by name among sophomore returners for the 2026 baseball season.",
+      "conclusion": "Retain the existing 2026 identity. A current roster omission does not prove the player was absent all season; no replacement source ID is inferred."
+    }
+  ]
+}
