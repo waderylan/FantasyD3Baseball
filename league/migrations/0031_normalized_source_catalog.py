@@ -8,7 +8,10 @@ class Migration(migrations.Migration):
         ('competition', '0006_import_single_league'),
     ]
 
-    operations = [
+    # Recreating empty legacy tables would not restore their archived records.
+    # Refuse the cleanup reversal before any schema changes, rather than only
+    # failing when the executor eventually reaches the irreversible import.
+    operations = [migrations.RunPython(migrations.RunPython.noop)] + [
         migrations.RemoveField(model_name=model, name=field)
         for model, fields in {
             'player': ('fantasy_team', 'fantasy_team_since', 'cached_season_points',

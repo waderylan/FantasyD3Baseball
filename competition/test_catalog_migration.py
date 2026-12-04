@@ -8,6 +8,7 @@ from unittest.mock import patch
 from django.contrib.auth.hashers import check_password, make_password
 from django.db import connections
 from django.db.migrations.executor import MigrationExecutor
+from django.db.migrations.exceptions import IrreversibleError
 from django.db.models.query import QuerySet
 from django.utils import timezone
 
@@ -129,6 +130,18 @@ class CatalogMigrationTests(unittest.TestCase):
             cursor.execute("SELECT count(*) FROM django_migrations WHERE app='competition' AND name='0006_import_single_league'")
             self.assertEqual(cursor.fetchone()[0], 0)
         apps = self.migrate_forward()
+        self.assertEqual(self.objects(apps, 'auth', 'User').count(), 1)
+        self.assertEqual(self.objects(apps, 'competition', 'League').count(), 1)
+
+    def test_downgrade_refuses_before_recreating_empty_original_tables(self):
+        self.old('FantasyTeam').create(name='Original owner', password_hash=make_password('secret'))
+        apps = self.migrate_forward()
+        tables = set(self.connection.introspection.table_names())
+        self.assertNotIn('league_fantasyteam', tables)
+        executor = MigrationExecutor(self.connection)
+        with self.assertRaises(IrreversibleError):
+            executor.migrate(self.old_targets)
+        self.assertEqual(set(self.connection.introspection.table_names()), tables)
         self.assertEqual(self.objects(apps, 'auth', 'User').count(), 1)
         self.assertEqual(self.objects(apps, 'competition', 'League').count(), 1)
 
