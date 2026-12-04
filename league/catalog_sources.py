@@ -80,6 +80,21 @@ PLAYER_NAME_ALIASES = {
     ('AMH', 'softball', 2026): {
         'annapromozic': {'source_id': '18220', 'source_url': 'https://athletics.amherst.edu/sports/softball/roster/anna-primozic/18220'},
     },
+    ('DICK', 'baseball', 2026): {
+        'jcantalupo': {'source_id': '8895', 'source_url': 'https://dickinsonathletics.com/sports/baseball/roster/glen-cantalupo-jr-/8895'},
+    },
+    ('CCINPU', 'baseball', 2026): {
+        'llee': {'source_id': '7071', 'source_url': 'https://athletics.northpark.edu/sports/baseball/roster/lebaron-lee-jr-/7071'},
+    },
+    ('LITCASTLET', 'baseball', 2026): {
+        'jrraby': {'source_id': '13138', 'source_url': 'https://www.castletonsports.com/sports/baseball/roster/mikey-raby-jr-/13138'},
+    },
+    ('MCD', 'baseball', 2026): {
+        'camsimon': {'source_id': '10693', 'source_url': 'https://mcdanielathletics.com/sports/baseball/roster/cameron-simon/10693'},
+    },
+    ('HAV', 'softball', 2026): {
+        'kamabode': {'source_id': '10742', 'source_url': 'https://haverfordathletics.com/sports/softball/roster/kamaha-o-bode/10742'},
+    },
     ('JHU', 'baseball', 2026): {
         'mikebaturin': {'source_id': '21448', 'source_url': 'https://hopkinssports.com/sports/baseball/roster/michael-baturin/21448'},
     },
