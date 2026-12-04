@@ -150,8 +150,11 @@ def schedule_snapshot_plan(conference, games, *, sport, start, end, source_error
         except TeamIdentityConflict as exc:
             _schedule_conflict(game, exc, source_errors)
             quarantined.append(game['source_event_id'])
+    from league.calendar_reviews import reviewed_schedule_retirements
+    reviewed = reviewed_schedule_retirements(conference, games, sport=sport, start=start, end=end, quarantined=quarantined)
     return {**_schedule_removal_plan(conference, games, sport=sport, start=start, end=end,
-        source_errors=source_errors, allow_empty=allow_empty), 'quarantined_events': quarantined}
+        source_errors=source_errors, allow_empty=allow_empty), 'quarantined_events': quarantined,
+        'reviewed_alias_removals': [row.source_event_id for row, _ in reviewed]}
 
 
 @transaction.atomic
@@ -209,16 +212,27 @@ def store_schedule(conference, games, *, sport=None, start=None, end=None, compl
         created += is_new
         updated += not is_new
     removed = 0
+    reviewed_removed = []
     blocked = ''
     if complete:
+        from django.utils import timezone
+        from league.calendar_reviews import reviewed_schedule_retirements
+        for duplicate, review in reviewed_schedule_retirements(conference, games, sport=sport, start=start, end=end,
+                                                               quarantined=quarantined):
+            duplicate.source_details = {**duplicate.source_details, 'reviewed_duplicate_retired': {
+                key: review[key] for key in ('event', 'legacy_event', 'legacy_sha256', 'canonical_sha256',
+                    'school_schedule_url', 'school_game_urls', 'reason')}}
+            duplicate.status = 'REMOVED'
+            duplicate.save(update_fields=['source_details', 'status', 'last_updated'])
+            reviewed_removed.append(duplicate.source_event_id)
+        removed = len(reviewed_removed)
         plan = _schedule_removal_plan(conference, games, sport=sport, start=start, end=end, source_errors=source_errors, allow_empty=allow_empty)
         stale = ScheduledGame.objects.filter(conference=conference, sport=sport, date__range=(start, end)).exclude(source_event_id__in=seen).exclude(status='REMOVED')
         blocked = plan['removals_blocked']
         if not blocked:
-            from django.utils import timezone
-            removed = stale.update(status='REMOVED', last_updated=timezone.now())
+            removed += stale.update(status='REMOVED', last_updated=timezone.now())
     return {'created': created, 'updated': updated, 'removed': removed, 'removals_blocked': blocked,
-            'quarantined_events': quarantined}
+            'quarantined_events': quarantined, 'reviewed_aliases_removed': reviewed_removed}
 
 
 def prepare_game_logs(parsed, *, game_date, sport, imported_teams=None, team_sources=None):

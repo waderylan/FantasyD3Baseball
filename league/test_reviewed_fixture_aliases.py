@@ -17,7 +17,7 @@ from competition.models import SiteAudit
 from league.calendar_reviews import apply_reviewed_calendar_aliases
 from league.game_reconciliation import apply_game_reconciliation, build_game_plan
 from league.calendar_reviews import validate_reviewed_replacement
-from league.ingestion import prepare_game_logs, store_game
+from league.ingestion import prepare_game_logs, schedule_snapshot_plan, store_game, store_schedule
 from league.models import Conference, ConferenceMembership, Player, RealGame, RealTeam, ScheduledGame
 from league.sources import SourceError, canonical_url, normalize_name, parse_boxscore, parse_calendar_json, read_capture
 
@@ -186,6 +186,58 @@ class ReviewedFixtureAliasesTests(TestCase):
             with self.assertRaisesMessage(SourceError, 'official school fixture evidence'):
                 store_game(duplicate, self.prepared[2], force=force)
         self.assertEqual((RealGame.objects.count(), list(RealGame.objects.get().hitting_logs.values_list('pk', flat=True))), before)
+
+    def test_reviewed_schedule_aliases_retire_despite_unrelated_quarantined_records(self):
+        for number, rule in enumerate(MANIFEST['aliases']):
+            with self.subTest(event=rule['legacy_event']):
+                old = copy.deepcopy(next(g for g in self.games if g['source_event_id'] == rule['legacy_event']))
+                fields = {key: value for key, value in old.items() if key not in {'away_source', 'home_source'}}
+                conference = self.conferences[rule['conference']]
+                duplicate = ScheduledGame.objects.create(conference=conference, **fields)
+                unrelated = ScheduledGame.objects.create(conference=conference,
+                    **{**fields, 'source_event_id': f'{rule["conference"]}:{rule["sport"]}:{990000 + number}'})
+                kept = copy.deepcopy(next(g for g in self.games if g['source_event_id'] == rule['event']))
+                records = {kept['source_event_id']: kept, old['source_event_id']: old}
+                apply_reviewed_calendar_aliases(records)
+                options = dict(sport=rule['sport'], start=dt.date(2026, 1, 1), end=dt.date(2026, 12, 31),
+                    source_errors=[{'source_id': 'unrelated', 'error': 'Missing participant'}])
+                before = list(ScheduledGame.objects.values())
+                preview = schedule_snapshot_plan(conference, list(records.values()), **options)
+                self.assertEqual(preview['reviewed_alias_removals'], [rule['legacy_event']])
+                self.assertEqual(list(ScheduledGame.objects.values()), before)
+                result = store_schedule(conference, list(records.values()), complete=True, **options)
+                self.assertEqual(result['reviewed_aliases_removed'], [rule['legacy_event']])
+                self.assertEqual(result['removals_blocked'], 'quarantined_source_records')
+                duplicate.refresh_from_db(); unrelated.refresh_from_db()
+                self.assertEqual((duplicate.status, unrelated.status), ('REMOVED', 'FINAL'))
+                self.assertEqual(duplicate.source_details['reviewed_duplicate_retired']['event'], rule['event'])
+                self.assertEqual(duplicate.source_details['display_fixture_key'], old['source_details']['display_fixture_key'])
+                self.assertEqual(store_schedule(conference, list(records.values()), complete=True, **options)['reviewed_aliases_removed'], [])
+
+    def test_changed_schedule_alias_facts_or_quarantine_prevent_automatic_retirement(self):
+        rule = MANIFEST['aliases'][0]
+        old = copy.deepcopy(next(g for g in self.games if g['source_event_id'] == rule['legacy_event']))
+        fields = {key: value for key, value in old.items() if key not in {'away_source', 'home_source'}}
+        conference = self.conferences[rule['conference']]
+        duplicate = ScheduledGame.objects.create(conference=conference, **fields)
+        kept = copy.deepcopy(next(g for g in self.games if g['source_event_id'] == rule['event']))
+        records = {kept['source_event_id']: kept, old['source_event_id']: old}
+        apply_reviewed_calendar_aliases(records)
+        options = dict(sport='baseball', start=dt.date(2026, 1, 1), end=dt.date(2026, 12, 31),
+            complete=True, source_errors=[{'error': 'Unrelated incomplete record'}])
+        for update in ({'home_score': 16}, {'game_number': 3}, {'box_score_url': 'https://example.org/changed'},
+                       {'source_details': {**fields['source_details'], 'display_fixture_key': 'v1:' + '0' * 64}},
+                       {'source_details': {**fields['source_details'], 'identity_quarantine': {'error': 'Changed school'}}}):
+            with self.subTest(update=update):
+                ScheduledGame.objects.filter(pk=duplicate.pk).update(**update)
+                result = store_schedule(conference, list(records.values()), **options)
+                self.assertEqual(result['reviewed_aliases_removed'], [])
+                duplicate.refresh_from_db(); self.assertEqual(duplicate.status, 'FINAL')
+                ScheduledGame.objects.filter(pk=duplicate.pk).update(**fields)
+        changed_host = copy.deepcopy(kept)
+        changed_host['away_source']['athletics_url'] = 'https://unverified.example'
+        self.assertEqual(store_schedule(conference, [changed_host], **options)['reviewed_aliases_removed'], [])
+        duplicate.refresh_from_db(); self.assertEqual(duplicate.status, 'FINAL')
 
     def test_identical_lines_at_distinct_doubleheader_starts_stay_two_games(self):
         first, second = copy.deepcopy(self.games[0]), copy.deepcopy(self.games[2])

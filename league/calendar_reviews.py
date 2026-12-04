@@ -14,32 +14,32 @@ def reviewed_replacements():
     return json.loads(REVIEW_MANIFEST.read_text(encoding='utf-8')).get('replacements', [])
 
 
+def matches_reviewed_facts(game, facts):
+    from league.sources import canonical_url
+    for key, expected in facts.items():
+        actual = game.get(key)
+        if key.endswith('_source_host'):
+            actual = (game.get(key.removesuffix('_host')) or {}).get('athletics_url')
+        elif key == 'box_score_url':
+            actual, expected = canonical_url(actual), canonical_url(expected)
+        elif key in {'date', 'start_time_utc'}:
+            actual = actual.isoformat().replace('+00:00', 'Z') if actual else None
+        if actual != expected:
+            return False
+    return True
+
+
 def apply_reviewed_calendar_aliases(records):
     """Remove only reviewed duplicate records before assigning DH ordinals.
 
     Every published fixture field must still match the reviewed capture. Changed
     records remain separate and require renewed source review.
     """
-    from league.sources import canonical_url
-
-    def matches(game, facts):
-        for key, expected in facts.items():
-            actual = game.get(key)
-            if key.endswith('_source_host'):
-                actual = (game.get(key.removesuffix('_host')) or {}).get('athletics_url')
-            elif key == 'box_score_url':
-                actual, expected = canonical_url(actual), canonical_url(expected)
-            elif key in {'date', 'start_time_utc'}:
-                actual = actual.isoformat().replace('+00:00', 'Z') if actual else None
-            if actual != expected:
-                return False
-        return True
-
     for review in reviewed_aliases():
         kept, duplicate = records.get(review['event']), records.get(review['legacy_event'])
         if not kept or not duplicate:
             continue
-        if not matches(kept, review['canonical_facts']) or not matches(duplicate, review['legacy_facts']):
+        if not matches_reviewed_facts(kept, review['canonical_facts']) or not matches_reviewed_facts(duplicate, review['legacy_facts']):
             continue
         kept['duplicate_source_event_ids'] = list(dict.fromkeys([
             *kept.get('duplicate_source_event_ids', []), review['legacy_event']]))
@@ -48,7 +48,7 @@ def apply_reviewed_calendar_aliases(records):
         del records[review['legacy_event']]
     for review in reviewed_replacements():
         game = records.get(review['event'])
-        if not game or not matches(game, review['legacy_facts']):
+        if not game or not matches_reviewed_facts(game, review['legacy_facts']):
             continue
         game['source_details']['reviewed_fixture_replacement'] = {
             'original': {key: game[key] for key in review['updates']},
@@ -67,3 +67,39 @@ def validate_reviewed_replacement(game, content):
         if (canonical_url(game['box_score_url']) != review['canonical_url']
                 or hashlib.sha256(content).hexdigest() != review['canonical_sha256']):
             raise SourceError('Reviewed school fixture source changed; preserve existing statistics for renewed review.')
+
+
+def reviewed_schedule_retirements(conference, games, *, sport, start, end, quarantined=()):
+    """Identify only exact stored aliases, even when unrelated removals pause.
+
+    Stored schedules do not retain school host fields. Their original verified
+    display key pins those hosts, scores, start and ordinal; every remaining
+    stored fixture field must independently match the captured legacy context.
+    """
+    from league.models import ScheduledGame
+
+    manifest = json.loads(REVIEW_MANIFEST.read_text(encoding='utf-8'))
+    contexts = {row['game']['source_event_id']: row['game'] for row in manifest['contexts']}
+    current = {game['source_event_id']: game for game in games if game['source_event_id'] not in quarantined}
+    result = []
+    for review in manifest['aliases']:
+        if (review['conference'], review['sport']) != (conference.slug, sport):
+            continue
+        kept = current.get(review['event'])
+        if (kept is None or not start <= kept['date'] <= end
+                or not matches_reviewed_facts(kept, review['canonical_facts'])
+                or review['legacy_event'] not in kept.get('duplicate_source_event_ids', [])):
+            continue
+        existing = ScheduledGame.objects.filter(conference=conference, sport=sport,
+            source_event_id=review['legacy_event'], status='FINAL', date__range=(start, end)).first()
+        if existing is None or not isinstance(existing.source_details, dict) or existing.source_details.get('identity_quarantine'):
+            continue
+        expected = contexts[review['legacy_event']]
+        fields = {key: value for key, value in review['legacy_facts'].items() if not key.endswith('_source_host')}
+        fields.update({key: expected[key] for key in ('game_number', 'game_time', 'source_timezone', 'source_url')})
+        actual = {key: getattr(existing, key) for key in fields}
+        if (not matches_reviewed_facts(actual, fields)
+                or existing.source_details.get('display_fixture_key') != expected['source_details']['display_fixture_key']):
+            continue
+        result.append((existing, review))
+    return result
