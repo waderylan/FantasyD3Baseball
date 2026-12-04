@@ -246,6 +246,18 @@ class CatalogReconciliationTests(TestCase):
             self.apply()
         self.assertFalse(SiteAudit.objects.exists())
 
+    def test_revoked_meta_role_cannot_apply_with_a_cached_actor(self):
+        before = list(Player.objects.values())
+        for field in ('is_active', 'is_staff', 'is_superuser'):
+            with self.subTest(field=field):
+                get_user_model().objects.filter(pk=self.actor.pk).update(**{field: False})
+                self.assertTrue(getattr(self.actor, field))
+                with self.assertRaisesRegex(ValidationError, 'active staff superuser'):
+                    self.apply()
+                self.assertEqual(list(Player.objects.values()), before)
+                self.assertFalse(SiteAudit.objects.exists())
+                get_user_model().objects.filter(pk=self.actor.pk).update(**{field: True})
+
     def test_audit_failure_rolls_back_merges_and_stat_transfers(self):
         log = PitchingGameLog.objects.create(player=self.duplicate, game=self.game, outs=1)
         before = list(Player.objects.values())

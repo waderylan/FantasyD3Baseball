@@ -106,6 +106,7 @@ class GameReconciliationTests(TestCase):
         self.assertEqual(plan['conflicts'], [])
         self.assertTrue(RealGame.objects.filter(pk=self.legacy.pk).exists())
         self.apply()
+
         self.assertFalse(RealGame.objects.filter(pk=self.legacy.pk).exists())
         self.assertTrue(RealGame.objects.filter(pk=self.canonical.pk).exists())
         self.assertEqual(HittingGameLog.objects.count(), len(PARSED['hitting'][self.real.name]))
@@ -119,6 +120,18 @@ class GameReconciliationTests(TestCase):
         self.assertEqual(self.plan()['changes'], [])
         self.apply()
         self.assertEqual(SiteAudit.objects.count(), 1)
+
+    def test_revoked_meta_role_cannot_apply_with_a_cached_actor(self):
+        before = (list(RealGame.objects.values()), list(HittingGameLog.objects.values()))
+        for field in ('is_active', 'is_staff', 'is_superuser'):
+            with self.subTest(field=field):
+                get_user_model().objects.filter(pk=self.actor.pk).update(**{field: False})
+                self.assertTrue(getattr(self.actor, field))
+                with self.assertRaisesRegex(ValidationError, 'active staff superuser'):
+                    self.apply()
+                self.assertEqual((list(RealGame.objects.values()), list(HittingGameLog.objects.values())), before)
+                self.assertFalse(SiteAudit.objects.exists())
+                get_user_model().objects.filter(pk=self.actor.pk).update(**{field: True})
 
     def test_tenant_disputes_and_overrides_keep_original_rows_and_league_boundaries(self):
         dispute = StatDispute.objects.create(league=self.league, team=self.team, player=self.player,

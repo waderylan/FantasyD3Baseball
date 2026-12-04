@@ -9,6 +9,7 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
+from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
 from django.core.serializers.json import DjangoJSONEncoder
 from django.db import transaction
@@ -264,7 +265,8 @@ def apply_reconciliation(*, season, sport, conferences, actor):
     from django.apps import apps
     from league.models import RealTeam
 
-    if actor is None or not (actor.is_active and actor.is_staff and actor.is_superuser):
+    if actor is None or not (actor.is_active and actor.is_staff and actor.is_superuser) or not get_user_model().objects.filter(
+            pk=actor.pk, is_active=True, is_staff=True, is_superuser=True).exists():
         raise ValidationError('An active staff superuser is required to reconcile the catalog.')
     with transaction.atomic():
         # Source writes lock real teams; fantasy writes lock leagues. Lock those

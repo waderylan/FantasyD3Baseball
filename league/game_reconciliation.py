@@ -12,6 +12,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from django.apps import apps
+from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.db.models import Q
@@ -411,7 +412,8 @@ def build_game_plan(*, season, sport, conferences, capture_dir, start=None, end=
 
 
 def apply_game_reconciliation(*, actor, **scope):
-    if actor is None or not (actor.is_active and actor.is_staff and actor.is_superuser):
+    if actor is None or not (actor.is_active and actor.is_staff and actor.is_superuser) or not get_user_model().objects.filter(
+            pk=actor.pk, is_active=True, is_staff=True, is_superuser=True).exists():
         raise ValidationError('An active staff superuser is required to reconcile fixtures.')
     with transaction.atomic():
         selected = selected_conferences(scope['conferences'])
