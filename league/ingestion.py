@@ -43,6 +43,13 @@ def date_argument(value):
 
 def selected_conferences(slugs):
     slugs = slugs or ['liberty']
+    if 'all' in slugs:
+        if len(slugs) != 1:
+            raise SourceError('--conference all cannot be combined with individual conference slugs.')
+        conferences = list(Conference.objects.filter(is_sample=False).exclude(calendar_url='', softball_calendar_url=''))
+        if not conferences:
+            raise SourceError('No official conference sources are configured. Run setup_catalog --sources-only first.')
+        return conferences
     conferences = list(Conference.objects.filter(slug__in=slugs))
     missing = set(slugs) - {conference.slug for conference in conferences}
     if missing:

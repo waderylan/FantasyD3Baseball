@@ -539,7 +539,13 @@ def _attribute_pitching_home_runs(soup, output, teams, explicit_hr):
                                         and source_parts[-1] == target_parts[-1]
                                         and all(source == target or (len(source) == 1 and target.startswith(source))
                                                 for source, target in zip(source_parts, target_parts)))
-                if first_matches and (last_matches or abbreviated_compound):
+                source_last = normalize_name(_strip_suffix(surname))
+                target_last = normalize_name(_strip_suffix(pitcher['last_name']))
+                abbreviated_given_and_last = (len(given_key) == 1 and len(source_last) >= 5
+                                              and target_first.startswith(given_key) and target_last.startswith(source_last))
+                fixed_width_surname = (not given_key and len(name) == 12 and len(source_last) >= 8
+                                       and target_last.startswith(source_last))
+                if (first_matches and (last_matches or abbreviated_compound)) or abbreviated_given_and_last or fixed_width_surname:
                     matches.append(pitcher)
         if len(matches) != 1:
             return None

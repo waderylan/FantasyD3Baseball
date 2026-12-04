@@ -13,14 +13,19 @@ class Command(BaseCommand):
         parser.add_argument('--season', type=int, required=True)
         parser.add_argument('--sport', choices=['baseball', 'softball', 'all'], default='baseball')
         parser.add_argument('--sources-only', action='store_true', help='Configure source URLs without asserting annual membership.')
-        parser.add_argument('--conference', action='append', choices=list(CONFERENCES))
+        parser.add_argument('--conference', action='append', choices=[*CONFERENCES, 'all'])
 
     @transaction.atomic
     def handle(self, *args, **options):
         season = options['season']
+        if not 1900 <= season <= 2200:
+            raise CommandError('Season must be between 1900 and 2200.')
         if season != 2026 and not options['sources_only']:
-            raise CommandError('The bundled membership registry is verified for 2026. Add verified membership for another season in admin.')
-        for slug in options['conference'] or CONFERENCES:
+            raise CommandError('The bundled membership registry is verified for 2026. Use --sources-only, then discover_catalog for the requested season.')
+        slugs = options['conference']
+        if slugs and 'all' in slugs and slugs != ['all']:
+            raise CommandError('--conference all cannot be combined with individual conference slugs.')
+        for slug in CONFERENCES if not slugs or slugs == ['all'] else slugs:
             conference, _ = Conference.objects.update_or_create(slug=slug, defaults=conference_defaults(slug))
             if options['sources_only']:
                 self.stdout.write(f'{conference.name}: official sources configured; no season membership assigned.')

@@ -8,7 +8,9 @@ from django.db import transaction
 
 from league.models import Player, RealTeam
 from league.catalog_sources import ROSTER_POSITION_CORRECTIONS
+from league.ingestion import selected_conferences
 from league.sources import SourceError, fetch_source, normalize_name, parse_roster
+from league.roster_recovery import recover_roster
 
 
 def roster_difference(team, records):
@@ -82,7 +84,10 @@ class Command(BaseCommand):
             raise CommandError('Season must be a four-digit year between 1900 and 2200.')
         membership_filters = {'conference_memberships__season': season, 'conference_memberships__sport': options['sport']}
         if options['conference']:
-            membership_filters['conference_memberships__conference__slug__in'] = options['conference']
+            try:
+                membership_filters['conference_memberships__conference__in'] = selected_conferences(options['conference'])
+            except SourceError as exc:
+                raise CommandError(str(exc)) from exc
         teams = RealTeam.objects.filter(sport=options['sport'], **membership_filters).exclude(roster_url='').order_by('name')
         if options['team']:
             teams = teams.filter(abbreviation__in=options['team'])
@@ -96,11 +101,18 @@ class Command(BaseCommand):
             url = team.roster_url.format(season=season)
             item = {'team': team.abbreviation, 'url': url}
             try:
-                content = fetch_source(url, capture_dir=options['capture_dir'], refresh=options['refresh'])
                 corrections = ROSTER_POSITION_CORRECTIONS.get((team.abbreviation, options['sport'], season), {})
-                records = parse_roster(content, source_url=url, season=season, sport=options['sport'],
-                                       position_overrides={key: value['position'] for key, value in corrections.items()},
-                                       allow_unknown_positions=options['allow_unknown_positions'])
+                overrides = {key: value['position'] for key, value in corrections.items()}
+                try:
+                    content = fetch_source(url, capture_dir=options['capture_dir'], refresh=options['refresh'])
+                    records = parse_roster(content, source_url=url, season=season, sport=options['sport'], position_overrides=overrides)
+                except SourceError as primary:
+                    item['primary_error'] = str(primary)
+                    recovered = recover_roster(team, season=season, sport=options['sport'], capture_dir=options['capture_dir'],
+                                                refresh=options['refresh'], position_overrides=overrides,
+                                                allow_unknown_positions=options['allow_unknown_positions'])
+                    records = recovered['records']
+                    item.update(url=recovered['url'], recovery=recovered['provenance'])
                 item['unknown_positions'] = [{'source_id': row['source_id'], 'first_name': row['first_name'],
                                                'last_name': row['last_name'], 'source_url': row['source_url']}
                                               for row in records if row['position'] == 'UNK']

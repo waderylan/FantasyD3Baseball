@@ -11,6 +11,7 @@ from league.ingestion import discover_games, resolve_team
 from league.management.commands.sync_rosters import store_roster, roster_difference
 from league.models import ConferenceMembership, RealTeam
 from league.sources import SourceError, canonical_url, fetch_source, normalize_name, parse_roster
+from league.roster_recovery import recover_roster
 
 
 def parse_standings(content, *, source_url, season, sport):
@@ -55,7 +56,13 @@ def standings_for_season(conference, *, season, sport, capture_dir=None, refresh
         return url, parse_standings(content, source_url=url, season=season, sport=sport)
 
 
-def discover_roster_source(*, athletics_url, existing_url, season, sport, capture_dir=None, position_overrides=None, refresh=False, allow_unknown_positions=False):
+def discover_roster_source(*, athletics_url, existing_url, season, sport, capture_dir=None, position_overrides=None, refresh=False, allow_unknown_positions=False, include_records=False):
+    def result(url, records, provenance):
+        summary = {'url': url, 'players': len(records), 'photos': sum(bool(player['photo_url']) for player in records)}
+        if include_records:
+            summary.update(records=records, provenance=provenance)
+        return summary
+
     candidates = []
     if existing_url:
         candidates.append(existing_url.format(season=season))
@@ -71,9 +78,8 @@ def discover_roster_source(*, athletics_url, existing_url, season, sport, captur
         checked.add(url)
         try:
             content = fetch_source(url, capture_dir=capture_dir, refresh=refresh)
-            players = parse_roster(content, source_url=url, season=season, sport=sport, position_overrides=position_overrides,
-                                    allow_unknown_positions=allow_unknown_positions)
-            return {'url': url, 'players': len(players), 'photos': sum(bool(player['photo_url']) for player in players)}
+            players = parse_roster(content, source_url=url, season=season, sport=sport, position_overrides=position_overrides)
+            return result(url, players, [{'source_url': url, 'season': season, 'sha256': hashlib.sha256(content).hexdigest()}])
         except SourceError as exc:
             failures.append({'url': url, 'error': str(exc)})
     # A school's sport page can expose a nonstandard roster route. Discover its
@@ -93,14 +99,20 @@ def discover_roster_source(*, athletics_url, existing_url, season, sport, captur
                     continue
                 checked.add(url)
                 try:
-                    players = parse_roster(fetch_source(url, capture_dir=capture_dir, refresh=refresh), source_url=url,
-                                           season=season, sport=sport, position_overrides=position_overrides,
-                                           allow_unknown_positions=allow_unknown_positions)
-                    return {'url': url, 'players': len(players), 'photos': sum(bool(player['photo_url']) for player in players)}
+                    content = fetch_source(url, capture_dir=capture_dir, refresh=refresh)
+                    players = parse_roster(content, source_url=url, season=season, sport=sport, position_overrides=position_overrides)
+                    return result(url, players, [{'source_url': url, 'season': season, 'sha256': hashlib.sha256(content).hexdigest()}])
                 except SourceError as exc:
                     failures.append({'url': url, 'error': str(exc)})
         except SourceError as exc:
             failures.append({'url': landing_url, 'error': str(exc)})
+    try:
+        recovered = recover_roster(athletics_url=athletics_url, existing_url=existing_url, season=season, sport=sport,
+                                    capture_dir=capture_dir, refresh=refresh, position_overrides=position_overrides,
+                                    allow_unknown_positions=allow_unknown_positions)
+        return result(recovered['url'], recovered['records'], recovered['provenance'])
+    except SourceError as exc:
+        failures.append({'recovery_error': str(exc)})
     raise SourceError(f'No verified {season} {sport} roster source. Attempts: {failures}')
 
 
@@ -147,11 +159,9 @@ def discover_conference(conference, *, season, sport, capture_dir=None, refresh=
             roster = discover_roster_source(athletics_url=athletics_url, existing_url=existing.roster_url if existing else '',
                                              season=season, sport=sport, capture_dir=capture_dir,
                                              position_overrides={key: value['position'] for key, value in corrections.items()}, refresh=refresh,
-                                             allow_unknown_positions=allow_unknown_positions)
+                                             allow_unknown_positions=allow_unknown_positions, include_records=True)
             if existing:
-                records = parse_roster(fetch_source(roster['url'], capture_dir=capture_dir), source_url=roster['url'], season=season, sport=sport,
-                                       position_overrides={key: value['position'] for key, value in corrections.items()},
-                                       allow_unknown_positions=allow_unknown_positions)
+                records = roster['records']
                 roster['unverified_database_players'] = roster_difference(existing, records)
                 item['roster'] = roster
                 if roster['unverified_database_players']:
@@ -191,9 +201,9 @@ def apply_discovery(conference, report, *, capture_dir=None, allow_removals=Fals
                                                                    defaults={'conference': conference, 'sport': report['sport'], 'source_url': report['standings_url']})
         if membership.conference_id != conference.pk or membership.sport != report['sport']:
             raise SourceError(f'{team} already has conflicting season membership.')
-        players = parse_roster(fetch_source(url, capture_dir=capture_dir), source_url=url, season=report['season'], sport=report['sport'],
-                               position_overrides={key: value['position'] for key, value in member['position_corrections'].items()},
-                               allow_unknown_positions=report.get('allow_unknown_positions', False))
+        players = member['roster'].get('records')
+        if not players:
+            raise SourceError('Discovery has no validated roster records. Run discovery again before applying it.')
         store_roster(team, players)
     if allow_removals:
         ConferenceMembership.objects.filter(pk__in=ConferenceMembership.objects.filter(conference=conference, season=report['season'],
