@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "url": "https://littleeast.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPVmyMYRkKYhrmX2aRGkk2Oi9%2FqJ4Wq39SRYA7Ko3NUHlF4qyXn8aAkrnLc1G1Zp3EXkA8Tepk9RlHUUOZMjns6UULbNTEMFoQ756PlVwzl25OTDqk1%2Bcac%2BAbktG7D%2FAN&path=baseball",
+  "fetched_at": "2026-12-04T20:27:50.736328+00:00",
+  "sha256": "566728733029561f30e2685f336ab2d58fa040ffb85693cf1f282a438c9ecd1c",
+  "content_type": "text/html; charset=utf-8",
+  "file": "566728733029561f30e2685f336ab2d58fa040ffb85693cf1f282a438c9ecd1c-0186fc8318cb6743.html.gz",
+  "metadata_file": "566728733029561f30e2685f336ab2d58fa040ffb85693cf1f282a438c9ecd1c-0186fc8318cb6743.source.json",
+  "requested_url": "https://littleeast.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPVmyMYRkKYhrmX2aRGkk2Oi9%2FqJ4Wq39SRYA7Ko3NUHlF4qyXn8aAkrnLc1G1Zp3EXkA8Tepk9RlHUUOZMjns6UULbNTEMFoQ756PlVwzl25OTDqk1%2Bcac%2BAbktG7D%2FAN&path=baseball",
+  "transport": "http"
+}

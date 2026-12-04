@@ -53,3 +53,21 @@ class CapturedCumulativeDiscrepancyTests(SimpleTestCase):
                     cell = rows[0].find(attrs={'data-label': columns[difference['stat']]})
                     self.assertEqual(int(cell.get_text(strip=True)), difference['school_game_row'])
                     self.assertNotEqual(difference['imported'], difference['school_game_row'])
+
+    def test_four_cross_conference_games_have_internally_valid_but_different_hit_versions(self):
+        self.assertEqual(len(MANIFEST['cross_publisher_cases']), 4)
+        for case in MANIFEST['cross_publisher_cases']:
+            with self.subTest(date=case['date'], home=case['home']):
+                self.assertEqual(len(case['sources']), 2)
+                versions = []
+                for source in case['sources']:
+                    parsed = parse_boxscore(self.content(source['url']), teams=source['teams'],
+                        game_date=dt.date.fromisoformat(case['date']), sport=case['sport'])
+                    actual = {team: {kind: sum(row['hits'] for row in parsed[kind][team])
+                                    for kind in ('hitting', 'pitching')} for team in source['teams']}
+                    self.assertEqual(actual, source['published_hits'])
+                    first, second = actual.values()
+                    self.assertEqual(first['hitting'], second['pitching'])
+                    self.assertEqual(second['hitting'], first['pitching'])
+                    versions.append(sorted(value['hitting'] for value in actual.values()))
+                self.assertNotEqual(versions[0], versions[1])

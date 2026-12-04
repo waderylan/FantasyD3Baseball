@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "url": "https://njacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPJQFGSSU%2FEJg4gpMoaadsoklHDL13SHWtalz4g0kbA9jvKrjASEYLOeCxvn8lRBMS97GDZRMUFVq6QyI6mk%2FqkMbspXMjL4C%2BKtO99BmK5Gg%3D&path=softball",
+  "fetched_at": "2026-12-04T20:13:46.026418+00:00",
+  "sha256": "52c2c06a52f3c4aab6e153c8f60f08d874f8b0dc343cc6b2838121a0f91d7e3c",
+  "content_type": "text/html; charset=utf-8",
+  "file": "52c2c06a52f3c4aab6e153c8f60f08d874f8b0dc343cc6b2838121a0f91d7e3c-ee90e08971cb7f7e.html.gz",
+  "metadata_file": "52c2c06a52f3c4aab6e153c8f60f08d874f8b0dc343cc6b2838121a0f91d7e3c-ee90e08971cb7f7e.source.json",
+  "requested_url": "https://njacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPJQFGSSU%2FEJg4gpMoaadsoklHDL13SHWtalz4g0kbA9jvKrjASEYLOeCxvn8lRBMS97GDZRMUFVq6QyI6mk%2FqkMbspXMjL4C%2BKtO99BmK5Gg%3D&path=softball",
+  "transport": "http"
+}

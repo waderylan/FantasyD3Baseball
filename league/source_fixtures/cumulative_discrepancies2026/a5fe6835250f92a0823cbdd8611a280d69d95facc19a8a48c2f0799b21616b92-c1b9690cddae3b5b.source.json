@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "url": "https://empire8.com/boxscore.aspx?id=JcLFfL9RUu0H5ystoOMbjRno%2BQgeMfo1xYQ7lQotz5N24bmkWY1MbtDT2SxcHRfUGKKd5koR%2FunRgv9CNtMhq5yu2M708BMny3NLWDiG9g9oI6sAkNWMO8Yk%2FqUXUkRHlR16MGy0kcoTfH42nOyaxwfYL97JPnVkegseny1HJk0%3D&path=baseball",
+  "fetched_at": "2026-12-04T20:06:25.839230+00:00",
+  "sha256": "a5fe6835250f92a0823cbdd8611a280d69d95facc19a8a48c2f0799b21616b92",
+  "content_type": "text/html; charset=utf-8",
+  "file": "a5fe6835250f92a0823cbdd8611a280d69d95facc19a8a48c2f0799b21616b92-c1b9690cddae3b5b.html.gz",
+  "metadata_file": "a5fe6835250f92a0823cbdd8611a280d69d95facc19a8a48c2f0799b21616b92-c1b9690cddae3b5b.source.json",
+  "requested_url": "https://empire8.com/boxscore.aspx?id=JcLFfL9RUu0H5ystoOMbjRno%2BQgeMfo1xYQ7lQotz5N24bmkWY1MbtDT2SxcHRfUGKKd5koR%2FunRgv9CNtMhq5yu2M708BMny3NLWDiG9g9oI6sAkNWMO8Yk%2FqUXUkRHlR16MGy0kcoTfH42nOyaxwfYL97JPnVkegseny1HJk0%3D&path=baseball",
+  "transport": "http"
+}
