@@ -7,6 +7,7 @@ class Conference(models.Model):
     slug = models.SlugField(unique=True)
     website_url = models.URLField(max_length=500)
     calendar_url = models.URLField(max_length=500, blank=True)
+    softball_calendar_url = models.URLField(max_length=500, blank=True)
     roster_directory_url = models.URLField(max_length=500, blank=True)
     adapter = models.CharField(max_length=30, default='sidearm')
 
@@ -18,16 +19,23 @@ class Conference(models.Model):
 
 
 class RealTeam(models.Model):
-    name = models.CharField(max_length=100, unique=True)
-    abbreviation = models.CharField(max_length=10, unique=True)
+    name = models.CharField(max_length=100)
+    abbreviation = models.CharField(max_length=10)
+    sport = models.CharField(max_length=10, choices=[('baseball', 'Baseball'), ('softball', 'Softball')], default='baseball')
+    logo_url = models.URLField(max_length=500, blank=True)
     conference = models.ForeignKey(
         Conference, on_delete=models.SET_NULL, null=True, blank=True,
         related_name='teams',
     )
     roster_url = models.URLField(max_length=500, blank=True)
+    aliases = models.JSONField(default=list, blank=True)
 
     class Meta:
         ordering = ['name']
+        constraints = [
+            models.UniqueConstraint(fields=['name', 'sport'], name='real_team_name_per_sport'),
+            models.UniqueConstraint(fields=['abbreviation', 'sport'], name='real_team_abbr_per_sport'),
+        ]
 
     def __str__(self):
         return self.name
@@ -37,6 +45,7 @@ class ConferenceMembership(models.Model):
     conference = models.ForeignKey(Conference, on_delete=models.CASCADE, related_name='memberships')
     team = models.ForeignKey(RealTeam, on_delete=models.CASCADE, related_name='conference_memberships')
     season = models.PositiveSmallIntegerField(db_index=True)
+    sport = models.CharField(max_length=10, choices=[('baseball', 'Baseball'), ('softball', 'Softball')], default='baseball')
     source_url = models.URLField(max_length=500, blank=True)
 
     class Meta:
@@ -113,6 +122,7 @@ class Player(models.Model):
     season = models.PositiveSmallIntegerField(default=2026, db_index=True)
     source_id = models.CharField(max_length=150, blank=True)
     source_url = models.URLField(max_length=500, blank=True)
+    photo_url = models.URLField(max_length=500, blank=True)
     position = models.CharField(max_length=10, choices=POSITION_CHOICES)
     class_year = models.CharField(max_length=5, blank=True, default='',
                                   choices=CLASS_YEAR_CHOICES)
@@ -585,6 +595,7 @@ GAME_STATUS_CHOICES = [
 
 
 class ScheduledGame(models.Model):
+    sport = models.CharField(max_length=10, choices=[('baseball', 'Baseball'), ('softball', 'Softball')], default='baseball')
     conference = models.ForeignKey(
         Conference, on_delete=models.SET_NULL, null=True, blank=True,
         related_name='scheduled_games',
