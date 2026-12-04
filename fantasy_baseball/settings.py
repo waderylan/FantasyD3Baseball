@@ -33,7 +33,6 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'widget_tweaks',
     'league',
     'competition',
 ]
@@ -75,7 +74,7 @@ WSGI_APPLICATION = 'fantasy_baseball.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': os.environ.get('DATABASE_PATH', BASE_DIR / 'db.sqlite3'),
+        'NAME': os.environ.get('FANTASY_DATABASE_PATH', BASE_DIR / 'db.sqlite3'),
         # SQLite serializes writers; acquire that lock before reading mutable
         # draft/roster state. select_for_update alone has no effect on SQLite.
         'OPTIONS': {'timeout': 30, 'transaction_mode': 'IMMEDIATE'},

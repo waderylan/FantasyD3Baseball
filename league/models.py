@@ -57,6 +57,7 @@ POSITION_CHOICES = [
     ('IF', 'Infield'),
     ('OF', 'Outfield'),
     ('P',  'Pitcher'),
+    ('UNK', 'Position pending'),
 ]
 
 CLASS_YEAR_CHOICES = [

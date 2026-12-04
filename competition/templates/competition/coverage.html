@@ -11,6 +11,7 @@
     <a class="filter-reset" href="{% url 'competition:coverage' %}">Reset</a>
   </form>
   <h2 class="coverage-subtitle">{{ season }} {{ sport_label }}</h2>
+  {% if catalog.pending_positions %}<p class="data-note">{{ catalog.pending_positions }} player position{{ catalog.pending_positions|pluralize }} pending verification. These players are excluded from drafting until their positions are confirmed.</p>{% endif %}
   <dl class="catalog-numbers coverage-numbers">
     <div><dt>Conferences</dt><dd>{{ catalog.conferences }}</dd></div>
     <div><dt>Schools with rosters</dt><dd>{{ catalog.roster_teams }}</dd></div>

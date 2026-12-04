@@ -33,9 +33,9 @@ def catalog_coverage(params):
     if selected_conference:
         memberships = [m for m in memberships if m['conference__slug'] == selected_conference]
     team_ids = {m['team_id'] for m in memberships}
-    player_counts = dict(Player.objects.filter(season=season, real_team_id__in=team_ids)
-                         .order_by().values('real_team_id').annotate(total=Count('pk'))
-                         .values_list('real_team_id', 'total'))
+    roster_counts = {row['real_team_id']: row for row in Player.objects.filter(season=season, real_team_id__in=team_ids)
+                     .order_by().values('real_team_id').annotate(total=Count('pk'), pending=Count('pk', filter=Q(position='UNK')))}
+    player_counts = {team_id: row['total'] for team_id, row in roster_counts.items()}
     # Merely importing a schedule or game shell must not claim statistical coverage.
     games = RealGame.objects.filter(
         date__year=season, home_team__sport=sport, away_team__sport=sport,
@@ -48,12 +48,13 @@ def catalog_coverage(params):
     for membership in memberships:
         key = membership['conference_id']
         rows.setdefault(key, {'name': membership['conference__name'], 'slug': membership['conference__slug'],
-                              'teams': 0, 'roster_teams': 0, 'players': 0, 'game_ids': set(), 'latest_game': None})
+                              'teams': 0, 'roster_teams': 0, 'players': 0, 'pending_positions': 0, 'game_ids': set(), 'latest_game': None})
         row = rows[key]
         row['teams'] += 1
         count = player_counts.get(membership['team_id'], 0)
         row['roster_teams'] += bool(count)
         row['players'] += count
+        row['pending_positions'] += roster_counts.get(membership['team_id'], {}).get('pending', 0)
         team_conferences[membership['team_id']].add(key)
     game_ids = set()
     latest_game = None
@@ -71,7 +72,8 @@ def catalog_coverage(params):
             'unknown_conference': bool(selected_conference and selected_conference not in dict(conferences)),
             'coverage_rows': sorted(rows.values(), key=lambda row: row['name']),
             'catalog': {'conferences': len(rows), 'teams': len(team_ids), 'roster_teams': len(player_counts),
-                        'players': sum(player_counts.values()), 'games': len(game_ids), 'latest_game': latest_game}}
+                        'players': sum(player_counts.values()), 'pending_positions': sum(row['pending'] for row in roster_counts.values()),
+                        'games': len(game_ids), 'latest_game': latest_game}}
 
 
 @require_safe

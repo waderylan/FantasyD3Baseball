@@ -11,16 +11,16 @@ class Command(BaseCommand):
     help = 'Export only shared conference, team, and season-roster catalog records.'
 
     def add_arguments(self, parser):
-        parser.add_argument('--output', default='league/fixtures/bootstrap.json')
+        parser.add_argument('--output', default='.local/catalog-fixture.json')
         parser.add_argument('--season', type=int)
 
     def handle(self, *args, **options):
         records = []
         selections = [
-            (Conference.objects.order_by('pk'), ('name', 'slug', 'website_url', 'calendar_url', 'softball_calendar_url', 'roster_directory_url', 'adapter')),
-            (RealTeam.objects.order_by('pk'), ('name', 'abbreviation', 'sport', 'conference', 'roster_url', 'logo_url', 'aliases')),
-            (ConferenceMembership.objects.order_by('pk'), ('conference', 'team', 'season', 'sport', 'source_url')),
-            (Player.objects.order_by('pk'), ('first_name', 'last_name', 'position', 'class_year', 'real_team', 'season', 'source_id', 'source_url', 'photo_url')),
+            (Conference.objects.filter(is_sample=False).order_by('pk'), ('name', 'slug', 'website_url', 'calendar_url', 'softball_calendar_url', 'roster_directory_url', 'adapter', 'is_sample')),
+            (RealTeam.objects.exclude(conference__is_sample=True).order_by('pk'), ('name', 'abbreviation', 'sport', 'conference', 'roster_url', 'logo_url', 'aliases')),
+            (ConferenceMembership.objects.filter(conference__is_sample=False).order_by('pk'), ('conference', 'team', 'season', 'sport', 'source_url')),
+            (Player.objects.exclude(real_team__conference__is_sample=True).order_by('pk'), ('first_name', 'last_name', 'position', 'class_year', 'real_team', 'season', 'source_id', 'source_url', 'photo_url')),
         ]
         for queryset, desired in selections:
             if queryset.model in (Player, ConferenceMembership) and options['season']:
