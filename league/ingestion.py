@@ -1,6 +1,7 @@
 """Validated shared-catalog imports. Fantasy scoring never runs during ingestion."""
 import datetime as dt
 import hashlib
+import re
 from urllib.parse import urlsplit
 
 from django.db import transaction
@@ -24,7 +25,8 @@ def resolve_team(name, *, sport, create_opponent=False, athletics_url=None):
             key = normalize_name(name)
             named = [team for team in RealTeam.objects.filter(sport=sport).exclude(roster_url='')
                      if key in {normalize_name(value) for value in [team.name, team.abbreviation, *team.aliases]}]
-            if len(named) == 1 and named[0].pk != matches[0].pk:
+            unqualified_host_name = normalize_name(re.sub(r'\([^)]*\)', '', matches[0].name))
+            if len(named) == 1 and named[0].pk != matches[0].pk and key != unqualified_host_name:
                 raise TeamIdentityConflict(f'Official school name {name!r} conflicts with athletics host {host!r}.')
             return matches[0]
         if len(matches) > 1:
