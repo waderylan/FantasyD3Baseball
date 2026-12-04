@@ -96,6 +96,12 @@ uv run python manage.py test league.test_catalog_reconciliation --settings=fanta
 uv run python manage.py audit_catalog --season 2026 --sport all --report .local/catalog-run/catalog-integrity.json
 ```
 
+- Review identical complete stored payloads separately from structural errors. This diagnostic includes source URLs and game numbers, ignores entry timestamps, and leaves legitimate identical doubleheaders intact. Its findings never authorize automatic deletion:
+
+```powershell
+uv run python manage.py audit_stat_signatures --season 2026 --sport all --report .local/catalog-run/stat-signature-review.json
+```
+
 - Review opposing stored raw statistics separately. Findings are nonfatal and never select a corrected publisher version. Missing program sides are reported without substituting zero. Calendar-linked URLs require the primary URL's verified fixture signature; they do not establish per-player-row provenance:
 
 ```powershell
@@ -115,3 +121,15 @@ uv run python manage.py audit_catalog --season 2026 --sport all --report .local/
 
 - Fixture reconciliation preserves canonical game primary keys, transfers disputes and league-local overrides, and records every replaced or removed source row in protected `SiteAudit` entries. Canonical URL aliases and independently validated equivalent box scores may identify duplicate fixtures. Different league-local corrections block the transaction; source ambiguities remain in `pending_sources` while independently verified repairs may apply. A nonzero exit can therefore follow successful audited repairs; inspect `applied`, pending sources, and the follow-up preview.
 - Two reviewed 2026 Bard/Skidmore mirror pairs use an explicit current-calendar source authority policy. Both response hashes, date, opponents, final scores, and complete player identity sets must match the review. The preview exposes all published scoring differences; apply archives them with the exact policy reason. This does not prove agreement with independent season totals. Every other differing mirror remains unresolved.
+
+- Reviewed native-school evidence also covers four specific duplicate conference events, Keene State's second-game ordinal, and Emerson's distinct second game. Read `league/source_fixtures/fixture_identity_reviews2026/README.md` and inspect the command's complete plan before applying. Equal statistics alone are not this proof. The native Emerson 4296 response must pass its pinned hash, school host, date, opponents, 3-2 score, independent totals and roster identities; no other contradictory box can bypass ordinary checks.
+- For these reviewed records, restore their exact captured evidence into a separate historical replay cache. Keep it separate from current-season captures:
+
+```powershell
+uv run python manage.py restore_source_cache --manifest league/source_fixtures/fixture_identity_reviews2026/manifest.json --cache-dir .local/catalog-run/review-captures
+uv run python manage.py reconcile_game_catalog --season 2026 --sport softball --conference littleeast --capture-dir .local/catalog-run/review-captures --report .local/catalog-run/native-fixture-preview.json
+```
+
+- The reviewed repair scopes are Little East and NEWMAC, each sport separately. Use the existing backup/preview/apply procedure with an active meta commissioner's `--actor`. A nonzero result can retain unrelated `pending_sources` after valid audited repairs; it does not authorize fixing those identities by guesswork.
+- Refresh each repaired schedule scope with `scrape_schedule` for the explicit full-season window and inspect `reviewed_aliases_removed`. Reviewed aliases retain their schedule PKs, original facts and proof metadata while becoming `REMOVED`; unrelated quarantines continue to block unproven general retirements. This refresh never deletes raw games or statistics.
+- Keep the original 5,675-context 2026 source audit separate from the reviewed 5,671-context calendar result. Preserve both immutable snapshots, correction archives, latest outcome manifests, signature reviews, cross-side findings and cumulative comparisons. Do not call a season reconciled while source gaps or publisher conflicts remain.

@@ -1,0 +1,406 @@
+{
+  "schema": 1,
+  "season": 2026,
+  "sports": [
+    "baseball",
+    "softball"
+  ],
+  "date_window": [
+    "2026-01-01",
+    "2026-12-31"
+  ],
+  "network_mode": "offline cached public responses",
+  "source_revision": "a011b4f + 69875be; exact reviewed corrections and source aliases",
+  "catalog_players": 5859,
+  "unknown_positions": 49,
+  "annual_memberships": 193,
+  "sqlite_integrity": "ok",
+  "game_date_range": [
+    "2026-02-10",
+    "2026-05-31"
+  ],
+  "limitations": [
+    "Rejected source contexts and calendar quarantines remain incomplete coverage.",
+    "Accepted source contexts can share one physical game; stored game counts are reported separately.",
+    "External opponents outside the configured player universe are retained as explicit omissions.",
+    "Independent raw-source audits and published cumulative comparisons are separate evidence; this import report does not establish complete season totals."
+  ],
+  "frozen_baseline_contexts": 5675,
+  "contexts": {
+    "canonical": 5671,
+    "accepted": 4824,
+    "rejected": 847
+  },
+  "stored": {
+    "games": 4609,
+    "hitting_logs": 90199,
+    "pitching_logs": 17747,
+    "players": 5859,
+    "memberships": 193
+  },
+  "immutable_database_sha256": "db054bd31c735e79ef8c218a9cf945a935cc6b1d07183d115402e3d57d38cb7e",
+  "structural_audit_errors": 0,
+  "identical_payload_review_groups": 0,
+  "cross_publisher_review": {
+    "games": 4,
+    "hit_field_disagreements": 5,
+    "status": "unresolved; diagnostics do not choose an authoritative publisher"
+  },
+  "cumulative": {
+    "programs": 193,
+    "exact": 8,
+    "different": 185,
+    "differing_fields": 3471,
+    "below": 3424,
+    "above": 47,
+    "programs_with_above_values": 17
+  },
+  "failure_categories": {
+    "upstream_date_or_score_conflict": 71,
+    "unresolved_player_identity": 413,
+    "fixture_identity_or_conflicting_publisher_proof": 220,
+    "missing_primary_box_link": 4,
+    "unrecognized_team_label": 43,
+    "other_source_validation": 7,
+    "name_or_play_by_play_attribution": 10,
+    "upstream_school_identity_conflict": 1,
+    "missing_primary_capture": 78
+  },
+  "calendar_source_errors": [
+    {
+      "conference": "cciw",
+      "sport": "softball",
+      "source_id": 88185,
+      "date": "2026-03-25T13:00:00",
+      "record_index": 116,
+      "source_url": "https://cciw.org/calendar.aspx?path=softball",
+      "error": "Final calendar event 88185 is missing its final scores."
+    },
+    {
+      "conference": "cciw",
+      "sport": "softball",
+      "source_id": 88186,
+      "date": "2026-03-25T15:00:00",
+      "record_index": 118,
+      "source_url": "https://cciw.org/calendar.aspx?path=softball",
+      "error": "Final calendar event 88186 is missing its final scores."
+    },
+    {
+      "conference": "littleeast",
+      "sport": "softball",
+      "source_id": 61615,
+      "date": "2026-03-14T14:30:00",
+      "record_index": 30,
+      "source_url": "https://littleeast.com/calendar.aspx?path=softball",
+      "error": "Finished calendar event 61615 is missing its away participant identity."
+    },
+    {
+      "conference": "newmac",
+      "sport": "softball",
+      "source_id": 75111,
+      "date": "2026-03-16T10:00:00",
+      "record_index": 65,
+      "source_url": "https://newmacsports.com/calendar.aspx?path=softball",
+      "error": "Finished calendar event 75111 is missing its home participant identity."
+    },
+    {
+      "conference": "odac",
+      "sport": "softball",
+      "source_id": 161303,
+      "date": "2026-03-02T14:00:00",
+      "record_index": 58,
+      "source_url": "https://odaconline.com/calendar.aspx?path=softball",
+      "error": "Finished calendar event 161303 is missing its home participant identity."
+    },
+    {
+      "conference": "odac",
+      "sport": "softball",
+      "source_id": 161304,
+      "date": "2026-03-02T16:00:00",
+      "record_index": 59,
+      "source_url": "https://odaconline.com/calendar.aspx?path=softball",
+      "error": "Finished calendar event 161304 is missing its home participant identity."
+    },
+    {
+      "conference": "odac",
+      "sport": "softball",
+      "source_id": 161323,
+      "date": "2026-03-06T13:30:00",
+      "record_index": 75,
+      "source_url": "https://odaconline.com/calendar.aspx?path=softball",
+      "error": "Finished calendar event 161323 is missing its home participant identity."
+    },
+    {
+      "conference": "odac",
+      "sport": "softball",
+      "source_id": 164339,
+      "date": "2026-05-28T11:00:00",
+      "record_index": 341,
+      "source_url": "https://odaconline.com/calendar.aspx?path=softball",
+      "error": "Finished calendar event 164339 is missing its away participant identity."
+    },
+    {
+      "conference": "odac",
+      "sport": "softball",
+      "source_id": 164344,
+      "date": "2026-05-29T13:30:00",
+      "record_index": 342,
+      "source_url": "https://odaconline.com/calendar.aspx?path=softball",
+      "error": "Finished calendar event 164344 is missing its away participant identity."
+    }
+  ],
+  "reviewed_calendar_impact": {
+    "frozen_contexts": 5675,
+    "reviewed_final_contexts": 5671,
+    "removed_events": [
+      "littleeast:baseball:62275",
+      "littleeast:softball:62320",
+      "littleeast:softball:62325",
+      "newmac:baseball:76719"
+    ],
+    "added_events": [],
+    "changed_contexts": [
+      {
+        "event": "littleeast:baseball:61093",
+        "fields": {
+          "game_number": {
+            "published_context": 3,
+            "reviewed_context": 2
+          }
+        }
+      },
+      {
+        "event": "newmac:softball:75020",
+        "fields": {
+          "box_score_url": {
+            "published_context": "https://newmacsports.com/boxscore.aspx?id=JcLFfL9RUu0H5ystoOMbjbe68gFesOwHdq8SMAP7gALGxobVK2CItZDrpbuZsD40B%2F%2F1jPh7FzQoILtYJQSoCaUfqOldDe4jb%2BLZL30DenLaSEz%2Bh3bNG1DeJw3hIDk64iTgZTa45WI42i%2BLDD3H3%2Bdxi5WICUKzIilZm10K%2FK4%3D&path=softball",
+            "reviewed_context": "https://emersonlions.com/sports/softball/stats/2026/springfield-college/boxscore/4296"
+          },
+          "away_score": {
+            "published_context": 10,
+            "reviewed_context": 3
+          },
+          "home_score": {
+            "published_context": 0,
+            "reviewed_context": 2
+          }
+        }
+      }
+    ],
+    "source_errors": [
+      {
+        "source_id": 88185,
+        "date": "2026-03-25T13:00:00",
+        "record_index": 116,
+        "source_url": "https://cciw.org/calendar.aspx?path=softball",
+        "error": "Final calendar event 88185 is missing its final scores."
+      },
+      {
+        "source_id": 88186,
+        "date": "2026-03-25T15:00:00",
+        "record_index": 118,
+        "source_url": "https://cciw.org/calendar.aspx?path=softball",
+        "error": "Final calendar event 88186 is missing its final scores."
+      },
+      {
+        "source_id": 61615,
+        "date": "2026-03-14T14:30:00",
+        "record_index": 30,
+        "source_url": "https://littleeast.com/calendar.aspx?path=softball",
+        "error": "Finished calendar event 61615 is missing its away participant identity."
+      },
+      {
+        "source_id": 75111,
+        "date": "2026-03-16T10:00:00",
+        "record_index": 65,
+        "source_url": "https://newmacsports.com/calendar.aspx?path=softball",
+        "error": "Finished calendar event 75111 is missing its home participant identity."
+      },
+      {
+        "source_id": 161303,
+        "date": "2026-03-02T14:00:00",
+        "record_index": 58,
+        "source_url": "https://odaconline.com/calendar.aspx?path=softball",
+        "error": "Finished calendar event 161303 is missing its home participant identity."
+      },
+      {
+        "source_id": 161304,
+        "date": "2026-03-02T16:00:00",
+        "record_index": 59,
+        "source_url": "https://odaconline.com/calendar.aspx?path=softball",
+        "error": "Finished calendar event 161304 is missing its home participant identity."
+      },
+      {
+        "source_id": 161323,
+        "date": "2026-03-06T13:30:00",
+        "record_index": 75,
+        "source_url": "https://odaconline.com/calendar.aspx?path=softball",
+        "error": "Finished calendar event 161323 is missing its home participant identity."
+      },
+      {
+        "source_id": 164339,
+        "date": "2026-05-28T11:00:00",
+        "record_index": 341,
+        "source_url": "https://odaconline.com/calendar.aspx?path=softball",
+        "error": "Finished calendar event 164339 is missing its away participant identity."
+      },
+      {
+        "source_id": 164344,
+        "date": "2026-05-29T13:30:00",
+        "record_index": 342,
+        "source_url": "https://odaconline.com/calendar.aspx?path=softball",
+        "error": "Finished calendar event 164344 is missing its away participant identity."
+      }
+    ]
+  },
+  "feeds": [
+    {
+      "conference": "cciw",
+      "sport": "baseball",
+      "contexts": 273,
+      "accepted": 233,
+      "rejected": 40
+    },
+    {
+      "conference": "centennial",
+      "sport": "baseball",
+      "contexts": 307,
+      "accepted": 291,
+      "rejected": 16
+    },
+    {
+      "conference": "empire8",
+      "sport": "baseball",
+      "contexts": 239,
+      "accepted": 196,
+      "rejected": 43
+    },
+    {
+      "conference": "liberty",
+      "sport": "baseball",
+      "contexts": 295,
+      "accepted": 279,
+      "rejected": 16
+    },
+    {
+      "conference": "littleeast",
+      "sport": "baseball",
+      "contexts": 273,
+      "accepted": 238,
+      "rejected": 35
+    },
+    {
+      "conference": "nescac",
+      "sport": "baseball",
+      "contexts": 271,
+      "accepted": 245,
+      "rejected": 26
+    },
+    {
+      "conference": "newmac",
+      "sport": "baseball",
+      "contexts": 267,
+      "accepted": 212,
+      "rejected": 55
+    },
+    {
+      "conference": "njac",
+      "sport": "baseball",
+      "contexts": 314,
+      "accepted": 221,
+      "rejected": 93
+    },
+    {
+      "conference": "odac",
+      "sport": "baseball",
+      "contexts": 338,
+      "accepted": 299,
+      "rejected": 39
+    },
+    {
+      "conference": "wiac",
+      "sport": "baseball",
+      "contexts": 219,
+      "accepted": 189,
+      "rejected": 30
+    },
+    {
+      "conference": "cciw",
+      "sport": "softball",
+      "contexts": 284,
+      "accepted": 232,
+      "rejected": 52
+    },
+    {
+      "conference": "centennial",
+      "sport": "softball",
+      "contexts": 279,
+      "accepted": 265,
+      "rejected": 14
+    },
+    {
+      "conference": "empire8",
+      "sport": "softball",
+      "contexts": 310,
+      "accepted": 291,
+      "rejected": 19
+    },
+    {
+      "conference": "liberty",
+      "sport": "softball",
+      "contexts": 237,
+      "accepted": 207,
+      "rejected": 30
+    },
+    {
+      "conference": "littleeast",
+      "sport": "softball",
+      "contexts": 267,
+      "accepted": 224,
+      "rejected": 43
+    },
+    {
+      "conference": "nescac",
+      "sport": "softball",
+      "contexts": 293,
+      "accepted": 270,
+      "rejected": 23
+    },
+    {
+      "conference": "newmac",
+      "sport": "softball",
+      "contexts": 305,
+      "accepted": 241,
+      "rejected": 64
+    },
+    {
+      "conference": "njac",
+      "sport": "softball",
+      "contexts": 305,
+      "accepted": 231,
+      "rejected": 74
+    },
+    {
+      "conference": "odac",
+      "sport": "softball",
+      "contexts": 330,
+      "accepted": 268,
+      "rejected": 62
+    },
+    {
+      "conference": "wiac",
+      "sport": "softball",
+      "contexts": 265,
+      "accepted": 192,
+      "rejected": 73
+    }
+  ],
+  "scope_note": "Current canonical metadata replay plus latest import/correction outcomes. This does not claim a new complete 5671-box parser audit or full cumulative reconciliation.",
+  "proof_artifacts": [
+    "league/source_fixtures/fixture_identity_reviews2026/manifest.json",
+    "league/source_fixtures/fixture_identity_reviews2026/calendar_impact.json",
+    "docs/validation/CUMULATIVE_SEASON_AUDIT.md",
+    "docs/validation/cumulative2026/cross_side_summary.json"
+  ],
+  "acceptance_definition": "Accepted means the context passed its import or reviewed correction checks. It does not mean full season totals or all opposing publisher values agree."
+}
