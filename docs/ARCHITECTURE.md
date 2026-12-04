@@ -15,7 +15,7 @@ Real programs are distinct by sport. `ConferenceMembership` binds a program to a
 
 ## Fantasy mutations
 
-All authorized mutations pass through `competition.services`, `competition.operations`, or `competition.draft_tools`. They lock the league before checking mutable roles and state. SQLite uses immediate transactions because `SELECT FOR UPDATE` alone does not serialize SQLite writers. Partial unique constraints protect current ownership, roster slots, draft picks, and invitations.
+Authorized mutations pass through the competition service modules, including `services`, `operations`, `draft_tools`, `waivers`, `playoffs`, and `trade_block`. They lock the league before checking mutable roles and state. SQLite uses immediate transactions because `SELECT FOR UPDATE` alone does not serialize SQLite writers. Partial unique constraints protect current ownership, roster slots, draft picks, and invitations.
 
 Commissioner actions affect their league. Corrections use `StatOverride`; approving a dispute never rewrites another league's source statistics. Site administration uses active superuser checks. Raw fantasy administration is read-only, and privileged operations retain actor, reason, and before/after values.
 
@@ -29,7 +29,19 @@ Public joining and invitation redemption lock the same league row before checkin
 
 Snake order reverses each round. Picks include the expected pick number so a stale browser submission cannot consume a second turn. A position-capacity check rejects a draft or pick that would prevent the remaining rosters from being filled. Commissioner undo returns the draft to a paused state and is blocked once a scoring week has started.
 
-Watchlists and queues are private. Autopick consumes the on-clock team's available queue, then ranks feasible choices by actual league season points. It supplies no projections or invented ADP. Autopick is a commissioner action with a required reason and audit entry.
+Watchlists and queues are private. Autopick consumes the on-clock team's available queue, then ranks feasible choices by actual league season points. It supplies no projections or invented ADP. Manual autopick requires commissioner permission and an audit reason. A configured draft timer authorizes a system pick after the observed deadline; the processor rechecks the pick number and deadline under the league lock. Pause, resume, undo, and configuration changes update the stored deadline explicitly.
+
+## Waivers and trades
+
+Waiver rounds record their method; the season method and starting budget cannot change after claims have been submitted. Claims belong to the current manager, remain private, and can name an atomic roster drop. Processing rechecks player eligibility, current ownership, roster capacity, and the claim's manager. Failed claims consume neither credits nor priority. Replacing a manager cancels that account's pending claims and clears its private draft queue.
+
+Trade-block listings require current ownership and disappear after a release or trade. A prefilled proposal still passes the normal trade authorization and roster checks. Listings, roster changes, claims, and notifications roll back together when their operation fails.
+
+## Notifications and local processors
+
+Notifications and preferences are personal within a league. Event notifications are written in the event transaction and deduplicated by event identity. Commissioner announcements have a separate member-visible board. Reading a page does not mark notifications read or process a draft turn.
+
+`run_league_jobs` polls draft clocks, due waiver rounds, and lineup reminders for a bounded number of iterations. Each operation checks the current league and member state. No-op processing does not advance the league revision. Notifications stay in the application; no external delivery service is configured.
 
 ## Scoring and history
 
@@ -39,6 +51,8 @@ Roster intervals record acquisition, release, and slot changes. Weekly snapshots
 
 Completed-week standings batch source reads across the season. A ten-team, twelve-week fixture requires nine reads after snapshots are frozen; the regression suite verifies independent expected arithmetic, ties, byes, corrections, and ownership changes.
 
+Playoff matches are separate from regular-season matchups. Seeding records the qualifying standings, configured tie breakers, and any explicit commissioner resolution. Six-team brackets give the top two seeds byes. Finalizing a round freezes its scores and player/coach snapshots; later source corrections do not silently rewrite completed brackets. Unfinished weeks and unresolved ties block advancement.
+
 ## Sources
 
 `league.sources` parses captured responses without database state. Ingestion resolves complete identities and validates complete game lines before committing. Official team totals constrain batting/pitching rows; play-by-play can supply pitching home runs allowed when the pitching table omits that column.
@@ -46,6 +60,10 @@ Completed-week standings batch source reads across the season. A ten-team, twelv
 Conference feeds may point to an incorrect box score. Recovery checks an official school's season schedule against date, opponent, scores, and doubleheader number. Conflicting identities remain failed sources. Source URLs retain meaningful game IDs and percent-encoded path data.
 
 Captures retain retrieval provenance and SHA-256 digests. URL-specific metadata distinguishes identical response bodies fetched from different URLs. Runtime captures and databases belong under `.local/`; reviewed public source fixtures are versioned for offline tests.
+
+Equivalent calendar evidence may establish one physical game across conference publishers. Existing overlapping player rows must agree before another publisher adds an omitted program side. Official publishers can still disagree with each other: structural catalog checks, opposing-side checks, complete import outcomes, and independent cumulative totals measure different properties. Unresolved source conflicts remain in validation reports.
+
+Exact reviewed calendar corrections record their original facts and independent school evidence. Fixture reconciliation preserves canonical IDs and archives replaced rows and tenant references in protected site audit records. Matching statistics alone never authorize deleting a game.
 
 ## Demo data
 
