@@ -18,7 +18,7 @@ class Command(BaseCommand):
         records = []
         selections = [
             (Conference.objects.order_by('pk'), ('name', 'slug', 'website_url', 'calendar_url', 'softball_calendar_url', 'roster_directory_url', 'adapter')),
-            (RealTeam.objects.order_by('pk'), ('name', 'abbreviation', 'sport', 'conference', 'roster_url', 'logo_url')),
+            (RealTeam.objects.order_by('pk'), ('name', 'abbreviation', 'sport', 'conference', 'roster_url', 'logo_url', 'aliases')),
             (ConferenceMembership.objects.order_by('pk'), ('conference', 'team', 'season', 'sport', 'source_url')),
             (Player.objects.order_by('pk'), ('first_name', 'last_name', 'position', 'class_year', 'real_team', 'season', 'source_id', 'source_url', 'photo_url')),
         ]
