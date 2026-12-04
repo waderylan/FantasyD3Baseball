@@ -13,7 +13,7 @@ from . import services, waivers
 from .operations import feature_enabled
 from .waiver_forms import WaiverClaimForm, WaiverDeadlineForm
 from .waiver_models import WaiverAccount, WaiverClaim, WaiverRound, WaiverSettings
-from .views import member, render_league, error_message
+from .views import member, render_league, error_message, commissioner
 
 
 def _feature(league):
@@ -90,7 +90,7 @@ def waiver_claim_action(request, league, claim_id, action):
 @member
 def waiver_open(request, league):
     _feature(league)
-    services._commissioner(league, request.user)
+    commissioner(request, league)
     form = WaiverDeadlineForm(request.POST)
     if form.is_valid():
         try:

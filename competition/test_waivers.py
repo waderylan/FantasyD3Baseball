@@ -256,3 +256,13 @@ class WaiverTests(TestCase):
             call_command('process_waivers', due_all=True, limit=1, stdout=io.StringIO())
             call_command('process_waivers', due_all=True, limit=1, stdout=io.StringIO())
         self.assertEqual(RosterEntry.objects.count(), 1)
+
+    def test_closed_league_deadline_form_reports_validation_without_server_error(self):
+        self.policy.archived_at = timezone.now()
+        self.policy.save()
+        self.client.force_login(self.first)
+        response = self.client.post(reverse('competition:waiver_open', args=[self.league.pk]),
+            {'mode': 'rolling', 'initial_budget': 100, 'timezone_name': 'America/New_York',
+             'closes_at': self.deadline.isoformat()})
+        self.assertEqual(response.status_code, 302)
+        self.assertFalse(self.league.waiver_rounds.exists())
