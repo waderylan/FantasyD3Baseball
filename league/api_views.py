@@ -114,6 +114,23 @@ def _player(data, game_date, participants, label, sport):
         _error(f'{label}: player identity is ambiguous; fix the catalog before importing.')
 
 
+def validate_log_statistics(raw, *, pitching=False, label='Statistics'):
+    """Validate a complete raw line without looking up or writing catalog rows."""
+    fields = PITCHING_FIELDS if pitching else HITTING_FIELDS
+    stats = {field: _integer(raw.get(field), f'{label}.{field}') for field in fields}
+    if not pitching:
+        if stats['hits'] > stats['ab'] or stats['doubles'] + stats['triples'] + stats['hr'] > stats['hits']:
+            _error(f'{label}: extra-base hits must not exceed hits, and hits must not exceed at-bats.')
+    else:
+        for field in DECISION_FIELDS:
+            if type(raw.get(field)) is not bool:
+                _error(f'{label}.{field} must be a JSON boolean.')
+            stats[field] = raw[field]
+        if stats['er'] > stats['runs'] or sum(stats[field] for field in DECISION_FIELDS) > 1:
+            _error(f'{label}: earned runs cannot exceed runs; pitcher decisions must be mutually exclusive.')
+    return stats
+
+
 def _logs(data, key, model, date, participants, label, sport):
     values = data.get(key, [])
     if not isinstance(values, list) or len(values) > 1000:
@@ -125,18 +142,7 @@ def _logs(data, key, model, date, participants, label, sport):
         if player.pk in seen:
             _error(f'{prefix}: duplicate player log.')
         seen.add(player.pk)
-        fields = HITTING_FIELDS if model is HittingGameLog else PITCHING_FIELDS
-        stats = {field: _integer(raw.get(field), f'{prefix}.{field}') for field in fields}
-        if model is HittingGameLog:
-            if stats['hits'] > stats['ab'] or stats['doubles'] + stats['triples'] + stats['hr'] > stats['hits']:
-                _error(f'{prefix}: extra-base hits must not exceed hits, and hits must not exceed at-bats.')
-        else:
-            for field in DECISION_FIELDS:
-                if type(raw.get(field)) is not bool:
-                    _error(f'{prefix}.{field} must be a JSON boolean.')
-                stats[field] = raw[field]
-            if stats['er'] > stats['runs'] or sum(stats[field] for field in DECISION_FIELDS) > 1:
-                _error(f'{prefix}: earned runs cannot exceed runs; pitcher decisions must be mutually exclusive.')
+        stats = validate_log_statistics(raw, pitching=model is PitchingGameLog, label=prefix)
         parsed.append((player, stats))
     return parsed
 
