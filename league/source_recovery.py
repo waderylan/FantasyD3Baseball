@@ -114,7 +114,7 @@ def parse_school_schedule(content, *, source_url, season, sport):
     return records
 
 
-def recover_boxscore(game, *, capture_dir=None):
+def recover_boxscore(game, *, capture_dir=None, refresh=False):
     """Return a uniquely verified alternate URL and provenance, or None."""
     if game.get('sport') not in {'baseball', 'softball'} or any(game.get(side + '_score') is None for side in ('away', 'home')):
         return None
@@ -124,7 +124,7 @@ def recover_boxscore(game, *, capture_dir=None):
         opponent_keys = _school_keys([game[other_side + '_team_name'], *metadata.get('aliases', [])])
         for schedule_url in _school_urls(game, side):
             try:
-                rows = parse_school_schedule(fetch_source(schedule_url, capture_dir=capture_dir), source_url=schedule_url,
+                rows = parse_school_schedule(fetch_source(schedule_url, capture_dir=capture_dir, refresh=refresh), source_url=schedule_url,
                                              season=game['date'].year, sport=game['sport'])
             except SourceError:
                 continue

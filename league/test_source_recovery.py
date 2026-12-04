@@ -41,6 +41,13 @@ class OfficialSchoolRecoveryTests(SimpleTestCase):
         self.assertEqual((evidence['school_score'], evidence['opponent_score']), (10, 1))
         self.assertEqual(evidence['game_number'], 1)
 
+    def test_refresh_rechecks_the_official_school_schedule(self):
+        with patch('league.source_recovery.fetch_source', return_value=self.content) as fetch, \
+             patch('league.source_recovery._school_urls', return_value=[SCHEDULE_URL]):
+            recovered = recover_boxscore(self.game, capture_dir='review-cache', refresh=True)
+        self.assertEqual(recovered['box_score_url'], BOX_URL)
+        fetch.assert_called_once_with(SCHEDULE_URL, capture_dir='review-cache', refresh=True)
+
     def test_another_opponent_on_the_same_day_is_not_a_doubleheader(self):
         rows = parse_school_schedule(self.content, source_url=SCHEDULE_URL, season=2026, sport='baseball')
         may16 = [row for row in rows if row['date'] == self.game['date']]
