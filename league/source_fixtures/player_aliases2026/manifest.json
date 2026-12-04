@@ -169,6 +169,30 @@
     "https://emersonlions.com/sports/softball/stats/2026/wisconsin-lutheran-college/boxscore/4310": {
       "metadata": "8428ed3777f451a58011037d8f9ab2277726a3182bbe0aa359185dba2cd73043-91cc3dffc0856b2c.source.json",
       "final_url": "https://emersonlions.com/sports/softball/stats/2026/wisconsin-lutheran-college/boxscore/4310"
+    },
+    "https://gopios.com/sports/softball/stats/2026": {
+      "metadata": "eb94fbe3b330c99d5356fba38034ed134ced773a00f06768f8be95ffdd43ac82-9507b25dad92d748.source.json",
+      "final_url": "https://gopios.com/sports/softball/stats/2026"
+    },
+    "https://gosaxons.com/sports/baseball/stats/2026": {
+      "metadata": "c76e53b258baa30b111a21e82d3adc2a3cffe8d05b5f04f34b37d899e282e1b0-1f1c6b5e9df86e46.source.json",
+      "final_url": "https://gosaxons.com/sports/baseball/stats/2026"
+    },
+    "https://westconnathletics.com/sports/baseball/stats/2026": {
+      "metadata": "84413b979555ca77f28cfae9bc2ba448d170ba319f371c2a9166a62a73a55800-8568038cde8542c2.source.json",
+      "final_url": "https://westconnathletics.com/sports/baseball/stats/2026"
+    },
+    "https://athletics.elmira.edu/sports/baseball/stats/2026": {
+      "metadata": "88b110589c353dc9ef34d7f4457e07ec77819fbd1f1a4c0535c5b9bd77004a10-5320d6c4cad43e4d.source.json",
+      "final_url": "https://athletics.elmira.edu/sports/baseball/stats/2026"
+    },
+    "https://www.southernmainehuskies.com/sports/baseball/stats/2026": {
+      "metadata": "6b72a3dd5d098a389a58ccb9dd125efbae57d0e1cd98c9dcbcabf3d0fdba1118-df53aaca28717d1d.source.json",
+      "final_url": "https://southernmainehuskies.com/sports/baseball/stats/2026"
+    },
+    "https://athletics.ithaca.edu/sports/softball/stats/2026": {
+      "metadata": "17dbd58d8187cba0c47e1ea9600cf3e06d2ba4f79606c135c0f199b22bdde7bf-e832149545cbf74e.source.json",
+      "final_url": "https://athletics.ithaca.edu/sports/softball/stats/2026"
     }
   },
   "cases": [
@@ -751,6 +775,240 @@
           4
         ],
         "raw_name": "Tessa Burroso"
+      }
+    },
+    {
+      "team": "CCICARROLL",
+      "sport": "softball",
+      "first_name": "Jenna",
+      "last_name": "Andler",
+      "source_id": "16958",
+      "source_url": "https://gopios.com/sports/softball/roster/jenna-andler/16958",
+      "aliases": [
+        {
+          "first_name": "Jennavieve",
+          "last_name": "Andler"
+        }
+      ],
+      "proof_urls": [
+        "https://gopios.com/sports/softball/stats/2026"
+      ],
+      "proof_text": [
+        "Jennavieve Andler",
+        "Andler, Jenna"
+      ],
+      "proof_high_stat": {
+        "label": "HITS",
+        "value": "4",
+        "name": "Jennavieve Andler"
+      }
+    },
+    {
+      "team": "CCICARROLL",
+      "sport": "softball",
+      "first_name": "Abby",
+      "last_name": "Curtis",
+      "source_id": "16961",
+      "source_url": "https://gopios.com/sports/softball/roster/abby-curtis/16961",
+      "aliases": [
+        {
+          "first_name": "Abigail",
+          "last_name": "Curtis"
+        }
+      ],
+      "proof_urls": [
+        "https://gopios.com/sports/softball/stats/2026"
+      ],
+      "proof_text": [
+        "Abigail Curtis",
+        "Curtis, Abby"
+      ],
+      "proof_high_stat": {
+        "label": "AT BATS",
+        "value": "5",
+        "name": "Abigail Curtis"
+      }
+    },
+    {
+      "team": "CCICARROLL",
+      "sport": "softball",
+      "first_name": "Val",
+      "last_name": "Osthoff",
+      "source_id": "16967",
+      "source_url": "https://gopios.com/sports/softball/roster/val-osthoff/16967",
+      "aliases": [
+        {
+          "first_name": "Valerie",
+          "last_name": "Osthoff"
+        }
+      ],
+      "proof_urls": [
+        "https://gopios.com/sports/softball/stats/2026"
+      ],
+      "proof_text": [
+        "Valerie Osthoff",
+        "Osthoff, Val"
+      ],
+      "proof_high_stat": {
+        "label": "WALKS",
+        "value": "3",
+        "name": "Valerie Osthoff"
+      }
+    },
+    {
+      "team": "EMPALFRED",
+      "sport": "baseball",
+      "first_name": "Ben",
+      "last_name": "Croote",
+      "source_id": "15405",
+      "source_url": "https://gosaxons.com/sports/baseball/roster/ben-croote/15405",
+      "aliases": [
+        {
+          "first_name": "Benjamin",
+          "last_name": "Croote"
+        }
+      ],
+      "proof_urls": [
+        "https://gosaxons.com/sports/baseball/stats/2026"
+      ],
+      "proof_text": [
+        "Benjamin Croote",
+        "Croote, Ben"
+      ],
+      "proof_high_stat": {
+        "label": "AT BATS",
+        "value": "6",
+        "name": "Benjamin Croote"
+      }
+    },
+    {
+      "team": "LITWESTCON",
+      "sport": "baseball",
+      "first_name": "Nick",
+      "last_name": "Lobuono",
+      "source_id": "6926",
+      "source_url": "https://westconnathletics.com/sports/baseball/roster/nick-lobuono/6926",
+      "aliases": [
+        {
+          "first_name": "Nick",
+          "last_name": "Lobouno"
+        }
+      ],
+      "proof_urls": [
+        "https://westconnathletics.com/sports/baseball/stats/2026"
+      ],
+      "proof_text": [
+        "Nick Lobouno",
+        "Lobuono, Nick"
+      ],
+      "proof_high_stat": {
+        "label": "HITS",
+        "value": "4",
+        "name": "Nick Lobouno"
+      }
+    },
+    {
+      "team": "LITWESTCON",
+      "sport": "baseball",
+      "first_name": "Billy",
+      "last_name": "Untiet",
+      "source_id": "6938",
+      "source_url": "https://westconnathletics.com/sports/baseball/roster/billy-untiet/6938",
+      "aliases": [
+        {
+          "first_name": "Bill",
+          "last_name": "Untiet"
+        }
+      ],
+      "proof_urls": [
+        "https://westconnathletics.com/sports/baseball/stats/2026"
+      ],
+      "proof_text": [
+        "Bill Untiet",
+        "Untiet, Billy"
+      ],
+      "proof_high_stat": {
+        "label": "ASSISTS",
+        "value": "7",
+        "name": "Bill Untiet"
+      }
+    },
+    {
+      "team": "EMPELMIRA",
+      "sport": "baseball",
+      "first_name": "Ben",
+      "last_name": "Intili",
+      "source_id": "7449",
+      "source_url": "https://athletics.elmira.edu/sports/baseball/roster/ben-intili/7449",
+      "aliases": [
+        {
+          "first_name": "Benjamin",
+          "last_name": "Intili"
+        }
+      ],
+      "proof_urls": [
+        "https://athletics.elmira.edu/sports/baseball/stats/2026"
+      ],
+      "proof_text": [
+        "Benjamin Intili",
+        "Intili, Ben"
+      ],
+      "proof_high_stat": {
+        "label": "STRIKEOUTS",
+        "value": "3",
+        "name": "Benjamin Intili"
+      }
+    },
+    {
+      "team": "LITSOUTHER",
+      "sport": "baseball",
+      "first_name": "Hunter",
+      "last_name": "Brissette",
+      "source_id": "14387",
+      "source_url": "https://www.southernmainehuskies.com/sports/baseball/roster/hunter-brissette/14387",
+      "aliases": [
+        {
+          "first_name": "Hunter",
+          "last_name": "Brisette"
+        }
+      ],
+      "proof_urls": [
+        "https://www.southernmainehuskies.com/sports/baseball/stats/2026"
+      ],
+      "proof_text": [
+        "Hunter Brisette",
+        "Brissette, Hunter"
+      ],
+      "proof_high_stat": {
+        "label": "STRIKEOUTS",
+        "value": "4",
+        "name": "Hunter Brisette"
+      }
+    },
+    {
+      "team": "IC",
+      "sport": "softball",
+      "first_name": "Madison",
+      "last_name": "Collins",
+      "source_id": "24804",
+      "source_url": "https://athletics.ithaca.edu/sports/softball/roster/madison-collins/24804",
+      "aliases": [
+        {
+          "first_name": "Maddie",
+          "last_name": "Collins"
+        }
+      ],
+      "proof_urls": [
+        "https://athletics.ithaca.edu/sports/softball/stats/2026"
+      ],
+      "proof_text": [
+        "Maddie Collins",
+        "Collins, Madison"
+      ],
+      "proof_high_stat": {
+        "label": "INNINGS PITCHED",
+        "value": "8.0",
+        "name": "Maddie Collins"
       }
     }
   ],

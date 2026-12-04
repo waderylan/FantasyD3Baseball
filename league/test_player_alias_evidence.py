@@ -46,6 +46,7 @@ class OfficialPlayerAliasEvidenceTests(SimpleTestCase):
                 headings = []
                 links = []
                 linked_image = False
+                high_stat_rows = []
                 for url in case['proof_urls']:
                     pointer = MANIFEST['captures'][canonical_url(url)]
                     content, _ = read_capture(DIRECTORY / pointer['metadata'])
@@ -56,6 +57,7 @@ class OfficialPlayerAliasEvidenceTests(SimpleTestCase):
                     texts.extend(image.get('alt', '') for image in soup.select('img[alt]'))
                     headings.extend(tag.get_text(' ', strip=True) for tag in soup.select('title,h1,h2'))
                     links.extend(a['href'] for a in soup.select('a[href]'))
+                    high_stat_rows.extend(row.get_text(' ', strip=True) for row in soup.select('tr'))
                     if case.get('proof_image_name'):
                         linked_image |= any(any('/' + case['source_id'] in a['href'] for a in row.select('a[href]'))
                                             and any(case['proof_image_name'] in image.get('alt', '') for image in row.select('img[alt]'))
@@ -67,6 +69,9 @@ class OfficialPlayerAliasEvidenceTests(SimpleTestCase):
                 self.assertTrue(any('/' + case['source_id'] in link and '/roster/' in link for link in links), case['source_url'])
                 if case.get('proof_image_name'):
                     self.assertTrue(linked_image, case['proof_image_name'])
+                if high := case.get('proof_high_stat'):
+                    self.assertTrue(any(row.startswith(high['label'] + ' ' + high['value'] + ' ')
+                                        and high['name'] in row for row in high_stat_rows), high)
                 if pair := case.get('paired_game_proof'):
                     sources = {}
                     for role in ('raw', 'linked'):

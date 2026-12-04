@@ -135,6 +135,27 @@ PLAYER_NAME_ALIASES = {
         'calsheehan': {'source_id': '3765', 'source_url': 'https://emersonlions.com/sports/softball/roster/caleigh-sheehan/3765'},
         'tessaburroso': {'source_id': '3767', 'source_url': 'https://emersonlions.com/sports/softball/roster/tessa-burosso/3767'},
     },
+    ('CCICARROLL', 'softball', 2026): {
+        'jennavieveandler': {'source_id': '16958', 'source_url': 'https://gopios.com/sports/softball/roster/jenna-andler/16958'},
+        'abigailcurtis': {'source_id': '16961', 'source_url': 'https://gopios.com/sports/softball/roster/abby-curtis/16961'},
+        'valerieosthoff': {'source_id': '16967', 'source_url': 'https://gopios.com/sports/softball/roster/val-osthoff/16967'},
+    },
+    ('EMPALFRED', 'baseball', 2026): {
+        'benjamincroote': {'source_id': '15405', 'source_url': 'https://gosaxons.com/sports/baseball/roster/ben-croote/15405'},
+    },
+    ('LITWESTCON', 'baseball', 2026): {
+        'nicklobouno': {'source_id': '6926', 'source_url': 'https://westconnathletics.com/sports/baseball/roster/nick-lobuono/6926'},
+        'billuntiet': {'source_id': '6938', 'source_url': 'https://westconnathletics.com/sports/baseball/roster/billy-untiet/6938'},
+    },
+    ('EMPELMIRA', 'baseball', 2026): {
+        'benjaminintili': {'source_id': '7449', 'source_url': 'https://athletics.elmira.edu/sports/baseball/roster/ben-intili/7449'},
+    },
+    ('LITSOUTHER', 'baseball', 2026): {
+        'hunterbrisette': {'source_id': '14387', 'source_url': 'https://www.southernmainehuskies.com/sports/baseball/roster/hunter-brissette/14387'},
+    },
+    ('IC', 'softball', 2026): {
+        'maddiecollins': {'source_id': '24804', 'source_url': 'https://athletics.ithaca.edu/sports/softball/roster/madison-collins/24804'},
+    },
     ('JHU', 'baseball', 2026): {
         'mikebaturin': {'source_id': '21448', 'source_url': 'https://hopkinssports.com/sports/baseball/roster/michael-baturin/21448'},
     },
