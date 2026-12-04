@@ -174,3 +174,11 @@ class ConferenceGameCoverageTests(SimpleTestCase):
                 away, home = case['teams']
                 with self.assertRaises(SourceError):
                     self.parse(case, teams={away: case['teams'][away], 'Unrelated College': []})
+
+    def test_liberty_wrong_opponent_link_remains_rejected_after_school_alias_fixes(self):
+        case = next(case for case in self.manifest['cases'] if case['event'] == 'liberty:softball:68669')
+        self.assertEqual(case['status'], 'error')
+        self.assertEqual(case['parser_status'], 'error')
+        self.assertNotIn('John Jay', case['teams'])
+        with self.assertRaisesMessage(SourceError, "Cannot identify stat table team 'John Jay 0'"):
+            self.parse(case)

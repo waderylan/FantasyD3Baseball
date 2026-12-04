@@ -1,13 +1,15 @@
 # 2026 bounded game-source coverage
 
-- Audit date: December 4, 2026. Source implementation: `77caba0`.
+- Audit date: December 4, 2026. Current source revision: `9114380`; baseline: `77caba0`.
 - Follow-up `14332cd` quarantines invalid calendar events; the follow-up results below retain the same original 100-game sample.
 - Scope: ten official conference feeds, baseball and softball, January 1 through December 31, 2026. The sample selects the earliest five final events per feed, ordered by date and source event ID.
-- Results: **100 finished games checked; 74 parsed complete batting and pitching tables; 60 passed calendar scores and roster identity preparation; 40 rejected.** Baseball: 28 validated / 22 rejected. Softball: 32 validated / 18 rejected.
+- Current result: **100 finished games checked; 94 parsed complete batting and pitching tables; 77 passed calendar scores and roster identity preparation; 23 rejected.** Baseball: 36 validated / 14 rejected. Softball: 41 validated / 9 rejected. The original baseline validated 60 games; the tables below retain that baseline and the corrected results separately.
 - Five games per feed test the sampled inputs. These results do not establish full-season completeness or cumulative statistical agreement.
-- Full calendars discover 6,098 scheduled events, 5,684 final events, and 5,673 final events with a box-score URL. Counts are per feed; the same physical game can appear in multiple conferences. Five ODAC softball finals have missing opponent identities and remain source defects.
+- Current valid calendar counts are 6,091 scheduled / 5,677 final / 5,666 final with a box-score URL, plus seven explicitly rejected final events with missing opponent identities. Baseline discovery included those invalid records and returned 6,098 / 5,684 / 5,673. Counts are per feed; the same physical game can appear in multiple conferences.
 - Seeded a fresh isolated SQLite database with 193 program memberships, 191 successful roster sources, and 5,816 players. Six sourced players retain unresolved `UNK` positions and remain ineligible for drafting. NJCU baseball and softball remain unavailable; no substitute players were created. An initial copied-cache redirect conflict affected Vassar baseball and Smith softball; restoring the checked-in authoritative roster cache and rerunning those sources resolved this harness issue before the final sample.
-- Fourteen sample games found alternate official-school box URLs with recovery provenance; all fourteen still failed a later validation at this implementation revision. An alternate URL alone does not count as a validated game.
+- Baseline recovery found fourteen alternate official-school box URLs; all fourteen still failed a later validation. The current run records one alternate URL for WIAC baseball `70121`; both primary and recovered box scores contain the same contradictory Trinity pitching totals, so validated recoveries remain zero.
+
+Baseline results at `77caba0`:
 
 | Conference | Sport | Scheduled | Final | Final URL | Checked | Tables parsed | Validated | Rejected | Alternate URL |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -67,9 +69,9 @@ uv run python manage.py test league.test_game_coverage --settings=fantasy_baseba
 - Production apply checks were also attempted in the isolated database. Baseball exited 1, including whole-feed schedule failures from ambiguous `Pittsburgh-Bradford` and `Wheaton` identities after earlier feeds inserted external opponents. Softball aborted while storing the ODAC calendar with `IntegrityError: NOT NULL constraint failed: league_scheduledgame.home_team_name`. Final sample counts above use dry-run commands so schedule-write failures do not hide box-score coverage.
 - The apply attempts changed local schedule and game rows before later failures. Their reports are retained under ignored `.local/`; no database or private report is committed. The curated manifest preserves the public validation evidence.
 
-## Unresolved sampled games
+## Baseline rejected sampled games (`77caba0`)
 
-These are source or identity failures, not missing zero values. Fixes need official source evidence and a new validation run.
+These were the original source or identity failures. The current remaining failures appear in the follow-up table below.
 
 | Event | Rejection |
 | --- | --- |
@@ -130,3 +132,66 @@ These are source or identity failures, not missing zero values. Fixes need offic
 - Before that apply, backed up the isolated replay database to ignored `.local/before-quarantine-apply.sqlite3`; SHA-256: `1e93ff6385c60eb3a7621b0bab97ec29809dd73823373c8ca8372d67d49dad54`.
 - The independent captured-calendar regression checks all 20 feeds, pins all seven rejected event IDs, verifies the corresponding count reductions, and confirms strict parsing still rejects malformed finals when the caller does not supply an error collector.
 - Follow-up validation: all seven `league.test_game_coverage` tests passed in 35.594 seconds; process exit 0.
+
+## Official identity and name parsing follow-up (`9114380`)
+
+- Reran all 20 feeds against the same original 100-game sample, with network requests disabled and the existing verified 191-roster database. The source revisions are `288162d`, `1aee478`, `f722d42`, and their geographic qualifier guard follow-ups through `9114380`.
+- Results: **77 validated / 23 rejected**; 94 box scores passed table parsing. Baseball validated 36/50 and softball validated 41/50. All seven calendar source errors remain reported separately.
+- Six sampled boxes fail source parsing or cross-checks; another seventeen fail complete roster identity preparation. Every sampled rejection remains explicit.
+- Validated games prepared 1,324 hitting/pitching player-log rows across the selected conference teams. The current run recorded one alternate box URL and zero validated recoveries.
+- Fresh calendar parsing supplies the official host-scoped school aliases. The updated sample manifest records the current aliases and outcomes; each case retains its original outcome under `baseline`. Counts are comparable because the selected event IDs did not change.
+- The fixes resolve configured school hosts before ambiguous display aliases, preserve campus qualifiers, support observed fixed-width player names, distinguish explicit multi-letter initials, and apply one sourced Michael/Mike Baturin identity alias. Unresolved roster identities remain rejected.
+- The Liberty softball `68669` calendar identifies RPI/Allegheny but links a John Jay box score. It remains a wrong-opponent rejection, with a dedicated captured-source regression. NEWMAC softball `76201` now identifies the correct Johnson & Wales campus but its batting runs disagree with Clark pitching totals; recognizing the school does not authorize importing conflicting statistics.
+- Both commands exit 1: baseball reports 14 sampled game failures; softball reports 9 sampled game failures plus seven calendar source errors. No sample recovery URL is counted as a successful validation unless every subsequent check passes.
+- Final validation: all eight `league.test_game_coverage` tests passed in 41.672 seconds; process exit 0. This includes replay of all 100 current parser outcomes, independent published totals for all 94 accepted boxes, all seven calendar omissions, and the preserved wrong-opponent rejection.
+
+| Conference | Sport | Baseline validated | Current tables parsed | Current validated | Current rejected | Calendar errors |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| centennial | baseball | 3 | 5 | 4 | 1 | 0 |
+| cciw | baseball | 2 | 4 | 2 | 3 | 0 |
+| empire8 | baseball | 3 | 5 | 3 | 2 | 0 |
+| liberty | baseball | 5 | 5 | 5 | 0 | 0 |
+| littleeast | baseball | 0 | 5 | 2 | 3 | 0 |
+| nescac | baseball | 3 | 5 | 5 | 0 | 0 |
+| newmac | baseball | 3 | 5 | 3 | 2 | 0 |
+| njac | baseball | 4 | 5 | 4 | 1 | 0 |
+| odac | baseball | 3 | 5 | 4 | 1 | 0 |
+| wiac | baseball | 2 | 4 | 4 | 1 | 0 |
+| centennial | softball | 2 | 3 | 2 | 3 | 0 |
+| cciw | softball | 2 | 5 | 3 | 2 | 0 |
+| empire8 | softball | 5 | 5 | 5 | 0 | 0 |
+| liberty | softball | 3 | 4 | 3 | 2 | 0 |
+| littleeast | softball | 4 | 5 | 5 | 0 | 1 |
+| nescac | softball | 5 | 5 | 5 | 0 | 0 |
+| newmac | softball | 1 | 4 | 4 | 1 | 1 |
+| njac | softball | 5 | 5 | 5 | 0 | 0 |
+| odac | softball | 5 | 5 | 5 | 0 | 5 |
+| wiac | softball | 0 | 5 | 4 | 1 | 0 |
+
+Current remaining sampled failures:
+
+| Event | Rejection |
+| --- | --- |
+| `centennial:baseball:92421` | Unmatched players; game not imported: DICK J. Cantalupo; DICK J. Cantalupo |
+| `cciw:baseball:88586` | Unmatched players; game not imported: CCINPU L. Lee; CCINPU L. Lee |
+| `cciw:baseball:88304` | Unmatched players; game not imported: CCIAUGIE Zach Quimby; CCIAUGIE Ryan Sigale; CCIAUGIE Ryan Sigale |
+| `cciw:baseball:88334` | Box score date 1926-02-15 differs from calendar date 2026-02-14. |
+| `empire8:baseball:77278` | Unmatched players; game not imported: EMPBRK Brenden Pajak; EMPBRK Brenden Pajak |
+| `empire8:baseball:77279` | Unmatched players; game not imported: EMPBRK Jase Rutkowski; EMPBRK John Pierson; EMPBRK Jase Rutkowski; EMPBRK John Pierson |
+| `littleeast:baseball:61036` | Unmatched players; game not imported: LITCASTLET Jr Raby |
+| `littleeast:baseball:61068` | Unmatched players; game not imported: LITCASTLET Jr Raby |
+| `littleeast:baseball:61268` | Unmatched players; game not imported: LITUMASSDA M. Maselli |
+| `newmac:baseball:74611` | Unmatched players; game not imported: SALVE L. Ortiz; SALVE L. Ortiz |
+| `newmac:baseball:74537` | Unmatched players; game not imported: BAB Robert Christensen |
+| `njac:baseball:109461` | Unmatched players; game not imported: NJAWPU G. DeNardo; NJAWPU G. DeNardo |
+| `odac:baseball:161757` | Unmatched players; game not imported: ODAEMU Hady Bruno |
+| `wiac:baseball:70121` | Trinity (TX) pitching runs: parsed 3, source total 4. |
+| `centennial:softball:92984` | Box score date 2026-02-21 differs from calendar date 2026-02-22. |
+| `centennial:softball:92993` | Box score date 2026-02-21 differs from calendar date 2026-02-22. |
+| `centennial:softball:92978` | Unmatched players; game not imported: MCD Kaylah Morosko |
+| `cciw:softball:88101` | Unmatched players; game not imported: CCIIWU  Wissmiller |
+| `cciw:softball:88013` | Unmatched players; game not imported: CCICARROLL Abigail Curtis; CCICARROLL Jennavieve Andler; CCICARROLL Valerie Osthoff; CCICARROLL Kaylee Baker; CCICARROLL Alice Sondergaard |
+| `liberty:softball:68208` | Unmatched players; game not imported: CU S. Corchado |
+| `liberty:softball:68669` | Cannot identify stat table team 'John Jay 0'; configure an exact school alias. |
+| `newmac:softball:76201` | Johnson & Wales (N.C.) batting runs differ from Clark University pitching totals. |
+| `wiac:softball:69646` | Unmatched players; game not imported: WIARF E. Woida |
