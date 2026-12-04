@@ -202,8 +202,20 @@ def _class_year(value):
 def _split_full_name(value):
     name = re.sub(r'\s+', ' ', str(value)).strip()
     if ',' in name:
-        last, first = name.split(',', 1)
-        return first.strip(), last.strip()
+        parts = [part.strip() for part in name.split(',') if part.strip()]
+        suffixes = {'jr': 'Jr.', 'sr': 'Sr.', 'ii': 'II', 'iii': 'III', 'iv': 'IV', 'v': 'V'}
+        def suffix(part):
+            return suffixes.get(part.lower().rstrip('.'))
+        if len(parts) == 2 and suffix(parts[1]) and ' ' in parts[0]:
+            first_last = parts[0].split(' ', 1)
+            return first_last[0], first_last[1] + ' ' + suffix(parts[1])
+        if len(parts) == 3 and suffix(parts[1]):
+            return parts[2], parts[0] + ' ' + suffix(parts[1])
+        if len(parts) == 3 and suffix(parts[2]):
+            return parts[1], parts[0] + ' ' + suffix(parts[2])
+        if len(parts) == 2:
+            return parts[1], parts[0]
+        raise SourceError(f'Cannot split comma-separated player name {value!r}.')
     names = name.split(' ', 1)
     if len(names) != 2 or not all(names):
         raise SourceError(f'Cannot split player name {value!r}.')
