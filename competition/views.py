@@ -14,7 +14,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme
-from django.views.decorators.http import require_POST
+from django.views.decorators.http import require_POST, require_http_methods
 from django.views.decorators.cache import never_cache
 
 from league.models import Coach, Player, RealGame, ScheduledGame
@@ -27,8 +27,13 @@ def member(view):
     @never_cache
     @wraps(view)
     def wrapped(request, league_id, *args, **kwargs):
-        league = get_object_or_404(League, pk=league_id)
         from .demo import is_demo_league, resolve_demo_team, SAFE_METHODS
+        if not request.user.is_authenticated:
+            league = League.objects.filter(pk=league_id, policy__is_demo=True).first()
+            if league is None:
+                return redirect_to_login(request.get_full_path())
+        else:
+            league = get_object_or_404(League, pk=league_id)
         if is_demo_league(league):
             if request.method not in SAFE_METHODS:
                 raise PermissionDenied('Demo leagues are read-only.')
@@ -105,12 +110,18 @@ def leagues(request):
     return render(request, 'competition/leagues.html', {'leagues': items})
 
 
+@never_cache
+@require_http_methods(['GET', 'POST'])
 def register(request):
     if request.user.is_authenticated:
         next_url = request.GET.get('next', '')
         if url_has_allowed_host_and_scheme(next_url, allowed_hosts={request.get_host()}, require_https=request.is_secure()):
             return redirect(next_url)
         return redirect('competition:leagues')
+    if request.method == 'POST':
+        from .auth import reserve_registration, throttle_response
+        if not reserve_registration(request.META.get('REMOTE_ADDR', 'unknown')):
+            return throttle_response()
     form = forms.RegisterForm(request.POST or None)
     if request.method == 'POST' and form.is_valid():
         user = form.save()

@@ -3,11 +3,19 @@ import datetime
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth import get_user_model
+from django.core.validators import MaxLengthValidator
 
 from league.models import Conference, RealGame
 
 
 class RegisterForm(UserCreationForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for name in ('password1', 'password2'):
+            self.fields[name].max_length = 4096
+            self.fields[name].widget.attrs['maxlength'] = 4096
+            self.fields[name].validators.append(MaxLengthValidator(4096))
+
     class Meta:
         model = get_user_model()
         fields = ('username', 'password1', 'password2')

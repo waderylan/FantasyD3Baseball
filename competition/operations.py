@@ -70,6 +70,11 @@ def update_policy(league, *, actor, roster_locked, features, reason):
         raise ValidationError('Provide a valid value for each league option.')
     policy, _ = LeaguePolicy.objects.get_or_create(league=league)
     before = {'roster_locked': policy.roster_locked, 'features': policy.features}
+    if policy.features.get('coaches', True) and not features['coaches']:
+        services._freeze_started(league)
+        released_coaches = list(CoachRosterEntry.objects.filter(league=league, released_at__isnull=True).values_list('pk', flat=True))
+        CoachRosterEntry.objects.filter(pk__in=released_coaches).update(released_at=timezone.now())
+        before['released_coach_entries'] = released_coaches
     policy.roster_locked, policy.features = roster_locked, features
     policy.save(update_fields=['roster_locked', 'features'])
     _audit(league, actor, 'league_options', reason, before, {'roster_locked': roster_locked, 'features': features})

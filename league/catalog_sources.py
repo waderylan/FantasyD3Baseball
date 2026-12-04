@@ -6,6 +6,8 @@ URLs containing ``{season}`` are expanded by the catalog commands.
 
 DIRECTORY_URL = 'https://www.ncsasports.org/baseball/division-3-colleges'
 
+from .catalog_expansion import EXPANDED_CONFERENCES, EXPANSION_TEAM_ALIASES
+
 # Exact school display variants, scoped to the athletics host supplied by the
 # official conference feed. They cannot match an unrelated matchup opponent.
 SOURCE_HOST_ALIASES = {
@@ -101,6 +103,8 @@ CONFERENCES = {
     },
 }
 
+CONFERENCES.update(EXPANDED_CONFERENCES)
+
 # Verified separately against each official 2026 softball standings page.
 SOFTBALL_ABBREVIATIONS = {
     'liberty': {'CU', 'IC', 'RPI', 'RIT', 'SKI', 'SLU', 'UNI', 'UR'},
@@ -143,4 +147,4 @@ def school_aliases(name, abbreviation):
         'WHEATONMA': ['Wheaton', 'Wheaton (Mass.)'], 'FANDM': ['Franklin & Marshall', 'F&M'],
         'WAC': ['Washington College', 'Washington (Md.)'],
     }
-    return list(dict.fromkeys([abbreviation, short, *special.get(abbreviation, [])]))
+    return list(dict.fromkeys([abbreviation, short, *special.get(abbreviation, []), *EXPANSION_TEAM_ALIASES.get(abbreviation, [])]))

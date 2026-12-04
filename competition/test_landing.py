@@ -67,6 +67,7 @@ class PublicLandingTests(TestCase):
     def test_coverage_counts_imported_rosters_and_stat_games_once(self):
         response = self.client.get(reverse('competition:coverage'), {'sport': 'baseball', 'season': '2026'})
         self.assertEqual(response.context['catalog'], {
+            'pending_positions': 0,
             'conferences': 2, 'teams': 3, 'roster_teams': 2, 'players': 2, 'games': 1,
             'latest_game': datetime.date(2026, 3, 20),
         })
