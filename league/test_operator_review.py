@@ -156,7 +156,7 @@ class AuditCheckpointReviewTests(TestCase):
             with patch('league.management.commands.audit_game_sources.discover_games', return_value=[game]), \
                     patch('league.management.commands.audit_game_sources.source_capture', side_effect=lambda url, root: snapshots.get(url)), \
                     patch('league.management.commands.audit_game_sources.read_game', side_effect=read) as reader, \
-                    patch('league.management.commands.audit_game_sources.recover_boxscore', return_value={'box_score_url': recovered, 'provenance': [{'schedule_url': schedule}]}), \
+                    patch('league.management.commands.audit_game_sources.iter_boxscore_recoveries', return_value=[{'box_score_url': recovered, 'provenance': [{'schedule_url': schedule}]}]), \
                     patch('league.management.commands.audit_game_sources.compare_published_totals', return_value={}), \
                     patch('league.management.commands.audit_game_sources.prepare_game_logs', return_value={'hitting': [], 'pitching': [], 'omitted_teams': []}):
                 call_command('audit_game_sources', **options)

@@ -1,0 +1,276 @@
+{
+  "season": 2026,
+  "sport": "softball",
+  "game": {
+    "away_score": 5,
+    "away_source": {
+      "aliases": [
+        "Babson"
+      ],
+      "athletics_url": "https://babsonathletics.com/",
+      "logo_url": "https://littleeast.com/images/logos/Babson-Beavers.png"
+    },
+    "away_team_name": "Babson College",
+    "box_score_url": "https://littleeast.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPU2iqzJuGrvibprNxltHfho1TIL%2FkRaMBx5ICxz9F9%2Bm%2BG1y0G0NQYdpQTEXxO4LqPRT8YtEHnpUogSdNLZrObeNtABIHV4ZWpBAR7FsbTJ0%3D&path=softball",
+    "date": "2026-03-17",
+    "game_number": 1,
+    "game_time": "1:00 P.M.",
+    "home_score": 3,
+    "home_source": {
+      "aliases": [
+        "Plymouth State",
+        "plymouth"
+      ],
+      "athletics_url": "http://athletics.plymouth.edu",
+      "logo_url": "https://littleeast.com/images/logos/plymouthsitelogo.png"
+    },
+    "home_team_name": "Plymouth State University",
+    "source_details": {
+      "all_day": false,
+      "display_fixture_key": "v1:ac6b9fb764af9bbe2e37c675f2b1ff50a771217e49fcab4abb46e339573e2f8c",
+      "event_id": "61448",
+      "event_status": "O",
+      "local_datetime": "2026-03-17T13:00:00",
+      "location_indicator": "N",
+      "neutral_hometeam": null,
+      "result_status": "L",
+      "result_text": "L 3-5",
+      "tba": false,
+      "utc_datetime": "2026-03-17T17:00:00"
+    },
+    "source_event_id": "littleeast:softball:61448",
+    "source_timezone": "ET",
+    "source_url": "https://littleeast.com/calendar.aspx?path=softball",
+    "sport": "softball",
+    "start_time_utc": "2026-03-17T17:00:00Z",
+    "status": "FINAL"
+  },
+  "alternate_url": "https://athletics.plymouth.edu/sports/softball/stats/2026/babson/boxscore/15218",
+  "schedule_url": "https://athletics.plymouth.edu/sports/softball/schedule/2026?grid=true",
+  "captures": {
+    "https://littleeast.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPU2iqzJuGrvibprNxltHfho1TIL%2FkRaMBx5ICxz9F9%2Bm%2BG1y0G0NQYdpQTEXxO4LqPRT8YtEHnpUogSdNLZrObeNtABIHV4ZWpBAR7FsbTJ0%3D&path=softball": {
+      "metadata": "f6c0532d6df2a3acac0c891324e80a34bbabb4146517d59dc5e833a17af3a89e.source.json",
+      "sha256": "f6c0532d6df2a3acac0c891324e80a34bbabb4146517d59dc5e833a17af3a89e"
+    },
+    "https://athletics.plymouth.edu/sports/softball/schedule/2026?grid=true": {
+      "metadata": "3b9bd9857869c61464d91308b8b6f05bad3bf954b9b5f8117212bb445e81c4af.source.json",
+      "sha256": "3b9bd9857869c61464d91308b8b6f05bad3bf954b9b5f8117212bb445e81c4af"
+    },
+    "https://athletics.plymouth.edu/sports/softball/stats/2026/babson/boxscore/15218": {
+      "metadata": "794c9dea7549e140d5d1d02f8e0aa860aaab6fd51e38799a699225ae4cc963e7.source.json",
+      "sha256": "794c9dea7549e140d5d1d02f8e0aa860aaab6fd51e38799a699225ae4cc963e7"
+    }
+  },
+  "team": {
+    "name": "Plymouth State University",
+    "abbreviation": "LITPLYMOUT",
+    "sport": "softball",
+    "roster_url": "https://athletics.plymouth.edu/sports/softball/roster/{season}",
+    "aliases": [
+      "Plymouth State University",
+      "LITPLYMOUT",
+      "Plymouth State",
+      "plymouth"
+    ]
+  },
+  "players": [
+    {
+      "first_name": "Ariana",
+      "last_name": "Cray",
+      "position": "IF",
+      "season": 2026,
+      "source_id": "18320",
+      "source_url": "https://athletics.plymouth.edu/sports/softball/roster/ariana-cray/18320"
+    },
+    {
+      "first_name": "Mackenzie",
+      "last_name": "Griswold",
+      "position": "P",
+      "season": 2026,
+      "source_id": "18322",
+      "source_url": "https://athletics.plymouth.edu/sports/softball/roster/mackenzie-griswold/18322"
+    },
+    {
+      "first_name": "Samantha",
+      "last_name": "Durrenberger",
+      "position": "OF",
+      "season": 2026,
+      "source_id": "18321",
+      "source_url": "https://athletics.plymouth.edu/sports/softball/roster/samantha-durrenberger/18321"
+    },
+    {
+      "first_name": "Lauren",
+      "last_name": "Laudani",
+      "position": "P",
+      "season": 2026,
+      "source_id": "18324",
+      "source_url": "https://athletics.plymouth.edu/sports/softball/roster/lauren-laudani/18324"
+    },
+    {
+      "first_name": "Clare",
+      "last_name": "Magee",
+      "position": "P",
+      "season": 2026,
+      "source_id": "18337",
+      "source_url": "https://athletics.plymouth.edu/sports/softball/roster/clare-magee/18337"
+    },
+    {
+      "first_name": "Gianna",
+      "last_name": "DiSpirito",
+      "position": "IF",
+      "season": 2026,
+      "source_id": "18334",
+      "source_url": "https://athletics.plymouth.edu/sports/softball/roster/gianna-dispirito/18334"
+    },
+    {
+      "first_name": "Abbey",
+      "last_name": "Nezuch",
+      "position": "P",
+      "season": 2026,
+      "source_id": "18326",
+      "source_url": "https://athletics.plymouth.edu/sports/softball/roster/abbey-nezuch/18326"
+    },
+    {
+      "first_name": "Allie",
+      "last_name": "Cecere",
+      "position": "P",
+      "season": 2026,
+      "source_id": "18333",
+      "source_url": "https://athletics.plymouth.edu/sports/softball/roster/allie-cecere/18333"
+    },
+    {
+      "first_name": "Marisa",
+      "last_name": "Lizotte",
+      "position": "OF",
+      "season": 2026,
+      "source_id": "18336",
+      "source_url": "https://athletics.plymouth.edu/sports/softball/roster/marisa-lizotte/18336"
+    },
+    {
+      "first_name": "Lilly",
+      "last_name": "Vetelino",
+      "position": "OF",
+      "season": 2026,
+      "source_id": "18327",
+      "source_url": "https://athletics.plymouth.edu/sports/softball/roster/lilly-vetelino/18327"
+    },
+    {
+      "first_name": "Kennedy",
+      "last_name": "Michaud",
+      "position": "C",
+      "season": 2026,
+      "source_id": "18325",
+      "source_url": "https://athletics.plymouth.edu/sports/softball/roster/kennedy-michaud/18325"
+    },
+    {
+      "first_name": "Kiera",
+      "last_name": "Larson",
+      "position": "C",
+      "season": 2026,
+      "source_id": "18323",
+      "source_url": "https://athletics.plymouth.edu/sports/softball/roster/kiera-larson/18323"
+    },
+    {
+      "first_name": "Eva",
+      "last_name": "Zuber",
+      "position": "IF",
+      "season": 2026,
+      "source_id": "18329",
+      "source_url": "https://athletics.plymouth.edu/sports/softball/roster/eva-zuber/18329"
+    },
+    {
+      "first_name": "Kenzie",
+      "last_name": "Bessette",
+      "position": "OF",
+      "season": 2026,
+      "source_id": "18318",
+      "source_url": "https://athletics.plymouth.edu/sports/softball/roster/kenzie-bessette/18318"
+    },
+    {
+      "first_name": "Claire",
+      "last_name": "Deis",
+      "position": "C",
+      "season": 2026,
+      "source_id": "18331",
+      "source_url": "https://athletics.plymouth.edu/sports/softball/roster/claire-deis/18331"
+    },
+    {
+      "first_name": "Courtney",
+      "last_name": "McKenna",
+      "position": "IF",
+      "season": 2026,
+      "source_id": "18338",
+      "source_url": "https://athletics.plymouth.edu/sports/softball/roster/courtney-mckenna/18338"
+    },
+    {
+      "first_name": "Emily",
+      "last_name": "Bessette",
+      "position": "IF",
+      "season": 2026,
+      "source_id": "18317",
+      "source_url": "https://athletics.plymouth.edu/sports/softball/roster/emily-bessette/18317"
+    },
+    {
+      "first_name": "Addison",
+      "last_name": "Willett",
+      "position": "IF",
+      "season": 2026,
+      "source_id": "18339",
+      "source_url": "https://athletics.plymouth.edu/sports/softball/roster/addison-willett/18339"
+    },
+    {
+      "first_name": "Keelie",
+      "last_name": "Wells",
+      "position": "IF",
+      "season": 2026,
+      "source_id": "18328",
+      "source_url": "https://athletics.plymouth.edu/sports/softball/roster/keelie-wells/18328"
+    },
+    {
+      "first_name": "Brianna",
+      "last_name": "Frayler",
+      "position": "IF",
+      "season": 2026,
+      "source_id": "18335",
+      "source_url": "https://athletics.plymouth.edu/sports/softball/roster/brianna-frayler/18335"
+    },
+    {
+      "first_name": "Cayleigh",
+      "last_name": "Adams",
+      "position": "OF",
+      "season": 2026,
+      "source_id": "18330",
+      "source_url": "https://athletics.plymouth.edu/sports/softball/roster/cayleigh-adams/18330"
+    },
+    {
+      "first_name": "Kennah",
+      "last_name": "Wright-Chapman",
+      "position": "IF",
+      "season": 2026,
+      "source_id": "18340",
+      "source_url": "https://athletics.plymouth.edu/sports/softball/roster/kennah-wright-chapman/18340"
+    },
+    {
+      "first_name": "Avery",
+      "last_name": "Couch",
+      "position": "OF",
+      "season": 2026,
+      "source_id": "18319",
+      "source_url": "https://athletics.plymouth.edu/sports/softball/roster/avery-couch/18319"
+    },
+    {
+      "first_name": "Emily",
+      "last_name": "Antrim",
+      "position": "P",
+      "season": 2026,
+      "source_id": "18316",
+      "source_url": "https://athletics.plymouth.edu/sports/softball/roster/emily-antrim/18316"
+    }
+  ],
+  "expected_player": {
+    "first_name": "Samantha",
+    "last_name": "Durrenberger",
+    "source_id": "18321"
+  },
+  "expected_prepared_lines": 12
+}

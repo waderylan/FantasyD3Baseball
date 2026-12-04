@@ -10,7 +10,7 @@ from urllib.parse import urljoin, urlsplit, urlunsplit
 from bs4 import BeautifulSoup
 
 from league.catalog_sources import CONFERENCES, conference_teams, school_aliases
-from league.sources import SourceError, canonical_url, fetch_source, normalize_name, school_source_hosts
+from league.sources import SourceError, canonical_url, fetch_source, normalize_name, school_source_hosts, require_source_host
 
 
 def _school_keys(values):
@@ -114,16 +114,22 @@ def parse_school_schedule(content, *, source_url, season, sport):
     return records
 
 
-def recover_boxscore(game, *, capture_dir=None, refresh=False):
-    """Return a uniquely verified alternate URL and provenance, or None."""
+def iter_boxscore_recoveries(game, *, capture_dir=None, refresh=False, maximum=2):
+    """Yield at most two distinct school boxes authorized by exact schedule rows."""
+    if type(maximum) is not int or not 1 <= maximum <= 2:
+        raise SourceError('Recovery permits one or two official school alternatives.')
     if game.get('sport') not in {'baseball', 'softball'} or any(game.get(side + '_score') is None for side in ('away', 'home')):
-        return None
+        return
     failed_url = canonical_url(game['box_score_url']) if game.get('box_score_url') else ''
+    seen, emitted = {failed_url}, 0
     for side, other_side in (('home', 'away'), ('away', 'home')):
         metadata = game.get(other_side + '_source') or {}
         opponent_keys = _school_keys([game[other_side + '_team_name'], *metadata.get('aliases', [])])
+        source_host = (game.get(side + '_source') or {}).get('athletics_url')
+        allowed = school_source_hosts(source_host) if source_host else None
         for schedule_url in _school_urls(game, side):
             try:
+                require_source_host(schedule_url, allowed)
                 rows = parse_school_schedule(fetch_source(schedule_url, capture_dir=capture_dir, refresh=refresh,
                                              expected_hosts=school_source_hosts(schedule_url)), source_url=schedule_url,
                                              season=game['date'].year, sport=game['sport'])
@@ -144,10 +150,23 @@ def recover_boxscore(game, *, capture_dir=None, refresh=False):
                 if (row['school_score'], row['opponent_score']) != (game[side + '_score'], game[other_side + '_score']):
                     continue
                 url = row['box_score_url']
-                if not url or url == failed_url:
+                if not url or url in seen:
                     continue
+                expected_hosts = school_source_hosts(schedule_url)
+                try:
+                    require_source_host(url, expected_hosts)
+                except SourceError:
+                    continue
+                seen.add(url)
                 evidence = {'schedule_url': schedule_url, 'school': game[side + '_team_name'],
                             'date': row['date'].isoformat(), 'opponent': row['opponent'], 'game_number': number,
                             'school_score': row['school_score'], 'opponent_score': row['opponent_score']}
-                return {'box_score_url': url, 'provenance': [evidence]}
-    return None
+                yield {'box_score_url': url, 'provenance': [evidence], 'expected_hosts': sorted(expected_hosts)}
+                emitted += 1
+                if emitted >= maximum:
+                    return
+
+
+def recover_boxscore(game, *, capture_dir=None, refresh=False):
+    """Return the first strictly verified school alternative, if available."""
+    return next(iter_boxscore_recoveries(game, capture_dir=capture_dir, refresh=refresh, maximum=1), None)

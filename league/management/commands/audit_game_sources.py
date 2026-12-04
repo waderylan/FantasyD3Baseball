@@ -13,7 +13,8 @@ from league.ingestion import TeamIdentityConflict, discover_games, prepare_game_
 from league.management.commands.scrape_stats import read_game
 from league.models import ConferenceMembership, Player, RealTeam
 from league.published_totals import compare_published_totals
-from league.source_recovery import recover_boxscore
+from league.source_recovery import iter_boxscore_recoveries
+from league.game_processing import prepare_source_game
 from league.sources import SourceError, calendar_api_url, canonical_url, read_capture
 
 
@@ -235,30 +236,9 @@ class Command(BaseCommand):
                     source_options = {**options, 'sport': sport}
                     bodies = []
                     try:
-                        try:
-                            parsed = read_game(game, source_options, phase=phase, content_sink=bodies.append)
-                        except TeamIdentityConflict:
-                            raise
-                        except SourceError as original:
-                            if options['no_recovery']:
-                                raise
-                            row.update(original_error=str(original), original_phase=row.get('phase'))
-                            phase('recovery')
-                            recovery = recover_boxscore(game, capture_dir=options['capture_dir'], refresh=options['refresh'])
-                            if not recovery:
-                                raise original
-                            row.update(recovery=recovery['provenance'], recovered_url=recovery['box_score_url'])
-                            game = {**game, 'box_score_url': recovery['box_score_url']}
-                            parsed = read_game(game, source_options, phase=phase, content_sink=bodies.append)
-                        row['calendar_scores_validated'] = True
-                        row['published_totals'] = parsed['totals']
-                        row['parsed_rows'] = {kind: sum(len(records) for records in parsed[kind].values()) for kind in ('hitting', 'pitching')}
-                        phase('independent_totals')
-                        row['independent_published_totals'] = compare_published_totals(bodies[-1], parsed)
-                        row['independent_totals_validated'] = True
-                        phase('roster_identity')
-                        prepared = prepare_game_logs(parsed, game_date=game['date'], sport=sport, imported_teams=imported,
-                                                     team_sources={game[side + '_team_name']: game.get(side + '_source') or {} for side in ('away', 'home')})
+                        game, parsed, prepared = prepare_source_game(game, source_options, imported_teams=imported,
+                            reader=read_game, preparer=prepare_game_logs, recoveries=iter_boxscore_recoveries,
+                            trace=row, phase=phase, content_sink=bodies.append, published_validator=compare_published_totals)
                         row.update(status='ok', identity_validated=True, omitted_teams=prepared['omitted_teams'],
                                    prepared_lines=sum(len(prepared[kind]) for kind in ('hitting', 'pitching')))
                     except Exception as exc:
@@ -269,7 +249,7 @@ class Command(BaseCommand):
                         sample = bodies[-1].lstrip()
                         row['body_format'] = 'pdf' if sample.startswith(b'%PDF') else 'html' if b'<' in sample[:1000] else 'other'
                     try:
-                        row['capture'] = source_capture(game['box_score_url'], options['capture_dir'])
+                        row['capture'] = source_capture(row.get('recovered_url') or game['box_score_url'], options['capture_dir'])
                         if row.get('recovered_url'):
                             row['original_capture'] = source_capture(row['source_url'], options['capture_dir'])
                             row['recovery_captures'] = []

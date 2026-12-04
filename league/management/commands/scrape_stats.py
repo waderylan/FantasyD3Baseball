@@ -8,8 +8,9 @@ from django.core.management.base import BaseCommand, CommandError
 
 from league.ingestion import TeamIdentityConflict, date_argument, discover_games, prepare_game_logs, resolve_team, schedule_snapshot_plan, selected_conferences, store_game, store_schedule, validate_game_totals
 from league.models import ConferenceMembership
+from league.game_processing import prepare_source_game
 from league.sources import SourceError, fetch_source, parse_boxscore
-from league.source_recovery import recover_boxscore
+from league.source_recovery import iter_boxscore_recoveries
 
 
 def read_game(game, options, *, phase=None, content_sink=None):
@@ -30,7 +31,10 @@ def read_game(game, options, *, phase=None, content_sink=None):
             pass
         aliases[name] = values
     mark('fetch')
-    content = fetch_source(game['box_score_url'], capture_dir=options['capture_dir'], refresh=options['refresh'])
+    fetch_options = {'capture_dir': options['capture_dir'], 'refresh': options['refresh']}
+    if options.get('expected_hosts'):
+        fetch_options['expected_hosts'] = options['expected_hosts']
+    content = fetch_source(game['box_score_url'], **fetch_options)
     if content_sink:
         content_sink(content)
     mark('parse')
@@ -155,20 +159,9 @@ class Command(BaseCommand):
                         Path(options['report']).write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
                     continue
                 try:
-                    try:
-                        parsed = read_game(game, options)
-                    except TeamIdentityConflict:
-                        raise
-                    except SourceError as original_error:
-                        recovery = recover_boxscore(game, capture_dir=options['capture_dir'], refresh=options['refresh'])
-                        if not recovery:
-                            raise
-                        item.update(original_url=game['box_score_url'], original_error=str(original_error),
-                                    recovery=recovery['provenance'], url=recovery['box_score_url'])
-                        game = {**game, 'box_score_url': recovery['box_score_url']}
-                        parsed = read_game(game, options)
-                    prepared = prepare_game_logs(parsed, game_date=game['date'], sport=options['sport'], imported_teams=imported_teams,
-                                                 team_sources={game[side + '_team_name']: game.get(side + '_source') or {} for side in ('away', 'home')})
+                    game, parsed, prepared = prepare_source_game(game, options, imported_teams=imported_teams,
+                        reader=read_game, preparer=prepare_game_logs, recoveries=iter_boxscore_recoveries, trace=item)
+                    item['url'] = game['box_score_url']
                     result = store_game(game, prepared, force=options['force'], dry_run=options['dry_run'])
                     item.update(status='ok', omitted_teams=prepared['omitted_teams'], **result)
                     self.stdout.write(f'{game["date"]} {game["away_team_name"]} at {game["home_team_name"]}: {result["lines"]} lines validated.')

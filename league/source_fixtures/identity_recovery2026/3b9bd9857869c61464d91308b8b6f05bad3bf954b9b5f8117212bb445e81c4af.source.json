@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "url": "https://athletics.plymouth.edu/sports/softball/schedule/2026?grid=true",
+  "fetched_at": "2026-12-04T20:42:05.299258+00:00",
+  "sha256": "3b9bd9857869c61464d91308b8b6f05bad3bf954b9b5f8117212bb445e81c4af",
+  "file": "3b9bd9857869c61464d91308b8b6f05bad3bf954b9b5f8117212bb445e81c4af.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "requested_url": "https://athletics.plymouth.edu/sports/softball/schedule/2026?grid=true",
+  "transport": "http",
+  "merge_origin": {
+    "directory": "C:\\Users\\Rylan Wade\\Desktop\\fantasy_d3_source_audit\\.local\\full-2026-captures-a",
+    "index": "url-dae38f7bdd0e71d8f7499c35ec4a8a6cdbb20d7eaf3b93afbbe897ac34835434.index.json",
+    "requested_url": "https://athletics.plymouth.edu/sports/softball/schedule/2026?grid=true",
+    "final_url": "https://athletics.plymouth.edu/sports/softball/schedule/2026?grid=true",
+    "sha256": "3b9bd9857869c61464d91308b8b6f05bad3bf954b9b5f8117212bb445e81c4af",
+    "fetched_at": "2026-12-04T20:42:05.299258+00:00",
+    "transport": "http"
+  }
+}
