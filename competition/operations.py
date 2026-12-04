@@ -95,6 +95,23 @@ def rename_league(league, name, *, actor, reason):
 
 
 @transaction.atomic
+def activate_without_draft(league, *, actor, reason):
+    league = services._lock(league)
+    _admin(league, actor)
+    check_writable(league, actor)
+    if league.status != 'setup' or Draft.objects.filter(league=league).exists():
+        raise ValidationError('Only a league in setup can start without a draft.')
+    if league.teams.count() < 2:
+        raise ValidationError('Invite at least one other team before starting play.')
+    for entry in league.roster_entries.filter(released_at__isnull=True).select_related('team', 'player'):
+        entry.full_clean()
+    league.status = 'active'
+    league.save(update_fields=['status'])
+    _audit(league, actor, 'manual_start', reason, {'status': 'setup'}, {'status': 'active'})
+    return league
+
+
+@transaction.atomic
 def transfer_commissioner(league, new_commissioner, *, actor, reason):
     league = services._lock(league)
     _admin(league, actor)

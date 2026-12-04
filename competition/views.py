@@ -20,7 +20,7 @@ from django.views.decorators.cache import never_cache
 from league.models import Coach, Player, RealGame, ScheduledGame
 from . import forms, services, scoring
 from .models import (Activity, Draft, Invitation, League, Matchup, RosterEntry,
-                     SLOT_CHOICES, SLOT_LIMITS, StatDispute, Team, Trade, Week)
+                     SLOT_CHOICES, SLOT_LIMITS, SLOT_ELIGIBLE, StatDispute, Team, Trade, Week)
 
 
 def member(view):
@@ -187,6 +187,7 @@ def players(request, league):
     query = request.GET.copy()
     query.pop('page', None)
     return render_league(request, 'players', rows=rows, page=page, query=query.urlencode(),
+                         assign_teams=league.teams.all() if league.commissioner_id == request.user.pk else [],
                          schools=services.eligible_players(league).values('real_team_id', 'real_team__name').distinct().order_by('real_team__name'))
 
 
@@ -247,9 +248,10 @@ def roster(request, league, team_id):
     slot_order = {key: n for n, (key, _) in enumerate(SLOT_CHOICES)}
     entries.sort(key=lambda r: (slot_order.get(r.slot_type, 99), r.slot_number))
     totals = scoring.player_point_totals([r.player for r in entries], league)
-    rows = [{'entry': r, 'points': totals[r.player_id]} for r in entries]
+    rows = [{'entry': r, 'points': totals[r.player_id], 'needs_review': r.player.position not in SLOT_ELIGIBLE.get(r.slot_type, set())} for r in entries]
     slots = [{'type': key, 'number': n, 'label': f'{key}{n}'} for key, count in SLOT_LIMITS.items() for n in range(1, count + 1)]
     return render_league(request, 'roster', team=team, rows=rows, slots=slots,
+                         has_ineligible_slot=any(row['needs_review'] for row in rows),
                          can_manage_roster=(team.owner_id == request.user.pk or league.commissioner_id == request.user.pk) and not getattr(request, 'demo_mode', False))
 
 

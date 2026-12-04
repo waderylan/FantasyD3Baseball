@@ -64,6 +64,8 @@ def controls(request, league):
                 return redirect('competition:overview', league_id=league.pk)
             elif action == 'reset':
                 operations.reset_competition(league, actor=request.user, confirmation=request.POST.get('confirmation', ''), reason=reason)
+            elif action == 'manual_start':
+                operations.activate_without_draft(league, actor=request.user, reason=reason)
             elif action in {'archive', 'unarchive'}:
                 operations.archive_league(league, action == 'archive', actor=request.user, reason=reason)
             elif action == 'excluded':

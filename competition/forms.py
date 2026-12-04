@@ -104,10 +104,26 @@ class DisputeForm(forms.Form):
         self.fields['game'].queryset = RealGame.objects.filter(Q(home_team_id__in=team_ids) | Q(away_team_id__in=team_ids), date__year=league.season).select_related('away_team', 'home_team')
         names = ['ab', 'runs', 'hits', 'doubles', 'triples', 'hr', 'rbi', 'bb', 'so', 'sb', 'cs', 'hbp'] if kind == 'hitting' else ['outs', 'hits', 'runs', 'er', 'bb', 'so', 'hr', 'win', 'loss', 'save_game']
         for name in names:
-            if name in {'win', 'loss', 'save_game'}:
+            if name == 'outs':
+                self.fields['ip'] = forms.CharField(max_length=8, initial='0.0', label='IP',
+                    help_text='Innings pitched. Use 6.2 for six innings and two outs.')
+            elif name in {'win', 'loss', 'save_game'}:
                 self.fields[name] = forms.BooleanField(required=False, label={'save_game': 'Save'}.get(name, name.capitalize()))
             else:
-                self.fields[name] = forms.IntegerField(min_value=0, max_value=1000, initial=0, label=name.upper() if len(name) <= 3 else name.capitalize(), help_text='Total outs recorded (6.2 innings = 20 outs).' if name == 'outs' else '')
+                self.fields[name] = forms.IntegerField(min_value=0, max_value=1000, initial=0, label=name.upper() if len(name) <= 3 else name.capitalize())
+
+    def clean_ip(self):
+        from league.sources import SourceError, parse_outs
+        try:
+            outs = parse_outs(self.cleaned_data['ip'])
+            if outs > 1000:
+                raise SourceError('IP exceeds the supported game total.')
+            return outs
+        except SourceError as exc:
+            raise forms.ValidationError(str(exc))
 
     def stat_data(self):
-        return {key: value for key, value in self.cleaned_data.items() if key not in {'player', 'game', 'message'}}
+        data = {key: value for key, value in self.cleaned_data.items() if key not in {'player', 'game', 'message', 'ip'}}
+        if self.kind == 'pitching':
+            data['outs'] = self.cleaned_data['ip']
+        return data
