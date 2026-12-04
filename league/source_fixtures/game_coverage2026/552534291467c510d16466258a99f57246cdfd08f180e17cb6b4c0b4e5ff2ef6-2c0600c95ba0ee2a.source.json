@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://odaconline.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=15&start=2026-01-01",
+  "fetched_at": "2026-12-04T19:03:33.821143+00:00",
+  "sha256": "552534291467c510d16466258a99f57246cdfd08f180e17cb6b4c0b4e5ff2ef6",
+  "file": "552534291467c510d16466258a99f57246cdfd08f180e17cb6b4c0b4e5ff2ef6.json.gz",
+  "content_type": "application/json; charset=utf-8",
+  "metadata_file": "552534291467c510d16466258a99f57246cdfd08f180e17cb6b4c0b4e5ff2ef6-2c0600c95ba0ee2a.source.json"
+}

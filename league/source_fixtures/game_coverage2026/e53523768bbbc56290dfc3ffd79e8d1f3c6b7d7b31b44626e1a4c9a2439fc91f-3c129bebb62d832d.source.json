@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://cciw.org/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=22&start=2026-01-01",
+  "fetched_at": "2026-12-04T19:02:06.048922+00:00",
+  "sha256": "e53523768bbbc56290dfc3ffd79e8d1f3c6b7d7b31b44626e1a4c9a2439fc91f",
+  "file": "e53523768bbbc56290dfc3ffd79e8d1f3c6b7d7b31b44626e1a4c9a2439fc91f.json.gz",
+  "content_type": "application/json; charset=utf-8",
+  "metadata_file": "e53523768bbbc56290dfc3ffd79e8d1f3c6b7d7b31b44626e1a4c9a2439fc91f-3c129bebb62d832d.source.json"
+}

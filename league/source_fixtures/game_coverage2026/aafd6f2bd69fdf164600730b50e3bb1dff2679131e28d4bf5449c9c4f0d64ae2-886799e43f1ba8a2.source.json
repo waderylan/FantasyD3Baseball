@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://wiacsports.com/calendar.aspx?path=baseball",
+  "fetched_at": "2026-12-04T19:01:24.898485+00:00",
+  "sha256": "aafd6f2bd69fdf164600730b50e3bb1dff2679131e28d4bf5449c9c4f0d64ae2",
+  "file": "aafd6f2bd69fdf164600730b50e3bb1dff2679131e28d4bf5449c9c4f0d64ae2.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "metadata_file": "aafd6f2bd69fdf164600730b50e3bb1dff2679131e28d4bf5449c9c4f0d64ae2-886799e43f1ba8a2.source.json"
+}

@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://wiacsports.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=11&start=2026-01-01",
+  "fetched_at": "2026-12-04T19:04:20.166277+00:00",
+  "sha256": "48a97599d0a09225f4f4290b5eac42599374f5c423c0d12020c28fb84a17584f",
+  "file": "48a97599d0a09225f4f4290b5eac42599374f5c423c0d12020c28fb84a17584f.json.gz",
+  "content_type": "application/json; charset=utf-8",
+  "metadata_file": "48a97599d0a09225f4f4290b5eac42599374f5c423c0d12020c28fb84a17584f-f1994db1025994ad.source.json"
+}

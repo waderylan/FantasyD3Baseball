@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://njacsports.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=115&start=2026-01-01",
+  "fetched_at": "2026-12-04T19:03:23.506252+00:00",
+  "sha256": "1a1aab771e740eb5f12a387b3edb58c0ac46766d365e12ac1130be277cf93ad2",
+  "file": "1a1aab771e740eb5f12a387b3edb58c0ac46766d365e12ac1130be277cf93ad2.json.gz",
+  "content_type": "application/json; charset=utf-8",
+  "metadata_file": "1a1aab771e740eb5f12a387b3edb58c0ac46766d365e12ac1130be277cf93ad2-ec6c349c73abdd9d.source.json"
+}

@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://empire8.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01",
+  "fetched_at": "2026-12-04T19:00:05.174862+00:00",
+  "sha256": "9c75d8ff3e413592d39bb9c7721e95384197309a942c73bf39f6480de4e7fe5c",
+  "file": "9c75d8ff3e413592d39bb9c7721e95384197309a942c73bf39f6480de4e7fe5c.json.gz",
+  "content_type": "application/json; charset=utf-8",
+  "metadata_file": "9c75d8ff3e413592d39bb9c7721e95384197309a942c73bf39f6480de4e7fe5c-b69a10e2db53c089.source.json"
+}

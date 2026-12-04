@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://cciw.org/calendar.aspx?path=baseball",
+  "fetched_at": "2026-12-04T18:59:45.733725+00:00",
+  "sha256": "988bdc0c8a7d439af9dd7f793b4453529c151ff5575d1f2542838425b5370957",
+  "file": "988bdc0c8a7d439af9dd7f793b4453529c151ff5575d1f2542838425b5370957.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "metadata_file": "988bdc0c8a7d439af9dd7f793b4453529c151ff5575d1f2542838425b5370957-2104ca804d803910.source.json"
+}
