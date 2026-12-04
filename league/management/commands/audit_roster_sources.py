@@ -12,7 +12,7 @@ from league.catalog_discovery import discover_roster_source, standings_for_seaso
 from league.catalog_expansion import EXPANDED_CONFERENCES, EXPANSION_TEAM_ALIASES
 from league.catalog_sources import CONFERENCES, ROSTER_POSITION_CORRECTIONS, conference_teams, school_aliases
 from league.roster_recovery import recover_roster
-from league.sources import SourceError, capture_source, fetch_source, normalize_name, parse_roster, read_capture
+from league.sources import SourceError, capture_source, fetch_source, normalize_name, parse_roster, read_capture, school_source_hosts
 
 
 class Command(BaseCommand):
@@ -112,7 +112,7 @@ class Command(BaseCommand):
                 roster = discover_roster_source(athletics_url=result['athletics_url'], existing_url='',
                     season=options['season'], sport=sport, capture_dir=options['capture_dir'],
                     refresh=options['refresh'], position_overrides=overrides)
-                records = parse_roster(fetch_source(roster['url'], capture_dir=options['capture_dir']),
+                records = parse_roster(fetch_source(roster['url'], capture_dir=options['capture_dir'], expected_hosts=school_source_hosts(result['athletics_url'])),
                     source_url=roster['url'], season=options['season'], sport=sport, position_overrides=overrides)
                 proof = list(corrections.values())
             except SourceError as primary:
