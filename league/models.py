@@ -2,9 +2,29 @@ from django.db import models
 from django.contrib.auth.hashers import make_password, check_password
 
 
+class Conference(models.Model):
+    name = models.CharField(max_length=150, unique=True)
+    slug = models.SlugField(unique=True)
+    website_url = models.URLField(max_length=500)
+    calendar_url = models.URLField(max_length=500, blank=True)
+    roster_directory_url = models.URLField(max_length=500, blank=True)
+    adapter = models.CharField(max_length=30, default='sidearm')
+
+    class Meta:
+        ordering = ['name']
+
+    def __str__(self):
+        return self.name
+
+
 class RealTeam(models.Model):
     name = models.CharField(max_length=100, unique=True)
     abbreviation = models.CharField(max_length=10, unique=True)
+    conference = models.ForeignKey(
+        Conference, on_delete=models.SET_NULL, null=True, blank=True,
+        related_name='teams',
+    )
+    roster_url = models.URLField(max_length=500, blank=True)
 
     class Meta:
         ordering = ['name']
@@ -80,6 +100,9 @@ SLOT_ORDER = {'C': 0, 'IF': 1, 'OF': 2, 'DH': 3, 'P': 4, 'BN': 5}
 class Player(models.Model):
     first_name = models.CharField(max_length=50)
     last_name = models.CharField(max_length=50)
+    season = models.PositiveSmallIntegerField(default=2026, db_index=True)
+    source_id = models.CharField(max_length=150, blank=True)
+    source_url = models.URLField(max_length=500, blank=True)
     position = models.CharField(max_length=10, choices=POSITION_CHOICES)
     class_year = models.CharField(max_length=5, blank=True, default='',
                                   choices=CLASS_YEAR_CHOICES)
@@ -100,6 +123,13 @@ class Player(models.Model):
 
     class Meta:
         ordering = ['last_name', 'first_name']
+        constraints = [
+            models.UniqueConstraint(
+                fields=['real_team', 'season', 'source_id'],
+                condition=~models.Q(source_id=''),
+                name='unique_player_source_per_team_season',
+            ),
+        ]
 
     def __str__(self):
         return f"{self.first_name} {self.last_name} ({self.position})"
@@ -545,6 +575,11 @@ GAME_STATUS_CHOICES = [
 
 
 class ScheduledGame(models.Model):
+    conference = models.ForeignKey(
+        Conference, on_delete=models.SET_NULL, null=True, blank=True,
+        related_name='scheduled_games',
+    )
+    game_number = models.PositiveSmallIntegerField(default=1)
     date            = models.DateField()
     away_team_name  = models.CharField(max_length=150)
     home_team_name  = models.CharField(max_length=150)
