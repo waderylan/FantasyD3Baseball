@@ -5,6 +5,7 @@ import re
 from urllib.parse import urlsplit
 
 from django.db import transaction
+from django.db.models import Q
 
 from league.models import Conference, HittingGameLog, PitchingGameLog, Player, RealGame, RealTeam, ScheduledGame
 from league.sources import SourceError, calendar_api_url, canonical_url, fetch_source, match_name, normalize_name, parse_calendar_json
@@ -279,15 +280,26 @@ def store_game(game_data, prepared, *, force=False, dry_run=False):
                         athletics_url=(game_data.get('home_source') or {}).get('athletics_url'))
     url = canonical_url(game_data['box_score_url'])
     game = RealGame.objects.select_for_update().filter(source_url=url).first()
+    mirror_key = None
     if game is None:
-        game = RealGame.objects.select_for_update().filter(date=game_data['date'], away_team=away,
-                                                          home_team=home, game_number=game_data['game_number']).first()
-    if game and (game.home_team_id != home.pk or game.away_team_id != away.pk or game.date != game_data['date'] or game.game_number != game_data['game_number']):
+        candidates = list(RealGame.objects.select_for_update().filter(date=game_data['date'],
+            game_number=game_data['game_number']).filter(Q(away_team=away, home_team=home) | Q(away_team=home, home_team=away)))
+        if len(candidates) > 1:
+            raise SourceError('Multiple real games share these participants, date and game number; reconcile them before importing.')
+        game = candidates[0] if candidates else None
+        if game:
+            from league.game_identity import require_matching_overlap, require_mirror_identity
+            mirror_key = require_mirror_identity(game, game_data, away=away, home=home, resolve_team=resolve_team)
+            require_matching_overlap(game, prepared)
+    if game and (({game.home_team_id, game.away_team_id} != {home.pk, away.pk}) or game.date != game_data['date'] or game.game_number != game_data['game_number']
+                 or (mirror_key is None and (game.home_team_id != home.pk or game.away_team_id != away.pk))):
         raise SourceError('Source URL is already attached to a different fixture.')
     imported_team_ids = {player.real_team_id for kind in ('hitting', 'pitching') for player, stats in prepared[kind]}
     scores_known = game_data['home_score'] is not None and game_data['away_score'] is not None
     expected_winner = (home if game_data['home_score'] > game_data['away_score'] else
                        away if game_data['away_score'] > game_data['home_score'] else None) if scores_known else None
+    if mirror_key and scores_known and game.winner_id != (expected_winner.pk if expected_winner else None):
+        raise SourceError('Alternate box score conflicts with the existing game winner; game not combined.')
     if game and not force:
         identical = not scores_known or game.winner_id == (expected_winner.pk if expected_winner else None)
         for kind, model in [('hitting', HittingGameLog), ('pitching', PitchingGameLog)]:
@@ -300,7 +312,7 @@ def store_game(game_data, prepared, *, force=False, dry_run=False):
             if actual != expected or invalid or wrong_season:
                 identical = False
         if identical:
-            return {'skipped': 1, 'lines': 0}
+            return {'skipped': 1, 'lines': 0, 'game_id': game.pk, 'mirror_fixture_key': mirror_key}
     if game is None:
         game = RealGame.objects.create(date=game_data['date'], away_team=away, home_team=home,
                                        game_number=game_data['game_number'], source_url=url)
@@ -323,4 +335,5 @@ def store_game(game_data, prepared, *, force=False, dry_run=False):
     if scores_known:
         game.winner = expected_winner
         game.save(update_fields=['winner'])
-    return {'skipped': 0, 'lines': len(prepared['hitting']) + len(prepared['pitching']), 'removed_stale_logs': removed_stale}
+    return {'skipped': 0, 'lines': len(prepared['hitting']) + len(prepared['pitching']), 'removed_stale_logs': removed_stale,
+            'game_id': game.pk, 'mirror_fixture_key': mirror_key}

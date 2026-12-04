@@ -1,0 +1,1231 @@
+{
+  "description": "Two official conference calendars describe the same neutral-site 2026 baseball game with reversed home/away presentation. Statistics were independently parsed and validated for each member team.",
+  "games": [
+    {
+      "game": {
+        "date": "2026-02-20",
+        "game_number": 1,
+        "source_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPg4pR206sm9RaanSktb913%2B70qe2oqRUWXP%2FG7p0jDCGyCoRyJe0mYgmUSnGffALfsRvy7lp2qjIwPOCusbjpYmsqzxgyD00bex7OWSQ6bfvLLgpAZ0HIVk0ovNZbV6lq&path=baseball",
+        "home_team_id": 8,
+        "away_team_id": 21,
+        "winner_id": 21
+      },
+      "schedule": {
+        "source_event_id": "liberty:baseball:67944",
+        "sport": "baseball",
+        "date": "2026-02-20",
+        "game_number": 1,
+        "away_team_name": "Bates",
+        "home_team_name": "St. Lawrence University",
+        "away_score": 12,
+        "home_score": 3,
+        "status": "FINAL",
+        "box_score_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPg4pR206sm9RaanSktb913%2B70qe2oqRUWXP%2FG7p0jDCGyCoRyJe0mYgmUSnGffALfsRvy7lp2qjIwPOCusbjpYmsqzxgyD00bex7OWSQ6bfvLLgpAZ0HIVk0ovNZbV6lq&path=baseball",
+        "source_url": "https://libertyleagueathletics.com/calendar.aspx?path=baseball",
+        "source_timezone": "ET",
+        "start_time_utc": "2026-02-20T17:00:00+00:00",
+        "source_details": {
+          "event_id": "67944",
+          "event_status": "O",
+          "result_status": "L",
+          "result_text": "L 3-12 (9 Innings)",
+          "local_datetime": "2026-02-20T12:00:00",
+          "utc_datetime": "2026-02-20T17:00:00",
+          "location_indicator": "N",
+          "neutral_hometeam": null,
+          "tba": false,
+          "all_day": false,
+          "display_fixture_key": "v1:3357b96bd0228c674039a1a332390f4ca79ffc04531cf16a0d4d5c144f296e84"
+        }
+      },
+      "teams": [
+        {
+          "id": 8,
+          "name": "St. Lawrence University",
+          "abbreviation": "SLU",
+          "sport": "baseball",
+          "roster_url": "https://saintsathletics.com/sports/baseball/roster/{season}",
+          "aliases": [
+            "St. Lawrence University",
+            "SLU",
+            "St. Lawrence",
+            "St Lawrence",
+            "STLWRNC"
+          ]
+        },
+        {
+          "id": 21,
+          "name": "Bates College",
+          "abbreviation": "BATES",
+          "sport": "baseball",
+          "roster_url": "https://gobatesbobcats.com/sports/baseball/roster/{season}",
+          "aliases": [
+            "Bates College",
+            "BATES",
+            "Bates",
+            "bates"
+          ]
+        }
+      ],
+      "hitting": [
+        {
+          "player": {
+            "id": 2462,
+            "first_name": "Jack",
+            "last_name": "Finnegan",
+            "position": "IF",
+            "season": 2026,
+            "real_team_id": 8,
+            "source_id": "19886",
+            "source_url": "https://saintsathletics.com/sports/baseball/roster/jack-finnegan/19886"
+          },
+          "stats": {
+            "ab": 0,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          }
+        },
+        {
+          "player": {
+            "id": 2464,
+            "first_name": "John",
+            "last_name": "Donnellan",
+            "position": "C",
+            "season": 2026,
+            "real_team_id": 8,
+            "source_id": "19884",
+            "source_url": "https://saintsathletics.com/sports/baseball/roster/john-donnellan/19884"
+          },
+          "stats": {
+            "ab": 4,
+            "runs": 0,
+            "hits": 1,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 1,
+            "bb": 0,
+            "so": 0,
+            "sb": 1,
+            "cs": 0,
+            "hbp": 0
+          }
+        },
+        {
+          "player": {
+            "id": 2467,
+            "first_name": "Will",
+            "last_name": "Nardella",
+            "position": "P",
+            "season": 2026,
+            "real_team_id": 8,
+            "source_id": "19912",
+            "source_url": "https://saintsathletics.com/sports/baseball/roster/will-nardella/19912"
+          },
+          "stats": {
+            "ab": 0,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          }
+        },
+        {
+          "player": {
+            "id": 2469,
+            "first_name": "Nolan",
+            "last_name": "Widrick",
+            "position": "OF",
+            "season": 2026,
+            "real_team_id": 8,
+            "source_id": "19909",
+            "source_url": "https://saintsathletics.com/sports/baseball/roster/nolan-widrick/19909"
+          },
+          "stats": {
+            "ab": 4,
+            "runs": 1,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          }
+        },
+        {
+          "player": {
+            "id": 2470,
+            "first_name": "Willie",
+            "last_name": "Landman",
+            "position": "C",
+            "season": 2026,
+            "real_team_id": 8,
+            "source_id": "19895",
+            "source_url": "https://saintsathletics.com/sports/baseball/roster/willie-landman/19895"
+          },
+          "stats": {
+            "ab": 3,
+            "runs": 0,
+            "hits": 1,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 1,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          }
+        },
+        {
+          "player": {
+            "id": 2471,
+            "first_name": "David",
+            "last_name": "Zuhlsdorf",
+            "position": "P",
+            "season": 2026,
+            "real_team_id": 8,
+            "source_id": "19911",
+            "source_url": "https://saintsathletics.com/sports/baseball/roster/david-zuhlsdorf/19911"
+          },
+          "stats": {
+            "ab": 0,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          }
+        },
+        {
+          "player": {
+            "id": 2472,
+            "first_name": "George",
+            "last_name": "Proffitt",
+            "position": "C",
+            "season": 2026,
+            "real_team_id": 8,
+            "source_id": "19914",
+            "source_url": "https://saintsathletics.com/sports/baseball/roster/george-proffitt/19914"
+          },
+          "stats": {
+            "ab": 0,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          }
+        },
+        {
+          "player": {
+            "id": 2473,
+            "first_name": "John",
+            "last_name": "Gannon",
+            "position": "IF",
+            "season": 2026,
+            "real_team_id": 8,
+            "source_id": "19888",
+            "source_url": "https://saintsathletics.com/sports/baseball/roster/john-gannon/19888"
+          },
+          "stats": {
+            "ab": 5,
+            "runs": 0,
+            "hits": 2,
+            "doubles": 1,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 2,
+            "bb": 0,
+            "so": 1,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          }
+        },
+        {
+          "player": {
+            "id": 2475,
+            "first_name": "Owen",
+            "last_name": "McClintock",
+            "position": "OF",
+            "season": 2026,
+            "real_team_id": 8,
+            "source_id": "19898",
+            "source_url": "https://saintsathletics.com/sports/baseball/roster/owen-mcclintock/19898"
+          },
+          "stats": {
+            "ab": 3,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          }
+        },
+        {
+          "player": {
+            "id": 2477,
+            "first_name": "Max",
+            "last_name": "Cloutier",
+            "position": "IF",
+            "season": 2026,
+            "real_team_id": 8,
+            "source_id": "19881",
+            "source_url": "https://saintsathletics.com/sports/baseball/roster/max-cloutier/19881"
+          },
+          "stats": {
+            "ab": 4,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 1,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          }
+        },
+        {
+          "player": {
+            "id": 2478,
+            "first_name": "Ethan",
+            "last_name": "Harris",
+            "position": "IF",
+            "season": 2026,
+            "real_team_id": 8,
+            "source_id": "19891",
+            "source_url": "https://saintsathletics.com/sports/baseball/roster/ethan-harris/19891"
+          },
+          "stats": {
+            "ab": 4,
+            "runs": 0,
+            "hits": 1,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 2,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          }
+        },
+        {
+          "player": {
+            "id": 2485,
+            "first_name": "Riley",
+            "last_name": "Reimund",
+            "position": "OF",
+            "season": 2026,
+            "real_team_id": 8,
+            "source_id": "19915",
+            "source_url": "https://saintsathletics.com/sports/baseball/roster/riley-reimund/19915"
+          },
+          "stats": {
+            "ab": 1,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          }
+        },
+        {
+          "player": {
+            "id": 2486,
+            "first_name": "Eddie",
+            "last_name": "Morrissey",
+            "position": "OF",
+            "season": 2026,
+            "real_team_id": 8,
+            "source_id": "19900",
+            "source_url": "https://saintsathletics.com/sports/baseball/roster/eddie-morrissey/19900"
+          },
+          "stats": {
+            "ab": 5,
+            "runs": 1,
+            "hits": 2,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 2,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          }
+        },
+        {
+          "player": {
+            "id": 2491,
+            "first_name": "Brendan",
+            "last_name": "Young",
+            "position": "P",
+            "season": 2026,
+            "real_team_id": 8,
+            "source_id": "19910",
+            "source_url": "https://saintsathletics.com/sports/baseball/roster/brendan-young/19910"
+          },
+          "stats": {
+            "ab": 0,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          }
+        },
+        {
+          "player": {
+            "id": 2492,
+            "first_name": "Mike",
+            "last_name": "Siano",
+            "position": "IF",
+            "season": 2026,
+            "real_team_id": 8,
+            "source_id": "19906",
+            "source_url": "https://saintsathletics.com/sports/baseball/roster/mike-siano/19906"
+          },
+          "stats": {
+            "ab": 4,
+            "runs": 1,
+            "hits": 2,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 1,
+            "so": 1,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          }
+        },
+        {
+          "player": {
+            "id": 2495,
+            "first_name": "Michael",
+            "last_name": "Flyzik",
+            "position": "P",
+            "season": 2026,
+            "real_team_id": 8,
+            "source_id": "19887",
+            "source_url": "https://saintsathletics.com/sports/baseball/roster/michael-flyzik/19887"
+          },
+          "stats": {
+            "ab": 0,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          }
+        },
+        {
+          "player": {
+            "id": 2501,
+            "first_name": "Owen",
+            "last_name": "Gray",
+            "position": "P",
+            "season": 2026,
+            "real_team_id": 8,
+            "source_id": "19889",
+            "source_url": "https://saintsathletics.com/sports/baseball/roster/owen-gray/19889"
+          },
+          "stats": {
+            "ab": 0,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          }
+        }
+      ],
+      "pitching": [
+        {
+          "player": {
+            "id": 2467,
+            "first_name": "Will",
+            "last_name": "Nardella",
+            "position": "P",
+            "season": 2026,
+            "real_team_id": 8,
+            "source_id": "19912",
+            "source_url": "https://saintsathletics.com/sports/baseball/roster/will-nardella/19912"
+          },
+          "stats": {
+            "outs": 3,
+            "hits": 5,
+            "runs": 4,
+            "er": 4,
+            "bb": 0,
+            "so": 1,
+            "hr": 0,
+            "win": 0,
+            "loss": 0,
+            "save_game": 0
+          }
+        },
+        {
+          "player": {
+            "id": 2471,
+            "first_name": "David",
+            "last_name": "Zuhlsdorf",
+            "position": "P",
+            "season": 2026,
+            "real_team_id": 8,
+            "source_id": "19911",
+            "source_url": "https://saintsathletics.com/sports/baseball/roster/david-zuhlsdorf/19911"
+          },
+          "stats": {
+            "outs": 5,
+            "hits": 2,
+            "runs": 5,
+            "er": 5,
+            "bb": 2,
+            "so": 1,
+            "hr": 0,
+            "win": 0,
+            "loss": 1,
+            "save_game": 0
+          }
+        },
+        {
+          "player": {
+            "id": 2491,
+            "first_name": "Brendan",
+            "last_name": "Young",
+            "position": "P",
+            "season": 2026,
+            "real_team_id": 8,
+            "source_id": "19910",
+            "source_url": "https://saintsathletics.com/sports/baseball/roster/brendan-young/19910"
+          },
+          "stats": {
+            "outs": 3,
+            "hits": 2,
+            "runs": 2,
+            "er": 2,
+            "bb": 1,
+            "so": 0,
+            "hr": 0,
+            "win": 0,
+            "loss": 0,
+            "save_game": 0
+          }
+        },
+        {
+          "player": {
+            "id": 2495,
+            "first_name": "Michael",
+            "last_name": "Flyzik",
+            "position": "P",
+            "season": 2026,
+            "real_team_id": 8,
+            "source_id": "19887",
+            "source_url": "https://saintsathletics.com/sports/baseball/roster/michael-flyzik/19887"
+          },
+          "stats": {
+            "outs": 10,
+            "hits": 2,
+            "runs": 0,
+            "er": 0,
+            "bb": 1,
+            "so": 3,
+            "hr": 0,
+            "win": 0,
+            "loss": 0,
+            "save_game": 0
+          }
+        },
+        {
+          "player": {
+            "id": 2501,
+            "first_name": "Owen",
+            "last_name": "Gray",
+            "position": "P",
+            "season": 2026,
+            "real_team_id": 8,
+            "source_id": "19889",
+            "source_url": "https://saintsathletics.com/sports/baseball/roster/owen-gray/19889"
+          },
+          "stats": {
+            "outs": 3,
+            "hits": 1,
+            "runs": 1,
+            "er": 1,
+            "bb": 0,
+            "so": 2,
+            "hr": 0,
+            "win": 0,
+            "loss": 0,
+            "save_game": 0
+          }
+        }
+      ],
+      "boxscore_evidence": {
+        "url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPg4pR206sm9RaanSktb913%2B70qe2oqRUWXP%2FG7p0jDCGyCoRyJe0mYgmUSnGffALfsRvy7lp2qjIwPOCusbjpYmsqzxgyD00bex7OWSQ6bfvLLgpAZ0HIVk0ovNZbV6lq&path=baseball",
+        "sha256": "b89585cbc56847942f2e48c5791c6fc325cca695e6eab2e276f96ea00c8a7336",
+        "fetched_at": "2026-12-04T18:09:20.509830+00:00"
+      }
+    },
+    {
+      "game": {
+        "date": "2026-02-20",
+        "game_number": 1,
+        "source_url": "https://nescac.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPNdIjBYcjWsXpYyNgk83jBHv1Y4qzoNoGXIZswHN5GVUHek3NSbsZF79U%2BTvgk2i8kKZhSP1%2BH63ofAvsiMhypGkBOll%2Fybce1OFW2Fs814PjPPVDki2wbA%2FHf9ATcnpZ&path=baseball",
+        "home_team_id": 21,
+        "away_team_id": 8,
+        "winner_id": 21
+      },
+      "schedule": {
+        "source_event_id": "nescac:baseball:122292",
+        "sport": "baseball",
+        "date": "2026-02-20",
+        "game_number": 1,
+        "away_team_name": "St. Lawrence",
+        "home_team_name": "Bates",
+        "away_score": 3,
+        "home_score": 12,
+        "status": "FINAL",
+        "box_score_url": "https://nescac.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPNdIjBYcjWsXpYyNgk83jBHv1Y4qzoNoGXIZswHN5GVUHek3NSbsZF79U%2BTvgk2i8kKZhSP1%2BH63ofAvsiMhypGkBOll%2Fybce1OFW2Fs814PjPPVDki2wbA%2FHf9ATcnpZ&path=baseball",
+        "source_url": "https://nescac.com/calendar.aspx?path=baseball",
+        "source_timezone": "ET",
+        "start_time_utc": "2026-02-20T17:00:00+00:00",
+        "source_details": {
+          "event_id": "122292",
+          "event_status": "O",
+          "result_status": "W",
+          "result_text": "W 12-3",
+          "local_datetime": "2026-02-20T12:00:00",
+          "utc_datetime": "2026-02-20T17:00:00",
+          "location_indicator": "N",
+          "neutral_hometeam": null,
+          "tba": false,
+          "all_day": false,
+          "display_fixture_key": "v1:3357b96bd0228c674039a1a332390f4ca79ffc04531cf16a0d4d5c144f296e84"
+        }
+      },
+      "teams": [
+        {
+          "id": 8,
+          "name": "St. Lawrence University",
+          "abbreviation": "SLU",
+          "sport": "baseball",
+          "roster_url": "https://saintsathletics.com/sports/baseball/roster/{season}",
+          "aliases": [
+            "St. Lawrence University",
+            "SLU",
+            "St. Lawrence",
+            "St Lawrence",
+            "STLWRNC"
+          ]
+        },
+        {
+          "id": 21,
+          "name": "Bates College",
+          "abbreviation": "BATES",
+          "sport": "baseball",
+          "roster_url": "https://gobatesbobcats.com/sports/baseball/roster/{season}",
+          "aliases": [
+            "Bates College",
+            "BATES",
+            "Bates",
+            "bates"
+          ]
+        }
+      ],
+      "hitting": [
+        {
+          "player": {
+            "id": 222,
+            "first_name": "Max",
+            "last_name": "Dushney",
+            "position": "C",
+            "season": 2026,
+            "real_team_id": 21,
+            "source_id": "17218",
+            "source_url": "https://gobatesbobcats.com/sports/baseball/roster/max-dushney/17218"
+          },
+          "stats": {
+            "ab": 3,
+            "runs": 1,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 1,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 2
+          }
+        },
+        {
+          "player": {
+            "id": 223,
+            "first_name": "Andrew",
+            "last_name": "Fortunato",
+            "position": "OF",
+            "season": 2026,
+            "real_team_id": 21,
+            "source_id": "17220",
+            "source_url": "https://gobatesbobcats.com/sports/baseball/roster/andrew-fortunato/17220"
+          },
+          "stats": {
+            "ab": 0,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          }
+        },
+        {
+          "player": {
+            "id": 224,
+            "first_name": "John",
+            "last_name": "Federico",
+            "position": "IF",
+            "season": 2026,
+            "real_team_id": 21,
+            "source_id": "17219",
+            "source_url": "https://gobatesbobcats.com/sports/baseball/roster/john-federico/17219"
+          },
+          "stats": {
+            "ab": 3,
+            "runs": 1,
+            "hits": 1,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 1,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 1
+          }
+        },
+        {
+          "player": {
+            "id": 225,
+            "first_name": "Joe",
+            "last_name": "Yoxall",
+            "position": "IF",
+            "season": 2026,
+            "real_team_id": 21,
+            "source_id": "17236",
+            "source_url": "https://gobatesbobcats.com/sports/baseball/roster/joe-yoxall/17236"
+          },
+          "stats": {
+            "ab": 3,
+            "runs": 2,
+            "hits": 1,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 2,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          }
+        },
+        {
+          "player": {
+            "id": 226,
+            "first_name": "Gibby",
+            "last_name": "Sullivan",
+            "position": "IF",
+            "season": 2026,
+            "real_team_id": 21,
+            "source_id": "17229",
+            "source_url": "https://gobatesbobcats.com/sports/baseball/roster/gibby-sullivan/17229"
+          },
+          "stats": {
+            "ab": 4,
+            "runs": 0,
+            "hits": 2,
+            "doubles": 1,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 3,
+            "bb": 1,
+            "so": 1,
+            "sb": 0,
+            "cs": 1,
+            "hbp": 0
+          }
+        },
+        {
+          "player": {
+            "id": 227,
+            "first_name": "Tyler",
+            "last_name": "Tucker",
+            "position": "IF",
+            "season": 2026,
+            "real_team_id": 21,
+            "source_id": "17232",
+            "source_url": "https://gobatesbobcats.com/sports/baseball/roster/tyler-tucker/17232"
+          },
+          "stats": {
+            "ab": 5,
+            "runs": 1,
+            "hits": 2,
+            "doubles": 1,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          }
+        },
+        {
+          "player": {
+            "id": 228,
+            "first_name": "Jack",
+            "last_name": "Margiloff",
+            "position": "OF",
+            "season": 2026,
+            "real_team_id": 21,
+            "source_id": "17224",
+            "source_url": "https://gobatesbobcats.com/sports/baseball/roster/jack-margiloff/17224"
+          },
+          "stats": {
+            "ab": 4,
+            "runs": 2,
+            "hits": 3,
+            "doubles": 1,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 3,
+            "bb": 1,
+            "so": 0,
+            "sb": 2,
+            "cs": 1,
+            "hbp": 0
+          }
+        },
+        {
+          "player": {
+            "id": 232,
+            "first_name": "John",
+            "last_name": "Tully",
+            "position": "P",
+            "season": 2026,
+            "real_team_id": 21,
+            "source_id": "17233",
+            "source_url": "https://gobatesbobcats.com/sports/baseball/roster/john-tully/17233"
+          },
+          "stats": {
+            "ab": 0,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          }
+        },
+        {
+          "player": {
+            "id": 238,
+            "first_name": "Nolan",
+            "last_name": "Hobbs",
+            "position": "P",
+            "season": 2026,
+            "real_team_id": 21,
+            "source_id": "17221",
+            "source_url": "https://gobatesbobcats.com/sports/baseball/roster/nolan-hobbs/17221"
+          },
+          "stats": {
+            "ab": 0,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          }
+        },
+        {
+          "player": {
+            "id": 242,
+            "first_name": "Logan",
+            "last_name": "Umbach",
+            "position": "C",
+            "season": 2026,
+            "real_team_id": 21,
+            "source_id": "17249",
+            "source_url": "https://gobatesbobcats.com/sports/baseball/roster/logan-umbach/17249"
+          },
+          "stats": {
+            "ab": 1,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 1,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          }
+        },
+        {
+          "player": {
+            "id": 244,
+            "first_name": "Charlie",
+            "last_name": "Bushley",
+            "position": "P",
+            "season": 2026,
+            "real_team_id": 21,
+            "source_id": "17213",
+            "source_url": "https://gobatesbobcats.com/sports/baseball/roster/charlie-bushley/17213"
+          },
+          "stats": {
+            "ab": 0,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          }
+        },
+        {
+          "player": {
+            "id": 245,
+            "first_name": "David",
+            "last_name": "Swift",
+            "position": "IF",
+            "season": 2026,
+            "real_team_id": 21,
+            "source_id": "17230",
+            "source_url": "https://gobatesbobcats.com/sports/baseball/roster/david-swift/17230"
+          },
+          "stats": {
+            "ab": 3,
+            "runs": 1,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 1,
+            "bb": 1,
+            "so": 3,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          }
+        },
+        {
+          "player": {
+            "id": 246,
+            "first_name": "Max",
+            "last_name": "Dio",
+            "position": "P",
+            "season": 2026,
+            "real_team_id": 21,
+            "source_id": "17217",
+            "source_url": "https://gobatesbobcats.com/sports/baseball/roster/max-dio/17217"
+          },
+          "stats": {
+            "ab": 0,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          }
+        },
+        {
+          "player": {
+            "id": 247,
+            "first_name": "Keagan",
+            "last_name": "Ryan",
+            "position": "OF",
+            "season": 2026,
+            "real_team_id": 21,
+            "source_id": "17227",
+            "source_url": "https://gobatesbobcats.com/sports/baseball/roster/keagan-ryan/17227"
+          },
+          "stats": {
+            "ab": 4,
+            "runs": 2,
+            "hits": 2,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 1,
+            "sb": 1,
+            "cs": 0,
+            "hbp": 1
+          }
+        },
+        {
+          "player": {
+            "id": 249,
+            "first_name": "Brady",
+            "last_name": "Thompson",
+            "position": "P",
+            "season": 2026,
+            "real_team_id": 21,
+            "source_id": "17247",
+            "source_url": "https://gobatesbobcats.com/sports/baseball/roster/brady-thompson/17247"
+          },
+          "stats": {
+            "ab": 3,
+            "runs": 2,
+            "hits": 1,
+            "doubles": 1,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 1,
+            "bb": 1,
+            "so": 0,
+            "sb": 1,
+            "cs": 0,
+            "hbp": 0
+          }
+        },
+        {
+          "player": {
+            "id": 250,
+            "first_name": "Luke",
+            "last_name": "Yoon",
+            "position": "C",
+            "season": 2026,
+            "real_team_id": 21,
+            "source_id": "17235",
+            "source_url": "https://gobatesbobcats.com/sports/baseball/roster/luke-yoon/17235"
+          },
+          "stats": {
+            "ab": 0,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          }
+        }
+      ],
+      "pitching": [
+        {
+          "player": {
+            "id": 232,
+            "first_name": "John",
+            "last_name": "Tully",
+            "position": "P",
+            "season": 2026,
+            "real_team_id": 21,
+            "source_id": "17233",
+            "source_url": "https://gobatesbobcats.com/sports/baseball/roster/john-tully/17233"
+          },
+          "stats": {
+            "outs": 15,
+            "hits": 2,
+            "runs": 0,
+            "er": 0,
+            "bb": 0,
+            "so": 3,
+            "hr": 0,
+            "win": 1,
+            "loss": 0,
+            "save_game": 0
+          }
+        },
+        {
+          "player": {
+            "id": 238,
+            "first_name": "Nolan",
+            "last_name": "Hobbs",
+            "position": "P",
+            "season": 2026,
+            "real_team_id": 21,
+            "source_id": "17221",
+            "source_url": "https://gobatesbobcats.com/sports/baseball/roster/nolan-hobbs/17221"
+          },
+          "stats": {
+            "outs": 7,
+            "hits": 5,
+            "runs": 3,
+            "er": 1,
+            "bb": 1,
+            "so": 2,
+            "hr": 0,
+            "win": 0,
+            "loss": 0,
+            "save_game": 0
+          }
+        },
+        {
+          "player": {
+            "id": 244,
+            "first_name": "Charlie",
+            "last_name": "Bushley",
+            "position": "P",
+            "season": 2026,
+            "real_team_id": 21,
+            "source_id": "17213",
+            "source_url": "https://gobatesbobcats.com/sports/baseball/roster/charlie-bushley/17213"
+          },
+          "stats": {
+            "outs": 2,
+            "hits": 1,
+            "runs": 0,
+            "er": 0,
+            "bb": 0,
+            "so": 2,
+            "hr": 0,
+            "win": 0,
+            "loss": 0,
+            "save_game": 0
+          }
+        },
+        {
+          "player": {
+            "id": 246,
+            "first_name": "Max",
+            "last_name": "Dio",
+            "position": "P",
+            "season": 2026,
+            "real_team_id": 21,
+            "source_id": "17217",
+            "source_url": "https://gobatesbobcats.com/sports/baseball/roster/max-dio/17217"
+          },
+          "stats": {
+            "outs": 3,
+            "hits": 1,
+            "runs": 0,
+            "er": 0,
+            "bb": 1,
+            "so": 0,
+            "hr": 0,
+            "win": 0,
+            "loss": 0,
+            "save_game": 0
+          }
+        }
+      ],
+      "boxscore_evidence": {
+        "url": "https://nescac.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPNdIjBYcjWsXpYyNgk83jBHv1Y4qzoNoGXIZswHN5GVUHek3NSbsZF79U%2BTvgk2i8kKZhSP1%2BH63ofAvsiMhypGkBOll%2Fybce1OFW2Fs814PjPPVDki2wbA%2FHf9ATcnpZ&path=baseball",
+        "sha256": "f9a20241f9667a38fc4a741980f3bcefd75106cd78a5d2c6678a0282b6c84adb",
+        "fetched_at": "2026-12-04T19:01:57.086290+00:00"
+      }
+    }
+  ]
+}
