@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "url": "https://letsgopioneers.com/sports/baseball/stats/2026",
+  "fetched_at": "2026-12-04T20:49:04.069359+00:00",
+  "sha256": "d2aa1e5688978a30f9acfa42155f8ac63c84397970479fa5c82330ef9ed43143",
+  "content_type": "text/html; charset=utf-8",
+  "file": "d2aa1e5688978a30f9acfa42155f8ac63c84397970479fa5c82330ef9ed43143-b9b80041c38d6c5e.html.gz",
+  "metadata_file": "d2aa1e5688978a30f9acfa42155f8ac63c84397970479fa5c82330ef9ed43143-b9b80041c38d6c5e.source.json",
+  "requested_url": "https://letsgopioneers.com/sports/baseball/stats/2026",
+  "transport": "http"
+}

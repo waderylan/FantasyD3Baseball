@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "url": "https://empire8.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPDWsOFDno6GQgOViqsXGSgFclo%2B8s2fTAPj3oEKngIBcUWUCF6XvuMuuNiuuVUHh6GVN1t2njBbNCX9SNok%2FW7iN2vB%2BjH8XX1nIH6APOX%2B4%3D&path=softball",
+  "fetched_at": "2026-12-04T20:12:52.613050+00:00",
+  "sha256": "cdd262477e63dbf1cd1c2dde2f6846ca39aafdca3a7e281c5c328889163ddbc3",
+  "content_type": "text/html; charset=utf-8",
+  "file": "cdd262477e63dbf1cd1c2dde2f6846ca39aafdca3a7e281c5c328889163ddbc3-295a4e222ae6c88c.html.gz",
+  "metadata_file": "cdd262477e63dbf1cd1c2dde2f6846ca39aafdca3a7e281c5c328889163ddbc3-295a4e222ae6c88c.source.json",
+  "requested_url": "https://empire8.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPDWsOFDno6GQgOViqsXGSgFclo%2B8s2fTAPj3oEKngIBcUWUCF6XvuMuuNiuuVUHh6GVN1t2njBbNCX9SNok%2FW7iN2vB%2BjH8XX1nIH6APOX%2B4%3D&path=softball",
+  "transport": "http"
+}

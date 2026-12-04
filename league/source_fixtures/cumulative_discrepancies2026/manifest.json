@@ -1,0 +1,244 @@
+{
+  "schema": 1,
+  "season": 2026,
+  "captures": {
+    "https://centennial.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPTAIN0up5ZX6UcebInsPA3t2OvmXyIWjgRMFL2h83JksnexfLrstC2XLGhn9XzpsAtRywVNkViWi0D82uKGRnur%2B2xQl%2BLWWgL6RkyQ%2B1gqBvoBEN%2BGgeMQTrGtcOLTRp&path=baseball": {
+      "metadata": "4a6e2fe92c4a06a453e19ead1a0235bbb5fefcdd5ff6545be227f6d6fd2ac3f4-7e7600a4555fe79e.source.json",
+      "final_url": "https://centennial.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPTAIN0up5ZX6UcebInsPA3t2OvmXyIWjgRMFL2h83JksnexfLrstC2XLGhn9XzpsAtRywVNkViWi0D82uKGRnur%2B2xQl%2BLWWgL6RkyQ%2B1gqBvoBEN%2BGgeMQTrGtcOLTRp&path=baseball",
+      "transport": "http"
+    },
+    "https://swarthmoreathletics.com/sports/baseball/stats/2026": {
+      "metadata": "16002de7d0e0d731cfac3187b36092b6609e1ac864f3c92ebfd27c5569c7f16c-31e96fbf2b97f805.source.json",
+      "final_url": "https://swarthmoreathletics.com/sports/baseball/stats/2026",
+      "transport": "http"
+    },
+    "https://empire8.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPDWsOFDno6GQgOViqsXGSgFclo%2B8s2fTAPj3oEKngIBcUWUCF6XvuMuuNiuuVUHh6GVN1t2njBbNCX9SNok%2FW7iN2vB%2BjH8XX1nIH6APOX%2B4%3D&path=softball": {
+      "metadata": "cdd262477e63dbf1cd1c2dde2f6846ca39aafdca3a7e281c5c328889163ddbc3-295a4e222ae6c88c.source.json",
+      "final_url": "https://empire8.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPDWsOFDno6GQgOViqsXGSgFclo%2B8s2fTAPj3oEKngIBcUWUCF6XvuMuuNiuuVUHh6GVN1t2njBbNCX9SNok%2FW7iN2vB%2BjH8XX1nIH6APOX%2B4%3D&path=softball",
+      "transport": "http"
+    },
+    "https://keukaathletics.com/sports/softball/stats/2026": {
+      "metadata": "cb6e8c5c6bd302c1ab9210b8a514e68b87a05e7a6c1332fff4c9d8359af27980-1e9bb3a23ae20ac9.source.json",
+      "final_url": "https://keukaathletics.com/sports/softball/stats/2026",
+      "transport": "http"
+    },
+    "https://empire8.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPl5f%2BQFF%2BfXyW89NSnJeUFW%2FkCqQX2hj1qMOXHubqKcPwdKTwDMVsnAPGureQYI8DNeagsHGsfxrt13N7JntBQUDk%2BPttgnDWXhM%2FDaxQ8wbagYnpXBBAUTdJidGfvDsU&path=softball": {
+      "metadata": "9481622e4cf01da13d3b9c64be0b0dbba3bfc1bce8dd58e5d8fa328af0a844c8-f9e7586af0632a3c.source.json",
+      "final_url": "https://empire8.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPl5f%2BQFF%2BfXyW89NSnJeUFW%2FkCqQX2hj1qMOXHubqKcPwdKTwDMVsnAPGureQYI8DNeagsHGsfxrt13N7JntBQUDk%2BPttgnDWXhM%2FDaxQ8wbagYnpXBBAUTdJidGfvDsU&path=softball",
+      "transport": "http"
+    },
+    "https://empire8.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPl5f%2BQFF%2BfXyW89NSnJeUFW%2FkCqQX2hj1qMOXHubqKcPwdKTwDMVsnAPGureQYI8DJXTucmEPISIj4AvsETFXekzstPzW4887O4VHbicTdH%2ByXJFde%2FAFpKHGgbF32LSU&path=softball": {
+      "metadata": "7103af845d5615d1ca34935c0f86e5660fd2f7c87c0da7c609f6824a103f6f9c-b4d681eaa4f8fed4.source.json",
+      "final_url": "https://empire8.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPl5f%2BQFF%2BfXyW89NSnJeUFW%2FkCqQX2hj1qMOXHubqKcPwdKTwDMVsnAPGureQYI8DJXTucmEPISIj4AvsETFXekzstPzW4887O4VHbicTdH%2ByXJFde%2FAFpKHGgbF32LSU&path=softball",
+      "transport": "http"
+    },
+    "https://empire8.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPU2iqzJuGrvibprNxltHfhuMWmuAumUHc5U68YXWoH3bXtlGWqLtxms4VVUyot02%2BTGlz3ydZQkfbq3YNBOvDiHZ4RsrFLvp1PcqOUx56gjw%3D&path=softball": {
+      "metadata": "654251c61a2e426ea3c18ec86d09476ad962a8b95af51ec2b80a67e1330dd73b-69422e5c35bc3b0d.source.json",
+      "final_url": "https://empire8.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPU2iqzJuGrvibprNxltHfhuMWmuAumUHc5U68YXWoH3bXtlGWqLtxms4VVUyot02%2BTGlz3ydZQkfbq3YNBOvDiHZ4RsrFLvp1PcqOUx56gjw%3D&path=softball",
+      "transport": "http"
+    },
+    "https://athletics.elmira.edu/sports/softball/stats/2026": {
+      "metadata": "f8a2ffe7782da90a2e22d261fb71bb7e81db1b3c0303705be8350a712f05d4bf-146673f003097c54.source.json",
+      "final_url": "https://athletics.elmira.edu/sports/softball/stats/2026",
+      "transport": "http"
+    },
+    "https://wiacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPbUkfWgD0IusIY3mqzngCDykYJWhOPD%2FrcZc3ZD989Ww%2F8ZGz1eqiYXVoifqLoNnmKIUMszoAcQAgjo3RfPUpWIg4ZrnXwzWb34xQDmgusZ8%2FhNnMwoX3YY4EZYpY1BAn&path=baseball": {
+      "metadata": "95b8fbe5b91fcdf758fca79fe47f33ff0b7981ee637780aa6eff56898c8405f2-56cacafcf16f17a6.source.json",
+      "final_url": "https://wiacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPbUkfWgD0IusIY3mqzngCDykYJWhOPD%2FrcZc3ZD989Ww%2F8ZGz1eqiYXVoifqLoNnmKIUMszoAcQAgjo3RfPUpWIg4ZrnXwzWb34xQDmgusZ8%2FhNnMwoX3YY4EZYpY1BAn&path=baseball",
+      "transport": "http"
+    },
+    "https://letsgopioneers.com/sports/baseball/stats/2026": {
+      "metadata": "d2aa1e5688978a30f9acfa42155f8ac63c84397970479fa5c82330ef9ed43143-b9b80041c38d6c5e.source.json",
+      "final_url": "https://letsgopioneers.com/sports/baseball/stats/2026",
+      "transport": "http"
+    }
+  },
+  "cases": [
+    {
+      "team": "SWAT",
+      "sport": "baseball",
+      "date": "2026-04-17",
+      "kind": "pitching",
+      "opponent": "Muhlenberg",
+      "score": [
+        12,
+        15
+      ],
+      "school_box_url": "https://swarthmoreathletics.com/boxscore.aspx?id=30823&path=baseball",
+      "source_url": "https://centennial.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPTAIN0up5ZX6UcebInsPA3t2OvmXyIWjgRMFL2h83JksnexfLrstC2XLGhn9XzpsAtRywVNkViWi0D82uKGRnur%2B2xQl%2BLWWgL6RkyQ%2B1gqBvoBEN%2BGgeMQTrGtcOLTRp&path=baseball",
+      "school_stats_url": "https://swarthmoreathletics.com/sports/baseball/stats/2026",
+      "teams": {
+        "Muhlenberg College": [
+          "Muhlenberg",
+          "Muhlenberg College",
+          "MUH"
+        ],
+        "Swarthmore College": [
+          "Swarthmore",
+          "Swarthmore College",
+          "SWA"
+        ]
+      },
+      "canonical_team": "Swarthmore College",
+      "differences": [
+        {
+          "stat": "er",
+          "imported": 11,
+          "school_game_row": 10
+        }
+      ]
+    },
+    {
+      "team": "EMPKEUKA",
+      "sport": "softball",
+      "date": "2026-03-17",
+      "kind": "pitching",
+      "opponent": "Edgewood University",
+      "score": [
+        8,
+        14
+      ],
+      "school_box_url": "https://keukaathletics.com/boxscore.aspx?id=5111&path=softball",
+      "source_url": "https://empire8.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPDWsOFDno6GQgOViqsXGSgFclo%2B8s2fTAPj3oEKngIBcUWUCF6XvuMuuNiuuVUHh6GVN1t2njBbNCX9SNok%2FW7iN2vB%2BjH8XX1nIH6APOX%2B4%3D&path=softball",
+      "school_stats_url": "https://keukaathletics.com/sports/softball/stats/2026",
+      "teams": {
+        "Keuka College": [
+          "Keuka"
+        ],
+        "Edgewood University": []
+      },
+      "canonical_team": "Keuka College",
+      "differences": [
+        {
+          "stat": "er",
+          "imported": 9,
+          "school_game_row": 5
+        }
+      ]
+    },
+    {
+      "team": "EMPKEUKA",
+      "sport": "softball",
+      "date": "2026-04-11",
+      "kind": "pitching",
+      "opponent": "Nazareth",
+      "score": [
+        2,
+        12
+      ],
+      "school_box_url": "https://keukaathletics.com/boxscore.aspx?id=4914&path=softball",
+      "source_url": "https://empire8.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPl5f%2BQFF%2BfXyW89NSnJeUFW%2FkCqQX2hj1qMOXHubqKcPwdKTwDMVsnAPGureQYI8DNeagsHGsfxrt13N7JntBQUDk%2BPttgnDWXhM%2FDaxQ8wbagYnpXBBAUTdJidGfvDsU&path=softball",
+      "school_stats_url": "https://keukaathletics.com/sports/softball/stats/2026",
+      "teams": {
+        "Nazareth University": [
+          "Nazareth",
+          "Naz"
+        ],
+        "Keuka College": [
+          "Keuka"
+        ]
+      },
+      "canonical_team": "Keuka College",
+      "differences": [
+        {
+          "stat": "er",
+          "imported": 9,
+          "school_game_row": 5
+        }
+      ]
+    },
+    {
+      "team": "EMPKEUKA",
+      "sport": "softball",
+      "date": "2026-04-11",
+      "kind": "pitching",
+      "opponent": "Nazareth",
+      "score": [
+        6,
+        23
+      ],
+      "school_box_url": "https://keukaathletics.com/boxscore.aspx?id=4915&path=softball",
+      "source_url": "https://empire8.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPl5f%2BQFF%2BfXyW89NSnJeUFW%2FkCqQX2hj1qMOXHubqKcPwdKTwDMVsnAPGureQYI8DJXTucmEPISIj4AvsETFXekzstPzW4887O4VHbicTdH%2ByXJFde%2FAFpKHGgbF32LSU&path=softball",
+      "school_stats_url": "https://keukaathletics.com/sports/softball/stats/2026",
+      "teams": {
+        "Nazareth University": [
+          "Nazareth",
+          "Naz"
+        ],
+        "Keuka College": [
+          "Keuka"
+        ]
+      },
+      "canonical_team": "Keuka College",
+      "differences": [
+        {
+          "stat": "er",
+          "imported": 16,
+          "school_game_row": 6
+        }
+      ]
+    },
+    {
+      "team": "EMPELMIRA",
+      "sport": "softball",
+      "date": "2026-03-06",
+      "kind": "pitching",
+      "opponent": "OBERLIN",
+      "score": [
+        0,
+        3
+      ],
+      "school_box_url": "https://athletics.elmira.edu/boxscore.aspx?id=14579&path=softball",
+      "source_url": "https://empire8.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPU2iqzJuGrvibprNxltHfhuMWmuAumUHc5U68YXWoH3bXtlGWqLtxms4VVUyot02%2BTGlz3ydZQkfbq3YNBOvDiHZ4RsrFLvp1PcqOUx56gjw%3D&path=softball",
+      "school_stats_url": "https://athletics.elmira.edu/sports/softball/stats/2026",
+      "teams": {
+        "Elmira College": [
+          "Elmira"
+        ],
+        "Oberlin College": []
+      },
+      "canonical_team": "Elmira College",
+      "differences": [
+        {
+          "stat": "hits",
+          "imported": 5,
+          "school_game_row": 4
+        }
+      ]
+    },
+    {
+      "team": "WIAPLT",
+      "sport": "baseball",
+      "date": "2026-02-28",
+      "kind": "hitting",
+      "opponent": "Beloit",
+      "score": [
+        11,
+        1
+      ],
+      "school_box_url": "https://letsgopioneers.com/boxscore.aspx?id=8020&path=baseball",
+      "source_url": "https://wiacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPbUkfWgD0IusIY3mqzngCDykYJWhOPD%2FrcZc3ZD989Ww%2F8ZGz1eqiYXVoifqLoNnmKIUMszoAcQAgjo3RfPUpWIg4ZrnXwzWb34xQDmgusZ8%2FhNnMwoX3YY4EZYpY1BAn&path=baseball",
+      "school_stats_url": "https://letsgopioneers.com/sports/baseball/stats/2026",
+      "teams": {
+        "UW-Platteville": [
+          "UW-Platteville",
+          "PLT",
+          "UWP",
+          "Wis.-Platteville"
+        ],
+        "Beloit": [
+          "Beloit",
+          "BEL"
+        ]
+      },
+      "canonical_team": "UW-Platteville",
+      "differences": [
+        {
+          "stat": "sb",
+          "imported": 2,
+          "school_game_row": 1
+        }
+      ]
+    }
+  ]
+}

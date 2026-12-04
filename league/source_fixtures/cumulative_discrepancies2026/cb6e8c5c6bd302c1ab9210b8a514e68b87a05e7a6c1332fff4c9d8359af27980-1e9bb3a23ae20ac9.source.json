@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "url": "https://keukaathletics.com/sports/softball/stats/2026",
+  "fetched_at": "2026-12-04T20:50:29.447913+00:00",
+  "sha256": "cb6e8c5c6bd302c1ab9210b8a514e68b87a05e7a6c1332fff4c9d8359af27980",
+  "content_type": "text/html; charset=utf-8",
+  "file": "cb6e8c5c6bd302c1ab9210b8a514e68b87a05e7a6c1332fff4c9d8359af27980-1e9bb3a23ae20ac9.html.gz",
+  "metadata_file": "cb6e8c5c6bd302c1ab9210b8a514e68b87a05e7a6c1332fff4c9d8359af27980-1e9bb3a23ae20ac9.source.json",
+  "requested_url": "https://keukaathletics.com/sports/softball/stats/2026",
+  "transport": "http"
+}

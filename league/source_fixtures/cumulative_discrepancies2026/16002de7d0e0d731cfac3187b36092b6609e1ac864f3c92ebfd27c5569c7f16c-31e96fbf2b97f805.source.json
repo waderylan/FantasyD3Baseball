@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "url": "https://swarthmoreathletics.com/sports/baseball/stats/2026",
+  "fetched_at": "2026-12-04T20:48:29.369050+00:00",
+  "sha256": "16002de7d0e0d731cfac3187b36092b6609e1ac864f3c92ebfd27c5569c7f16c",
+  "content_type": "text/html; charset=utf-8",
+  "file": "16002de7d0e0d731cfac3187b36092b6609e1ac864f3c92ebfd27c5569c7f16c-31e96fbf2b97f805.html.gz",
+  "metadata_file": "16002de7d0e0d731cfac3187b36092b6609e1ac864f3c92ebfd27c5569c7f16c-31e96fbf2b97f805.source.json",
+  "requested_url": "https://swarthmoreathletics.com/sports/baseball/stats/2026",
+  "transport": "http"
+}

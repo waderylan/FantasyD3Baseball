@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "url": "https://athletics.elmira.edu/sports/softball/stats/2026",
+  "fetched_at": "2026-12-04T20:50:17.125192+00:00",
+  "sha256": "f8a2ffe7782da90a2e22d261fb71bb7e81db1b3c0303705be8350a712f05d4bf",
+  "content_type": "text/html; charset=utf-8",
+  "file": "f8a2ffe7782da90a2e22d261fb71bb7e81db1b3c0303705be8350a712f05d4bf-146673f003097c54.html.gz",
+  "metadata_file": "f8a2ffe7782da90a2e22d261fb71bb7e81db1b3c0303705be8350a712f05d4bf-146673f003097c54.source.json",
+  "requested_url": "https://athletics.elmira.edu/sports/softball/stats/2026",
+  "transport": "http"
+}

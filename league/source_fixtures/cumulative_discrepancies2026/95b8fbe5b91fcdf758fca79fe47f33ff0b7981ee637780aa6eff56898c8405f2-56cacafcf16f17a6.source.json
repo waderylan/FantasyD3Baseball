@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "url": "https://wiacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPbUkfWgD0IusIY3mqzngCDykYJWhOPD%2FrcZc3ZD989Ww%2F8ZGz1eqiYXVoifqLoNnmKIUMszoAcQAgjo3RfPUpWIg4ZrnXwzWb34xQDmgusZ8%2FhNnMwoX3YY4EZYpY1BAn&path=baseball",
+  "fetched_at": "2026-12-04T20:37:04.302467+00:00",
+  "sha256": "95b8fbe5b91fcdf758fca79fe47f33ff0b7981ee637780aa6eff56898c8405f2",
+  "content_type": "text/html; charset=utf-8",
+  "file": "95b8fbe5b91fcdf758fca79fe47f33ff0b7981ee637780aa6eff56898c8405f2-56cacafcf16f17a6.html.gz",
+  "metadata_file": "95b8fbe5b91fcdf758fca79fe47f33ff0b7981ee637780aa6eff56898c8405f2-56cacafcf16f17a6.source.json",
+  "requested_url": "https://wiacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPbUkfWgD0IusIY3mqzngCDykYJWhOPD%2FrcZc3ZD989Ww%2F8ZGz1eqiYXVoifqLoNnmKIUMszoAcQAgjo3RfPUpWIg4ZrnXwzWb34xQDmgusZ8%2FhNnMwoX3YY4EZYpY1BAn&path=baseball",
+  "transport": "http"
+}
