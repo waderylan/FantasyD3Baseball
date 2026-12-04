@@ -38,6 +38,14 @@
   </div>
 </section>
 
+<section class="public-league-section" aria-labelledby="public-leagues-title">
+  <div class="wrap">
+    <div class="catalog-intro"><div><p class="section-label">Play with other D3 fans</p><h2 id="public-leagues-title">Find a league.</h2></div><a class="text-link" href="{% url 'competition:public_leagues' %}">All public leagues</a></div>
+    <p class="catalog-description">These leagues are open to new managers. Join one before it fills up.</p>
+    {% include 'competition/public_league_cards.html' %}
+  </div>
+</section>
+
 <section class="league-section" aria-labelledby="league-title">
   <div class="wrap league-layout">
     <div class="league-copy"><h2 id="league-title">A league for your <br>corner of D3.</h2><p>Follow your conference, your alma mater, or a mix of schools. Your commissioner chooses the player pool and scoring rules.</p></div>

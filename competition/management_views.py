@@ -152,6 +152,7 @@ def undo_pick(request, league):
 def export_league(request, league):
     commissioner(request, league)
     data = {'name': league.name, 'season': league.season, 'sport': league.sport, 'scoring': league.scoring,
+            'visibility': league.visibility, 'max_teams': league.max_teams,
             'conferences': list(league.conferences.values('name', 'slug')),
             'teams': list(league.teams.values('id', 'name', 'owner__username')),
             'rosters': list(league.roster_entries.values('team_id', 'player_id', 'player__first_name', 'player__last_name', 'slot_type', 'slot_number', 'acquired_at', 'released_at')),

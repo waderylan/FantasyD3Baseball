@@ -41,6 +41,20 @@ class LeagueForm(forms.Form):
     conferences = forms.ModelMultipleChoiceField(queryset=Conference.objects.filter(is_sample=False), widget=forms.CheckboxSelectMultiple)
     roster_size = forms.IntegerField(min_value=1, max_value=18, initial=18,
                                     help_text='Up to 18 players: C, 4 IF, 3 OF, DH, 5 P, 4 bench.')
+    visibility = forms.ChoiceField(choices=[('private', 'Private'), ('public', 'Public')], initial='private', required=False,
+        help_text='Public leagues with open spots appear on the home page.')
+    max_teams = forms.IntegerField(min_value=2, max_value=32, initial=12, required=False, label='Team limit')
+
+    def clean_visibility(self):
+        return self.cleaned_data['visibility'] or 'private'
+
+    def clean_max_teams(self):
+        return self.cleaned_data['max_teams'] or 12
+
+
+class LeagueListingForm(forms.Form):
+    visibility = forms.ChoiceField(choices=[('private', 'Private'), ('public', 'Public')], label='Who can join')
+    max_teams = forms.IntegerField(min_value=2, max_value=32, label='Team limit')
 
 
 class JoinForm(forms.Form):
@@ -52,7 +66,8 @@ class TeamSettingsForm(forms.Form):
 
 
 class InviteForm(forms.Form):
-    max_uses = forms.IntegerField(min_value=1, max_value=100, initial=1, label='Number of friends')
+    max_uses = forms.IntegerField(min_value=1, max_value=100, required=False, label='People who can use this link',
+        help_text='Leave blank for a shared link until the league fills up. Use 1 for a single-use invite.')
     days = forms.IntegerField(min_value=1, max_value=30, initial=7, label='Expires after (days)')
 
 

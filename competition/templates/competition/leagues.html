@@ -1,6 +1,6 @@
 {% extends 'competition/base.html' %}
 {% block content %}
-<div class="heading"><h1>My leagues</h1><a class="btn" href="{% url 'competition:league_create' %}">Create league</a></div>
+<div class="heading"><h1>My leagues</h1><div class="actions"><a class="btn secondary" href="{% url 'competition:public_leagues' %}">Browse public leagues</a><a class="btn" href="{% url 'competition:league_create' %}">Create league</a></div></div>
 {% if leagues %}<div class="table-wrap"><table><thead><tr><th>League</th><th>Season</th><th>Status</th></tr></thead><tbody>
 {% for item in leagues %}<tr><td><a href="{% url 'competition:overview' item.id %}">{{ item.name }}</a></td><td>{{ item.season }}</td><td>{{ item.get_status_display }}</td></tr>{% endfor %}
 </tbody></table></div>{% else %}<div class="empty">Create a league, or open an invitation link from your commissioner.</div>{% endif %}

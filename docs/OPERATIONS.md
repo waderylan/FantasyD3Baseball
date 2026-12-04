@@ -14,6 +14,10 @@ Public signup creates ordinary accounts. Creating a league grants commissioner a
 
 Use **Commissioner** for invitations, scoring, conference selection, schedule generation, and lineup locks. Choose conferences before drafting or assigning players. Finish inviting teams before creating a schedule; a generated schedule closes joining so no member is left unscheduled.
 
+Under **Joining**, choose private or public and set the team limit (2-32). Private is the default. Public leagues appear on the home page and `/public-leagues/` while they have open places. Only the league name, sport, season, conferences, and team count are advertised; league content requires membership.
+
+Under **Invite friends**, leave **Maximum uses** blank for a reusable link, set it to 1 for an individual link, or enter another limit. Copy the generated link and send it to friends. Each friend signs in or creates an account and chooses a team name. Links expire after the selected number of days and can be revoked. Public joins and invitation joins share the same team limit; neither can overfill the league. Draft creation, a generated schedule, archive, suspension, or starting play closes joining.
+
 Use **Manage teams** for roster access, team names, manager replacement, and weekly lineup corrections. Reassign a manager to preserve a team's existing results. Team deletion is limited to setup before a draft or schedule exists.
 
 Use **League controls** for feature switches, roster locks, naming, commissioner transfer, archive, and reset. Archive preserves viewing while blocking changes. A reset requires the exact league name and an audit reason; it preserves members, source facts, and the audit trail.

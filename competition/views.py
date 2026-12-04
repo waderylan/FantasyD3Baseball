@@ -372,7 +372,13 @@ def settings_view(request, league):
     schedule_form = forms.ScheduleForm(request.POST if action == 'schedule' else None)
     scoring_form = forms.ScoringForm(request.POST if action == 'scoring' else None, scoring=league.scoring)
     conference_form = forms.ConferenceForm(request.POST if action == 'conferences' else None, initial={'conferences': league.conferences.all()})
+    listing_form = forms.LeagueListingForm(request.POST if action == 'listing' else None,
+        initial={'visibility': league.visibility, 'max_teams': league.max_teams})
     try:
+        if action == 'listing' and listing_form.is_valid():
+            services.configure_discovery(league, actor=request.user, **listing_form.cleaned_data)
+            messages.success(request, 'Joining settings saved.')
+            return redirect('competition:settings', league_id=league.pk)
         if action == 'invite' and invite_form.is_valid():
             services.create_invitation(league, actor=request.user, **invite_form.cleaned_data)
             messages.success(request, 'Invitation created. Copy the link below.')
@@ -399,7 +405,8 @@ def settings_view(request, league):
     invitations = [{'invitation': inv, 'url': request.build_absolute_uri(reverse('competition:join', args=[inv.token]))}
                    for inv in Invitation.objects.filter(league=league).order_by('-pk')[:20]]
     return render_league(request, 'settings', invite_form=invite_form, schedule_form=schedule_form,
-                         scoring_form=scoring_form, conference_form=conference_form, invitations=invitations, weeks=league.weeks.all())
+                         scoring_form=scoring_form, conference_form=conference_form, listing_form=listing_form,
+                         invitations=invitations, weeks=league.weeks.all())
 
 
 @member

@@ -1,4 +1,4 @@
-"""Public pages use only the shared college catalog, never private league data."""
+"""Public catalog coverage and explicitly listed leagues."""
 from collections import defaultdict
 
 from django.db.models import Count, Q
@@ -80,7 +80,10 @@ def catalog_coverage(params):
 def landing(request):
     if request.user.is_authenticated:
         return redirect('competition:leagues')
-    return render(request, 'competition/landing.html', catalog_coverage(request.GET))
+    from .discovery_views import listed_leagues
+    return render(request, 'competition/landing.html', {
+        **catalog_coverage(request.GET), 'public_leagues': listed_leagues({})[:6],
+    })
 
 
 @require_safe

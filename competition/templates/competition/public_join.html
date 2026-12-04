@@ -1,0 +1,17 @@
+{% extends 'competition/public_base.html' %}
+{% block title %}Join {{ listed_league.name }} | Fantasy D3{% endblock %}
+{% block content %}
+<section class="wrap public-leagues-page">
+  <p><a href="{% url 'competition:public_leagues' %}">Public leagues</a></p>
+  <div class="public-join-card">
+    <p class="league-card-meta">{{ listed_league.season }} {{ listed_league.get_sport_display }}</p>
+    <h1>{{ listed_league.name }}</h1>
+    <p>{{ listed_league.team_count }}/{{ listed_league.max_teams }} teams</p>
+    {{ form.non_field_errors }}
+    {% if is_open %}
+      {% if user.is_authenticated %}<form method="post">{% csrf_token %}<p>{{ form.team_name.label_tag }}{{ form.team_name }}{{ form.team_name.errors }}</p><button class="button">Join league</button></form>
+      {% else %}<p>Create an account or sign in to choose your team name and join.</p><div class="actions"><a class="button" href="{% url 'competition:register' %}?next={{ next|urlencode }}">Create account</a><a class="button button-outline" href="{% url 'competition:login' %}?next={{ next|urlencode }}">Sign in</a></div>{% endif %}
+    {% else %}<p>Joining is closed. This league is full or has started play.</p>{% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,6 +1,6 @@
 # Fantasy D3 Baseball/Softball
 
-Private fantasy leagues for NCAA Division III baseball and softball. Managers create accounts, choose a sport and conferences, invite friends, draft players, and play weekly head-to-head matchups.
+Fantasy leagues for NCAA Division III baseball and softball. Managers create accounts, choose a sport and conferences, invite friends or join a public league, draft players, and play weekly head-to-head matchups.
 
 ## Run locally
 
@@ -39,7 +39,8 @@ The backup command uses SQLite's backup API, checks integrity, and refuses to ov
 ## League features
 
 - Separate baseball and softball universes, with season-specific conference membership.
-- One user account across multiple private leagues; expiring, limited-use invitation links.
+- One user account across multiple private or public leagues; single-use and reusable invitation links.
+- Public league listings on the home page and a searchable directory, with commissioner-set team limits.
 - Snake drafts with custom order, pause/resume, commissioner picks, undo, and optional autopick.
 - Private watchlists and ordered draft queues.
 - Up to 18 players: C, four IF, three OF, DH, five P, and four bench slots. An optional coach slot scores real-team wins.

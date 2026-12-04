@@ -1,0 +1,11 @@
+<div class="league-cards">
+{% for item in public_leagues %}
+<article class="league-card">
+  <p class="league-card-meta">{{ item.season }} {{ item.get_sport_display }}</p>
+  <h3>{{ item.name }}</h3>
+  <p class="league-card-pool">{% for conference in item.conferences.all %}{{ conference.name }}{% if not forloop.last %}, {% endif %}{% empty %}Player pool pending{% endfor %}</p>
+  <p><strong>{{ item.open_spots }} open spot{{ item.open_spots|pluralize }}</strong> <span class="muted">&middot; {{ item.team_count }}/{{ item.max_teams }} teams</span></p>
+  <a class="button button-small" href="{% url 'competition:public_join' item.id %}">Join league</a>
+</article>
+{% empty %}<p class="public-empty">No public leagues have open spots right now.</p>{% endfor %}
+</div>

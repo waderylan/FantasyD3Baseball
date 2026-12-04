@@ -8,3 +8,4 @@ main{margin-left:228px;padding:2rem 2.3rem;max-width:1700px;min-height:100dvh}.a
 .table-wrap{position:relative;min-width:0}
 
 .roster-assign{display:flex;align-items:center;gap:.4rem;min-width:14rem;margin:0}.roster-assign select{width:auto;min-width:0;max-width:12rem;font-size:.875rem;padding:.3rem}.roster-assign button{flex:none}
+h1,h2,h3,.league-name,.nav-bottom span{overflow-wrap:anywhere}

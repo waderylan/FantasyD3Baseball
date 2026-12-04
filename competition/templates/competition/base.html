@@ -32,7 +32,7 @@
   <a href="{% url 'competition:activity' league.id %}">Activity</a>
   {% if is_commissioner %}<a class="commissioner" href="{% url 'competition:settings' league.id %}">Commissioner</a>{% endif %}
   {% endif %}
-  <div class="nav-bottom">{% if not demo_mode %}<a href="{% url 'competition:leagues' %}">My leagues</a><span>{{ user.username }}</span>
+  <div class="nav-bottom">{% if not demo_mode %}<a href="{% url 'competition:leagues' %}">My leagues</a><a href="{% url 'competition:public_leagues' %}">Public leagues</a><span>{{ user.username }}</span>
   {% if user.is_superuser and user.is_staff %}<a href="{% url 'competition:site_console' %}">Site administration</a><a href="{% url 'competition:catalog_issue_queue' %}">Source issue queue</a>{% endif %}
   {% if league and my_team %}<a href="{% url 'competition:team_settings' league.id %}">Team settings</a>{% endif %}
   <a href="{% url 'competition:password' %}">Change password</a>
