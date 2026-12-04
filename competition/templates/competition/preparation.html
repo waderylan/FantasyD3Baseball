@@ -1,0 +1,56 @@
+{% extends 'competition/base.html' %}
+{% block title %}My watchlist and draft queue · {{ league.name }}{% endblock %}
+{% block content %}
+<h1>My player lists</h1>
+<p class="muted">Private to your account in {{ league.name }}. Save players to follow or arrange your draft preferences.</p>
+{% if watch_enabled %}
+<section class="card" aria-labelledby="watch-heading">
+  <h2 id="watch-heading">Watchlist</h2>
+  <p>Track players through the season, including players already on a roster.</p>
+  <div class="table-wrap"><table><thead><tr><th>Player</th><th>School</th><th>Position</th><th>Action</th></tr></thead><tbody>
+  {% for item in watched %}<tr>
+    <td><a href="{% url 'competition:player_detail' league.id item.player.id %}">{{ item.player.first_name }} {{ item.player.last_name }}</a></td>
+    <td>{{ item.player.real_team.name }}</td><td>{{ item.player.position }}</td>
+    <td><form method="post" action="{% url 'competition:preparation_action' league.id item.player.id 'unwatch' %}">{% csrf_token %}<button class="btn btn-sm" aria-label="Stop watching {{ item.player.first_name }} {{ item.player.last_name }}">Remove</button></form></td>
+  </tr>{% empty %}<tr><td colspan="4">Your watchlist is empty. Add a player below.</td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+{% endif %}
+{% if queue_enabled %}
+<section class="card" aria-labelledby="queue-heading">
+  <h2 id="queue-heading">Draft queue</h2>
+  <p>Players appear in your preferred order. An enabled commissioner autopick tries this list first, then recorded season points and name, subject to roster rules. Drafted players are hidden.</p>
+  {% if not queue_editable %}<p>The draft has finished. Your queue is closed.</p>{% endif %}
+  <div class="table-wrap"><table><thead><tr><th>Order</th><th>Player</th><th>School</th><th>Position</th><th>Actions</th></tr></thead><tbody>
+  {% for item in queued %}<tr>
+    <td>{{ forloop.counter }}</td><td><a href="{% url 'competition:player_detail' league.id item.player.id %}">{{ item.player.first_name }} {{ item.player.last_name }}</a></td>
+    <td>{{ item.player.real_team.name }}</td><td>{{ item.player.position }}</td>
+    <td>{% if queue_editable %}<div class="actions">
+      {% if not forloop.first %}<form method="post" action="{% url 'competition:preparation_action' league.id item.player.id 'up' %}">{% csrf_token %}<button class="btn btn-sm" aria-label="Move {{ item.player.first_name }} {{ item.player.last_name }} up">Up</button></form>{% endif %}
+      {% if not forloop.last %}<form method="post" action="{% url 'competition:preparation_action' league.id item.player.id 'down' %}">{% csrf_token %}<button class="btn btn-sm" aria-label="Move {{ item.player.first_name }} {{ item.player.last_name }} down">Down</button></form>{% endif %}
+      <form method="post" action="{% url 'competition:preparation_action' league.id item.player.id 'unqueue' %}">{% csrf_token %}<button class="btn btn-sm" aria-label="Remove {{ item.player.first_name }} {{ item.player.last_name }} from draft queue">Remove</button></form>
+    </div>{% endif %}</td>
+  </tr>{% empty %}<tr><td colspan="5">Your available draft queue is empty. Add a player below.</td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+{% endif %}
+<section aria-labelledby="find-heading">
+  <h2 id="find-heading">Find players</h2>
+  <form method="get" class="filters">
+    <label>Player name <input name="q" value="{{ request.GET.q }}" maxlength="100"></label>
+    <label>Position <select name="position"><option value="">All positions</option>{% for position in position_choices %}<option value="{{ position }}" {% if request.GET.position == position %}selected{% endif %}>{{ position }}</option>{% endfor %}</select></label>
+    <label><input type="checkbox" name="available" value="1" {% if available_only %}checked{% endif %}> Available only</label>
+    <button class="btn">Filter</button>
+  </form>
+  <div class="table-wrap"><table><thead><tr><th>Player</th><th>School</th><th>Position</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+  {% for player in page %}<tr>
+    <td><a href="{% url 'competition:player_detail' league.id player.id %}">{{ player.first_name }} {{ player.last_name }}</a></td><td>{{ player.real_team.name }}</td><td>{{ player.position }}</td><td>{% if player.is_available %}Available{% else %}Rostered{% endif %}</td>
+    <td><div class="actions">
+      {% if watch_enabled %}<form method="post" action="{% url 'competition:preparation_action' league.id player.id 'watch' %}">{% csrf_token %}<button class="btn btn-sm" {% if player.is_watched %}disabled{% endif %} aria-label="Watch {{ player.first_name }} {{ player.last_name }}">{% if player.is_watched %}Watching{% else %}Watch{% endif %}</button></form>{% endif %}
+      {% if queue_enabled and queue_editable and player.is_available %}<form method="post" action="{% url 'competition:preparation_action' league.id player.id 'queue' %}">{% csrf_token %}<button class="btn btn-sm" {% if player.is_queued %}disabled{% endif %} aria-label="Add {{ player.first_name }} {{ player.last_name }} to draft queue">{% if player.is_queued %}Queued{% else %}Queue{% endif %}</button></form>{% endif %}
+    </div></td>
+  </tr>{% empty %}<tr><td colspan="5">No players match these filters.</td></tr>{% endfor %}
+  </tbody></table></div>
+  {% include 'competition/pagination.html' %}
+</section>
+{% endblock %}

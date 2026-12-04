@@ -292,3 +292,4 @@ class CoachLineup(models.Model):
 
 
 from .operations_models import LeaguePolicy, SiteAudit  # noqa: E402,F401
+from .preparation import DraftQueueItem, WatchedPlayer  # noqa: E402,F401
