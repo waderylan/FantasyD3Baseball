@@ -2156,6 +2156,192 @@
       },
       "metadata": "ec50a5db0ae410cd004ea2b6a9f46fb1eb604ae786d31eaa682a95dcac99ab42.source.json",
       "sha256": "ec50a5db0ae410cd004ea2b6a9f46fb1eb604ae786d31eaa682a95dcac99ab42"
+    },
+    {
+      "label": "Centenary (N.J.)",
+      "game": {
+        "away_score": 0,
+        "away_source": {
+          "aliases": [
+            "TCNJ"
+          ],
+          "athletics_url": "http://www.tcnjathletics.com",
+          "logo_url": "https://njacsports.com/images/2022/7/3/TCNJ_copy_45.png"
+        },
+        "away_team_name": "TCNJ",
+        "box_score_url": "https://njacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPLIltQIpIkX2FinI2lKdZ4420gtcfDNw2EaYE5ro0us5fKZRsiBNBlabb4CZGCFpw%2BT01riymHMfWL1%2FIa7Nr6bGtpZHnZPyUEeW1vnor0QQvd2L5csHpOEIEDKwiC3Qg&path=baseball",
+        "date": "2026-03-18",
+        "game_number": 1,
+        "game_time": "6:30 P.M.",
+        "home_score": 4,
+        "home_source": {
+          "aliases": [],
+          "athletics_url": "http://www.centenarycyclones.com",
+          "logo_url": ""
+        },
+        "home_team_name": "Centenary",
+        "source_details": {
+          "all_day": false,
+          "display_fixture_key": "v1:96e68ba550763c67a190be4b4b1d6343f4fd0d63a28fa737715062d2ba7ef7ca",
+          "event_id": "109416",
+          "event_status": "O",
+          "local_datetime": "2026-03-18T18:30:00",
+          "location_indicator": "N",
+          "neutral_hometeam": false,
+          "result_status": "L",
+          "result_text": "L 0-4",
+          "tba": false,
+          "utc_datetime": "2026-03-18T22:30:00"
+        },
+        "source_event_id": "njac:baseball:109416",
+        "source_timezone": "ET",
+        "source_url": "https://njacsports.com/calendar.aspx?path=baseball",
+        "sport": "baseball",
+        "start_time_utc": "2026-03-18T22:30:00Z",
+        "status": "FINAL"
+      },
+      "metadata": "f01645525d2e0afeceb576f8d230fea97d23d95a5c153973126618940f51e0cc.source.json",
+      "sha256": "f01645525d2e0afeceb576f8d230fea97d23d95a5c153973126618940f51e0cc"
+    },
+    {
+      "label": "Centenary (N.J.)",
+      "game": {
+        "away_score": 0,
+        "away_source": {
+          "aliases": [],
+          "athletics_url": "http://www.centenarycyclones.com",
+          "logo_url": ""
+        },
+        "away_team_name": "Centenary",
+        "box_score_url": "https://njacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPLIltQIpIkX2FinI2lKdZ4420gtcfDNw2EaYE5ro0us6s1d5krqyIpGh3JnXndrJR3K%2FC2WrvPH%2Fkh5rmAKA9oFZ30vP8KUnlIvrsrQZ7qRmtEOra02SM6Tz8wllSpawB&path=softball",
+        "date": "2026-03-18",
+        "game_number": 1,
+        "game_time": "2:00 P.M.",
+        "home_score": 3,
+        "home_source": {
+          "aliases": [
+            "TCNJ"
+          ],
+          "athletics_url": "http://www.tcnjathletics.com",
+          "logo_url": "https://njacsports.com/images/2022/7/3/TCNJ_copy_45.png"
+        },
+        "home_team_name": "TCNJ",
+        "source_details": {
+          "all_day": false,
+          "display_fixture_key": "v1:efcbead121a344191ceaece1071e09253331f3360b2481d6c8e01300210422f7",
+          "event_id": "109806",
+          "event_status": "O",
+          "local_datetime": "2026-03-18T14:00:00",
+          "location_indicator": "N",
+          "neutral_hometeam": null,
+          "result_status": "W",
+          "result_text": "W 3-0",
+          "tba": false,
+          "utc_datetime": "2026-03-18T18:00:00"
+        },
+        "source_event_id": "njac:softball:109806",
+        "source_timezone": "ET",
+        "source_url": "https://njacsports.com/calendar.aspx?path=softball",
+        "sport": "softball",
+        "start_time_utc": "2026-03-18T18:00:00Z",
+        "status": "FINAL"
+      },
+      "metadata": "17e5e8f3b41c6228525e217903677bf2f62dc82d9a3a80d8541ed08e0a7cb5b3.source.json",
+      "sha256": "17e5e8f3b41c6228525e217903677bf2f62dc82d9a3a80d8541ed08e0a7cb5b3"
+    },
+    {
+      "label": "Centenary (N.J.)",
+      "game": {
+        "away_score": 6,
+        "away_source": {
+          "aliases": [
+            "William Paterson",
+            "WPU"
+          ],
+          "athletics_url": "http://www.wpupioneers.com",
+          "logo_url": "https://njacsports.com/images/logos/William_Paterson.png"
+        },
+        "away_team_name": "William Paterson",
+        "box_score_url": "https://njacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPL6cuTOv3wS2cgUEF6BHGixEthZO%2FvC8WU0kFKLbcTfKhSZ9U%2F%2FWiErrftfJKpPQdxbJEi69lKkmUOPNaq8TjEO3vF5fgyhACsugRDDx0Xo8%3D&path=softball",
+        "date": "2026-04-22",
+        "game_number": 1,
+        "game_time": "3:00 P.M.",
+        "home_score": 3,
+        "home_source": {
+          "aliases": [],
+          "athletics_url": "http://www.centenarycyclones.com",
+          "logo_url": ""
+        },
+        "home_team_name": "Centenary University",
+        "source_details": {
+          "all_day": false,
+          "display_fixture_key": "v1:c02255fa74a4bae175e8dfca59b6321b85f3ad06a8e2f4603a0235daf6f5e662",
+          "event_id": "111001",
+          "event_status": "O",
+          "local_datetime": "2026-04-22T15:00:00",
+          "location_indicator": "A",
+          "neutral_hometeam": null,
+          "result_status": "W",
+          "result_text": "W 6-3",
+          "tba": false,
+          "utc_datetime": "2026-04-22T19:00:00"
+        },
+        "source_event_id": "njac:softball:111001",
+        "source_timezone": "ET",
+        "source_url": "https://njacsports.com/calendar.aspx?path=softball",
+        "sport": "softball",
+        "start_time_utc": "2026-04-22T19:00:00Z",
+        "status": "FINAL"
+      },
+      "metadata": "d8a7a441138689c46ea520bd1d62310ae2394034c74a59542c9f70bf52693dd4.source.json",
+      "sha256": "d8a7a441138689c46ea520bd1d62310ae2394034c74a59542c9f70bf52693dd4"
+    },
+    {
+      "label": "Centenary (N.J.)",
+      "game": {
+        "away_score": 10,
+        "away_source": {
+          "aliases": [
+            "William Paterson",
+            "WPU"
+          ],
+          "athletics_url": "http://www.wpupioneers.com",
+          "logo_url": "https://njacsports.com/images/logos/William_Paterson.png"
+        },
+        "away_team_name": "William Paterson",
+        "box_score_url": "https://njacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPL6cuTOv3wS2cgUEF6BHGixEthZO%2FvC8WU0kFKLbcTfKhSZ9U%2F%2FWiErrftfJKpPQdye699et36iwPsjn%2BCCMw1rZJLnb%2BqGIRWwhfSAuW8p8%3D&path=softball",
+        "date": "2026-04-22",
+        "game_number": 2,
+        "game_time": "5:00 P.M.",
+        "home_score": 0,
+        "home_source": {
+          "aliases": [],
+          "athletics_url": "http://www.centenarycyclones.com",
+          "logo_url": ""
+        },
+        "home_team_name": "Centenary University",
+        "source_details": {
+          "all_day": false,
+          "display_fixture_key": "v1:99e5874e3ddff17f803468a12ba48a79cf192799119b3a27c54b6a40a6600e9c",
+          "event_id": "111002",
+          "event_status": "O",
+          "local_datetime": "2026-04-22T17:00:00",
+          "location_indicator": "A",
+          "neutral_hometeam": null,
+          "result_status": "W",
+          "result_text": "W 10-0 (6 Inn.)",
+          "tba": false,
+          "utc_datetime": "2026-04-22T21:00:00"
+        },
+        "source_event_id": "njac:softball:111002",
+        "source_timezone": "ET",
+        "source_url": "https://njacsports.com/calendar.aspx?path=softball",
+        "sport": "softball",
+        "start_time_utc": "2026-04-22T21:00:00Z",
+        "status": "FINAL"
+      },
+      "metadata": "0eb6ea7f813ed134c26549e49881b3d6830d9c7006fd91c8cbdcc246c481557e.source.json",
+      "sha256": "0eb6ea7f813ed134c26549e49881b3d6830d9c7006fd91c8cbdcc246c481557e"
     }
   ],
   "rejected_cases": [

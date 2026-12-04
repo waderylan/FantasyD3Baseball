@@ -87,3 +87,8 @@ class CapturedSchoolLabelTests(SimpleTestCase):
         for qualifier in ('Charlotte', 'N.C.', 'North Carolina'):
             with self.assertRaises(SourceError):
                 _team_label(f'Johnson & Wales ({qualifier}) 8', providence)
+        centenary = {'Centenary University': SOURCE_HOST_ALIASES['centenarycyclones.com']}
+        for qualifier in ('NJ', 'N.J.', 'New Jersey'):
+            self.assertEqual(_team_label(f'Centenary ({qualifier}) 4', centenary), 'Centenary University')
+        with self.assertRaises(SourceError):
+            _team_label('Centenary (LA) 4', centenary)
