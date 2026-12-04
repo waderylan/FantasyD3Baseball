@@ -18,6 +18,7 @@ uv run python manage.py discover_programs --sport baseball --output .local/catal
 - For a published future season, discover official conference membership and validate each roster source before applying. The following 2027 example must fail without writes when official 2027 sources are still unpublished. Read the preview report's member statuses, roster URLs, player/photo counts, failures, and `removed_team_ids` before applying:
 
 ```powershell
+uv run python manage.py setup_catalog --season 2027 --sport baseball --conference liberty --sources-only
 uv run python manage.py discover_catalog --season 2027 --sport baseball --conference liberty --capture-dir .local/catalog-run/captures --output .local/catalog-run/membership-2027-preview.json
 uv run python manage.py discover_catalog --season 2027 --sport baseball --conference liberty --capture-dir .local/catalog-run/captures --output .local/catalog-run/membership-2027-applied.json --apply
 ```
@@ -39,7 +40,7 @@ uv run python manage.py scrape_schedule --season 2026 --sport baseball --confere
 uv run python manage.py scrape_stats --season 2026 --sport baseball --conference liberty --start-date 2026-01-01 --end-date 2026-12-31 --dry-run --capture-dir .local/catalog-run/captures --report .local/catalog-run/stats-preview.json
 ```
 
-- Inspect both previews before applying. The commands refetch their sources on apply; inspect the applied reports too. Each validated source or complete game can be committed separately, so a nonzero exit does not imply the whole run rolled back:
+- Inspect both previews before applying. The commands reuse verified captures unless `--refresh` is supplied; inspect the applied reports too. Each validated source or complete game can be committed separately, so a nonzero exit does not imply the whole run rolled back:
 
 ```powershell
 uv run python manage.py scrape_schedule --season 2026 --sport baseball --conference liberty --start-date 2026-01-01 --end-date 2026-12-31 --capture-dir .local/catalog-run/captures --report .local/catalog-run/schedule-applied.json
@@ -51,7 +52,7 @@ uv run python manage.py backtest_season --season 2026 --sport baseball --confere
 - Run authorization and backup regressions after editing operator code, and source regressions after adapter changes:
 
 ```powershell
-uv run python manage.py test league.test_catalog_permissions league.test_catalog_backup league.test_sources
+uv run python manage.py test league.test_catalog_permissions league.test_catalog_backup league.test_sources --settings=fantasy_baseball.test_settings
 ```
 
 - Do not run remote send/export flags as part of this local workflow. Read each command's `--help` when working on a newer checkout to confirm its current arguments.
@@ -63,8 +64,16 @@ uv run python manage.py reconcile_catalog --season 2026 --sport baseball --confe
 uv run python manage.py backup_catalog --output .local/catalog-run/before-identity-reconciliation.sqlite3
 uv run python manage.py reconcile_catalog --season 2026 --sport baseball --conference liberty --apply --actor rwade --report .local/catalog-run/identity-applied.json
 uv run python manage.py reconcile_catalog --season 2026 --sport baseball --conference liberty --dry-run --report .local/catalog-run/identity-after.json
-uv run python manage.py test league.test_catalog_reconciliation
+uv run python manage.py test league.test_catalog_reconciliation --settings=fantasy_baseball.test_settings
 ```
 
 - Reconciliation applies only the reviewed evidence rules in `league/catalog_reconciliation.py`. It merges the legacy Sergio split, attaches Bard's official identities, and reconciles Union's Ben/Benjamin nickname. New ambiguous names, conflicting official IDs, overlapping ownership, incompatible live slots, conflicting statistics, and historical lineup/draft collisions stop the entire transaction. A normal league commissioner cannot apply a plan. Original merged player rows, identical redundant statistics, source hashes, and every reference mapping remain in protected `SiteAudit` records.
 - A current roster omission alone never authorizes deleting a player. The report preserves St. Lawrence's Lukas Sharrock because an official 2026 preview names him among returning sophomores; it does not infer a biography ID or departure date. His current-roster comparison remains a separate unresolved coverage item. An empty reconciliation change list proves the reviewed identity corrections are complete, not that all roster or season statistics audits pass.
+
+- Check stored source consistency before and after an import. This command never fetches sources or repairs records. A nonzero exit means the report contains errors requiring evidence-backed correction:
+
+```powershell
+uv run python manage.py audit_catalog --season 2026 --sport all --report .local/catalog-run/catalog-integrity.json
+```
+
+- For broad parser validation, run full date windows without `--limit`; a sample cannot establish full-season behavior. Use an isolated `FANTASY_DATABASE_PATH`, captured responses, and `--dry-run` for checks that must not alter catalog records. Keep per-source outcomes, source hashes, and independent cumulative comparisons separate from parser-only success.

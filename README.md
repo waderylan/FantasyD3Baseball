@@ -109,6 +109,7 @@ uv run python manage.py check
 uv run python manage.py makemigrations --check --dry-run
 uv run python manage.py test --settings=fantasy_baseball.test_settings
 uv run python manage.py backtest_sources --report .local/source-replay.json
+uv run python manage.py audit_catalog --season 2026 --sport all --report .local/catalog-integrity.json
 ```
 
 The test suite includes captured official rosters for all ten conferences, independent source parsing checks, authorization, demo isolation, concurrent SQLite draft/roster/invitation writes, migrations, historical scoring, and bounded-query standings.
