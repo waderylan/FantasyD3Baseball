@@ -1,9 +1,10 @@
 """Season and identity validation for automatic official roster recovery."""
+import os
 from unittest.mock import patch
 
 from django.test import SimpleTestCase
 
-from league.roster_recovery import biography_position, parse_roster_with_biographies, recover_roster
+from league.roster_recovery import biography_position, fetch_rendered_roster, parse_roster_with_biographies, recover_roster
 from league.sources import SourceError
 
 
@@ -24,6 +25,22 @@ BIO_URL = 'https://example.edu/sports/softball/roster/jane-player/42'
 
 
 class RosterRecoveryTests(SimpleTestCase):
+    def test_offline_rendering_stops_before_dns_and_browser_start(self):
+        for value in ('1', 'TRUE', 'yes'):
+            with self.subTest(value=value), patch.dict(os.environ, {'FANTASY_SOURCE_OFFLINE': value}), \
+                    patch('league.roster_recovery._public_url', side_effect=AssertionError('Offline DNS lookup')), \
+                    patch.dict('sys.modules', {'playwright.sync_api': None}):
+                with self.assertRaisesMessage(SourceError, 'offline source mode'):
+                    fetch_rendered_roster(URL, season=2026, sport='softball')
+
+    def test_cached_challenge_cannot_escape_offline_mode_through_browser_recovery(self):
+        with patch.dict(os.environ, {'FANTASY_SOURCE_OFFLINE': '1'}), \
+                patch('league.roster_recovery.fetch_source', return_value=b'JavaScript is disabled'), \
+                patch('league.roster_recovery._public_url', side_effect=AssertionError('Offline DNS lookup')), \
+                patch.dict('sys.modules', {'playwright.sync_api': None}):
+            with self.assertRaisesMessage(SourceError, 'offline source mode'):
+                recover_roster(athletics_url='https://example.edu', season=2026, sport='softball')
+
     def test_uses_exact_season_historical_position_after_current_year_redirect(self):
         proof = biography_position(BIO.format(position='Catcher'), source_url=BIO_URL,
                                    season=2026, sport='softball', player_name='Jane Player')

@@ -5,6 +5,7 @@ content only; browser cookies and storage are discarded after each request.
 """
 import hashlib
 import json
+import os
 import re
 import urllib.parse
 from pathlib import Path
@@ -131,6 +132,8 @@ def parse_roster_with_biographies(content, *, source_url, season, sport='basebal
 
 def fetch_rendered_roster(url, *, season, sport, capture_dir=None):
     """Render a public roster in a fresh browser; save no authentication state."""
+    if os.environ.get('FANTASY_SOURCE_OFFLINE', '').lower() in ('1', 'true', 'yes'):
+        raise SourceError('Browser recovery is unavailable; offline source mode blocks network requests.')
     try:
         from playwright.sync_api import Error as BrowserError, sync_playwright
     except ImportError as exc:
