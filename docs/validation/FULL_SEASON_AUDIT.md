@@ -1,5 +1,6 @@
 # Full-season source audit
 
+- This is the fixed read-only measurement of all 5,675 captured final event records. [Reviewed fixture identities](../../league/source_fixtures/fixture_identity_reviews2026/README.md) map four duplicate events to 5,671 final contexts. [Actual database application](FULL_SEASON_IMPORT.md) and the [independent cumulative comparison](CUMULATIVE_SEASON_AUDIT.md) record the completed import and its remaining differences separately.
 - Observed December 4, 2026: **5,675 discovered final event contexts attempted, 4,737 fully validated, and 938 rejected.** All twenty configured conference/sport feeds completed.
 - Calendars contain 6,088 valid scheduled contexts, 5,675 finals, and 5,664 finals with box-score URLs. Nine additional malformed calendar records remain quarantined; one exact duplicate is retained in provenance.
 - Counts describe conference event contexts. The same physical game can appear in multiple conferences; these totals are not a deduplicated count of real-world games.

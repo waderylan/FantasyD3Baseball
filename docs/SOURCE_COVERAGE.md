@@ -14,21 +14,26 @@
 
 ## Games and statistics
 
-- Full-year calendars contain **6,088 valid scheduled contexts, 5,675 finals, and 5,664 finals with box-score URLs**. Nine malformed final records remain quarantined; one exact duplicate is retained in provenance.
-- Counts are per conference/sport event context. A physical game can appear in more than one conference.
+- All twenty captured calendars were audited across **5,675 final event records**. Reviewed school schedules and native box scores identify four duplicate event contexts, producing **5,671 reviewed final contexts**. Nine malformed final calendar records remain quarantined.
+- Counts are per conference/sport event context. A physical game can appear in more than one conference. The [reviewed fixture evidence](../league/source_fixtures/fixture_identity_reviews2026/README.md) records four exact event aliases, Keene's corrected doubleheader ordinal, and Emerson's independently validated second-game replacement.
 
-| Full offline source audit | Result |
+| Measured database and cumulative checks | Result |
 | --- | ---: |
-| Final contexts attempted | 5,675 |
-| Adapter payloads parsed | 5,086 |
-| Calendar scores and independent totals validated | 5,079 |
-| Complete roster identity preparation accepted | 4,737 |
-| Rejected with recorded reasons | 938 |
-| Accepted player-log rows prepared | 104,731 |
-| Accepted official-school recoveries | 21 |
+| Stored physical games | 4,609 |
+| Stored batting rows | 90,199 |
+| Stored pitching rows | 17,747 |
+| Independent conference cumulative sources | 20 |
+| Annual program totals compared | 193 |
+| Programs matching every published field | 8 |
+| Programs with remaining differences | 185 |
+| Imported values below published totals | 3,424 |
+| Imported values above published totals | 47 |
 
-- All twenty feeds completed with no unexpected exceptions. Rejections include unresolved player identities, unrecognized school displays, unavailable captures, contradictory dates/opponents, and published score conflicts. The importer does not guess players or coerce malformed statistics to zero.
-- [Full-season audit](validation/FULL_SEASON_AUDIT.md) provides per-feed counts, failure categories, concrete source URLs, reproduction commands, and a sanitized compressed manifest containing every outcome.
+- [Full-season source audit](validation/FULL_SEASON_AUDIT.md) preserves every captured final-context outcome, per-feed counts, failure categories, source URLs, and reproduction commands. Its fixed read-only measurement includes the four event records covered by the reviewed duplicate aliases.
+- [Actual import proof](validation/FULL_SEASON_IMPORT.md) measures database application. [Independent cumulative comparison](validation/CUMULATIVE_SEASON_AUDIT.md) checks the completed immutable database against twenty separate official overall batting/pitching publications.
+- The cumulative comparison covers 4,053 fields. Its 3,471 differences include coverage gaps and conflicting publications. Forty-seven excess values affect 17 program/sport scopes; captured regressions preserve six specific school/conference publication differences.
+- Separate opposing-side checks find five hit-total conflicts across four games whose conference publishers report different complete versions. Those source-version conflicts remain explicit; no unsupported value is selected to make the totals agree.
+- Source-format, roster-identity, missing-capture, contradictory date/opponent, and persistence-proof failures remain excluded from the relevant imports. The importer does not guess players or coerce malformed statistics to zero.
 - The [bounded fixture report](validation/GAME_COVERAGE.md) documents the separate earliest-five-per-feed regression corpus. It is not the full-season import result.
 - Read-only source validation, actual database application, and independent cumulative reconciliation are separate checks. A fully reconciled 2026 season across all ten conferences has not been established.
 

@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "season": 2026,
+  "observed_at": "2026-12-04T22:41:12.049246+00:00",
+  "comparison_code_revision": "9f52a20d66289cd9fe8155a8d5707689dccecfdb",
+  "database": {
+    "season": 2026,
+    "captured_at": "2026-12-04T22:40:58.801237+00:00",
+    "source_sha256": "db054bd31c735e79ef8c218a9cf945a935cc6b1d07183d115402e3d57d38cb7e",
+    "snapshot_sha256": "db054bd31c735e79ef8c218a9cf945a935cc6b1d07183d115402e3d57d38cb7e",
+    "source_code_revision": "a011b4f",
+    "counts": {
+      "league_realgame": 4609,
+      "league_hittinggamelog": 90199,
+      "league_pitchinggamelog": 17747,
+      "league_player": 5859,
+      "league_conferencemembership": 193
+    },
+    "unknown_positions": 49,
+    "copy_method": "sqlite_backup_api",
+    "immutable_readonly": true
+  },
+  "database_sha256_unchanged": true,
+  "offline": true,
+  "database_writes": false,
+  "summary": {
+    "above_published": 47,
+    "above_published_team_scopes": 17,
+    "below_published": 3424,
+    "different_teams": 185,
+    "feeds": 20,
+    "matched_teams": 8,
+    "stat_differences": 3471,
+    "teams": 193,
+    "stat_comparisons": 4053,
+    "matching_stat_values": 582
+  },
+  "feeds": [
+    {
+      "conference": "cciw",
+      "sport": "baseball",
+      "teams": 9,
+      "matched": 0,
+      "different": 9,
+      "stat_differences": 185
+    },
+    {
+      "conference": "cciw",
+      "sport": "softball",
+      "teams": 9,
+      "matched": 0,
+      "different": 9,
+      "stat_differences": 175
+    },
+    {
+      "conference": "centennial",
+      "sport": "baseball",
+      "teams": 10,
+      "matched": 0,
+      "different": 10,
+      "stat_differences": 166
+    },
+    {
+      "conference": "centennial",
+      "sport": "softball",
+      "teams": 9,
+      "matched": 0,
+      "different": 9,
+      "stat_differences": 148
+    },
+    {
+      "conference": "empire8",
+      "sport": "baseball",
+      "teams": 9,
+      "matched": 0,
+      "different": 9,
+      "stat_differences": 185
+    },
+    {
+      "conference": "empire8",
+      "sport": "softball",
+      "teams": 12,
+      "matched": 1,
+      "different": 11,
+      "stat_differences": 185
+    },
+    {
+      "conference": "liberty",
+      "sport": "baseball",
+      "teams": 11,
+      "matched": 1,
+      "different": 10,
+      "stat_differences": 161
+    },
+    {
+      "conference": "liberty",
+      "sport": "softball",
+      "teams": 8,
+      "matched": 0,
+      "different": 8,
+      "stat_differences": 149
+    },
+    {
+      "conference": "littleeast",
+      "sport": "baseball",
+      "teams": 9,
+      "matched": 1,
+      "different": 8,
+      "stat_differences": 158
+    },
+    {
+      "conference": "littleeast",
+      "sport": "softball",
+      "teams": 9,
+      "matched": 0,
+      "different": 9,
+      "stat_differences": 168
+    },
+    {
+      "conference": "nescac",
+      "sport": "baseball",
+      "teams": 10,
+      "matched": 2,
+      "different": 8,
+      "stat_differences": 145
+    },
+    {
+      "conference": "nescac",
+      "sport": "softball",
+      "teams": 10,
+      "matched": 1,
+      "different": 9,
+      "stat_differences": 155
+    },
+    {
+      "conference": "newmac",
+      "sport": "baseball",
+      "teams": 9,
+      "matched": 0,
+      "different": 9,
+      "stat_differences": 180
+    },
+    {
+      "conference": "newmac",
+      "sport": "softball",
+      "teams": 11,
+      "matched": 0,
+      "different": 11,
+      "stat_differences": 212
+    },
+    {
+      "conference": "njac",
+      "sport": "baseball",
+      "teams": 10,
+      "matched": 0,
+      "different": 10,
+      "stat_differences": 205
+    },
+    {
+      "conference": "njac",
+      "sport": "softball",
+      "teams": 10,
+      "matched": 0,
+      "different": 10,
+      "stat_differences": 200
+    },
+    {
+      "conference": "odac",
+      "sport": "baseball",
+      "teams": 11,
+      "matched": 1,
+      "different": 10,
+      "stat_differences": 198
+    },
+    {
+      "conference": "odac",
+      "sport": "softball",
+      "teams": 11,
+      "matched": 0,
+      "different": 11,
+      "stat_differences": 210
+    },
+    {
+      "conference": "wiac",
+      "sport": "baseball",
+      "teams": 8,
+      "matched": 1,
+      "different": 7,
+      "stat_differences": 124
+    },
+    {
+      "conference": "wiac",
+      "sport": "softball",
+      "teams": 8,
+      "matched": 0,
+      "different": 8,
+      "stat_differences": 162
+    }
+  ],
+  "artifact": {
+    "file": "season_comparison.json.gz",
+    "sha256": "ec902322f22889a6dd988f3e6d3f9262b9b78a543e741925b8e5c69816fcd4af",
+    "uncompressed_bytes": 845142,
+    "compressed_bytes": 60741
+  }
+}
