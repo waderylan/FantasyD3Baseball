@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "season": 2026,
+  "sport": "all",
+  "conferences": [],
+  "limit": null,
+  "available_games": 4609,
+  "games_scoped": 4609,
+  "sample_games_excluded": 0,
+  "truncated": false,
+  "checked_fields": [
+    "runs",
+    "hits",
+    "bb",
+    "so",
+    "hr"
+  ],
+  "checked_opposing_pairs": 3876,
+  "field_comparisons": 19380,
+  "conflicting_opposing_pairs": 5,
+  "field_difference_count": 5,
+  "review_count": 4,
+  "review_only": true,
+  "automatic_actions": 0,
+  "source_linkage_limitation": "RealGame.source_url can retain the first publisher. ScheduledGame links establish calendar fixture associations, not which publisher supplied each stored player row. Missing or ambiguous evidence does not authorize selecting a publisher or correcting statistics.",
+  "completeness_limit": "Complete stored sides means both hitting and pitching rows exist for each participant with the requested season and sport. It does not prove every official player appearance was imported.",
+  "missing_side_games": 2671,
+  "missing_program_sides": 2671,
+  "skipped_game_count": 0,
+  "complete_side_games_checked": 1938,
+  "status": "review",
+  "database_sha256": "db054bd31c735e79ef8c218a9cf945a935cc6b1d07183d115402e3d57d38cb7e",
+  "database_sha256_unchanged": true,
+  "artifact": {
+    "file": "cross_side_diagnostic.json.gz",
+    "sha256": "683ca6787930f3817de6f10c3b1d91c574ab704a968fa631a615a26ff5c1d76b",
+    "uncompressed_bytes": 1974924,
+    "compressed_bytes": 296388
+  }
+}

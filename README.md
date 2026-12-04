@@ -132,6 +132,7 @@ uv run python manage.py makemigrations --check --dry-run
 uv run python manage.py test --settings=fantasy_baseball.test_settings
 uv run python manage.py backtest_sources --report .local/source-replay.json
 uv run python manage.py audit_catalog --season 2026 --sport all --report .local/catalog-integrity.json
+uv run python manage.py audit_cross_side_stats --season 2026 --sport all --report .local/opposing-stat-review.json
 ```
 
 The test suite includes captured official rosters for all ten conferences, independent source parsing checks, authorization, demo isolation, concurrent SQLite draft/roster/invitation writes, migrations, historical scoring, and bounded-query standings.
@@ -143,6 +144,8 @@ uv run python manage.py backtest_season --season 2026 --sport baseball --confere
 ```
 
 A partial import or source disagreement must fail this audit. Capture and replay evidence does not substitute for full-season statistical agreement.
+
+`audit_cross_side_stats` separately compares opposing stored runs, hits, walks, strikeouts, and home runs. It requires both programs to have batting and pitching rows for the requested season/sport. Missing sides and invalid identity scopes remain visible. Publication differences produce nonfatal `review_count` findings with game IDs, exact values, retained primary URLs, and verified calendar-linked URLs; they never authorize automatic corrections. Repeat `--conference` to select annual memberships, or add a positive `--limit` for an explicitly truncated sample. A retained game URL does not establish which publisher supplied each player row.
 
 ## Documentation
 

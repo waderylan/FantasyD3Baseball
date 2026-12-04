@@ -96,6 +96,12 @@ uv run python manage.py test league.test_catalog_reconciliation --settings=fanta
 uv run python manage.py audit_catalog --season 2026 --sport all --report .local/catalog-run/catalog-integrity.json
 ```
 
+- Review opposing stored raw statistics separately. Findings are nonfatal and never select a corrected publisher version. Missing program sides are reported without substituting zero. Calendar-linked URLs require the primary URL's verified fixture signature; they do not establish per-player-row provenance:
+
+```powershell
+uv run python manage.py audit_cross_side_stats --season 2026 --sport all --report .local/catalog-run/opposing-stat-review.json
+```
+
 - For broad parser validation, run full date windows without `--limit`; a sample cannot establish full-season behavior. Use an isolated `FANTASY_DATABASE_PATH`, captured responses, and `--dry-run` for checks that must not alter catalog records. Keep per-source outcomes, source hashes, and independent cumulative comparisons separate from parser-only success.
 - Preview existing fixture corrections against a complete local source cache. This command never downloads missing evidence. Back up the configured database before applying:
 

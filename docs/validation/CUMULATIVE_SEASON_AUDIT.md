@@ -77,6 +77,8 @@
 
 - Both official versions are captured for every case. Each source agrees internally; the conflicting totals arise when separate conference imports contribute different program sides to one physical game. No overlapping player rows were overwritten in these four merges.
 - Opposing-side checks require both program sides to have stored logs. Games with only one imported program side cannot establish this agreement.
+- The reusable read-only `audit_cross_side_stats` command reproduces all 3,876 pairs and five hit differences on the immutable import: four nonfatal game reviews, 2,671 games missing one program side, and no skipped invalid-identity games. It records exact game IDs and fields. Alternate calendar URLs require the same verified fixture signature as the primary URL. These links establish fixture associations; the retained primary URL can be the first publisher and does not establish per-player-row provenance.
+- [Diagnostic summary](cumulative2026/cross_side_summary.json) records the scope, database checksum, and compressed report digest. The [complete diagnostic report](cumulative2026/cross_side_diagnostic.json.gz) preserves all four game reviews, eight verified calendar source links, and every missing program side. Thirteen focused cross-side and stored-signature tests pass, including all five fields, incomplete sides, annual membership, sample/mixed-sport isolation, invalid log identities, and ambiguous calendar evidence.
 - [Every conflicting source pair](cumulative2026/cross_publisher_hits.json) records the eight URLs, body digests, internally published values, and stored conflicts. The [captured regression manifest](../../league/source_fixtures/cumulative_discrepancies2026/manifest.json) includes all eight complete bodies. These are unresolved source-version conflicts; a passing catalog audit does not prove cross-publisher totals agree.
 
 ## Evidence and reproduction
@@ -94,7 +96,9 @@ $env:FANTASY_DATABASE_PATH = ([uri]$taskCumulativeDb).AbsoluteUri + '?mode=ro&im
 uv run python manage.py restore_source_cache --manifest league/source_fixtures/cumulative2026/manifest.json --cache-dir .local/cumulative-cache
 uv run python manage.py backtest_season --season 2026 --sport baseball --conference all --capture-dir .local/cumulative-cache --report .local/cumulative-baseball.json
 uv run python manage.py backtest_season --season 2026 --sport softball --conference all --capture-dir .local/cumulative-cache --report .local/cumulative-softball.json
+uv run python manage.py audit_cross_side_stats --season 2026 --sport all --conference all --report .local/cross-side-review.json
 uv run python manage.py test league.test_cumulative_audit league.test_cumulative_discrepancies --settings=fantasy_baseball.test_settings
+uv run python manage.py test league.test_cross_side_audit --settings=fantasy_baseball.test_settings
 ```
 
 - Use an immutable copy of the intended import database. The response fixtures reproduce the independent published values; an empty or different database will produce different import differences.
