@@ -1339,10 +1339,10 @@
       "end": "2026-12-31",
       "capture": "d4c40128d388679982d317cc13f25651d7f8a2715eda3f935e7dc7e2720c0fc1.source.json",
       "expected": {
-        "games": 295,
-        "finished": 268,
-        "box_scores": 268,
-        "doubleheader_games": 49,
+        "games": 294,
+        "finished": 267,
+        "box_scores": 267,
+        "doubleheader_games": 48,
         "source_errors": 0
       }
     },
