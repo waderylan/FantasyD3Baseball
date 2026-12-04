@@ -17,9 +17,10 @@ from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 from django.views.decorators.cache import never_cache
 
-from league.models import Coach, Player, RealGame, ScheduledGame, SLOT_CHOICES, SLOT_LIMITS
+from league.models import Coach, Player, RealGame, ScheduledGame
 from . import forms, services, scoring
-from .models import League, Team, Invitation, Draft, Week, Matchup, RosterEntry, Activity, Trade, StatDispute
+from .models import (Activity, Draft, Invitation, League, Matchup, RosterEntry,
+                     SLOT_CHOICES, SLOT_LIMITS, StatDispute, Team, Trade, Week)
 
 
 def member(view):
