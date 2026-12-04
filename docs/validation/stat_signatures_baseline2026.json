@@ -1,0 +1,2577 @@
+{
+  "schema": 1,
+  "season": 2026,
+  "sport": "all",
+  "conferences": [],
+  "games_scoped": 4610,
+  "games_with_stored_statistics": 4610,
+  "review_count": 5,
+  "review_only": true,
+  "review_items": [
+    {
+      "code": "identical_stored_statistics",
+      "date": "2026-03-07",
+      "sport": "baseball",
+      "stat_signature_sha256": "146ca3ad9218fc5dc134598dbcb112a0ae7892aab3eedaa5a73042e9d4e9c1cf",
+      "teams": [
+        {
+          "id": 177,
+          "name": "Keene State College",
+          "abbreviation": "LITKEENE"
+        },
+        {
+          "id": 413,
+          "name": "Cal Lutheran",
+          "abbreviation": "XFB74F4EC"
+        }
+      ],
+      "games": [
+        {
+          "id": 996,
+          "game_number": 1,
+          "source_url": "https://littleeast.com/boxscore.aspx?id=JcLFfL9RUu0H5ystoOMbjQy54U2krPTgVAfwgg0Yz7xvHzx7FnpI7aGxOvkkcK6ULY3KVdy78FPfRKPzywJFxzJKuInZghaZXdrU7vgL9aQffWAGAMbRuTqqONWtKhume%2FsXMa%2BquBZ%2FviellhKkOSDSX3hFg7JRO98av9EJtnM%3D&path=baseball",
+          "home_team_id": 413,
+          "away_team_id": 177,
+          "winner_id": 413
+        },
+        {
+          "id": 997,
+          "game_number": 2,
+          "source_url": "https://littleeast.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPO4BxCr0XsczqA9v1AsepLUpmnMvIqmt8yQxvEHwPZTxZP6ZYZrU7QuTF2jCUzxzcryaAinqbxLB66aZVl1yBYWKpuChdcgbMdNM9ikIBZGc%3D&path=baseball",
+          "home_team_id": 413,
+          "away_team_id": 177,
+          "winner_id": 413
+        }
+      ],
+      "log_counts": {
+        "hitting": 19,
+        "pitching": 4
+      },
+      "participants_without_stored_logs": [
+        413
+      ],
+      "player_identities": [
+        {
+          "player_id": 1386,
+          "team_id": 177,
+          "season": 2026,
+          "source_id": "12153"
+        },
+        {
+          "player_id": 1387,
+          "team_id": 177,
+          "season": 2026,
+          "source_id": "12165"
+        },
+        {
+          "player_id": 1390,
+          "team_id": 177,
+          "season": 2026,
+          "source_id": "12166"
+        },
+        {
+          "player_id": 1392,
+          "team_id": 177,
+          "season": 2026,
+          "source_id": "12172"
+        },
+        {
+          "player_id": 1394,
+          "team_id": 177,
+          "season": 2026,
+          "source_id": "12161"
+        },
+        {
+          "player_id": 1397,
+          "team_id": 177,
+          "season": 2026,
+          "source_id": "12141"
+        },
+        {
+          "player_id": 1400,
+          "team_id": 177,
+          "season": 2026,
+          "source_id": "12143"
+        },
+        {
+          "player_id": 1402,
+          "team_id": 177,
+          "season": 2026,
+          "source_id": "12168"
+        },
+        {
+          "player_id": 1404,
+          "team_id": 177,
+          "season": 2026,
+          "source_id": "12173"
+        },
+        {
+          "player_id": 1405,
+          "team_id": 177,
+          "season": 2026,
+          "source_id": "12148"
+        },
+        {
+          "player_id": 1407,
+          "team_id": 177,
+          "season": 2026,
+          "source_id": "12169"
+        },
+        {
+          "player_id": 1408,
+          "team_id": 177,
+          "season": 2026,
+          "source_id": "12164"
+        },
+        {
+          "player_id": 1409,
+          "team_id": 177,
+          "season": 2026,
+          "source_id": "12144"
+        },
+        {
+          "player_id": 1410,
+          "team_id": 177,
+          "season": 2026,
+          "source_id": "12156"
+        },
+        {
+          "player_id": 1416,
+          "team_id": 177,
+          "season": 2026,
+          "source_id": "12150"
+        },
+        {
+          "player_id": 1417,
+          "team_id": 177,
+          "season": 2026,
+          "source_id": "12330"
+        },
+        {
+          "player_id": 1420,
+          "team_id": 177,
+          "season": 2026,
+          "source_id": "12160"
+        },
+        {
+          "player_id": 1421,
+          "team_id": 177,
+          "season": 2026,
+          "source_id": "12328"
+        },
+        {
+          "player_id": 1422,
+          "team_id": 177,
+          "season": 2026,
+          "source_id": "12332"
+        }
+      ],
+      "statistics": {
+        "hitting": [
+          {
+            "player_id": 1386,
+            "ab": 3,
+            "runs": 0,
+            "hits": 1,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 1,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 1387,
+            "ab": 3,
+            "runs": 0,
+            "hits": 1,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 2,
+            "sb": 1,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 1390,
+            "ab": 3,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 1392,
+            "ab": 1,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 1,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 1394,
+            "ab": 3,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 1397,
+            "ab": 1,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 1,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 1400,
+            "ab": 1,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 1,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 1402,
+            "ab": 3,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 1,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 1404,
+            "ab": 1,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 1405,
+            "ab": 3,
+            "runs": 0,
+            "hits": 2,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 1,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 1407,
+            "ab": 3,
+            "runs": 0,
+            "hits": 1,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 1,
+            "so": 0,
+            "sb": 1,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 1408,
+            "ab": 0,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 1,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 1409,
+            "ab": 1,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 1,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 1410,
+            "ab": 2,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 2,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 1416,
+            "ab": 4,
+            "runs": 0,
+            "hits": 1,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 1417,
+            "ab": 0,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 1420,
+            "ab": 0,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 1421,
+            "ab": 0,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 1422,
+            "ab": 0,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          }
+        ],
+        "pitching": [
+          {
+            "player_id": 1417,
+            "outs": 6,
+            "hits": 5,
+            "runs": 6,
+            "er": 6,
+            "bb": 5,
+            "so": 0,
+            "hr": 1,
+            "win": false,
+            "loss": true,
+            "save_game": false
+          },
+          {
+            "player_id": 1420,
+            "outs": 2,
+            "hits": 0,
+            "runs": 4,
+            "er": 1,
+            "bb": 2,
+            "so": 0,
+            "hr": 0,
+            "win": false,
+            "loss": false,
+            "save_game": false
+          },
+          {
+            "player_id": 1421,
+            "outs": 12,
+            "hits": 3,
+            "runs": 0,
+            "er": 0,
+            "bb": 3,
+            "so": 2,
+            "hr": 0,
+            "win": false,
+            "loss": false,
+            "save_game": false
+          },
+          {
+            "player_id": 1422,
+            "outs": 4,
+            "hits": 3,
+            "runs": 5,
+            "er": 4,
+            "bb": 2,
+            "so": 2,
+            "hr": 0,
+            "win": false,
+            "loss": false,
+            "save_game": false
+          }
+        ]
+      },
+      "review_only": true,
+      "instruction": "Compare official schedules, distinct game sources and published cumulative totals. Identical statistics alone do not authorize combining or deleting games."
+    },
+    {
+      "code": "identical_stored_statistics",
+      "date": "2026-03-12",
+      "sport": "softball",
+      "stat_signature_sha256": "57e70bc6eb2c1bda9dbc2c01ae95b5e816c467fe06e4b0ce75f356ab6621ab7a",
+      "teams": [
+        {
+          "id": 185,
+          "name": "Vermont State University Castleton",
+          "abbreviation": "LITCASTLET"
+        },
+        {
+          "id": 791,
+          "name": "Gwynedd Mercy University",
+          "abbreviation": "XE028C58F"
+        }
+      ],
+      "games": [
+        {
+          "id": 3153,
+          "game_number": 1,
+          "source_url": "https://littleeast.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPtrkJai4yqdSFT6NCHPJI7bJy5qu%2BNT5rTwbh7alJjntwHtMJVO%2BH7VNev0ONX7VAf3YP%2BCJaa09hM0V5G7khFYR35U6fzyC4oiy3DUsUIeGhq8OwmybmByTUO7dV94Hj&path=softball",
+          "home_team_id": 185,
+          "away_team_id": 791,
+          "winner_id": 185
+        },
+        {
+          "id": 3154,
+          "game_number": 2,
+          "source_url": "https://littleeast.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPtrkJai4yqdSFT6NCHPJI7bJy5qu%2BNT5rTwbh7alJjntwHtMJVO%2BH7VNev0ONX7VAqGx83rFZShUMQadP5b%2BbbtPE7J0ZEs%2BsY3r0u537E5pOdJrhlqYs8IWqi4fvNnaY&path=softball",
+          "home_team_id": 185,
+          "away_team_id": 791,
+          "winner_id": 185
+        }
+      ],
+      "log_counts": {
+        "hitting": 15,
+        "pitching": 3
+      },
+      "participants_without_stored_logs": [
+        791
+      ],
+      "player_identities": [
+        {
+          "player_id": 5587,
+          "team_id": 185,
+          "season": 2026,
+          "source_id": "13201"
+        },
+        {
+          "player_id": 5588,
+          "team_id": 185,
+          "season": 2026,
+          "source_id": "13202"
+        },
+        {
+          "player_id": 5589,
+          "team_id": 185,
+          "season": 2026,
+          "source_id": "13200"
+        },
+        {
+          "player_id": 5590,
+          "team_id": 185,
+          "season": 2026,
+          "source_id": "13207"
+        },
+        {
+          "player_id": 5592,
+          "team_id": 185,
+          "season": 2026,
+          "source_id": "13210"
+        },
+        {
+          "player_id": 5594,
+          "team_id": 185,
+          "season": 2026,
+          "source_id": "13204"
+        },
+        {
+          "player_id": 5595,
+          "team_id": 185,
+          "season": 2026,
+          "source_id": "13197"
+        },
+        {
+          "player_id": 5596,
+          "team_id": 185,
+          "season": 2026,
+          "source_id": "13213"
+        },
+        {
+          "player_id": 5597,
+          "team_id": 185,
+          "season": 2026,
+          "source_id": "13208"
+        },
+        {
+          "player_id": 5599,
+          "team_id": 185,
+          "season": 2026,
+          "source_id": "13198"
+        },
+        {
+          "player_id": 5600,
+          "team_id": 185,
+          "season": 2026,
+          "source_id": "13203"
+        },
+        {
+          "player_id": 5602,
+          "team_id": 185,
+          "season": 2026,
+          "source_id": "13206"
+        },
+        {
+          "player_id": 5603,
+          "team_id": 185,
+          "season": 2026,
+          "source_id": "13205"
+        },
+        {
+          "player_id": 5604,
+          "team_id": 185,
+          "season": 2026,
+          "source_id": "13199"
+        },
+        {
+          "player_id": 5845,
+          "team_id": 185,
+          "season": 2026,
+          "source_id": "13209"
+        }
+      ],
+      "statistics": {
+        "hitting": [
+          {
+            "player_id": 5587,
+            "ab": 5,
+            "runs": 2,
+            "hits": 2,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 1,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 5588,
+            "ab": 2,
+            "runs": 0,
+            "hits": 1,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 5589,
+            "ab": 4,
+            "runs": 2,
+            "hits": 3,
+            "doubles": 1,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 2,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 1
+          },
+          {
+            "player_id": 5590,
+            "ab": 2,
+            "runs": 1,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 1,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 5592,
+            "ab": 4,
+            "runs": 1,
+            "hits": 2,
+            "doubles": 1,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 3,
+            "bb": 0,
+            "so": 0,
+            "sb": 1,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 5594,
+            "ab": 2,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 5595,
+            "ab": 3,
+            "runs": 1,
+            "hits": 1,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 1,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 5596,
+            "ab": 0,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 5597,
+            "ab": 4,
+            "runs": 2,
+            "hits": 1,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 1,
+            "bb": 0,
+            "so": 1,
+            "sb": 1,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 5599,
+            "ab": 2,
+            "runs": 1,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 1,
+            "so": 1,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 1
+          },
+          {
+            "player_id": 5600,
+            "ab": 5,
+            "runs": 0,
+            "hits": 3,
+            "doubles": 1,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 2,
+            "bb": 0,
+            "so": 1,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 5602,
+            "ab": 0,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 5603,
+            "ab": 1,
+            "runs": 1,
+            "hits": 1,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 2,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 5604,
+            "ab": 0,
+            "runs": 1,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 5845,
+            "ab": 1,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 1,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          }
+        ],
+        "pitching": [
+          {
+            "player_id": 5589,
+            "outs": 4,
+            "hits": 0,
+            "runs": 0,
+            "er": 0,
+            "bb": 1,
+            "so": 3,
+            "hr": 0,
+            "win": true,
+            "loss": false,
+            "save_game": false
+          },
+          {
+            "player_id": 5599,
+            "outs": 13,
+            "hits": 5,
+            "runs": 5,
+            "er": 5,
+            "bb": 6,
+            "so": 4,
+            "hr": 0,
+            "win": false,
+            "loss": false,
+            "save_game": false
+          },
+          {
+            "player_id": 5602,
+            "outs": 4,
+            "hits": 1,
+            "runs": 3,
+            "er": 2,
+            "bb": 1,
+            "so": 4,
+            "hr": 0,
+            "win": false,
+            "loss": false,
+            "save_game": false
+          }
+        ]
+      },
+      "review_only": true,
+      "instruction": "Compare official schedules, distinct game sources and published cumulative totals. Identical statistics alone do not authorize combining or deleting games."
+    },
+    {
+      "code": "identical_stored_statistics",
+      "date": "2026-04-16",
+      "sport": "baseball",
+      "stat_signature_sha256": "de4605992af931c4b1099404034213c743456ddfe6a2e921391c4aa65cd1296a",
+      "teams": [
+        {
+          "id": 67,
+          "name": "Worcester Polytechnic Institute",
+          "abbreviation": "WPI"
+        },
+        {
+          "id": 481,
+          "name": "Roger Williams",
+          "abbreviation": "XD3625EA2"
+        }
+      ],
+      "games": [
+        {
+          "id": 1491,
+          "game_number": 2,
+          "source_url": "https://newmacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPU2iqzJuGrvibprNxltHfhgUNJJLa4PIJTBZuNCLOiaJvk254HcPvOoTo%2BKYr2Sr%2FUlR%2FyGfLnf%2BkujYsD7vWWX0faA02slBk8zasYNBgS0qHHOm%2B5z1fJXE1voR6FunR&path=baseball",
+          "home_team_id": 481,
+          "away_team_id": 67,
+          "winner_id": 67
+        },
+        {
+          "id": 1492,
+          "game_number": 1,
+          "source_url": "https://newmacsports.com/boxscore.aspx?id=JcLFfL9RUu0H5ystoOMbjbe68gFesOwHdq8SMAP7gALGxobVK2CItZDrpbuZsD40B%2F%2F1jPh7FzQoILtYJQSoCVZN9R7lvDGvG7nMKzv60xHoA%2BAOKlmPvhBPZULoJ%2FurSKqHU40xiDACgOXrauWGI3m2%2F4QjWnllYKBh%2BPp4Qwc%3D&path=baseball",
+          "home_team_id": 481,
+          "away_team_id": 67,
+          "winner_id": 67
+        }
+      ],
+      "log_counts": {
+        "hitting": 14,
+        "pitching": 4
+      },
+      "participants_without_stored_logs": [
+        481
+      ],
+      "player_identities": [
+        {
+          "player_id": 3727,
+          "team_id": 67,
+          "season": 2026,
+          "source_id": "11563"
+        },
+        {
+          "player_id": 3728,
+          "team_id": 67,
+          "season": 2026,
+          "source_id": "11542"
+        },
+        {
+          "player_id": 3730,
+          "team_id": 67,
+          "season": 2026,
+          "source_id": "11546"
+        },
+        {
+          "player_id": 3731,
+          "team_id": 67,
+          "season": 2026,
+          "source_id": "11568"
+        },
+        {
+          "player_id": 3733,
+          "team_id": 67,
+          "season": 2026,
+          "source_id": "11555"
+        },
+        {
+          "player_id": 3735,
+          "team_id": 67,
+          "season": 2026,
+          "source_id": "11554"
+        },
+        {
+          "player_id": 3739,
+          "team_id": 67,
+          "season": 2026,
+          "source_id": "11570"
+        },
+        {
+          "player_id": 3744,
+          "team_id": 67,
+          "season": 2026,
+          "source_id": "11561"
+        },
+        {
+          "player_id": 3747,
+          "team_id": 67,
+          "season": 2026,
+          "source_id": "11541"
+        },
+        {
+          "player_id": 3749,
+          "team_id": 67,
+          "season": 2026,
+          "source_id": "11574"
+        },
+        {
+          "player_id": 3752,
+          "team_id": 67,
+          "season": 2026,
+          "source_id": "11780"
+        },
+        {
+          "player_id": 3754,
+          "team_id": 67,
+          "season": 2026,
+          "source_id": "11567"
+        },
+        {
+          "player_id": 3757,
+          "team_id": 67,
+          "season": 2026,
+          "source_id": "11772"
+        },
+        {
+          "player_id": 3766,
+          "team_id": 67,
+          "season": 2026,
+          "source_id": "11569"
+        }
+      ],
+      "statistics": {
+        "hitting": [
+          {
+            "player_id": 3727,
+            "ab": 2,
+            "runs": 1,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 1,
+            "so": 1,
+            "sb": 1,
+            "cs": 0,
+            "hbp": 1
+          },
+          {
+            "player_id": 3728,
+            "ab": 1,
+            "runs": 3,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 2,
+            "so": 0,
+            "sb": 2,
+            "cs": 0,
+            "hbp": 1
+          },
+          {
+            "player_id": 3730,
+            "ab": 4,
+            "runs": 1,
+            "hits": 1,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 3,
+            "bb": 0,
+            "so": 1,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 1
+          },
+          {
+            "player_id": 3731,
+            "ab": 6,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 1,
+            "bb": 0,
+            "so": 1,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 3733,
+            "ab": 4,
+            "runs": 3,
+            "hits": 4,
+            "doubles": 2,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 3,
+            "bb": 1,
+            "so": 0,
+            "sb": 1,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 3735,
+            "ab": 4,
+            "runs": 3,
+            "hits": 2,
+            "doubles": 1,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 1,
+            "bb": 0,
+            "so": 0,
+            "sb": 1,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 3739,
+            "ab": 5,
+            "runs": 1,
+            "hits": 3,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 1,
+            "bb": 1,
+            "so": 0,
+            "sb": 3,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 3744,
+            "ab": 0,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 3747,
+            "ab": 0,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 3749,
+            "ab": 5,
+            "runs": 4,
+            "hits": 3,
+            "doubles": 2,
+            "triples": 0,
+            "hr": 1,
+            "rbi": 7,
+            "bb": 1,
+            "so": 2,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 3752,
+            "ab": 1,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 3754,
+            "ab": 5,
+            "runs": 2,
+            "hits": 1,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 1,
+            "so": 0,
+            "sb": 2,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 3757,
+            "ab": 0,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 3766,
+            "ab": 0,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          }
+        ],
+        "pitching": [
+          {
+            "player_id": 3744,
+            "outs": 1,
+            "hits": 1,
+            "runs": 3,
+            "er": 3,
+            "bb": 2,
+            "so": 1,
+            "hr": 0,
+            "win": false,
+            "loss": false,
+            "save_game": false
+          },
+          {
+            "player_id": 3747,
+            "outs": 9,
+            "hits": 1,
+            "runs": 0,
+            "er": 0,
+            "bb": 1,
+            "so": 6,
+            "hr": 0,
+            "win": true,
+            "loss": false,
+            "save_game": false
+          },
+          {
+            "player_id": 3757,
+            "outs": 2,
+            "hits": 3,
+            "runs": 3,
+            "er": 3,
+            "bb": 0,
+            "so": 0,
+            "hr": 0,
+            "win": false,
+            "loss": false,
+            "save_game": false
+          },
+          {
+            "player_id": 3766,
+            "outs": 12,
+            "hits": 6,
+            "runs": 6,
+            "er": 4,
+            "bb": 2,
+            "so": 5,
+            "hr": 0,
+            "win": false,
+            "loss": false,
+            "save_game": false
+          }
+        ]
+      },
+      "review_only": true,
+      "instruction": "Compare official schedules, distinct game sources and published cumulative totals. Identical statistics alone do not authorize combining or deleting games."
+    },
+    {
+      "code": "identical_stored_statistics",
+      "date": "2026-04-18",
+      "sport": "softball",
+      "stat_signature_sha256": "807fe761109b7c719a1fba0b2aaedbd678b4d1d4caca96d173c0f9633270211e",
+      "teams": [
+        {
+          "id": 71,
+          "name": "Emerson College",
+          "abbreviation": "EMER"
+        },
+        {
+          "id": 74,
+          "name": "Springfield College",
+          "abbreviation": "SPR"
+        }
+      ],
+      "games": [
+        {
+          "id": 3760,
+          "game_number": 1,
+          "source_url": "https://newmacsports.com/boxscore.aspx?id=JcLFfL9RUu0H5ystoOMbjbe68gFesOwHdq8SMAP7gALGxobVK2CItZDrpbuZsD40B%2F%2F1jPh7FzQoILtYJQSoCaUfqOldDe4jb%2BLZL30DenLaSEz%2Bh3bNG1DeJw3hIDk6uXVqg%2Fd8kGB0YDnAcsN5QKiw5aAg898ayPE9iVIWjaEuKyR0UxDaI5AD2Rimdmw5&path=softball",
+          "home_team_id": 71,
+          "away_team_id": 74,
+          "winner_id": 74
+        },
+        {
+          "id": 3764,
+          "game_number": 2,
+          "source_url": "https://newmacsports.com/boxscore.aspx?id=JcLFfL9RUu0H5ystoOMbjbe68gFesOwHdq8SMAP7gALGxobVK2CItZDrpbuZsD40B%2F%2F1jPh7FzQoILtYJQSoCaUfqOldDe4jb%2BLZL30DenLaSEz%2Bh3bNG1DeJw3hIDk64iTgZTa45WI42i%2BLDD3H3%2Bdxi5WICUKzIilZm10K%2FK4%3D&path=softball",
+          "home_team_id": 71,
+          "away_team_id": 74,
+          "winner_id": 74
+        }
+      ],
+      "log_counts": {
+        "hitting": 23,
+        "pitching": 3
+      },
+      "participants_without_stored_logs": [],
+      "player_identities": [
+        {
+          "player_id": 4204,
+          "team_id": 71,
+          "season": 2026,
+          "source_id": "3766"
+        },
+        {
+          "player_id": 4207,
+          "team_id": 71,
+          "season": 2026,
+          "source_id": "3768"
+        },
+        {
+          "player_id": 4208,
+          "team_id": 71,
+          "season": 2026,
+          "source_id": "3769"
+        },
+        {
+          "player_id": 4209,
+          "team_id": 71,
+          "season": 2026,
+          "source_id": "3763"
+        },
+        {
+          "player_id": 4211,
+          "team_id": 71,
+          "season": 2026,
+          "source_id": "3771"
+        },
+        {
+          "player_id": 4212,
+          "team_id": 71,
+          "season": 2026,
+          "source_id": "3760"
+        },
+        {
+          "player_id": 4213,
+          "team_id": 71,
+          "season": 2026,
+          "source_id": "3765"
+        },
+        {
+          "player_id": 4214,
+          "team_id": 71,
+          "season": 2026,
+          "source_id": "3762"
+        },
+        {
+          "player_id": 4215,
+          "team_id": 71,
+          "season": 2026,
+          "source_id": "3772"
+        },
+        {
+          "player_id": 4216,
+          "team_id": 71,
+          "season": 2026,
+          "source_id": "3759"
+        },
+        {
+          "player_id": 4217,
+          "team_id": 71,
+          "season": 2026,
+          "source_id": "3764"
+        },
+        {
+          "player_id": 5046,
+          "team_id": 74,
+          "season": 2026,
+          "source_id": "13348"
+        },
+        {
+          "player_id": 5047,
+          "team_id": 74,
+          "season": 2026,
+          "source_id": "13356"
+        },
+        {
+          "player_id": 5050,
+          "team_id": 74,
+          "season": 2026,
+          "source_id": "13353"
+        },
+        {
+          "player_id": 5052,
+          "team_id": 74,
+          "season": 2026,
+          "source_id": "13351"
+        },
+        {
+          "player_id": 5055,
+          "team_id": 74,
+          "season": 2026,
+          "source_id": "13355"
+        },
+        {
+          "player_id": 5056,
+          "team_id": 74,
+          "season": 2026,
+          "source_id": "13365"
+        },
+        {
+          "player_id": 5057,
+          "team_id": 74,
+          "season": 2026,
+          "source_id": "13366"
+        },
+        {
+          "player_id": 5058,
+          "team_id": 74,
+          "season": 2026,
+          "source_id": "13349"
+        },
+        {
+          "player_id": 5060,
+          "team_id": 74,
+          "season": 2026,
+          "source_id": "13364"
+        },
+        {
+          "player_id": 5063,
+          "team_id": 74,
+          "season": 2026,
+          "source_id": "13392"
+        },
+        {
+          "player_id": 5065,
+          "team_id": 74,
+          "season": 2026,
+          "source_id": "13393"
+        },
+        {
+          "player_id": 5067,
+          "team_id": 74,
+          "season": 2026,
+          "source_id": "13360"
+        }
+      ],
+      "statistics": {
+        "hitting": [
+          {
+            "player_id": 4204,
+            "ab": 2,
+            "runs": 0,
+            "hits": 1,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 4207,
+            "ab": 2,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 1,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 4208,
+            "ab": 3,
+            "runs": 0,
+            "hits": 1,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 4209,
+            "ab": 0,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 4211,
+            "ab": 1,
+            "runs": 0,
+            "hits": 1,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 1,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 4212,
+            "ab": 2,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 4213,
+            "ab": 1,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 4214,
+            "ab": 2,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 4215,
+            "ab": 2,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 1,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 4216,
+            "ab": 1,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 1,
+            "so": 1,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 4217,
+            "ab": 1,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 1,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 5046,
+            "ab": 2,
+            "runs": 1,
+            "hits": 2,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 1,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 5047,
+            "ab": 2,
+            "runs": 1,
+            "hits": 1,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 1,
+            "so": 0,
+            "sb": 1,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 5050,
+            "ab": 3,
+            "runs": 1,
+            "hits": 2,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 1,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 5052,
+            "ab": 1,
+            "runs": 1,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 1,
+            "bb": 2,
+            "so": 1,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 5055,
+            "ab": 3,
+            "runs": 2,
+            "hits": 1,
+            "doubles": 1,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 3,
+            "bb": 1,
+            "so": 0,
+            "sb": 1,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 5056,
+            "ab": 1,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 5057,
+            "ab": 0,
+            "runs": 1,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 5058,
+            "ab": 3,
+            "runs": 1,
+            "hits": 1,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 1,
+            "sb": 1,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 5060,
+            "ab": 0,
+            "runs": 1,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 3,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 5063,
+            "ab": 0,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 5065,
+            "ab": 3,
+            "runs": 1,
+            "hits": 2,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 1,
+            "bb": 0,
+            "so": 1,
+            "sb": 1,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 5067,
+            "ab": 4,
+            "runs": 0,
+            "hits": 1,
+            "doubles": 1,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 2,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          }
+        ],
+        "pitching": [
+          {
+            "player_id": 4213,
+            "outs": 9,
+            "hits": 6,
+            "runs": 7,
+            "er": 7,
+            "bb": 5,
+            "so": 3,
+            "hr": 0,
+            "win": false,
+            "loss": true,
+            "save_game": false
+          },
+          {
+            "player_id": 4217,
+            "outs": 6,
+            "hits": 4,
+            "runs": 3,
+            "er": 3,
+            "bb": 2,
+            "so": 0,
+            "hr": 0,
+            "win": false,
+            "loss": false,
+            "save_game": false
+          },
+          {
+            "player_id": 5058,
+            "outs": 15,
+            "hits": 3,
+            "runs": 0,
+            "er": 0,
+            "bb": 1,
+            "so": 4,
+            "hr": 0,
+            "win": true,
+            "loss": false,
+            "save_game": false
+          }
+        ]
+      },
+      "review_only": true,
+      "instruction": "Compare official schedules, distinct game sources and published cumulative totals. Identical statistics alone do not authorize combining or deleting games."
+    },
+    {
+      "code": "identical_stored_statistics",
+      "date": "2026-05-07",
+      "sport": "softball",
+      "stat_signature_sha256": "bd5fbf9e15a0516ca8f9ea4cbc2c1b0bbd0dbae5d4d25735f9fe8843260e929f",
+      "teams": [
+        {
+          "id": 188,
+          "name": "Eastern Connecticut State University",
+          "abbreviation": "LITECSU"
+        },
+        {
+          "id": 189,
+          "name": "Rhode Island College",
+          "abbreviation": "LITRIC"
+        }
+      ],
+      "games": [
+        {
+          "id": 3347,
+          "game_number": 1,
+          "source_url": "https://littleeast.com/boxscore.aspx?id=JcLFfL9RUu0H5ystoOMbjQy54U2krPTgVAfwgg0Yz7xvHzx7FnpI7aGxOvkkcK6UQG7eBebQaIgtAqMiNc8nUWD%2BUJuWIcrArMVIaF2JFif91NvWZLXcuEc3M17fbXYZz7e0ZjV9W6SgIghYSv%2BOFJNEcr2nA1XyiPs%2FQ%2FkCqJk%3D&path=softball",
+          "home_team_id": 188,
+          "away_team_id": 189,
+          "winner_id": 189
+        },
+        {
+          "id": 3348,
+          "game_number": 2,
+          "source_url": "https://littleeast.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPZNVJwTilxSypSf8JT7A%2BNY3xamdxIK78X%2Fq2kdPwRtAHosfQHVzSHOjTJsyW%2BZaD0ME%2BivTCGc3zBX4DernQhevD%2BBuu5Ng85565AJwFuNiTpyJv%2FvJqkPcu%2BBvBsyPQ&path=softball",
+          "home_team_id": 188,
+          "away_team_id": 189,
+          "winner_id": 189
+        }
+      ],
+      "log_counts": {
+        "hitting": 27,
+        "pitching": 2
+      },
+      "participants_without_stored_logs": [],
+      "player_identities": [
+        {
+          "player_id": 4117,
+          "team_id": 188,
+          "season": 2026,
+          "source_id": "6084"
+        },
+        {
+          "player_id": 4118,
+          "team_id": 188,
+          "season": 2026,
+          "source_id": "6081"
+        },
+        {
+          "player_id": 4119,
+          "team_id": 188,
+          "season": 2026,
+          "source_id": "6080"
+        },
+        {
+          "player_id": 4120,
+          "team_id": 188,
+          "season": 2026,
+          "source_id": "6092"
+        },
+        {
+          "player_id": 4121,
+          "team_id": 188,
+          "season": 2026,
+          "source_id": "6090"
+        },
+        {
+          "player_id": 4122,
+          "team_id": 188,
+          "season": 2026,
+          "source_id": "6082"
+        },
+        {
+          "player_id": 4123,
+          "team_id": 188,
+          "season": 2026,
+          "source_id": "6083"
+        },
+        {
+          "player_id": 4124,
+          "team_id": 188,
+          "season": 2026,
+          "source_id": "6094"
+        },
+        {
+          "player_id": 4125,
+          "team_id": 188,
+          "season": 2026,
+          "source_id": "6091"
+        },
+        {
+          "player_id": 4127,
+          "team_id": 188,
+          "season": 2026,
+          "source_id": "6078"
+        },
+        {
+          "player_id": 4129,
+          "team_id": 188,
+          "season": 2026,
+          "source_id": "6077"
+        },
+        {
+          "player_id": 4132,
+          "team_id": 188,
+          "season": 2026,
+          "source_id": "6087"
+        },
+        {
+          "player_id": 4134,
+          "team_id": 188,
+          "season": 2026,
+          "source_id": "6097"
+        },
+        {
+          "player_id": 4135,
+          "team_id": 188,
+          "season": 2026,
+          "source_id": "6096"
+        },
+        {
+          "player_id": 4820,
+          "team_id": 189,
+          "season": 2026,
+          "source_id": "3049"
+        },
+        {
+          "player_id": 4821,
+          "team_id": 189,
+          "season": 2026,
+          "source_id": "3054"
+        },
+        {
+          "player_id": 4823,
+          "team_id": 189,
+          "season": 2026,
+          "source_id": "3053"
+        },
+        {
+          "player_id": 4825,
+          "team_id": 189,
+          "season": 2026,
+          "source_id": "3042"
+        },
+        {
+          "player_id": 4827,
+          "team_id": 189,
+          "season": 2026,
+          "source_id": "3055"
+        },
+        {
+          "player_id": 4828,
+          "team_id": 189,
+          "season": 2026,
+          "source_id": "3040"
+        },
+        {
+          "player_id": 4830,
+          "team_id": 189,
+          "season": 2026,
+          "source_id": "3038"
+        },
+        {
+          "player_id": 4831,
+          "team_id": 189,
+          "season": 2026,
+          "source_id": "3047"
+        },
+        {
+          "player_id": 4832,
+          "team_id": 189,
+          "season": 2026,
+          "source_id": "3045"
+        },
+        {
+          "player_id": 4833,
+          "team_id": 189,
+          "season": 2026,
+          "source_id": "3039"
+        },
+        {
+          "player_id": 4835,
+          "team_id": 189,
+          "season": 2026,
+          "source_id": "3056"
+        },
+        {
+          "player_id": 4837,
+          "team_id": 189,
+          "season": 2026,
+          "source_id": "3046"
+        },
+        {
+          "player_id": 4838,
+          "team_id": 189,
+          "season": 2026,
+          "source_id": "3048"
+        }
+      ],
+      "statistics": {
+        "hitting": [
+          {
+            "player_id": 4117,
+            "ab": 0,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 4118,
+            "ab": 2,
+            "runs": 1,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 4,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 4119,
+            "ab": 4,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 1,
+            "so": 2,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 4120,
+            "ab": 4,
+            "runs": 1,
+            "hits": 1,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 2,
+            "so": 2,
+            "sb": 1,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 4121,
+            "ab": 5,
+            "runs": 1,
+            "hits": 1,
+            "doubles": 1,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 1,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 4122,
+            "ab": 1,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 2,
+            "so": 1,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 4123,
+            "ab": 5,
+            "runs": 0,
+            "hits": 2,
+            "doubles": 1,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 1,
+            "so": 0,
+            "sb": 2,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 4124,
+            "ab": 0,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 4125,
+            "ab": 6,
+            "runs": 0,
+            "hits": 2,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 1,
+            "bb": 0,
+            "so": 2,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 4127,
+            "ab": 6,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 4129,
+            "ab": 0,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 4132,
+            "ab": 5,
+            "runs": 0,
+            "hits": 1,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 1,
+            "so": 1,
+            "sb": 1,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 4134,
+            "ab": 1,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 4135,
+            "ab": 1,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 1,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 4820,
+            "ab": 5,
+            "runs": 2,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 1,
+            "so": 1,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 4821,
+            "ab": 0,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 4823,
+            "ab": 5,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 4825,
+            "ab": 1,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 4827,
+            "ab": 0,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 4828,
+            "ab": 6,
+            "runs": 1,
+            "hits": 2,
+            "doubles": 1,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 2,
+            "bb": 0,
+            "so": 1,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 4830,
+            "ab": 4,
+            "runs": 0,
+            "hits": 1,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 4831,
+            "ab": 0,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 4832,
+            "ab": 5,
+            "runs": 1,
+            "hits": 1,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 4833,
+            "ab": 5,
+            "runs": 1,
+            "hits": 1,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 4835,
+            "ab": 5,
+            "runs": 0,
+            "hits": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 1,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 4837,
+            "ab": 5,
+            "runs": 0,
+            "hits": 1,
+            "doubles": 1,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 1,
+            "bb": 0,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          },
+          {
+            "player_id": 4838,
+            "ab": 4,
+            "runs": 0,
+            "hits": 3,
+            "doubles": 1,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 1,
+            "bb": 1,
+            "so": 0,
+            "sb": 0,
+            "cs": 0,
+            "hbp": 0
+          }
+        ],
+        "pitching": [
+          {
+            "player_id": 4132,
+            "outs": 33,
+            "hits": 9,
+            "runs": 5,
+            "er": 4,
+            "bb": 3,
+            "so": 2,
+            "hr": 0,
+            "win": false,
+            "loss": true,
+            "save_game": false
+          },
+          {
+            "player_id": 4821,
+            "outs": 33,
+            "hits": 7,
+            "runs": 3,
+            "er": 1,
+            "bb": 12,
+            "so": 9,
+            "hr": 0,
+            "win": true,
+            "loss": false,
+            "save_game": false
+          }
+        ]
+      },
+      "review_only": true,
+      "instruction": "Compare official schedules, distinct game sources and published cumulative totals. Identical statistics alone do not authorize combining or deleting games."
+    }
+  ],
+  "signature_fields": {
+    "hitting": [
+      "player_id",
+      "ab",
+      "runs",
+      "hits",
+      "doubles",
+      "triples",
+      "hr",
+      "rbi",
+      "bb",
+      "so",
+      "sb",
+      "cs",
+      "hbp"
+    ],
+    "pitching": [
+      "player_id",
+      "outs",
+      "hits",
+      "runs",
+      "er",
+      "bb",
+      "so",
+      "hr",
+      "win",
+      "loss",
+      "save_game"
+    ]
+  },
+  "excluded_metadata": [
+    "row IDs",
+    "game IDs",
+    "game numbers",
+    "source URLs",
+    "entered_at timestamps"
+  ],
+  "automatic_actions": 0
+}
