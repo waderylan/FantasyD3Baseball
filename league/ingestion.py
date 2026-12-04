@@ -155,20 +155,40 @@ def store_game(game_data, prepared, *, force=False, dry_run=False):
                                                           home_team=home, game_number=game_data['game_number']).first()
     if game and (game.home_team_id != home.pk or game.away_team_id != away.pk or game.date != game_data['date'] or game.game_number != game_data['game_number']):
         raise SourceError('Source URL is already attached to a different fixture.')
+    imported_team_ids = {player.real_team_id for kind in ('hitting', 'pitching') for player, stats in prepared[kind]}
     if game and not force:
-        complete = all(model.objects.filter(game=game, player_id__in=[player.pk for player, stats in prepared[kind]]).count() == len(prepared[kind])
-                       for kind, model in [('hitting', HittingGameLog), ('pitching', PitchingGameLog)])
-        if complete:
+        identical = True
+        for kind, model in [('hitting', HittingGameLog), ('pitching', PitchingGameLog)]:
+            fields = sorted({field for player, stats in prepared[kind] for field in stats})
+            actual = {row['player_id']: {field: row[field] for field in fields}
+                      for row in model.objects.filter(game=game, player__real_team_id__in=imported_team_ids).values('player_id', *fields)}
+            expected = {player.pk: stats for player, stats in prepared[kind]}
+            invalid = model.objects.filter(game=game).exclude(player__real_team_id__in=[away.pk, home.pk]).exists()
+            wrong_season = model.objects.filter(game=game).exclude(player__season=game_data['date'].year).exists()
+            if actual != expected or invalid or wrong_season:
+                identical = False
+        if identical:
             return {'skipped': 1, 'lines': 0}
     if game is None:
         game = RealGame.objects.create(date=game_data['date'], away_team=away, home_team=home,
                                        game_number=game_data['game_number'], source_url=url)
+    removed_stale = 0
     for kind, model in [('hitting', HittingGameLog), ('pitching', PitchingGameLog)]:
+        # A complete validated source replaces these participants' lines.
+        # Preserve a valid omitted opponent imported by another conference.
+        expected_ids = [player.pk for player, stats in prepared[kind]]
+        stale = model.objects.filter(game=game, player__real_team_id__in=imported_team_ids).exclude(player_id__in=expected_ids)
+        removed_stale += stale.count()
+        stale.delete()
+        invalid = model.objects.filter(game=game).exclude(player__real_team_id__in=[away.pk, home.pk])
+        removed_stale += invalid.count()
+        invalid.delete()
+        wrong_season = model.objects.filter(game=game).exclude(player__season=game_data['date'].year)
+        removed_stale += wrong_season.count()
+        wrong_season.delete()
         for player, stats in prepared[kind]:
-            if not force and model.objects.filter(game=game, player=player).exists():
-                continue
             model.objects.update_or_create(game=game, player=player, defaults=stats)
     if game_data['home_score'] is not None and game_data['away_score'] is not None:
         game.winner = home if game_data['home_score'] > game_data['away_score'] else away if game_data['away_score'] > game_data['home_score'] else None
         game.save(update_fields=['winner'])
-    return {'skipped': 0, 'lines': len(prepared['hitting']) + len(prepared['pitching'])}
+    return {'skipped': 0, 'lines': len(prepared['hitting']) + len(prepared['pitching']), 'removed_stale_logs': removed_stale}

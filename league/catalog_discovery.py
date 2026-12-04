@@ -55,7 +55,7 @@ def standings_for_season(conference, *, season, sport, capture_dir=None, refresh
         return url, parse_standings(content, source_url=url, season=season, sport=sport)
 
 
-def discover_roster_source(*, athletics_url, existing_url, season, sport, capture_dir=None, position_overrides=None, refresh=False):
+def discover_roster_source(*, athletics_url, existing_url, season, sport, capture_dir=None, position_overrides=None, refresh=False, allow_unknown_positions=False):
     candidates = []
     if existing_url:
         candidates.append(existing_url.format(season=season))
@@ -71,7 +71,8 @@ def discover_roster_source(*, athletics_url, existing_url, season, sport, captur
         checked.add(url)
         try:
             content = fetch_source(url, capture_dir=capture_dir, refresh=refresh)
-            players = parse_roster(content, source_url=url, season=season, sport=sport, position_overrides=position_overrides)
+            players = parse_roster(content, source_url=url, season=season, sport=sport, position_overrides=position_overrides,
+                                    allow_unknown_positions=allow_unknown_positions)
             return {'url': url, 'players': len(players), 'photos': sum(bool(player['photo_url']) for player in players)}
         except SourceError as exc:
             failures.append({'url': url, 'error': str(exc)})
@@ -93,7 +94,8 @@ def discover_roster_source(*, athletics_url, existing_url, season, sport, captur
                 checked.add(url)
                 try:
                     players = parse_roster(fetch_source(url, capture_dir=capture_dir, refresh=refresh), source_url=url,
-                                           season=season, sport=sport, position_overrides=position_overrides)
+                                           season=season, sport=sport, position_overrides=position_overrides,
+                                           allow_unknown_positions=allow_unknown_positions)
                     return {'url': url, 'players': len(players), 'photos': sum(bool(player['photo_url']) for player in players)}
                 except SourceError as exc:
                     failures.append({'url': url, 'error': str(exc)})
@@ -102,7 +104,7 @@ def discover_roster_source(*, athletics_url, existing_url, season, sport, captur
     raise SourceError(f'No verified {season} {sport} roster source. Attempts: {failures}')
 
 
-def discover_conference(conference, *, season, sport, capture_dir=None, refresh=True):
+def discover_conference(conference, *, season, sport, capture_dir=None, refresh=True, allow_unknown_positions=False):
     from league.catalog_sources import ROSTER_POSITION_CORRECTIONS
     standings_url, members = standings_for_season(conference, season=season, sport=sport, capture_dir=capture_dir, refresh=refresh)
     games = discover_games(conference, sport=sport, start=dt.date(season, 1, 1), end=dt.date(season, 12, 31), capture_dir=capture_dir, refresh=refresh)
@@ -113,7 +115,8 @@ def discover_conference(conference, *, season, sport, capture_dir=None, refresh=
             metadata = game[side + '_source']
             school_metadata.setdefault(name, metadata)
     report = {'conference': conference.slug, 'season': season, 'sport': sport,
-              'standings_url': standings_url, 'members': [], 'removed_team_ids': [], 'failures': 0}
+              'standings_url': standings_url, 'members': [], 'removed_team_ids': [], 'failures': 0,
+              'allow_unknown_positions': allow_unknown_positions}
     found_ids = set()
     for member in members:
         item = {**member, 'status': 'error'}
@@ -143,10 +146,12 @@ def discover_conference(conference, *, season, sport, capture_dir=None, refresh=
             corrections = ROSTER_POSITION_CORRECTIONS.get((existing.abbreviation, sport, season), {}) if existing else {}
             roster = discover_roster_source(athletics_url=athletics_url, existing_url=existing.roster_url if existing else '',
                                              season=season, sport=sport, capture_dir=capture_dir,
-                                             position_overrides={key: value['position'] for key, value in corrections.items()}, refresh=refresh)
+                                             position_overrides={key: value['position'] for key, value in corrections.items()}, refresh=refresh,
+                                             allow_unknown_positions=allow_unknown_positions)
             if existing:
                 records = parse_roster(fetch_source(roster['url'], capture_dir=capture_dir), source_url=roster['url'], season=season, sport=sport,
-                                       position_overrides={key: value['position'] for key, value in corrections.items()})
+                                       position_overrides={key: value['position'] for key, value in corrections.items()},
+                                       allow_unknown_positions=allow_unknown_positions)
                 roster['unverified_database_players'] = roster_difference(existing, records)
                 item['roster'] = roster
                 if roster['unverified_database_players']:
@@ -187,7 +192,8 @@ def apply_discovery(conference, report, *, capture_dir=None, allow_removals=Fals
         if membership.conference_id != conference.pk or membership.sport != report['sport']:
             raise SourceError(f'{team} already has conflicting season membership.')
         players = parse_roster(fetch_source(url, capture_dir=capture_dir), source_url=url, season=report['season'], sport=report['sport'],
-                               position_overrides={key: value['position'] for key, value in member['position_corrections'].items()})
+                               position_overrides={key: value['position'] for key, value in member['position_corrections'].items()},
+                               allow_unknown_positions=report.get('allow_unknown_positions', False))
         store_roster(team, players)
     if allow_removals:
         ConferenceMembership.objects.filter(pk__in=ConferenceMembership.objects.filter(conference=conference, season=report['season'],

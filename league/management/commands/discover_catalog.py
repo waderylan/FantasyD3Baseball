@@ -21,6 +21,7 @@ class Command(BaseCommand):
         parser.add_argument('--apply', action='store_true')
         parser.add_argument('--allow-removals', action='store_true')
         parser.add_argument('--use-cache', action='store_true', help='Reuse captures instead of refreshing official standings and rosters.')
+        parser.add_argument('--allow-unknown-positions', action='store_true')
 
     def handle(self, *args, **options):
         if not 1900 <= options['season'] <= 2200:
@@ -33,7 +34,8 @@ class Command(BaseCommand):
         for conference in conferences:
             try:
                 report = discover_conference(conference, season=options['season'], sport=options['sport'],
-                                               capture_dir=options['capture_dir'], refresh=not options['use_cache'])
+                                               capture_dir=options['capture_dir'], refresh=not options['use_cache'],
+                                               allow_unknown_positions=options['allow_unknown_positions'])
                 if options['apply']:
                     apply_discovery(conference, report, capture_dir=options['capture_dir'], allow_removals=options['allow_removals'])
                     report['applied'] = True

@@ -81,12 +81,43 @@ class CapturedSourceTests(SimpleTestCase):
         with self.assertRaisesMessage(SourceError, 'softball'):
             parse_roster(content, source_url=metadata['url'], season=2026, sport='softball')
 
+    def test_unknown_positions_require_explicit_ineligible_mode(self):
+        content = '<title>2027 Baseball Roster</title><table><thead><tr><th>Name</th><th>Pos.</th></tr></thead><tbody><tr><td><a href="/player/42">John Smith</a></td><td></td></tr></tbody></table>'
+        with self.assertRaises(SourceError):
+            parse_roster(content, source_url='https://example.org/roster', season=2027)
+        rows = parse_roster(content, source_url='https://example.org/roster', season=2027, allow_unknown_positions=True)
+        self.assertEqual(rows[0]['position'], 'UNK')
+        with self.assertRaisesMessage(SourceError, 'staff classification'):
+            parse_roster(content.replace('<td></td>', '<td>Asst.</td>'), source_url='https://example.org/roster', season=2027,
+                         allow_unknown_positions=True)
+
     def test_boxscore_date_must_match_calendar_date(self):
         manifest = json.loads((FIXTURE_ROOT / 'manifest.json').read_text())
         case = next(case for case in manifest['cases'] if case['kind'] == 'boxscore')
         content, metadata = read_capture(FIXTURE_ROOT / case['capture'])
         with self.assertRaisesMessage(SourceError, 'differs from calendar'):
             parse_boxscore(content, teams=case['teams'], game_date=dt.date(2027, 1, 1))
+
+    def test_missing_pitching_hr_column_is_derived_from_official_play_events(self):
+        manifest = json.loads((FIXTURE_ROOT / 'manifest.json').read_text())
+        case = next(case for case in manifest['cases'] if case['name'] == 'liberty baseball boxscore 2026-03-29 1')
+        content, _ = read_capture(FIXTURE_ROOT / case['capture'])
+        parsed = parse_boxscore(content, teams=case['teams'])
+        pitcher = next(row for row in parsed['pitching']['St. Lawrence University'] if row['last_name'] == 'Zuhlsdorf')
+        self.assertEqual(pitcher['hr'], 1)
+        self.assertEqual(sum(row['hr'] for row in parsed['pitching']['St. Lawrence University']), 1)
+
+    def test_unattributable_hr_allowed_is_reported_instead_of_zero(self):
+        from bs4 import BeautifulSoup
+        manifest = json.loads((FIXTURE_ROOT / 'manifest.json').read_text())
+        case = next(case for case in manifest['cases'] if case['name'] == 'liberty baseball boxscore 2026-03-29 1')
+        content, _ = read_capture(FIXTURE_ROOT / case['capture'])
+        soup = BeautifulSoup(content, 'html.parser')
+        for table in soup.select('table'):
+            if table.caption and ('Top of ' in table.caption.get_text() or 'Bottom of ' in table.caption.get_text()):
+                table.decompose()
+        with self.assertRaisesMessage(SourceError, 'play-by-play attributes'):
+            parse_boxscore(str(soup), teams=case['teams'])
 
     def test_future_season_discovery_rejects_unpublished_standings(self):
         conference = Conference(name='Test', slug='test', website_url='https://example.org')
@@ -133,7 +164,31 @@ class CatalogImportTests(TestCase):
         store_game(self.game, {'hitting': [(self.player, {'ab': 1})], 'pitching': [(self.player, {'outs': 3})]})
         self.assertEqual(RealGame.objects.count(), 1)
         self.assertEqual(PitchingGameLog.objects.get().outs, 3)
-        self.assertEqual(store_game(self.game, prepared)['skipped'], 1)
+        self.assertEqual(store_game(self.game, {'hitting': [(self.player, {'ab': 1})], 'pitching': [(self.player, {'outs': 3})]})['skipped'], 1)
+
+    def test_same_row_count_does_not_hide_corrected_official_stats(self):
+        store_game(self.game, {'hitting': [(self.player, {'ab': 1})], 'pitching': []})
+        result = store_game(self.game, {'hitting': [(self.player, {'ab': 3})], 'pitching': []})
+        self.assertEqual(result['skipped'], 0)
+        self.assertEqual(HittingGameLog.objects.get(player=self.player).ab, 3)
+
+    def test_default_complete_import_removes_replaced_identity_and_keeps_opponent(self):
+        stale = Player.objects.create(first_name='Stale', last_name='Name', position='C', real_team=self.away, season=2026)
+        opponent = Player.objects.create(first_name='Opponent', last_name='Batter', position='C', real_team=self.home, season=2026)
+        store_game(self.game, {'hitting': [(stale, {'ab': 1}), (opponent, {'ab': 2})], 'pitching': []})
+        store_game(self.game, {'hitting': [(self.player, {'ab': 3})], 'pitching': []})
+        self.assertFalse(HittingGameLog.objects.filter(player=stale).exists())
+        self.assertTrue(HittingGameLog.objects.filter(player=opponent).exists())
+
+    def test_forced_complete_team_import_replaces_stale_rows_and_keeps_omitted_opponent(self):
+        stale = Player.objects.create(first_name='Incorrect', last_name='Identity', position='C', real_team=self.away, season=2026)
+        opponent = Player.objects.create(first_name='Opponent', last_name='Batter', position='C', real_team=self.home, season=2026)
+        store_game(self.game, {'hitting': [(stale, {'ab': 1}), (opponent, {'ab': 2})], 'pitching': []})
+        result = store_game(self.game, {'hitting': [(self.player, {'ab': 3})], 'pitching': [(self.player, {'outs': 3})]}, force=True)
+        self.assertEqual(result['removed_stale_logs'], 1)
+        self.assertFalse(HittingGameLog.objects.filter(player=stale).exists())
+        self.assertEqual(HittingGameLog.objects.get(player=opponent).ab, 2)
+        self.assertEqual(HittingGameLog.objects.get(player=self.player).ab, 3)
 
     def test_different_doubleheader_urls_remain_distinct_games(self):
         prepared = {'hitting': [(self.player, {'ab': 1})], 'pitching': [(self.player, {'outs': 3})]}

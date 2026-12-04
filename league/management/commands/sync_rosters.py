@@ -74,6 +74,7 @@ class Command(BaseCommand):
         parser.add_argument('--report')
         parser.add_argument('--dry-run', action='store_true')
         parser.add_argument('--refresh', action='store_true')
+        parser.add_argument('--allow-unknown-positions', action='store_true', help='Import unresolved positions as ineligible UNK records.')
 
     def handle(self, *args, **options):
         season = options['season']
@@ -98,7 +99,11 @@ class Command(BaseCommand):
                 content = fetch_source(url, capture_dir=options['capture_dir'], refresh=options['refresh'])
                 corrections = ROSTER_POSITION_CORRECTIONS.get((team.abbreviation, options['sport'], season), {})
                 records = parse_roster(content, source_url=url, season=season, sport=options['sport'],
-                                       position_overrides={key: value['position'] for key, value in corrections.items()})
+                                       position_overrides={key: value['position'] for key, value in corrections.items()},
+                                       allow_unknown_positions=options['allow_unknown_positions'])
+                item['unknown_positions'] = [{'source_id': row['source_id'], 'first_name': row['first_name'],
+                                               'last_name': row['last_name'], 'source_url': row['source_url']}
+                                              for row in records if row['position'] == 'UNK']
                 if corrections:
                     item['position_corrections'] = corrections
                 result = {'unverified_database_players': roster_difference(team, records)} if options['dry_run'] else store_roster(team, records, complete_source=True)

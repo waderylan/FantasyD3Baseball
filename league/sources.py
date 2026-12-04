@@ -175,7 +175,18 @@ def _split_full_name(value):
     return names[0], names[1]
 
 
-def parse_roster(html, *, source_url, season, sport='baseball', position_overrides=None):
+def _roster_position(value, *, allow_unknown_positions):
+    if re.search(r'\b(?:asst|assistant|coach|staff|mgr|manager)\b', str(value), re.I):
+        raise SourceError(f'Roster role {value!r} requires verified staff classification.')
+    try:
+        return parse_position(value)
+    except SourceError:
+        if not allow_unknown_positions:
+            raise
+        return 'UNK'
+
+
+def parse_roster(html, *, source_url, season, sport='baseball', position_overrides=None, allow_unknown_positions=False):
     soup = BeautifulSoup(html, 'html.parser')
     headings = ' '.join(tag.get_text(' ', strip=True) for tag in soup.select('title, h1, h2, table caption'))
     if sport not in ('baseball', 'softball'):
@@ -207,7 +218,7 @@ def parse_roster(html, *, source_url, season, sport='baseball', position_overrid
                 continue
             raw_position = (position_overrides or {}).get(source_id, raw_position)
             players.append({'first_name': first, 'last_name': last,
-                            'position': parse_position(raw_position),
+                            'position': _roster_position(raw_position, allow_unknown_positions=allow_unknown_positions),
                             'class_year': _class_year(cells[year_index].get_text(' ', strip=True)) if year_index is not None else '',
                             'season': season, 'source_id': source_id, 'source_url': href})
     if not players:
@@ -220,7 +231,7 @@ def parse_roster(html, *, source_url, season, sport='baseball', position_overrid
             first, last = _split_full_name(name.get_text(' ', strip=True))
             href = urllib.parse.urljoin(source_url, name.get('href', ''))
             year = row.select_one('.sidearm-roster-player-academic-year')
-            players.append({'first_name': first, 'last_name': last, 'position': parse_position(position.get_text(' ', strip=True)),
+            players.append({'first_name': first, 'last_name': last, 'position': _roster_position(position.get_text(' ', strip=True), allow_unknown_positions=allow_unknown_positions),
                             'class_year': _class_year(year.get_text(' ', strip=True)) if year else '', 'season': season,
                             'source_id': urllib.parse.urlsplit(href).path.rstrip('/').split('/')[-1], 'source_url': href})
     if not players:
@@ -477,6 +488,108 @@ def _notes_for_table(table, players):
             player[field] = value
 
 
+def _attribute_pitching_home_runs(soup, output, teams, explicit_hr):
+    """Attribute HR allowed when Sidearm omits that pitching column.
+
+    Official inning play tables identify pitching changes and each home run.
+    Duplicate responsive copies must agree exactly. Opposing batting notes
+    independently constrain the total number attributed to each pitching staff.
+    """
+    if len(teams) != 2:
+        return
+    first, second = teams
+    opponents = {first: second, second: first}
+    needed = set()
+    expected = {}
+    for defense, offense in opponents.items():
+        expected[defense] = sum(player['hr'] for player in output['hitting'][offense])
+        if defense in explicit_hr:
+            if sum(player['hr'] for player in output['pitching'][defense]) != expected[defense]:
+                raise SourceError(f'{defense} pitching HR allowed differ from opposing batting home runs.')
+        elif expected[defense]:
+            needed.add(defense)
+    if not needed:
+        return
+    current = {team: output['pitching'][team][0] for team in needed}
+    seen = {}
+    attributed = {team: 0 for team in needed}
+
+    def pitcher_for_name(name, defense):
+        given, surname = _player_name(name)
+        pitchers = output['pitching'][defense]
+        match = match_name(given, surname, pitchers)
+        if match is not None:
+            return match
+        # The pitching table can contain a fixed-width abbreviated name while
+        # the play text contains its full form. Check that direction as well.
+        target = {'first_name': given, 'last_name': surname}
+        matches = [pitcher for pitcher in pitchers if match_name(pitcher['first_name'], pitcher['last_name'], [target])]
+        if not matches:
+            raw_key = normalize_name(_strip_suffix(name))
+            matches = [pitcher for pitcher in pitchers if normalize_name(_strip_suffix(pitcher['last_name'])) == raw_key]
+        if not matches:
+            source_parts = [normalize_name(part) for part in surname.split('-')]
+            for pitcher in pitchers:
+                given_key = normalize_name(given)
+                target_first = normalize_name(pitcher['first_name'])
+                first_matches = bool(given_key) and (target_first.startswith(given_key) or given_key.startswith(target_first))
+                last_matches = normalize_name(_strip_suffix(pitcher['last_name'])) == normalize_name(_strip_suffix(surname))
+                target_parts = [normalize_name(part) for part in _strip_suffix(pitcher['last_name']).split('-')]
+                abbreviated_compound = (len(source_parts) > 1 and len(source_parts) == len(target_parts)
+                                        and source_parts[-1] == target_parts[-1]
+                                        and all(source == target or (len(source) == 1 and target.startswith(source))
+                                                for source, target in zip(source_parts, target_parts)))
+                if first_matches and (last_matches or abbreviated_compound):
+                    matches.append(pitcher)
+        if len(matches) != 1:
+            return None
+        return matches[0]
+
+    for table in soup.select('table'):
+        if table.caption is None:
+            continue
+        caption = table.caption.get_text(' ', strip=True)
+        inning = re.fullmatch(r'(.+?)\s*[-–—]\s*(Top|Bottom)\s+of\s+(\d+)(?:st|nd|rd|th)', caption, re.I)
+        if not inning:
+            continue
+        offense = _team_label(inning.group(1), teams)
+        defense = opponents[offense]
+        descriptions = []
+        for row in table.select('tbody tr'):
+            cells = row.find_all(['td', 'th'], recursive=False)
+            if cells:
+                descriptions.append(cells[0].get_text(' ', strip=True))
+        key = (offense, inning.group(2).lower(), int(inning.group(3)))
+        fingerprint = tuple(descriptions)
+        if key in seen:
+            if seen[key] != fingerprint:
+                raise SourceError(f'Conflicting responsive play-by-play copies for {caption}.')
+            continue
+        seen[key] = fingerprint
+        for description in descriptions:
+            change = re.match(r'^(.+?)\s+to\s+p(?:\s+for\b|\.)', description, re.I)
+            if change:
+                candidate = change.group(1).strip()
+                # A batted-ball description ending "out to p." is not a
+                # substitution. Actual "to p for" changes must resolve.
+                if not re.search(r'\b(?:grounded|flied|lined|popped|out)\b', candidate, re.I):
+                    changes = [(team, pitcher_for_name(candidate, team)) for team in teams]
+                    changes = [(team, pitcher) for team, pitcher in changes if pitcher is not None]
+                    if len(changes) != 1:
+                        raise SourceError(f'Cannot attribute a pitching change for {candidate!r} to one pitching staff.')
+                    changed_team, pitcher = changes[0]
+                    if changed_team in needed:
+                        current[changed_team] = pitcher
+            if defense in needed and re.search(r'\bhomered\b', description, re.I):
+                if re.search(r'\bno play\b', description, re.I):
+                    continue
+                current[defense]['hr'] += 1
+                attributed[defense] += 1
+    for defense in needed:
+        if attributed[defense] != expected[defense]:
+            raise SourceError(f'{defense}: play-by-play attributes {attributed[defense]} HR allowed; opposing batting notes report {expected[defense]}.')
+
+
 def parse_boxscore(html, *, teams, game_date=None, sport=None):
     """Parse HTML box score; teams maps canonical team names to exact aliases.
 
@@ -516,6 +629,7 @@ def parse_boxscore(html, *, teams, game_date=None, sport=None):
         if source_date != game_date:
             raise SourceError(f'Box score date {source_date} differs from calendar date {game_date}.')
     output = {'hitting': {}, 'pitching': {}, 'totals': {}}
+    explicit_pitching_hr = set()
     for table in soup.select('table'):
         if table.caption and re.search(r'\b(?:composite|season|cumulative)\b', table.caption.get_text(), re.I):
             continue
@@ -540,6 +654,8 @@ def parse_boxscore(html, *, teams, game_date=None, sport=None):
         if team in output[kind]:
             raise SourceError(f'Duplicate {kind} table for {team}.')
         index = {name: number for number, name in enumerate(headers)}
+        if kind == 'pitching' and 'HR' in index:
+            explicit_pitching_hr.add(team)
         name_index = next((index[name] for name in ('PLAYER', 'NAME', 'BATTERS', 'PITCHERS') if name in index), 0)
         records = []
         total_values = None
@@ -604,6 +720,7 @@ def parse_boxscore(html, *, teams, game_date=None, sport=None):
     for name in teams:
         if name not in output['hitting'] or name not in output['pitching']:
             raise SourceError(f'Missing batting or pitching table for {name}.')
+    _attribute_pitching_home_runs(soup, output, teams, explicit_pitching_hr)
     if len(teams) == 2:
         first, second = teams
         for offense, defense in [(first, second), (second, first)]:
