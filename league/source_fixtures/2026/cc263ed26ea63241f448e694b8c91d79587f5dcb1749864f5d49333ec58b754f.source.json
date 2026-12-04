@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "url": "https://nescac.com/services/responsive-calendar.ashx?start=2026-01-01&end=2026-12-31+23%3A59%3A59&sport_id=13&school_id=0",
+  "fetched_at": "2026-12-04T18:11:30.139836+00:00",
+  "sha256": "cc263ed26ea63241f448e694b8c91d79587f5dcb1749864f5d49333ec58b754f",
+  "file": "cc263ed26ea63241f448e694b8c91d79587f5dcb1749864f5d49333ec58b754f.json.gz",
+  "content_type": "application/json"
+}

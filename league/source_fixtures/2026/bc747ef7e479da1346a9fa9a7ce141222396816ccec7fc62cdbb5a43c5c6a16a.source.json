@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "url": "https://centennial.org/services/responsive-calendar.ashx?start=2026-01-01&end=2026-12-31+23%3A59%3A59&sport_id=14&school_id=0",
+  "fetched_at": "2026-12-04T18:11:38.268890+00:00",
+  "sha256": "bc747ef7e479da1346a9fa9a7ce141222396816ccec7fc62cdbb5a43c5c6a16a",
+  "file": "bc747ef7e479da1346a9fa9a7ce141222396816ccec7fc62cdbb5a43c5c6a16a.json.gz",
+  "content_type": "application/json"
+}

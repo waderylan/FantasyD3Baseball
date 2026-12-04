@@ -6,6 +6,14 @@ URLs containing ``{season}`` are expanded by the catalog commands.
 
 DIRECTORY_URL = 'https://www.ncsasports.org/baseball/division-3-colleges'
 
+# Official roster typo: the Pos. cell contains B/T. The linked 2026 biography
+# identifies his pitching appearances. Keep corrections explicit and sourced.
+ROSTER_POSITION_CORRECTIONS = {
+    ('BAB', 'baseball', 2026): {
+        '9498': {'position': 'P', 'source_url': 'https://babsonathletics.com/sports/baseball/roster/graydon-vyse/9498'},
+    },
+}
+
 CONFERENCES = {
     'liberty': {
         'name': 'Liberty League', 'website_url': 'https://libertyleagueathletics.com',
@@ -69,6 +77,23 @@ CONFERENCES = {
     },
 }
 
+# Verified separately against each official 2026 softball standings page.
+SOFTBALL_ABBREVIATIONS = {
+    'liberty': {'CU', 'IC', 'RPI', 'RIT', 'SKI', 'SLU', 'UNI', 'UR'},
+    'nescac': {'AMH', 'BATES', 'BOW', 'COLBY', 'HAM', 'MID', 'TRICT', 'TUFTS', 'WES', 'WIL'},
+    'centennial': {'DICK', 'FANDM', 'GET', 'HAV', 'MCD', 'MUHL', 'SWAT', 'URS', 'WAC'},
+    'newmac': {'BAB', 'CLARK', 'CGA', 'EMER', 'MIT', 'SALVE', 'SPR', 'WHEATONMA', 'WPI'},
+}
+SOFTBALL_EXTRA_TEAMS = {
+    'newmac': [('Wellesley College', 'WELL', 'wellesleyblue.com'), ('Smith College', 'SMITH', 'smithpioneers.com')],
+}
+
+
+def conference_teams(slug, sport):
+    if sport == 'baseball':
+        return CONFERENCES[slug]['teams']
+    return [team for team in CONFERENCES[slug]['teams'] if team[1] in SOFTBALL_ABBREVIATIONS[slug]] + SOFTBALL_EXTRA_TEAMS.get(slug, [])
+
 
 def conference_defaults(slug):
     row = CONFERENCES[slug]
@@ -76,6 +101,20 @@ def conference_defaults(slug):
     return {
         'name': row['name'], 'website_url': base,
         'calendar_url': base + '/calendar.aspx?path=baseball',
+        'softball_calendar_url': base + '/calendar.aspx?path=softball',
         'roster_directory_url': base + '/standings.aspx?path=baseball',
         'adapter': 'sidearm',
     }
+
+
+def school_aliases(name, abbreviation):
+    import re
+    short = re.sub(r'\s+(?:College|University)$', '', name)
+    special = {
+        'RPI': ['RPI', 'Rensselaer'], 'RIT': ['RIT'], 'UR': ['Rochester'],
+        'SLU': ['St. Lawrence', 'St Lawrence'], 'TRICT': ['Trinity', 'Trinity (Conn.)'],
+        'MIT': ['MIT'], 'WPI': ['WPI'], 'CGA': ['Coast Guard'],
+        'WHEATONMA': ['Wheaton', 'Wheaton (Mass.)'], 'FANDM': ['Franklin & Marshall', 'F&M'],
+        'WAC': ['Washington College', 'Washington (Md.)'],
+    }
+    return list(dict.fromkeys([abbreviation, short, *special.get(abbreviation, [])]))

@@ -1,0 +1,142 @@
+"""Validated shared-catalog imports. Fantasy scoring never runs during ingestion."""
+import datetime as dt
+import hashlib
+
+from django.db import transaction
+
+from league.models import Conference, HittingGameLog, PitchingGameLog, Player, RealGame, RealTeam, ScheduledGame
+from league.sources import SourceError, calendar_api_url, canonical_url, fetch_source, match_name, normalize_name, parse_calendar_json
+
+
+def resolve_team(name, *, sport, create_opponent=False):
+    key = normalize_name(name)
+    matches = [team for team in RealTeam.objects.filter(sport=sport)
+               if key in {normalize_name(value) for value in [team.name, team.abbreviation, *team.aliases]}]
+    if not matches and create_opponent:
+        abbreviation = 'X' + hashlib.sha256((sport + ':' + name).encode()).hexdigest()[:8].upper()
+        return RealTeam.objects.create(name=name, abbreviation=abbreviation, sport=sport)
+    if len(matches) != 1:
+        raise SourceError(f'No unique {sport} program for {name!r}. Configure an exact alias in admin.')
+    return matches[0]
+
+
+def date_argument(value):
+    for pattern in ('%Y-%m-%d', '%m/%d/%Y', '%m-%d-%Y'):
+        try:
+            return dt.datetime.strptime(value, pattern).date()
+        except ValueError:
+            pass
+    raise SourceError(f'Invalid date {value!r}; use YYYY-MM-DD.')
+
+
+def selected_conferences(slugs):
+    slugs = slugs or ['liberty']
+    conferences = list(Conference.objects.filter(slug__in=slugs))
+    missing = set(slugs) - {conference.slug for conference in conferences}
+    if missing:
+        raise SourceError(f'Unknown conferences {sorted(missing)}. Run setup_catalog --season 2026 first.')
+    return conferences
+
+
+def discover_games(conference, *, sport, start, end, capture_dir=None):
+    if conference.adapter != 'sidearm':
+        raise SourceError(f'Unsupported source adapter {conference.adapter!r}.')
+    calendar_url = conference.softball_calendar_url if sport == 'softball' else conference.calendar_url
+    if not calendar_url:
+        raise SourceError(f'No {sport} calendar source configured for {conference}.')
+    page = fetch_source(calendar_url, capture_dir=capture_dir)
+    api_url = calendar_api_url(page, calendar_url=calendar_url, start=start, end=end)
+    content = fetch_source(api_url, capture_dir=capture_dir)
+    return parse_calendar_json(content, conference_slug=conference.slug, source_url=calendar_url,
+                               sport=sport, start=start, end=end)
+
+
+@transaction.atomic
+def store_schedule(conference, games):
+    created = updated = 0
+    for game in games:
+        event_id = game['source_event_id']
+        fields = {key: value for key, value in game.items() if key not in ('away_source', 'home_source')}
+        scheduled, is_new = ScheduledGame.objects.update_or_create(
+            source_event_id=event_id, defaults={**fields, 'conference': conference},
+        )
+        for side in ('away', 'home'):
+            metadata = game.get(side + '_source') or {}
+            team = resolve_team(game[side + '_team_name'], sport=game['sport'], create_opponent=True)
+            team.aliases = list(dict.fromkeys([*team.aliases, *metadata.get('aliases', [])]))
+            if metadata.get('logo_url'):
+                team.logo_url = metadata['logo_url']
+            team.save(update_fields=['aliases', 'logo_url'])
+        created += is_new
+        updated += not is_new
+    return {'created': created, 'updated': updated}
+
+
+def prepare_game_logs(parsed, *, game_date, sport, imported_teams=None):
+    """Resolve all rows before writing. Opponents outside the imported universe are explicit coverage omissions."""
+    prepared = {'hitting': [], 'pitching': [], 'unmatched': [], 'omitted_teams': []}
+    for kind in ('hitting', 'pitching'):
+        for team_name, records in parsed[kind].items():
+            try:
+                team = resolve_team(team_name, sport=sport)
+            except SourceError:
+                if imported_teams is None:
+                    raise
+                if team_name not in prepared['omitted_teams']:
+                    prepared['omitted_teams'].append(team_name)
+                continue
+            if imported_teams is not None and team.pk not in imported_teams:
+                if team_name not in prepared['omitted_teams']:
+                    prepared['omitted_teams'].append(team_name)
+                continue
+            players = list(Player.objects.filter(real_team=team, season=game_date.year))
+            candidates = [{'first_name': player.first_name, 'last_name': player.last_name, 'player': player} for player in players]
+            seen = set()
+            for record in records:
+                match = match_name(record['first_name'], record['last_name'], candidates)
+                if match is None:
+                    prepared['unmatched'].append(f'{team.abbreviation} {record["first_name"]} {record["last_name"]}')
+                    continue
+                player = match['player']
+                if player.pk in seen:
+                    raise SourceError(f'{player} appears twice in {kind} table.')
+                seen.add(player.pk)
+                stats = {key: value for key, value in record.items() if key not in ('first_name', 'last_name')}
+                prepared[kind].append((player, stats))
+    if prepared['unmatched']:
+        raise SourceError('Unmatched players; game not imported: ' + '; '.join(prepared['unmatched']))
+    if not prepared['hitting'] or not prepared['pitching']:
+        raise SourceError('No complete rostered team found in box score.')
+    return prepared
+
+
+@transaction.atomic
+def store_game(game_data, prepared, *, force=False, dry_run=False):
+    if dry_run:
+        return {'skipped': 0, 'lines': len(prepared['hitting']) + len(prepared['pitching'])}
+    away = resolve_team(game_data['away_team_name'], sport=game_data['sport'])
+    home = resolve_team(game_data['home_team_name'], sport=game_data['sport'])
+    url = canonical_url(game_data['box_score_url'])
+    game = RealGame.objects.select_for_update().filter(source_url=url).first()
+    if game is None:
+        game = RealGame.objects.select_for_update().filter(date=game_data['date'], away_team=away,
+                                                          home_team=home, game_number=game_data['game_number']).first()
+    if game and (game.home_team_id != home.pk or game.away_team_id != away.pk or game.date != game_data['date']):
+        raise SourceError('Source URL is already attached to a different fixture.')
+    if game and not force:
+        complete = all(model.objects.filter(game=game, player_id__in=[player.pk for player, stats in prepared[kind]]).count() == len(prepared[kind])
+                       for kind, model in [('hitting', HittingGameLog), ('pitching', PitchingGameLog)])
+        if complete:
+            return {'skipped': 1, 'lines': 0}
+    if game is None:
+        game = RealGame.objects.create(date=game_data['date'], away_team=away, home_team=home,
+                                       game_number=game_data['game_number'], source_url=url)
+    for kind, model in [('hitting', HittingGameLog), ('pitching', PitchingGameLog)]:
+        for player, stats in prepared[kind]:
+            if not force and model.objects.filter(game=game, player=player).exists():
+                continue
+            model.objects.update_or_create(game=game, player=player, defaults=stats)
+    if game_data['home_score'] is not None and game_data['away_score'] is not None:
+        game.winner = home if game_data['home_score'] > game_data['away_score'] else away if game_data['away_score'] > game_data['home_score'] else None
+        game.save(update_fields=['winner'])
+    return {'skipped': 0, 'lines': len(prepared['hitting']) + len(prepared['pitching'])}

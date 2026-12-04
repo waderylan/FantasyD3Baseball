@@ -1,0 +1,3203 @@
+{
+  "schema": 1,
+  "season": 2026,
+  "cases": [
+    {
+      "name": "liberty baseball roster RPI",
+      "kind": "roster",
+      "season": 2026,
+      "sport": "baseball",
+      "capture": "d3a76a423f68a347429d80a0f1b9254faa95a04c1710244fa0a93c38b36fc8ef.source.json",
+      "position_overrides": {},
+      "expected": {
+        "players": 34,
+        "photos": 34
+      }
+    },
+    {
+      "name": "liberty baseball full-season calendar",
+      "kind": "calendar",
+      "sport": "baseball",
+      "conference": "liberty",
+      "start": "2026-01-01",
+      "end": "2026-12-31",
+      "capture": "4be585113c381943ce6509e9819e502ca9a4d216e3f3a393e18c96e5bffe4e77.source.json",
+      "expected": {
+        "games": 345,
+        "finished": 296,
+        "box_scores": 295,
+        "doubleheader_games": 81
+      }
+    },
+    {
+      "name": "liberty baseball boxscore 2026-03-29 1",
+      "kind": "boxscore",
+      "sport": "baseball",
+      "date": "2026-03-29",
+      "teams": {
+        "St. Lawrence University": [
+          "St. Lawrence",
+          "STLWRNC",
+          "SLU",
+          "St Lawrence"
+        ],
+        "Rochester Institute of Technology": [
+          "RIT",
+          "Rochester Institute of Technology"
+        ]
+      },
+      "capture": "bb92793cd827d7082ccc6e6181e4e2719ad04ef944d12eb91cc582a25c1c94b5.source.json",
+      "expected": {
+        "hitting_rows": 23,
+        "pitching_rows": 5,
+        "totals": {
+          "Rochester Institute of Technology": {
+            "hitting": {
+              "ab": 36,
+              "runs": 5,
+              "hits": 11,
+              "rbi": 5,
+              "bb": 8,
+              "so": 4
+            },
+            "pitching": {
+              "hits": 7,
+              "runs": 6,
+              "er": 5,
+              "bb": 3,
+              "so": 8
+            }
+          },
+          "St. Lawrence University": {
+            "hitting": {
+              "ab": 32,
+              "runs": 6,
+              "hits": 7,
+              "rbi": 5,
+              "bb": 3,
+              "so": 8
+            },
+            "pitching": {
+              "hits": 11,
+              "runs": 5,
+              "er": 5,
+              "bb": 8,
+              "so": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "liberty baseball boxscore 2026-03-29 2",
+      "kind": "boxscore",
+      "sport": "baseball",
+      "date": "2026-03-29",
+      "teams": {
+        "St. Lawrence University": [
+          "St. Lawrence",
+          "STLWRNC",
+          "SLU",
+          "St Lawrence"
+        ],
+        "Rochester Institute of Technology": [
+          "RIT",
+          "Rochester Institute of Technology"
+        ]
+      },
+      "capture": "22b6ae7e607ccdc64eb3fa13d654775302810eb7b25a410ce5411d0996e184f9.source.json",
+      "expected": {
+        "hitting_rows": 29,
+        "pitching_rows": 5,
+        "totals": {
+          "Rochester Institute of Technology": {
+            "hitting": {
+              "ab": 33,
+              "runs": 5,
+              "hits": 8,
+              "rbi": 5,
+              "bb": 2,
+              "so": 8
+            },
+            "pitching": {
+              "hits": 8,
+              "runs": 6,
+              "er": 6,
+              "bb": 3,
+              "so": 6
+            }
+          },
+          "St. Lawrence University": {
+            "hitting": {
+              "ab": 31,
+              "runs": 6,
+              "hits": 8,
+              "rbi": 5,
+              "bb": 3,
+              "so": 6
+            },
+            "pitching": {
+              "hits": 8,
+              "runs": 5,
+              "er": 5,
+              "bb": 2,
+              "so": 8
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "liberty baseball published season totals",
+      "kind": "season_totals",
+      "season": 2026,
+      "sport": "baseball",
+      "capture": "96ade92e8e55e94e233904f80344f02b9762e6065fc1f46f9b11721d9da68b20.source.json",
+      "expected": {
+        "hitting": {
+          "Ithaca": {
+            "games": 35,
+            "ab": 1204,
+            "runs": 314,
+            "hits": 392,
+            "doubles": 69,
+            "triples": 8,
+            "hr": 34,
+            "rbi": 277,
+            "bb": 188,
+            "so": 239,
+            "hbp": 85,
+            "sb": 85,
+            "cs": 13
+          },
+          "Union": {
+            "games": 37,
+            "ab": 1283,
+            "runs": 287,
+            "hits": 400,
+            "doubles": 90,
+            "triples": 10,
+            "hr": 20,
+            "rbi": 253,
+            "bb": 178,
+            "so": 245,
+            "hbp": 63,
+            "sb": 57,
+            "cs": 14
+          },
+          "St. Lawrence": {
+            "games": 36,
+            "ab": 1251,
+            "runs": 258,
+            "hits": 384,
+            "doubles": 73,
+            "triples": 9,
+            "hr": 21,
+            "rbi": 232,
+            "bb": 118,
+            "so": 187,
+            "hbp": 45,
+            "sb": 59,
+            "cs": 11
+          },
+          "Hobart": {
+            "games": 47,
+            "ab": 1540,
+            "runs": 383,
+            "hits": 464,
+            "doubles": 94,
+            "triples": 24,
+            "hr": 14,
+            "rbi": 342,
+            "bb": 228,
+            "so": 306,
+            "hbp": 104,
+            "sb": 124,
+            "cs": 20
+          },
+          "RIT": {
+            "games": 39,
+            "ab": 1385,
+            "runs": 324,
+            "hits": 415,
+            "doubles": 91,
+            "triples": 11,
+            "hr": 52,
+            "rbi": 298,
+            "bb": 176,
+            "so": 267,
+            "hbp": 62,
+            "sb": 40,
+            "cs": 10
+          },
+          "Skidmore": {
+            "games": 33,
+            "ab": 1106,
+            "runs": 247,
+            "hits": 329,
+            "doubles": 66,
+            "triples": 15,
+            "hr": 19,
+            "rbi": 210,
+            "bb": 171,
+            "so": 210,
+            "hbp": 55,
+            "sb": 84,
+            "cs": 17
+          },
+          "RPI": {
+            "games": 40,
+            "ab": 1343,
+            "runs": 287,
+            "hits": 383,
+            "doubles": 80,
+            "triples": 7,
+            "hr": 25,
+            "rbi": 241,
+            "bb": 183,
+            "so": 269,
+            "hbp": 71,
+            "sb": 108,
+            "cs": 21
+          },
+          "Rochester": {
+            "games": 35,
+            "ab": 1139,
+            "runs": 191,
+            "hits": 313,
+            "doubles": 55,
+            "triples": 8,
+            "hr": 7,
+            "rbi": 165,
+            "bb": 107,
+            "so": 239,
+            "hbp": 45,
+            "sb": 39,
+            "cs": 12
+          },
+          "Clarkson": {
+            "games": 34,
+            "ab": 1133,
+            "runs": 215,
+            "hits": 308,
+            "doubles": 69,
+            "triples": 8,
+            "hr": 9,
+            "rbi": 181,
+            "bb": 126,
+            "so": 211,
+            "hbp": 46,
+            "sb": 32,
+            "cs": 8
+          },
+          "Bard": {
+            "games": 33,
+            "ab": 966,
+            "runs": 197,
+            "hits": 262,
+            "doubles": 40,
+            "triples": 10,
+            "hr": 9,
+            "rbi": 166,
+            "bb": 115,
+            "so": 203,
+            "hbp": 63,
+            "sb": 63,
+            "cs": 17
+          },
+          "Vassar": {
+            "games": 33,
+            "ab": 1026,
+            "runs": 203,
+            "hits": 276,
+            "doubles": 55,
+            "triples": 18,
+            "hr": 10,
+            "rbi": 180,
+            "bb": 163,
+            "so": 259,
+            "hbp": 43,
+            "sb": 20,
+            "cs": 6
+          }
+        },
+        "pitching": {
+          "Hobart": {
+            "games": 47,
+            "outs": 1146,
+            "hits": 383,
+            "runs": 227,
+            "er": 203,
+            "bb": 143,
+            "so": 292,
+            "hr": 19
+          },
+          "RPI": {
+            "games": 40,
+            "outs": 1051,
+            "hits": 335,
+            "runs": 217,
+            "er": 187,
+            "bb": 183,
+            "so": 283,
+            "hr": 22
+          },
+          "Skidmore": {
+            "games": 33,
+            "outs": 825,
+            "hits": 304,
+            "runs": 194,
+            "er": 160,
+            "bb": 154,
+            "so": 273,
+            "hr": 17
+          },
+          "RIT": {
+            "games": 39,
+            "outs": 1010,
+            "hits": 313,
+            "runs": 236,
+            "er": 204,
+            "bb": 181,
+            "so": 309,
+            "hr": 17
+          },
+          "St. Lawrence": {
+            "games": 36,
+            "outs": 899,
+            "hits": 345,
+            "runs": 231,
+            "er": 191,
+            "bb": 147,
+            "so": 181,
+            "hr": 16
+          },
+          "Clarkson": {
+            "games": 34,
+            "outs": 854,
+            "hits": 328,
+            "runs": 240,
+            "er": 188,
+            "bb": 135,
+            "so": 266,
+            "hr": 18
+          },
+          "Vassar": {
+            "games": 33,
+            "outs": 791,
+            "hits": 282,
+            "runs": 238,
+            "er": 183,
+            "bb": 169,
+            "so": 233,
+            "hr": 18
+          },
+          "Rochester": {
+            "games": 35,
+            "outs": 879,
+            "hits": 363,
+            "runs": 262,
+            "er": 206,
+            "bb": 158,
+            "so": 187,
+            "hr": 17
+          },
+          "Union": {
+            "games": 37,
+            "outs": 933,
+            "hits": 389,
+            "runs": 273,
+            "er": 229,
+            "bb": 158,
+            "so": 240,
+            "hr": 23
+          },
+          "Ithaca": {
+            "games": 35,
+            "outs": 884,
+            "hits": 356,
+            "runs": 283,
+            "er": 223,
+            "bb": 179,
+            "so": 244,
+            "hr": 18
+          },
+          "Bard": {
+            "games": 33,
+            "outs": 745,
+            "hits": 350,
+            "runs": 358,
+            "er": 286,
+            "bb": 247,
+            "so": 204,
+            "hr": 26
+          }
+        }
+      }
+    },
+    {
+      "name": "nescac baseball roster TUFTS",
+      "kind": "roster",
+      "season": 2026,
+      "sport": "baseball",
+      "capture": "8e378a4306f01497fcd2a3b94d7ef79ba322641809b720dae2113d3dfc945889.source.json",
+      "position_overrides": {},
+      "expected": {
+        "players": 42,
+        "photos": 42
+      }
+    },
+    {
+      "name": "nescac baseball full-season calendar",
+      "kind": "calendar",
+      "sport": "baseball",
+      "conference": "nescac",
+      "start": "2026-01-01",
+      "end": "2026-12-31",
+      "capture": "57302e26a91c8003fdb0a4f521d0954ad6e20d451132aaf6ea6eca1295d58902.source.json",
+      "expected": {
+        "games": 288,
+        "finished": 271,
+        "box_scores": 271,
+        "doubleheader_games": 58
+      }
+    },
+    {
+      "name": "nescac baseball boxscore 2026-03-31 1",
+      "kind": "boxscore",
+      "sport": "baseball",
+      "date": "2026-03-31",
+      "teams": {
+        "Williams": [
+          "Williams",
+          "williams",
+          "WIL"
+        ],
+        "Rensselaer Polytechnic Institute": [
+          "RPI",
+          "Rensselaer Polytechnic Institute",
+          "Rensselaer"
+        ]
+      },
+      "capture": "11daeb9fc9732f2fc6833d6b326ecb7923f22f78ce4c1aeb431c95c8eb8a92bc.source.json",
+      "expected": {
+        "hitting_rows": 37,
+        "pitching_rows": 11,
+        "totals": {
+          "Williams": {
+            "hitting": {
+              "ab": 30,
+              "runs": 3,
+              "hits": 4,
+              "rbi": 3,
+              "bb": 2,
+              "so": 10
+            },
+            "pitching": {
+              "hits": 10,
+              "runs": 13,
+              "er": 9,
+              "bb": 8,
+              "so": 5
+            }
+          },
+          "Rensselaer Polytechnic Institute": {
+            "hitting": {
+              "ab": 32,
+              "runs": 13,
+              "hits": 10,
+              "rbi": 9,
+              "bb": 8,
+              "so": 5
+            },
+            "pitching": {
+              "hits": 4,
+              "runs": 3,
+              "er": 3,
+              "bb": 2,
+              "so": 10
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "nescac baseball boxscore 2026-04-01 2",
+      "kind": "boxscore",
+      "sport": "baseball",
+      "date": "2026-04-01",
+      "teams": {
+        "Babson College ": [
+          "BAB",
+          "Babson"
+        ],
+        "Trinity": [
+          "Trinity",
+          "trinity",
+          "TRICT",
+          "Trinity College (Conn.)",
+          "Trinity (Conn.)"
+        ]
+      },
+      "capture": "83f4fcf43aa51e13978c6f4f6303d99dccd0ec68b6b02c16420566a4048a3619.source.json",
+      "expected": {
+        "hitting_rows": 28,
+        "pitching_rows": 9,
+        "totals": {
+          "Babson College ": {
+            "hitting": {
+              "ab": 39,
+              "runs": 14,
+              "hits": 15,
+              "rbi": 12,
+              "bb": 6,
+              "so": 7
+            },
+            "pitching": {
+              "hits": 12,
+              "runs": 10,
+              "er": 8,
+              "bb": 9,
+              "so": 7
+            }
+          },
+          "Trinity": {
+            "hitting": {
+              "ab": 39,
+              "runs": 10,
+              "hits": 12,
+              "rbi": 10,
+              "bb": 9,
+              "so": 7
+            },
+            "pitching": {
+              "hits": 15,
+              "runs": 14,
+              "er": 11,
+              "bb": 6,
+              "so": 7
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "nescac baseball published season totals",
+      "kind": "season_totals",
+      "season": 2026,
+      "sport": "baseball",
+      "capture": "e60013a41d9ce037ed030527835b745816075beefe8cec2853b53783a038210e.source.json",
+      "expected": {
+        "hitting": {
+          "Middlebury": {
+            "games": 36,
+            "ab": 1244,
+            "runs": 290,
+            "hits": 401,
+            "doubles": 89,
+            "triples": 17,
+            "hr": 29,
+            "rbi": 250,
+            "bb": 150,
+            "so": 265,
+            "hbp": 59,
+            "sb": 87,
+            "cs": 19
+          },
+          "Amherst": {
+            "games": 40,
+            "ab": 1352,
+            "runs": 329,
+            "hits": 429,
+            "doubles": 86,
+            "triples": 7,
+            "hr": 10,
+            "rbi": 300,
+            "bb": 191,
+            "so": 172,
+            "hbp": 48,
+            "sb": 62,
+            "cs": 7
+          },
+          "Tufts": {
+            "games": 42,
+            "ab": 1367,
+            "runs": 318,
+            "hits": 427,
+            "doubles": 87,
+            "triples": 17,
+            "hr": 24,
+            "rbi": 290,
+            "bb": 189,
+            "so": 206,
+            "hbp": 63,
+            "sb": 89,
+            "cs": 17
+          },
+          "Trinity": {
+            "games": 43,
+            "ab": 1452,
+            "runs": 355,
+            "hits": 452,
+            "doubles": 98,
+            "triples": 19,
+            "hr": 41,
+            "rbi": 322,
+            "bb": 229,
+            "so": 291,
+            "hbp": 43,
+            "sb": 115,
+            "cs": 23
+          },
+          "Bates": {
+            "games": 30,
+            "ab": 949,
+            "runs": 254,
+            "hits": 290,
+            "doubles": 55,
+            "triples": 5,
+            "hr": 21,
+            "rbi": 232,
+            "bb": 138,
+            "so": 166,
+            "hbp": 60,
+            "sb": 102,
+            "cs": 9
+          },
+          "Colby": {
+            "games": 35,
+            "ab": 1080,
+            "runs": 190,
+            "hits": 308,
+            "doubles": 53,
+            "triples": 5,
+            "hr": 17,
+            "rbi": 177,
+            "bb": 142,
+            "so": 194,
+            "hbp": 37,
+            "sb": 49,
+            "cs": 7
+          },
+          "Williams": {
+            "games": 32,
+            "ab": 1002,
+            "runs": 207,
+            "hits": 282,
+            "doubles": 66,
+            "triples": 10,
+            "hr": 7,
+            "rbi": 174,
+            "bb": 147,
+            "so": 204,
+            "hbp": 57,
+            "sb": 64,
+            "cs": 15
+          },
+          "Wesleyan": {
+            "games": 37,
+            "ab": 1164,
+            "runs": 216,
+            "hits": 313,
+            "doubles": 64,
+            "triples": 6,
+            "hr": 13,
+            "rbi": 184,
+            "bb": 176,
+            "so": 277,
+            "hbp": 68,
+            "sb": 69,
+            "cs": 17
+          },
+          "Hamilton": {
+            "games": 33,
+            "ab": 1043,
+            "runs": 198,
+            "hits": 275,
+            "doubles": 51,
+            "triples": 8,
+            "hr": 10,
+            "rbi": 169,
+            "bb": 145,
+            "so": 220,
+            "hbp": 42,
+            "sb": 51,
+            "cs": 12
+          },
+          "Bowdoin": {
+            "games": 36,
+            "ab": 1108,
+            "runs": 217,
+            "hits": 285,
+            "doubles": 57,
+            "triples": 10,
+            "hr": 21,
+            "rbi": 195,
+            "bb": 136,
+            "so": 208,
+            "hbp": 48,
+            "sb": 70,
+            "cs": 15
+          }
+        },
+        "pitching": {
+          "Tufts": {
+            "games": 42,
+            "outs": 1054,
+            "hits": 357,
+            "runs": 189,
+            "er": 169,
+            "bb": 117,
+            "so": 300,
+            "hr": 18
+          },
+          "Amherst": {
+            "games": 40,
+            "outs": 990,
+            "hits": 349,
+            "runs": 207,
+            "er": 170,
+            "bb": 162,
+            "so": 288,
+            "hr": 13
+          },
+          "Colby": {
+            "games": 35,
+            "outs": 856,
+            "hits": 277,
+            "runs": 191,
+            "er": 149,
+            "bb": 137,
+            "so": 237,
+            "hr": 17
+          },
+          "Bates": {
+            "games": 30,
+            "outs": 722,
+            "hits": 251,
+            "runs": 164,
+            "er": 129,
+            "bb": 127,
+            "so": 171,
+            "hr": 10
+          },
+          "Middlebury": {
+            "games": 36,
+            "outs": 907,
+            "hits": 309,
+            "runs": 225,
+            "er": 180,
+            "bb": 202,
+            "so": 248,
+            "hr": 15
+          },
+          "Trinity": {
+            "games": 43,
+            "outs": 1095,
+            "hits": 373,
+            "runs": 273,
+            "er": 225,
+            "bb": 203,
+            "so": 227,
+            "hr": 24
+          },
+          "Bowdoin": {
+            "games": 36,
+            "outs": 854,
+            "hits": 324,
+            "runs": 229,
+            "er": 184,
+            "bb": 156,
+            "so": 203,
+            "hr": 20
+          },
+          "Hamilton": {
+            "games": 33,
+            "outs": 774,
+            "hits": 273,
+            "runs": 222,
+            "er": 167,
+            "bb": 127,
+            "so": 206,
+            "hr": 15
+          },
+          "Wesleyan": {
+            "games": 37,
+            "outs": 872,
+            "hits": 368,
+            "runs": 294,
+            "er": 228,
+            "bb": 190,
+            "so": 231,
+            "hr": 27
+          },
+          "Williams": {
+            "games": 32,
+            "outs": 750,
+            "hits": 288,
+            "runs": 247,
+            "er": 202,
+            "bb": 177,
+            "so": 196,
+            "hr": 9
+          }
+        }
+      }
+    },
+    {
+      "name": "centennial baseball roster JHU",
+      "kind": "roster",
+      "season": 2026,
+      "sport": "baseball",
+      "capture": "65ea35cebe2c6b43bbeede58f71fbc24bf4d7f8b69fadd27f30b98b4f278886d.source.json",
+      "position_overrides": {},
+      "expected": {
+        "players": 44,
+        "photos": 44
+      }
+    },
+    {
+      "name": "centennial baseball full-season calendar",
+      "kind": "calendar",
+      "sport": "baseball",
+      "conference": "centennial",
+      "start": "2026-01-01",
+      "end": "2026-12-31",
+      "capture": "1bfcd58f65aaae570ba280ea66cf214186b3796f3ad6ce46416ac124f9b131cc.source.json",
+      "expected": {
+        "games": 339,
+        "finished": 307,
+        "box_scores": 307,
+        "doubleheader_games": 65
+      }
+    },
+    {
+      "name": "centennial baseball boxscore 2026-03-21 1",
+      "kind": "boxscore",
+      "sport": "baseball",
+      "date": "2026-03-21",
+      "teams": {
+        "Susquehanna ": [],
+        "Dickinson College": [
+          "Dickinson",
+          "Dickinson College",
+          "DC",
+          "DICK"
+        ]
+      },
+      "capture": "01d8fd97efe5592119c2de565326c33c1242d8ad09a4e372aafac7d1336dcfff.source.json",
+      "expected": {
+        "hitting_rows": 32,
+        "pitching_rows": 11,
+        "totals": {
+          "Susquehanna ": {
+            "hitting": {
+              "ab": 42,
+              "runs": 15,
+              "hits": 15,
+              "rbi": 12,
+              "bb": 6,
+              "so": 6
+            },
+            "pitching": {
+              "hits": 15,
+              "runs": 16,
+              "er": 15,
+              "bb": 9,
+              "so": 6
+            }
+          },
+          "Dickinson College": {
+            "hitting": {
+              "ab": 37,
+              "runs": 16,
+              "hits": 15,
+              "rbi": 14,
+              "bb": 9,
+              "so": 6
+            },
+            "pitching": {
+              "hits": 15,
+              "runs": 15,
+              "er": 11,
+              "bb": 6,
+              "so": 6
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "centennial baseball boxscore 2026-03-21 2",
+      "kind": "boxscore",
+      "sport": "baseball",
+      "date": "2026-03-21",
+      "teams": {
+        "Susquehanna ": [],
+        "Dickinson College": [
+          "Dickinson",
+          "Dickinson College",
+          "DC",
+          "DICK"
+        ]
+      },
+      "capture": "4e301a52e1f0e2ef6f45d19d2951172fff6b69436ac31061d3c2c938869edb51.source.json",
+      "expected": {
+        "hitting_rows": 30,
+        "pitching_rows": 5,
+        "totals": {
+          "Susquehanna ": {
+            "hitting": {
+              "ab": 28,
+              "runs": 4,
+              "hits": 7,
+              "rbi": 4,
+              "bb": 4,
+              "so": 5
+            },
+            "pitching": {
+              "hits": 11,
+              "runs": 12,
+              "er": 10,
+              "bb": 8,
+              "so": 1
+            }
+          },
+          "Dickinson College": {
+            "hitting": {
+              "ab": 24,
+              "runs": 12,
+              "hits": 11,
+              "rbi": 11,
+              "bb": 8,
+              "so": 1
+            },
+            "pitching": {
+              "hits": 7,
+              "runs": 4,
+              "er": 4,
+              "bb": 4,
+              "so": 5
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "centennial baseball published season totals",
+      "kind": "season_totals",
+      "season": 2026,
+      "sport": "baseball",
+      "capture": "33be1da08b76b4c228085a1c3f1fb250102e1040c5a50aef4d45b76f0d2f388b.source.json",
+      "expected": {
+        "hitting": {
+          "Franklin & Marshall": {
+            "games": 38,
+            "ab": 1257,
+            "runs": 346,
+            "hits": 429,
+            "doubles": 95,
+            "triples": 16,
+            "hr": 26,
+            "rbi": 306,
+            "bb": 201,
+            "so": 218,
+            "hbp": 65,
+            "sb": 53,
+            "cs": 20
+          },
+          "McDaniel": {
+            "games": 43,
+            "ab": 1428,
+            "runs": 416,
+            "hits": 484,
+            "doubles": 93,
+            "triples": 15,
+            "hr": 40,
+            "rbi": 381,
+            "bb": 224,
+            "so": 248,
+            "hbp": 84,
+            "sb": 76,
+            "cs": 11
+          },
+          "Swarthmore": {
+            "games": 38,
+            "ab": 1289,
+            "runs": 384,
+            "hits": 426,
+            "doubles": 81,
+            "triples": 14,
+            "hr": 42,
+            "rbi": 334,
+            "bb": 258,
+            "so": 244,
+            "hbp": 92,
+            "sb": 105,
+            "cs": 18
+          },
+          "Johns Hopkins": {
+            "games": 51,
+            "ab": 1760,
+            "runs": 575,
+            "hits": 570,
+            "doubles": 109,
+            "triples": 8,
+            "hr": 112,
+            "rbi": 542,
+            "bb": 330,
+            "so": 304,
+            "hbp": 99,
+            "sb": 51,
+            "cs": 4
+          },
+          "Washington College": {
+            "games": 42,
+            "ab": 1400,
+            "runs": 387,
+            "hits": 446,
+            "doubles": 92,
+            "triples": 15,
+            "hr": 46,
+            "rbi": 330,
+            "bb": 218,
+            "so": 218,
+            "hbp": 99,
+            "sb": 153,
+            "cs": 25
+          },
+          "Gettysburg": {
+            "games": 41,
+            "ab": 1431,
+            "runs": 372,
+            "hits": 451,
+            "doubles": 87,
+            "triples": 20,
+            "hr": 27,
+            "rbi": 342,
+            "bb": 256,
+            "so": 251,
+            "hbp": 47,
+            "sb": 59,
+            "cs": 7
+          },
+          "Ursinus": {
+            "games": 44,
+            "ab": 1498,
+            "runs": 353,
+            "hits": 458,
+            "doubles": 75,
+            "triples": 15,
+            "hr": 14,
+            "rbi": 313,
+            "bb": 262,
+            "so": 272,
+            "hbp": 76,
+            "sb": 102,
+            "cs": 14
+          },
+          "Muhlenberg": {
+            "games": 36,
+            "ab": 1252,
+            "runs": 269,
+            "hits": 370,
+            "doubles": 64,
+            "triples": 4,
+            "hr": 20,
+            "rbi": 246,
+            "bb": 201,
+            "so": 225,
+            "hbp": 59,
+            "sb": 46,
+            "cs": 11
+          },
+          "Dickinson": {
+            "games": 38,
+            "ab": 1159,
+            "runs": 286,
+            "hits": 331,
+            "doubles": 53,
+            "triples": 7,
+            "hr": 22,
+            "rbi": 260,
+            "bb": 215,
+            "so": 234,
+            "hbp": 97,
+            "sb": 90,
+            "cs": 16
+          },
+          "Haverford": {
+            "games": 36,
+            "ab": 1154,
+            "runs": 262,
+            "hits": 326,
+            "doubles": 65,
+            "triples": 6,
+            "hr": 37,
+            "rbi": 228,
+            "bb": 193,
+            "so": 283,
+            "hbp": 65,
+            "sb": 100,
+            "cs": 24
+          }
+        },
+        "pitching": {
+          "Johns Hopkins": {
+            "games": 51,
+            "outs": 1327,
+            "hits": 427,
+            "runs": 287,
+            "er": 237,
+            "bb": 224,
+            "so": 414,
+            "hr": 51
+          },
+          "Gettysburg": {
+            "games": 41,
+            "outs": 1045,
+            "hits": 383,
+            "runs": 244,
+            "er": 213,
+            "bb": 168,
+            "so": 272,
+            "hr": 27
+          },
+          "McDaniel": {
+            "games": 43,
+            "outs": 1037,
+            "hits": 390,
+            "runs": 254,
+            "er": 212,
+            "bb": 226,
+            "so": 216,
+            "hr": 25
+          },
+          "Ursinus": {
+            "games": 44,
+            "outs": 1137,
+            "hits": 444,
+            "runs": 300,
+            "er": 257,
+            "bb": 183,
+            "so": 262,
+            "hr": 39
+          },
+          "Swarthmore": {
+            "games": 38,
+            "outs": 953,
+            "hits": 370,
+            "runs": 269,
+            "er": 221,
+            "bb": 200,
+            "so": 244,
+            "hr": 21
+          },
+          "Franklin & Marshall": {
+            "games": 38,
+            "outs": 930,
+            "hits": 345,
+            "runs": 298,
+            "er": 243,
+            "bb": 210,
+            "so": 276,
+            "hr": 20
+          },
+          "Haverford": {
+            "games": 36,
+            "outs": 886,
+            "hits": 331,
+            "runs": 262,
+            "er": 235,
+            "bb": 207,
+            "so": 263,
+            "hr": 34
+          },
+          "Dickinson": {
+            "games": 38,
+            "outs": 900,
+            "hits": 390,
+            "runs": 323,
+            "er": 264,
+            "bb": 190,
+            "so": 225,
+            "hr": 38
+          },
+          "Washington College": {
+            "games": 42,
+            "outs": 1037,
+            "hits": 437,
+            "runs": 411,
+            "er": 347,
+            "bb": 259,
+            "so": 272,
+            "hr": 46
+          },
+          "Muhlenberg": {
+            "games": 36,
+            "outs": 906,
+            "hits": 414,
+            "runs": 358,
+            "er": 319,
+            "bb": 218,
+            "so": 225,
+            "hr": 37
+          }
+        }
+      }
+    },
+    {
+      "name": "newmac baseball roster SALVE",
+      "kind": "roster",
+      "season": 2026,
+      "sport": "baseball",
+      "capture": "c34c22d2d23bfc1ace4d602cc4ca7dcffde7422af997fc9d3a81345c2560536f.source.json",
+      "position_overrides": {},
+      "expected": {
+        "players": 48,
+        "photos": 48
+      }
+    },
+    {
+      "name": "newmac baseball full-season calendar",
+      "kind": "calendar",
+      "sport": "baseball",
+      "conference": "newmac",
+      "start": "2026-01-01",
+      "end": "2026-12-31",
+      "capture": "d4c40128d388679982d317cc13f25651d7f8a2715eda3f935e7dc7e2720c0fc1.source.json",
+      "expected": {
+        "games": 295,
+        "finished": 268,
+        "box_scores": 268,
+        "doubleheader_games": 49
+      }
+    },
+    {
+      "name": "newmac baseball boxscore 2026-04-01 1",
+      "kind": "boxscore",
+      "sport": "baseball",
+      "date": "2026-04-01",
+      "teams": {
+        "Massachusetts Institute of Technology": [
+          "MIT",
+          "Massachusetts Institute of Technology"
+        ],
+        "WPI": [
+          "WPI",
+          "Worcester Polytechnic Institute"
+        ]
+      },
+      "capture": "8e39dd2fa0f6ea905802be5234765fcf5fa6fc338f31943b1151642dea51cda3.source.json",
+      "expected": {
+        "hitting_rows": 26,
+        "pitching_rows": 7,
+        "totals": {
+          "Massachusetts Institute of Technology": {
+            "hitting": {
+              "ab": 34,
+              "runs": 4,
+              "hits": 7,
+              "rbi": 3,
+              "bb": 3,
+              "so": 14
+            },
+            "pitching": {
+              "hits": 6,
+              "runs": 1,
+              "er": 1,
+              "bb": 8,
+              "so": 6
+            }
+          },
+          "WPI": {
+            "hitting": {
+              "ab": 30,
+              "runs": 1,
+              "hits": 6,
+              "rbi": 1,
+              "bb": 8,
+              "so": 6
+            },
+            "pitching": {
+              "hits": 7,
+              "runs": 4,
+              "er": 4,
+              "bb": 3,
+              "so": 14
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "newmac baseball boxscore 2026-04-01 2",
+      "kind": "boxscore",
+      "sport": "baseball",
+      "date": "2026-04-01",
+      "teams": {
+        "Amherst": [
+          "AMH",
+          "Amherst"
+        ],
+        "Springfield College": [
+          "Springfield",
+          "Springfield College",
+          "springfield",
+          "SPR",
+          "SPFLD"
+        ]
+      },
+      "capture": "dbca0b446c5af772be9949474b138985fb99638b35f8c31304c3dc1f3d3a1882.source.json",
+      "expected": {
+        "hitting_rows": 33,
+        "pitching_rows": 12,
+        "totals": {
+          "Springfield College": {
+            "hitting": {
+              "ab": 33,
+              "runs": 2,
+              "hits": 8,
+              "rbi": 2,
+              "bb": 6,
+              "so": 7
+            },
+            "pitching": {
+              "hits": 15,
+              "runs": 10,
+              "er": 9,
+              "bb": 6,
+              "so": 2
+            }
+          },
+          "Amherst": {
+            "hitting": {
+              "ab": 38,
+              "runs": 10,
+              "hits": 15,
+              "rbi": 9,
+              "bb": 6,
+              "so": 2
+            },
+            "pitching": {
+              "hits": 8,
+              "runs": 2,
+              "er": 2,
+              "bb": 6,
+              "so": 7
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "newmac baseball published season totals",
+      "kind": "season_totals",
+      "season": 2026,
+      "sport": "baseball",
+      "capture": "92dbbc8bdaae929f735bdac8eaf58e819b91f695925a85f36ebd8d8c1e25ead5.source.json",
+      "expected": {
+        "hitting": {
+          "Salve Regina": {
+            "games": 47,
+            "ab": 1696,
+            "runs": 477,
+            "hits": 593,
+            "doubles": 116,
+            "triples": 14,
+            "hr": 35,
+            "rbi": 418,
+            "bb": 256,
+            "so": 282,
+            "hbp": 103,
+            "sb": 107,
+            "cs": 16
+          },
+          "Clark": {
+            "games": 38,
+            "ab": 1338,
+            "runs": 351,
+            "hits": 450,
+            "doubles": 89,
+            "triples": 20,
+            "hr": 57,
+            "rbi": 319,
+            "bb": 166,
+            "so": 283,
+            "hbp": 66,
+            "sb": 52,
+            "cs": 9
+          },
+          "Wheaton": {
+            "games": 39,
+            "ab": 1350,
+            "runs": 292,
+            "hits": 402,
+            "doubles": 60,
+            "triples": 8,
+            "hr": 21,
+            "rbi": 245,
+            "bb": 153,
+            "so": 255,
+            "hbp": 61,
+            "sb": 114,
+            "cs": 11
+          },
+          "Springfield": {
+            "games": 39,
+            "ab": 1295,
+            "runs": 276,
+            "hits": 381,
+            "doubles": 60,
+            "triples": 10,
+            "hr": 18,
+            "rbi": 236,
+            "bb": 183,
+            "so": 250,
+            "hbp": 33,
+            "sb": 115,
+            "cs": 25
+          },
+          "Babson": {
+            "games": 44,
+            "ab": 1477,
+            "runs": 348,
+            "hits": 429,
+            "doubles": 76,
+            "triples": 12,
+            "hr": 31,
+            "rbi": 312,
+            "bb": 218,
+            "so": 268,
+            "hbp": 89,
+            "sb": 83,
+            "cs": 21
+          },
+          "MIT": {
+            "games": 35,
+            "ab": 1101,
+            "runs": 232,
+            "hits": 305,
+            "doubles": 51,
+            "triples": 10,
+            "hr": 24,
+            "rbi": 202,
+            "bb": 137,
+            "so": 268,
+            "hbp": 43,
+            "sb": 54,
+            "cs": 8
+          },
+          "WPI": {
+            "games": 37,
+            "ab": 1208,
+            "runs": 231,
+            "hits": 333,
+            "doubles": 78,
+            "triples": 9,
+            "hr": 12,
+            "rbi": 196,
+            "bb": 157,
+            "so": 228,
+            "hbp": 53,
+            "sb": 65,
+            "cs": 9
+          },
+          "Coast Guard": {
+            "games": 34,
+            "ab": 1118,
+            "runs": 193,
+            "hits": 302,
+            "doubles": 57,
+            "triples": 3,
+            "hr": 18,
+            "rbi": 168,
+            "bb": 140,
+            "so": 219,
+            "hbp": 56,
+            "sb": 59,
+            "cs": 10
+          },
+          "Emerson": {
+            "games": 31,
+            "ab": 985,
+            "runs": 166,
+            "hits": 253,
+            "doubles": 52,
+            "triples": 1,
+            "hr": 19,
+            "rbi": 146,
+            "bb": 108,
+            "so": 255,
+            "hbp": 46,
+            "sb": 30,
+            "cs": 8
+          }
+        },
+        "pitching": {
+          "Coast Guard": {
+            "games": 34,
+            "outs": 843,
+            "hits": 287,
+            "runs": 160,
+            "er": 123,
+            "bb": 122,
+            "so": 205,
+            "hr": 17
+          },
+          "Salve Regina": {
+            "games": 47,
+            "outs": 1227,
+            "hits": 401,
+            "runs": 223,
+            "er": 186,
+            "bb": 116,
+            "so": 377,
+            "hr": 34
+          },
+          "Wheaton": {
+            "games": 39,
+            "outs": 1026,
+            "hits": 380,
+            "runs": 218,
+            "er": 175,
+            "bb": 117,
+            "so": 314,
+            "hr": 17
+          },
+          "Babson": {
+            "games": 44,
+            "outs": 1133,
+            "hits": 424,
+            "runs": 288,
+            "er": 237,
+            "bb": 148,
+            "so": 306,
+            "hr": 42
+          },
+          "Springfield": {
+            "games": 39,
+            "outs": 985,
+            "hits": 382,
+            "runs": 250,
+            "er": 214,
+            "bb": 183,
+            "so": 273,
+            "hr": 21
+          },
+          "WPI": {
+            "games": 37,
+            "outs": 905,
+            "hits": 335,
+            "runs": 260,
+            "er": 208,
+            "bb": 212,
+            "so": 260,
+            "hr": 25
+          },
+          "Clark": {
+            "games": 38,
+            "outs": 942,
+            "hits": 402,
+            "runs": 315,
+            "er": 248,
+            "bb": 189,
+            "so": 201,
+            "hr": 28
+          },
+          "MIT": {
+            "games": 35,
+            "outs": 820,
+            "hits": 369,
+            "runs": 306,
+            "er": 273,
+            "bb": 189,
+            "so": 212,
+            "hr": 19
+          },
+          "Emerson": {
+            "games": 31,
+            "outs": 729,
+            "hits": 349,
+            "runs": 308,
+            "er": 243,
+            "bb": 174,
+            "so": 150,
+            "hr": 21
+          }
+        }
+      }
+    },
+    {
+      "name": "liberty softball roster RPI",
+      "kind": "roster",
+      "season": 2026,
+      "sport": "softball",
+      "capture": "9ece94f7ccb4f63cb42ff4d49eeb3001813015a935e92bc715a7fd929b6b7e9b.source.json",
+      "position_overrides": {},
+      "expected": {
+        "players": 24,
+        "photos": 24
+      }
+    },
+    {
+      "name": "liberty softball full-season calendar",
+      "kind": "calendar",
+      "sport": "softball",
+      "conference": "liberty",
+      "start": "2026-01-01",
+      "end": "2026-12-31",
+      "capture": "e7819dc32e899b7d9588184f267f60f4ad20ed17addad843ead4f0fe94b63c28.source.json",
+      "expected": {
+        "games": 268,
+        "finished": 237,
+        "box_scores": 237,
+        "doubleheader_games": 92
+      }
+    },
+    {
+      "name": "liberty softball boxscore 2026-04-01 1",
+      "kind": "boxscore",
+      "sport": "softball",
+      "date": "2026-04-01",
+      "teams": {
+        "Clarkson University": [
+          "Clarkson",
+          "CLRKSN",
+          "CLK",
+          "CU"
+        ],
+        "Potsdam": []
+      },
+      "capture": "1e6ab0c48991d03b56cc8576c1c727bda927e0d66f7b1591db7e70a8431d7c32.source.json",
+      "expected": {
+        "hitting_rows": 25,
+        "pitching_rows": 3,
+        "totals": {
+          "Clarkson University": {
+            "hitting": {
+              "ab": 18,
+              "runs": 0,
+              "hits": 3,
+              "rbi": 0,
+              "bb": 0,
+              "so": 1
+            },
+            "pitching": {
+              "hits": 13,
+              "runs": 9,
+              "er": 7,
+              "bb": 3,
+              "so": 1
+            }
+          },
+          "Potsdam": {
+            "hitting": {
+              "ab": 23,
+              "runs": 9,
+              "hits": 13,
+              "rbi": 9,
+              "bb": 3,
+              "so": 1
+            },
+            "pitching": {
+              "hits": 3,
+              "runs": 0,
+              "er": 0,
+              "bb": 0,
+              "so": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "liberty softball boxscore 2026-04-01 2",
+      "kind": "boxscore",
+      "sport": "softball",
+      "date": "2026-04-01",
+      "teams": {
+        "Ithaca College": [
+          "Ithaca",
+          "ITHACA",
+          "ITH",
+          "IC"
+        ],
+        "Hamilton": [
+          "HAM",
+          "Hamilton"
+        ]
+      },
+      "capture": "89e1ff7aba0b24393c6bfbd53871f330c12f61d91089aa568ba7009eb3495224.source.json",
+      "expected": {
+        "hitting_rows": 25,
+        "pitching_rows": 3,
+        "totals": {
+          "Ithaca College": {
+            "hitting": {
+              "ab": 26,
+              "runs": 6,
+              "hits": 6,
+              "rbi": 3,
+              "bb": 6,
+              "so": 2
+            },
+            "pitching": {
+              "hits": 12,
+              "runs": 2,
+              "er": 2,
+              "bb": 0,
+              "so": 2
+            }
+          },
+          "Hamilton": {
+            "hitting": {
+              "ab": 30,
+              "runs": 2,
+              "hits": 12,
+              "rbi": 2,
+              "bb": 0,
+              "so": 2
+            },
+            "pitching": {
+              "hits": 6,
+              "runs": 6,
+              "er": 1,
+              "bb": 6,
+              "so": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "liberty softball published season totals",
+      "kind": "season_totals",
+      "season": 2026,
+      "sport": "softball",
+      "capture": "0bab8f06d1679b15ae46e726a0090bb5274b6b65670d991ea8cf0892192f4a1e.source.json",
+      "expected": {
+        "hitting": {
+          "Rochester": {
+            "games": 46,
+            "ab": 1271,
+            "runs": 378,
+            "hits": 467,
+            "doubles": 76,
+            "triples": 16,
+            "hr": 52,
+            "rbi": 347,
+            "bb": 171,
+            "so": 165,
+            "hbp": 20,
+            "sb": 121,
+            "cs": 8
+          },
+          "Skidmore": {
+            "games": 37,
+            "ab": 1082,
+            "runs": 270,
+            "hits": 375,
+            "doubles": 69,
+            "triples": 16,
+            "hr": 22,
+            "rbi": 234,
+            "bb": 108,
+            "so": 190,
+            "hbp": 25,
+            "sb": 125,
+            "cs": 8
+          },
+          "Ithaca": {
+            "games": 35,
+            "ab": 995,
+            "runs": 183,
+            "hits": 313,
+            "doubles": 56,
+            "triples": 5,
+            "hr": 17,
+            "rbi": 151,
+            "bb": 90,
+            "so": 129,
+            "hbp": 22,
+            "sb": 38,
+            "cs": 7
+          },
+          "St. Lawrence": {
+            "games": 34,
+            "ab": 922,
+            "runs": 182,
+            "hits": 281,
+            "doubles": 49,
+            "triples": 8,
+            "hr": 9,
+            "rbi": 152,
+            "bb": 93,
+            "so": 146,
+            "hbp": 12,
+            "sb": 41,
+            "cs": 8
+          },
+          "RPI": {
+            "games": 38,
+            "ab": 1023,
+            "runs": 223,
+            "hits": 309,
+            "doubles": 75,
+            "triples": 7,
+            "hr": 13,
+            "rbi": 183,
+            "bb": 117,
+            "so": 195,
+            "hbp": 34,
+            "sb": 44,
+            "cs": 9
+          },
+          "Clarkson": {
+            "games": 35,
+            "ab": 904,
+            "runs": 153,
+            "hits": 268,
+            "doubles": 60,
+            "triples": 6,
+            "hr": 15,
+            "rbi": 136,
+            "bb": 72,
+            "so": 135,
+            "hbp": 13,
+            "sb": 21,
+            "cs": 2
+          },
+          "Union": {
+            "games": 38,
+            "ab": 1021,
+            "runs": 164,
+            "hits": 276,
+            "doubles": 60,
+            "triples": 5,
+            "hr": 10,
+            "rbi": 140,
+            "bb": 89,
+            "so": 169,
+            "hbp": 16,
+            "sb": 23,
+            "cs": 9
+          },
+          "RIT": {
+            "games": 38,
+            "ab": 991,
+            "runs": 158,
+            "hits": 268,
+            "doubles": 42,
+            "triples": 6,
+            "hr": 11,
+            "rbi": 127,
+            "bb": 109,
+            "so": 146,
+            "hbp": 13,
+            "sb": 33,
+            "cs": 6
+          }
+        },
+        "pitching": {
+          "Ithaca": {
+            "games": 35,
+            "outs": 711,
+            "hits": 232,
+            "runs": 134,
+            "er": 96,
+            "bb": 99,
+            "so": 176,
+            "hr": 13
+          },
+          "Rochester": {
+            "games": 46,
+            "outs": 861,
+            "hits": 308,
+            "runs": 171,
+            "er": 118,
+            "bb": 94,
+            "so": 255,
+            "hr": 21
+          },
+          "RPI": {
+            "games": 38,
+            "outs": 763,
+            "hits": 273,
+            "runs": 145,
+            "er": 114,
+            "bb": 87,
+            "so": 159,
+            "hr": 7
+          },
+          "St. Lawrence": {
+            "games": 34,
+            "outs": 638,
+            "hits": 276,
+            "runs": 162,
+            "er": 125,
+            "bb": 80,
+            "so": 124,
+            "hr": 9
+          },
+          "RIT": {
+            "games": 38,
+            "outs": 719,
+            "hits": 306,
+            "runs": 229,
+            "er": 146,
+            "bb": 131,
+            "so": 185,
+            "hr": 12
+          },
+          "Skidmore": {
+            "games": 37,
+            "outs": 731,
+            "hits": 366,
+            "runs": 233,
+            "er": 178,
+            "bb": 88,
+            "so": 87,
+            "hr": 26
+          },
+          "Union": {
+            "games": 38,
+            "outs": 720,
+            "hits": 304,
+            "runs": 232,
+            "er": 180,
+            "bb": 134,
+            "so": 213,
+            "hr": 13
+          },
+          "Clarkson": {
+            "games": 35,
+            "outs": 619,
+            "hits": 367,
+            "runs": 262,
+            "er": 200,
+            "bb": 85,
+            "so": 78,
+            "hr": 28
+          }
+        }
+      }
+    },
+    {
+      "name": "nescac softball roster TUFTS",
+      "kind": "roster",
+      "season": 2026,
+      "sport": "softball",
+      "capture": "d6d7cdda8e3f7eb1768e32a900f7d7fe28151a713b84039a1374218e5de89fd2.source.json",
+      "position_overrides": {},
+      "expected": {
+        "players": 24,
+        "photos": 24
+      }
+    },
+    {
+      "name": "nescac softball full-season calendar",
+      "kind": "calendar",
+      "sport": "softball",
+      "conference": "nescac",
+      "start": "2026-01-01",
+      "end": "2026-12-31",
+      "capture": "cc263ed26ea63241f448e694b8c91d79587f5dcb1749864f5d49333ec58b754f.source.json",
+      "expected": {
+        "games": 307,
+        "finished": 293,
+        "box_scores": 295,
+        "doubleheader_games": 92
+      }
+    },
+    {
+      "name": "nescac softball boxscore 2026-04-01 1",
+      "kind": "boxscore",
+      "sport": "softball",
+      "date": "2026-04-01",
+      "teams": {
+        "Ithaca ": [
+          "IC",
+          "Ithaca"
+        ],
+        "Hamilton": [
+          "Hamilton",
+          "hamilton",
+          "HAM"
+        ]
+      },
+      "capture": "956d0c317aa65ee745e605d1b60e853ffb67551e009cb7d1f931eb857eb0da93.source.json",
+      "expected": {
+        "hitting_rows": 25,
+        "pitching_rows": 3,
+        "totals": {
+          "Ithaca ": {
+            "hitting": {
+              "ab": 26,
+              "runs": 6,
+              "hits": 6,
+              "rbi": 3,
+              "bb": 6,
+              "so": 2
+            },
+            "pitching": {
+              "hits": 12,
+              "runs": 2,
+              "er": 2,
+              "bb": 0,
+              "so": 2
+            }
+          },
+          "Hamilton": {
+            "hitting": {
+              "ab": 30,
+              "runs": 2,
+              "hits": 12,
+              "rbi": 2,
+              "bb": 0,
+              "so": 2
+            },
+            "pitching": {
+              "hits": 6,
+              "runs": 6,
+              "er": 2,
+              "bb": 6,
+              "so": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "nescac softball boxscore 2026-04-03 2",
+      "kind": "boxscore",
+      "sport": "softball",
+      "date": "2026-04-03",
+      "teams": {
+        "Bates": [
+          "Bates",
+          "bates",
+          "BATES"
+        ],
+        "Brandeis ": []
+      },
+      "capture": "b6830d0d811c3324f372a0b73cc9598f01c50e6a0d998474603d790fe7fba58f.source.json",
+      "expected": {
+        "hitting_rows": 26,
+        "pitching_rows": 4,
+        "totals": {
+          "Bates": {
+            "hitting": {
+              "ab": 27,
+              "runs": 6,
+              "hits": 10,
+              "rbi": 6,
+              "bb": 2,
+              "so": 5
+            },
+            "pitching": {
+              "hits": 11,
+              "runs": 8,
+              "er": 8,
+              "bb": 0,
+              "so": 4
+            }
+          },
+          "Brandeis ": {
+            "hitting": {
+              "ab": 31,
+              "runs": 8,
+              "hits": 11,
+              "rbi": 8,
+              "bb": 0,
+              "so": 4
+            },
+            "pitching": {
+              "hits": 10,
+              "runs": 6,
+              "er": 6,
+              "bb": 2,
+              "so": 5
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "nescac softball published season totals",
+      "kind": "season_totals",
+      "season": 2026,
+      "sport": "softball",
+      "capture": "7b7490b8806fee488c60ae7cc687786cf76aa49b73c30ce4a5dbd7473cfe6304.source.json",
+      "expected": {
+        "hitting": {
+          "Tufts": {
+            "games": 43,
+            "ab": 1279,
+            "runs": 283,
+            "hits": 437,
+            "doubles": 77,
+            "triples": 4,
+            "hr": 31,
+            "rbi": 265,
+            "bb": 117,
+            "so": 129,
+            "hbp": 23,
+            "sb": 66,
+            "cs": 6
+          },
+          "Middlebury": {
+            "games": 45,
+            "ab": 1280,
+            "runs": 283,
+            "hits": 426,
+            "doubles": 71,
+            "triples": 20,
+            "hr": 18,
+            "rbi": 245,
+            "bb": 122,
+            "so": 159,
+            "hbp": 20,
+            "sb": 72,
+            "cs": 3
+          },
+          "Bowdoin": {
+            "games": 38,
+            "ab": 1097,
+            "runs": 271,
+            "hits": 363,
+            "doubles": 66,
+            "triples": 16,
+            "hr": 6,
+            "rbi": 239,
+            "bb": 138,
+            "so": 146,
+            "hbp": 19,
+            "sb": 115,
+            "cs": 6
+          },
+          "Colby": {
+            "games": 43,
+            "ab": 1245,
+            "runs": 239,
+            "hits": 400,
+            "doubles": 71,
+            "triples": 18,
+            "hr": 23,
+            "rbi": 217,
+            "bb": 95,
+            "so": 188,
+            "hbp": 24,
+            "sb": 68,
+            "cs": 6
+          },
+          "Trinity": {
+            "games": 35,
+            "ab": 960,
+            "runs": 178,
+            "hits": 292,
+            "doubles": 52,
+            "triples": 11,
+            "hr": 6,
+            "rbi": 162,
+            "bb": 96,
+            "so": 142,
+            "hbp": 23,
+            "sb": 47,
+            "cs": 3
+          },
+          "Amherst": {
+            "games": 36,
+            "ab": 1012,
+            "runs": 154,
+            "hits": 305,
+            "doubles": 50,
+            "triples": 7,
+            "hr": 12,
+            "rbi": 138,
+            "bb": 92,
+            "so": 121,
+            "hbp": 15,
+            "sb": 31,
+            "cs": 3
+          },
+          "Hamilton": {
+            "games": 37,
+            "ab": 1015,
+            "runs": 161,
+            "hits": 296,
+            "doubles": 53,
+            "triples": 5,
+            "hr": 7,
+            "rbi": 139,
+            "bb": 120,
+            "so": 146,
+            "hbp": 11,
+            "sb": 47,
+            "cs": 12
+          },
+          "Williams": {
+            "games": 41,
+            "ab": 1116,
+            "runs": 159,
+            "hits": 307,
+            "doubles": 51,
+            "triples": 5,
+            "hr": 6,
+            "rbi": 151,
+            "bb": 93,
+            "so": 122,
+            "hbp": 21,
+            "sb": 33,
+            "cs": 6
+          },
+          "Wesleyan": {
+            "games": 36,
+            "ab": 948,
+            "runs": 155,
+            "hits": 258,
+            "doubles": 40,
+            "triples": 11,
+            "hr": 10,
+            "rbi": 135,
+            "bb": 101,
+            "so": 172,
+            "hbp": 15,
+            "sb": 49,
+            "cs": 9
+          },
+          "Bates": {
+            "games": 36,
+            "ab": 906,
+            "runs": 117,
+            "hits": 227,
+            "doubles": 37,
+            "triples": 5,
+            "hr": 13,
+            "rbi": 93,
+            "bb": 72,
+            "so": 165,
+            "hbp": 8,
+            "sb": 21,
+            "cs": 3
+          }
+        },
+        "pitching": {
+          "Colby": {
+            "games": 43,
+            "outs": 890,
+            "hits": 274,
+            "runs": 149,
+            "er": 105,
+            "bb": 111,
+            "so": 194,
+            "hr": 12
+          },
+          "Williams": {
+            "games": 41,
+            "outs": 827,
+            "hits": 244,
+            "runs": 143,
+            "er": 103,
+            "bb": 131,
+            "so": 310,
+            "hr": 10
+          },
+          "Bates": {
+            "games": 36,
+            "outs": 708,
+            "hits": 275,
+            "runs": 132,
+            "er": 107,
+            "bb": 59,
+            "so": 96,
+            "hr": 15
+          },
+          "Middlebury": {
+            "games": 45,
+            "outs": 900,
+            "hits": 291,
+            "runs": 161,
+            "er": 141,
+            "bb": 157,
+            "so": 216,
+            "hr": 8
+          },
+          "Tufts": {
+            "games": 43,
+            "outs": 878,
+            "hits": 328,
+            "runs": 185,
+            "er": 145,
+            "bb": 125,
+            "so": 152,
+            "hr": 17
+          },
+          "Trinity": {
+            "games": 35,
+            "outs": 679,
+            "hits": 263,
+            "runs": 147,
+            "er": 120,
+            "bb": 88,
+            "so": 111,
+            "hr": 6
+          },
+          "Wesleyan": {
+            "games": 36,
+            "outs": 700,
+            "hits": 319,
+            "runs": 172,
+            "er": 129,
+            "bb": 89,
+            "so": 109,
+            "hr": 8
+          },
+          "Bowdoin": {
+            "games": 38,
+            "outs": 754,
+            "hits": 312,
+            "runs": 168,
+            "er": 139,
+            "bb": 100,
+            "so": 156,
+            "hr": 8
+          },
+          "Hamilton": {
+            "games": 37,
+            "outs": 717,
+            "hits": 272,
+            "runs": 197,
+            "er": 162,
+            "bb": 150,
+            "so": 125,
+            "hr": 8
+          },
+          "Amherst": {
+            "games": 36,
+            "outs": 720,
+            "hits": 301,
+            "runs": 223,
+            "er": 174,
+            "bb": 143,
+            "so": 225,
+            "hr": 11
+          }
+        }
+      }
+    },
+    {
+      "name": "centennial softball roster SWAT",
+      "kind": "roster",
+      "season": 2026,
+      "sport": "softball",
+      "capture": "3696d83e533b00572ea34d315d823fcf0409a83c8db746c318df2aa6091fd9b9.source.json",
+      "position_overrides": {},
+      "expected": {
+        "players": 18,
+        "photos": 18
+      }
+    },
+    {
+      "name": "centennial softball full-season calendar",
+      "kind": "calendar",
+      "sport": "softball",
+      "conference": "centennial",
+      "start": "2026-01-01",
+      "end": "2026-12-31",
+      "capture": "bc747ef7e479da1346a9fa9a7ce141222396816ccec7fc62cdbb5a43c5c6a16a.source.json",
+      "expected": {
+        "games": 309,
+        "finished": 279,
+        "box_scores": 279,
+        "doubleheader_games": 95
+      }
+    },
+    {
+      "name": "centennial softball boxscore 2026-03-26 1",
+      "kind": "boxscore",
+      "sport": "softball",
+      "date": "2026-03-26",
+      "teams": {
+        "Lancaster Bible": [],
+        "Franklin & Marshall College": [
+          "Franklin & Marshall",
+          "Franklin & Marshall College",
+          "FM",
+          "FANDM",
+          "F&M"
+        ]
+      },
+      "capture": "ef1306c376b7fb6469d2f1395e572c55d0aa50d12da8df29a2f6ed3bee94e9fb.source.json",
+      "expected": {
+        "hitting_rows": 24,
+        "pitching_rows": 3,
+        "totals": {
+          "Lancaster Bible": {
+            "hitting": {
+              "ab": 31,
+              "runs": 6,
+              "hits": 9,
+              "rbi": 6,
+              "bb": 1,
+              "so": 5
+            },
+            "pitching": {
+              "hits": 7,
+              "runs": 4,
+              "er": 0,
+              "bb": 2,
+              "so": 1
+            }
+          },
+          "Franklin & Marshall College": {
+            "hitting": {
+              "ab": 27,
+              "runs": 4,
+              "hits": 7,
+              "rbi": 4,
+              "bb": 2,
+              "so": 1
+            },
+            "pitching": {
+              "hits": 9,
+              "runs": 6,
+              "er": 4,
+              "bb": 1,
+              "so": 5
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "centennial softball boxscore 2026-03-26 2",
+      "kind": "boxscore",
+      "sport": "softball",
+      "date": "2026-03-26",
+      "teams": {
+        "Lancaster Bible": [],
+        "Franklin & Marshall College": [
+          "Franklin & Marshall",
+          "Franklin & Marshall College",
+          "FM",
+          "FANDM",
+          "F&M"
+        ]
+      },
+      "capture": "56c651a442e5288e076ddce5f693e0eb29c06937fbd7ae148056d2be02e1210d.source.json",
+      "expected": {
+        "hitting_rows": 21,
+        "pitching_rows": 2,
+        "totals": {
+          "Lancaster Bible": {
+            "hitting": {
+              "ab": 25,
+              "runs": 4,
+              "hits": 11,
+              "rbi": 4,
+              "bb": 1,
+              "so": 3
+            },
+            "pitching": {
+              "hits": 12,
+              "runs": 12,
+              "er": 6,
+              "bb": 1,
+              "so": 4
+            }
+          },
+          "Franklin & Marshall College": {
+            "hitting": {
+              "ab": 31,
+              "runs": 12,
+              "hits": 12,
+              "rbi": 12,
+              "bb": 1,
+              "so": 4
+            },
+            "pitching": {
+              "hits": 11,
+              "runs": 4,
+              "er": 4,
+              "bb": 1,
+              "so": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "centennial softball published season totals",
+      "kind": "season_totals",
+      "season": 2026,
+      "sport": "softball",
+      "capture": "db1471a5f026db5f31398c12b866ca287d2c6c747372ae83371b3df4d9221033.source.json",
+      "expected": {
+        "hitting": {
+          "Haverford": {
+            "games": 42,
+            "ab": 1143,
+            "runs": 268,
+            "hits": 400,
+            "doubles": 72,
+            "triples": 13,
+            "hr": 9,
+            "rbi": 237,
+            "bb": 99,
+            "so": 78,
+            "hbp": 23,
+            "sb": 64,
+            "cs": 13
+          },
+          "Muhlenberg": {
+            "games": 50,
+            "ab": 1378,
+            "runs": 265,
+            "hits": 465,
+            "doubles": 60,
+            "triples": 15,
+            "hr": 0,
+            "rbi": 242,
+            "bb": 107,
+            "so": 109,
+            "hbp": 14,
+            "sb": 140,
+            "cs": 13
+          },
+          "Swarthmore": {
+            "games": 45,
+            "ab": 1200,
+            "runs": 257,
+            "hits": 383,
+            "doubles": 60,
+            "triples": 13,
+            "hr": 7,
+            "rbi": 221,
+            "bb": 165,
+            "so": 141,
+            "hbp": 31,
+            "sb": 71,
+            "cs": 12
+          },
+          "Gettysburg": {
+            "games": 41,
+            "ab": 1133,
+            "runs": 235,
+            "hits": 357,
+            "doubles": 59,
+            "triples": 11,
+            "hr": 5,
+            "rbi": 210,
+            "bb": 126,
+            "so": 120,
+            "hbp": 14,
+            "sb": 34,
+            "cs": 9
+          },
+          "McDaniel": {
+            "games": 35,
+            "ab": 971,
+            "runs": 175,
+            "hits": 301,
+            "doubles": 46,
+            "triples": 5,
+            "hr": 6,
+            "rbi": 162,
+            "bb": 81,
+            "so": 122,
+            "hbp": 6,
+            "sb": 17,
+            "cs": 3
+          },
+          "Washington College": {
+            "games": 38,
+            "ab": 984,
+            "runs": 155,
+            "hits": 272,
+            "doubles": 41,
+            "triples": 7,
+            "hr": 6,
+            "rbi": 135,
+            "bb": 116,
+            "so": 148,
+            "hbp": 8,
+            "sb": 39,
+            "cs": 7
+          },
+          "Dickinson": {
+            "games": 34,
+            "ab": 872,
+            "runs": 125,
+            "hits": 240,
+            "doubles": 42,
+            "triples": 7,
+            "hr": 0,
+            "rbi": 115,
+            "bb": 104,
+            "so": 120,
+            "hbp": 8,
+            "sb": 36,
+            "cs": 5
+          },
+          "Ursinus": {
+            "games": 38,
+            "ab": 1025,
+            "runs": 148,
+            "hits": 270,
+            "doubles": 54,
+            "triples": 0,
+            "hr": 12,
+            "rbi": 132,
+            "bb": 91,
+            "so": 168,
+            "hbp": 17,
+            "sb": 32,
+            "cs": 4
+          },
+          "Franklin & Marshall": {
+            "games": 37,
+            "ab": 912,
+            "runs": 170,
+            "hits": 239,
+            "doubles": 34,
+            "triples": 9,
+            "hr": 15,
+            "rbi": 155,
+            "bb": 106,
+            "so": 163,
+            "hbp": 10,
+            "sb": 42,
+            "cs": 11
+          }
+        },
+        "pitching": {
+          "Swarthmore": {
+            "games": 45,
+            "outs": 878,
+            "hits": 268,
+            "runs": 118,
+            "er": 84,
+            "bb": 74,
+            "so": 170,
+            "hr": 4
+          },
+          "Muhlenberg": {
+            "games": 50,
+            "outs": 996,
+            "hits": 272,
+            "runs": 142,
+            "er": 114,
+            "bb": 151,
+            "so": 279,
+            "hr": 15
+          },
+          "Haverford": {
+            "games": 42,
+            "outs": 823,
+            "hits": 285,
+            "runs": 167,
+            "er": 133,
+            "bb": 114,
+            "so": 164,
+            "hr": 6
+          },
+          "Franklin & Marshall": {
+            "games": 37,
+            "outs": 695,
+            "hits": 314,
+            "runs": 184,
+            "er": 143,
+            "bb": 74,
+            "so": 135,
+            "hr": 9
+          },
+          "Dickinson": {
+            "games": 34,
+            "outs": 664,
+            "hits": 312,
+            "runs": 190,
+            "er": 155,
+            "bb": 83,
+            "so": 123,
+            "hr": 1
+          },
+          "Ursinus": {
+            "games": 38,
+            "outs": 740,
+            "hits": 361,
+            "runs": 232,
+            "er": 174,
+            "bb": 81,
+            "so": 121,
+            "hr": 9
+          },
+          "Gettysburg": {
+            "games": 41,
+            "outs": 784,
+            "hits": 360,
+            "runs": 239,
+            "er": 201,
+            "bb": 134,
+            "so": 132,
+            "hr": 13
+          },
+          "McDaniel": {
+            "games": 35,
+            "outs": 663,
+            "hits": 291,
+            "runs": 236,
+            "er": 182,
+            "bb": 155,
+            "so": 102,
+            "hr": 5
+          },
+          "Washington College": {
+            "games": 38,
+            "outs": 710,
+            "hits": 416,
+            "runs": 315,
+            "er": 253,
+            "bb": 127,
+            "so": 53,
+            "hr": 18
+          }
+        }
+      }
+    },
+    {
+      "name": "newmac softball roster SALVE",
+      "kind": "roster",
+      "season": 2026,
+      "sport": "softball",
+      "capture": "d343c17490fb870b364ec94e89fb37401de84e16b3ac547a5c3628b6cad5af6a.source.json",
+      "position_overrides": {},
+      "expected": {
+        "players": 17,
+        "photos": 17
+      }
+    },
+    {
+      "name": "newmac softball full-season calendar",
+      "kind": "calendar",
+      "sport": "softball",
+      "conference": "newmac",
+      "start": "2026-01-01",
+      "end": "2026-12-31",
+      "capture": "f9747dff2644c92686f456786f75e40580c6b78c6e17ca75c24b82db78d03ffb.source.json",
+      "expected": {
+        "games": 334,
+        "finished": 306,
+        "box_scores": 306,
+        "doubleheader_games": 105
+      }
+    },
+    {
+      "name": "newmac softball boxscore 2026-04-03 1",
+      "kind": "boxscore",
+      "sport": "softball",
+      "date": "2026-04-03",
+      "teams": {
+        "Massachusetts Institute of Technology": [
+          "MIT",
+          "Massachusetts Institute of Technology"
+        ],
+        "Salve Regina": [
+          "Salve Regina",
+          "Salve",
+          "SALVE"
+        ]
+      },
+      "capture": "b99a671a2bdc77ec4f8802a15aa0b2c3a228663b420a34901c97398ba1497081.source.json",
+      "expected": {
+        "hitting_rows": 26,
+        "pitching_rows": 4,
+        "totals": {
+          "Massachusetts Institute of Technology": {
+            "hitting": {
+              "ab": 24,
+              "runs": 11,
+              "hits": 13,
+              "rbi": 8,
+              "bb": 4,
+              "so": 0
+            },
+            "pitching": {
+              "hits": 4,
+              "runs": 1,
+              "er": 1,
+              "bb": 2,
+              "so": 4
+            }
+          },
+          "Salve Regina": {
+            "hitting": {
+              "ab": 18,
+              "runs": 1,
+              "hits": 4,
+              "rbi": 1,
+              "bb": 2,
+              "so": 4
+            },
+            "pitching": {
+              "hits": 13,
+              "runs": 11,
+              "er": 11,
+              "bb": 4,
+              "so": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "newmac softball boxscore 2026-04-03 2",
+      "kind": "boxscore",
+      "sport": "softball",
+      "date": "2026-04-03",
+      "teams": {
+        "Springfield College": [
+          "Springfield",
+          "Springfield College",
+          "springfield",
+          "SPR"
+        ],
+        "Clark University": [
+          "Clark",
+          "Clark University",
+          "clark",
+          "CLARK"
+        ]
+      },
+      "capture": "7e419708764b6828b55e17d7d097c7759f2535b322e23adf38e22b6053b22309.source.json",
+      "expected": {
+        "hitting_rows": 25,
+        "pitching_rows": 3,
+        "totals": {
+          "Springfield College": {
+            "hitting": {
+              "ab": 29,
+              "runs": 4,
+              "hits": 9,
+              "rbi": 4,
+              "bb": 5,
+              "so": 4
+            },
+            "pitching": {
+              "hits": 4,
+              "runs": 1,
+              "er": 1,
+              "bb": 0,
+              "so": 19
+            }
+          },
+          "Clark University": {
+            "hitting": {
+              "ab": 25,
+              "runs": 1,
+              "hits": 4,
+              "rbi": 1,
+              "bb": 0,
+              "so": 19
+            },
+            "pitching": {
+              "hits": 9,
+              "runs": 4,
+              "er": 2,
+              "bb": 5,
+              "so": 4
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "newmac softball published season totals",
+      "kind": "season_totals",
+      "season": 2026,
+      "sport": "softball",
+      "capture": "7e4fcfd31b2a9df2a7ff99279ecad5c93f868ea41fa154156be68f0d380e2682.source.json",
+      "expected": {
+        "hitting": {
+          "MIT": {
+            "games": 45,
+            "ab": 1346,
+            "runs": 315,
+            "hits": 489,
+            "doubles": 97,
+            "triples": 23,
+            "hr": 12,
+            "rbi": 284,
+            "bb": 121,
+            "so": 137,
+            "hbp": 16,
+            "sb": 103,
+            "cs": 13
+          },
+          "WPI": {
+            "games": 49,
+            "ab": 1341,
+            "runs": 365,
+            "hits": 474,
+            "doubles": 91,
+            "triples": 18,
+            "hr": 61,
+            "rbi": 323,
+            "bb": 140,
+            "so": 152,
+            "hbp": 34,
+            "sb": 118,
+            "cs": 17
+          },
+          "Springfield": {
+            "games": 41,
+            "ab": 1112,
+            "runs": 199,
+            "hits": 360,
+            "doubles": 59,
+            "triples": 8,
+            "hr": 6,
+            "rbi": 184,
+            "bb": 165,
+            "so": 159,
+            "hbp": 8,
+            "sb": 31,
+            "cs": 3
+          },
+          "Wellesley": {
+            "games": 35,
+            "ab": 957,
+            "runs": 148,
+            "hits": 287,
+            "doubles": 51,
+            "triples": 10,
+            "hr": 2,
+            "rbi": 129,
+            "bb": 71,
+            "so": 119,
+            "hbp": 17,
+            "sb": 51,
+            "cs": 10
+          },
+          "Smith": {
+            "games": 37,
+            "ab": 981,
+            "runs": 176,
+            "hits": 292,
+            "doubles": 57,
+            "triples": 5,
+            "hr": 2,
+            "rbi": 157,
+            "bb": 101,
+            "so": 132,
+            "hbp": 16,
+            "sb": 58,
+            "cs": 10
+          },
+          "Babson": {
+            "games": 42,
+            "ab": 1130,
+            "runs": 183,
+            "hits": 328,
+            "doubles": 76,
+            "triples": 9,
+            "hr": 5,
+            "rbi": 166,
+            "bb": 116,
+            "so": 157,
+            "hbp": 24,
+            "sb": 10,
+            "cs": 3
+          },
+          "Coast Guard": {
+            "games": 37,
+            "ab": 1006,
+            "runs": 157,
+            "hits": 289,
+            "doubles": 50,
+            "triples": 10,
+            "hr": 15,
+            "rbi": 130,
+            "bb": 61,
+            "so": 156,
+            "hbp": 13,
+            "sb": 11,
+            "cs": 3
+          },
+          "Wheaton": {
+            "games": 37,
+            "ab": 981,
+            "runs": 158,
+            "hits": 274,
+            "doubles": 55,
+            "triples": 3,
+            "hr": 16,
+            "rbi": 141,
+            "bb": 95,
+            "so": 142,
+            "hbp": 10,
+            "sb": 28,
+            "cs": 4
+          },
+          "Salve Regina": {
+            "games": 39,
+            "ab": 981,
+            "runs": 117,
+            "hits": 270,
+            "doubles": 48,
+            "triples": 3,
+            "hr": 3,
+            "rbi": 103,
+            "bb": 74,
+            "so": 144,
+            "hbp": 9,
+            "sb": 34,
+            "cs": 8
+          },
+          "Clark": {
+            "games": 36,
+            "ab": 959,
+            "runs": 133,
+            "hits": 254,
+            "doubles": 49,
+            "triples": 4,
+            "hr": 2,
+            "rbi": 120,
+            "bb": 89,
+            "so": 151,
+            "hbp": 10,
+            "sb": 29,
+            "cs": 7
+          },
+          "Emerson": {
+            "games": 30,
+            "ab": 787,
+            "runs": 117,
+            "hits": 206,
+            "doubles": 35,
+            "triples": 2,
+            "hr": 3,
+            "rbi": 100,
+            "bb": 67,
+            "so": 158,
+            "hbp": 11,
+            "sb": 16,
+            "cs": 5
+          }
+        },
+        "pitching": {
+          "Wheaton": {
+            "games": 37,
+            "outs": 736,
+            "hits": 258,
+            "runs": 112,
+            "er": 78,
+            "bb": 43,
+            "so": 187,
+            "hr": 8
+          },
+          "Coast Guard": {
+            "games": 37,
+            "outs": 709,
+            "hits": 245,
+            "runs": 122,
+            "er": 77,
+            "bb": 60,
+            "so": 157,
+            "hr": 2
+          },
+          "WPI": {
+            "games": 49,
+            "outs": 957,
+            "hits": 372,
+            "runs": 154,
+            "er": 122,
+            "bb": 98,
+            "so": 167,
+            "hr": 9
+          },
+          "Wellesley": {
+            "games": 35,
+            "outs": 723,
+            "hits": 238,
+            "runs": 125,
+            "er": 100,
+            "bb": 93,
+            "so": 148,
+            "hr": 7
+          },
+          "Springfield": {
+            "games": 41,
+            "outs": 809,
+            "hits": 313,
+            "runs": 147,
+            "er": 119,
+            "bb": 65,
+            "so": 192,
+            "hr": 7
+          },
+          "MIT": {
+            "games": 45,
+            "outs": 908,
+            "hits": 344,
+            "runs": 181,
+            "er": 152,
+            "bb": 119,
+            "so": 138,
+            "hr": 19
+          },
+          "Clark": {
+            "games": 36,
+            "outs": 718,
+            "hits": 306,
+            "runs": 160,
+            "er": 125,
+            "bb": 60,
+            "so": 199,
+            "hr": 14
+          },
+          "Babson": {
+            "games": 42,
+            "outs": 821,
+            "hits": 349,
+            "runs": 205,
+            "er": 158,
+            "bb": 134,
+            "so": 151,
+            "hr": 14
+          },
+          "Smith": {
+            "games": 37,
+            "outs": 703,
+            "hits": 285,
+            "runs": 181,
+            "er": 139,
+            "bb": 102,
+            "so": 167,
+            "hr": 12
+          },
+          "Emerson": {
+            "games": 30,
+            "outs": 556,
+            "hits": 257,
+            "runs": 203,
+            "er": 134,
+            "bb": 102,
+            "so": 149,
+            "hr": 7
+          },
+          "Salve Regina": {
+            "games": 39,
+            "outs": 708,
+            "hits": 373,
+            "runs": 291,
+            "er": 231,
+            "bb": 158,
+            "so": 148,
+            "hr": 11
+          }
+        }
+      }
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
-from league.catalog_sources import CONFERENCES, conference_defaults
+from league.catalog_sources import CONFERENCES, conference_defaults, school_aliases, conference_teams
 from league.models import Conference, ConferenceMembership, RealTeam
 
 
@@ -11,6 +11,7 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         parser.add_argument('--season', type=int, required=True)
+        parser.add_argument('--sport', choices=['baseball', 'softball', 'all'], default='baseball')
         parser.add_argument('--conference', action='append', choices=list(CONFERENCES))
 
     @transaction.atomic
@@ -20,22 +21,29 @@ class Command(BaseCommand):
             raise CommandError('The bundled membership registry is verified for 2026. Add verified membership for another season in admin.')
         for slug in options['conference'] or CONFERENCES:
             conference, _ = Conference.objects.update_or_create(slug=slug, defaults=conference_defaults(slug))
+            sports = ['baseball', 'softball'] if options['sport'] == 'all' else [options['sport']]
+            for sport in sports:
+                self._seed_programs(conference, slug, sport, season)
+
+    def _seed_programs(self, conference, slug, sport, season):
             count = 0
-            for name, abbreviation, domain in CONFERENCES[slug]['teams']:
-                team = RealTeam.objects.filter(abbreviation=abbreviation).first()
+            for name, abbreviation, domain in conference_teams(slug, sport):
+                team = RealTeam.objects.filter(abbreviation=abbreviation, sport=sport).first()
                 if team is None:
-                    team = RealTeam.objects.filter(name__iexact=name).first()
+                    team = RealTeam.objects.filter(name__iexact=name, sport=sport).first()
                 if team is None:
-                    team = RealTeam(name=name, abbreviation=abbreviation)
+                    team = RealTeam(name=name, abbreviation=abbreviation, sport=sport)
                 team.conference = conference
+                team.aliases = list(dict.fromkeys([*team.aliases, *school_aliases(name, abbreviation)]))
                 if not team.roster_url:
-                    team.roster_url = f'https://{domain}/sports/baseball/roster/{{season}}'
+                    team.roster_url = f'https://{domain}/sports/{sport}/roster/{{season}}'
                 team.save()
                 membership, created = ConferenceMembership.objects.get_or_create(
                     team=team, season=season,
-                    defaults={'conference': conference, 'source_url': conference.roster_directory_url},
+                    defaults={'conference': conference, 'sport': sport,
+                              'source_url': conference.roster_directory_url.replace('path=baseball', f'path={sport}')},
                 )
                 if not created and membership.conference_id != conference.pk:
                     raise CommandError(f'{team} already belongs to another conference in {season}.')
                 count += 1
-            self.stdout.write(f'{conference.name}: {count} programs configured for {season}.')
+            self.stdout.write(f'{conference.name}: {count} {sport} programs configured for {season}.')

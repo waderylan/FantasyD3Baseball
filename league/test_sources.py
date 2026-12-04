@@ -1,0 +1,144 @@
+import copy
+import datetime as dt
+import json
+import tempfile
+from pathlib import Path
+
+from django.test import SimpleTestCase, TestCase
+
+from league.ingestion import prepare_game_logs, store_game, store_schedule
+from league.management.commands.backtest_sources import replay_manifest
+from league.management.commands.sync_rosters import store_roster
+from league.models import Conference, HittingGameLog, PitchingGameLog, Player, RealGame, RealTeam, ScheduledGame
+from league.sources import SourceError, canonical_url, capture_source, match_name, parse_boxscore, parse_calendar_json, parse_outs, parse_position, parse_roster, read_capture
+
+
+FIXTURE_ROOT = Path(__file__).parent / 'source_fixtures' / '2026'
+
+
+class CapturedSourceTests(SimpleTestCase):
+    def test_official_2026_sources_replay_without_network_or_database(self):
+        report = replay_manifest(FIXTURE_ROOT / 'manifest.json')
+        self.assertEqual(report['failed'], 0, report)
+        self.assertGreaterEqual(report['passed'], 40)
+
+    def test_capture_tampering_is_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            metadata = capture_source(b'roster', url='https://example.org/roster', directory=directory)
+            (Path(directory) / metadata['file']).write_bytes(b'changed')
+            with self.assertRaisesMessage(SourceError, 'checksum'):
+                read_capture(Path(directory) / (metadata['sha256'] + '.source.json'))
+
+    def test_source_url_keeps_encoded_identity_and_doubleheader_parameters(self):
+        one = canonical_url('https://example.org/box?id=a%2Fb%2Bc&game=1&utm_source=x#stats')
+        two = canonical_url('https://example.org/box?id=a%2Fb%2Bc&game=2')
+        self.assertIn('id=a%2Fb%2Bc', one)
+        self.assertNotEqual(one, two)
+        self.assertNotIn('utm_source', one)
+
+    def test_baseball_outs_never_use_decimal_innings(self):
+        self.assertEqual(parse_outs('6.2'), 20)
+        for invalid in ('6.3', 'NaN', '-1', '', '1.10'):
+            with self.assertRaises(SourceError):
+                parse_outs(invalid)
+
+    def test_positions_include_softball_designated_player_and_named_infield(self):
+        self.assertEqual(parse_position('DP'), 'IF')
+        self.assertEqual(parse_position('First Base'), 'IF')
+        self.assertEqual(parse_position('OF/RHP'), 'P')
+        with self.assertRaises(SourceError):
+            parse_position('R/R')
+
+    def test_initial_and_suffix_matching_rejects_ambiguous_names(self):
+        players = [{'first_name': 'John', 'last_name': 'Collins'}, {'first_name': 'Jack', 'last_name': 'Collins'}]
+        with self.assertRaisesMessage(SourceError, 'Ambiguous'):
+            match_name('J.', 'Collins', players)
+        self.assertEqual(match_name('Stephen', 'Walker', [{'first_name': 'Stephen', 'last_name': 'Walker III'}])['first_name'], 'Stephen')
+        self.assertIsNone(match_name('Jack', 'Collins', [{'first_name': 'John', 'last_name': 'Collins'}]))
+
+    def test_statcrew_truncation_is_limited_to_fixed_width_names(self):
+        players = [{'first_name': 'Connor', 'last_name': 'Schmiedlin'}]
+        self.assertEqual(match_name('C.', 'Schmiedli', players), players[0])
+        self.assertIsNone(match_name('C.', 'Schm', players))
+
+    def test_roster_must_match_requested_sport_and_season(self):
+        manifest = json.loads((FIXTURE_ROOT / 'manifest.json').read_text())
+        case = next(case for case in manifest['cases'] if case['kind'] == 'roster')
+        content, metadata = read_capture(FIXTURE_ROOT / case['capture'])
+        with self.assertRaisesMessage(SourceError, '2027'):
+            parse_roster(content, source_url=metadata['url'], season=2027)
+        with self.assertRaisesMessage(SourceError, 'softball'):
+            parse_roster(content, source_url=metadata['url'], season=2026, sport='softball')
+
+    def test_boxscore_date_must_match_calendar_date(self):
+        manifest = json.loads((FIXTURE_ROOT / 'manifest.json').read_text())
+        case = next(case for case in manifest['cases'] if case['kind'] == 'boxscore')
+        content, metadata = read_capture(FIXTURE_ROOT / case['capture'])
+        with self.assertRaisesMessage(SourceError, 'differs from calendar'):
+            parse_boxscore(content, teams=case['teams'], game_date=dt.date(2027, 1, 1))
+
+
+class CatalogImportTests(TestCase):
+    def setUp(self):
+        self.conference = Conference.objects.create(name='Test Conference', slug='test', website_url='https://example.org')
+        self.away = RealTeam.objects.create(name='Away College', abbreviation='AWAY', conference=self.conference)
+        self.home = RealTeam.objects.create(name='Home College', abbreviation='HOME', conference=self.conference)
+        self.player = Player.objects.create(first_name='John', last_name='Smith', position='P', real_team=self.away, season=2026)
+        self.game = {'date': dt.date(2026, 3, 1), 'away_team_name': self.away.name, 'home_team_name': self.home.name,
+                     'game_number': 1, 'box_score_url': 'https://example.org/game/1', 'away_score': 1, 'home_score': 0,
+                     'sport': 'baseball'}
+
+    def test_dry_run_creates_no_game_or_stats(self):
+        prepared = {'hitting': [(self.player, {'ab': 1})], 'pitching': [(self.player, {'outs': 3})]}
+        result = store_game(self.game, prepared, dry_run=True)
+        self.assertEqual(result['lines'], 2)
+        self.assertFalse(RealGame.objects.exists())
+        self.assertFalse(HittingGameLog.objects.exists())
+        self.assertFalse(PitchingGameLog.objects.exists())
+
+    def test_partial_import_can_add_missing_team_or_stat_type(self):
+        prepared = {'hitting': [(self.player, {'ab': 1})], 'pitching': []}
+        store_game(self.game, prepared)
+        store_game(self.game, {'hitting': [(self.player, {'ab': 1})], 'pitching': [(self.player, {'outs': 3})]})
+        self.assertEqual(RealGame.objects.count(), 1)
+        self.assertEqual(PitchingGameLog.objects.get().outs, 3)
+        self.assertEqual(store_game(self.game, prepared)['skipped'], 1)
+
+    def test_different_doubleheader_urls_remain_distinct_games(self):
+        prepared = {'hitting': [(self.player, {'ab': 1})], 'pitching': [(self.player, {'outs': 3})]}
+        store_game(self.game, prepared)
+        second = {**self.game, 'game_number': 2, 'box_score_url': 'https://example.org/game/2'}
+        store_game(second, prepared)
+        self.assertEqual(RealGame.objects.count(), 2)
+        self.assertEqual(HittingGameLog.objects.count(), 2)
+
+    def test_unmatched_row_rejects_whole_game(self):
+        parsed = {'hitting': {self.away.name: [{'first_name': 'Unknown', 'last_name': 'Player', 'ab': 1}]},
+                  'pitching': {self.away.name: [{'first_name': 'John', 'last_name': 'Smith', 'outs': 3}]}}
+        with self.assertRaisesMessage(SourceError, 'game not imported'):
+            prepare_game_logs(parsed, game_date=self.game['date'], sport='baseball')
+        self.assertFalse(RealGame.objects.exists())
+
+    def test_roster_source_identity_is_scoped_to_team_and_season(self):
+        first = {'first_name': 'Jane', 'last_name': 'Doe', 'position': 'OF', 'season': 2026,
+                 'source_id': '42', 'source_url': 'https://example.org/roster/jane/42', 'photo_url': '', 'class_year': 'JR'}
+        store_roster(self.away, [first])
+        store_roster(self.away, [{**first, 'season': 2027, 'class_year': 'SR'}])
+        store_roster(self.home, [first])
+        self.assertEqual(Player.objects.filter(source_id='42').count(), 3)
+        store_roster(self.away, [first])
+        self.assertEqual(Player.objects.filter(source_id='42').count(), 3)
+
+    def test_schedule_update_preserves_both_doubleheader_games(self):
+        base = {'date': self.game['date'], 'away_team_name': self.away.name, 'home_team_name': self.home.name,
+                'sport': 'baseball', 'game_time': '12:00 PM', 'status': 'UPCOMING', 'away_score': None,
+                'home_score': None, 'box_score_url': '', 'game_number': 1, 'source_event_id': 'test:baseball:1'}
+        second = {**base, 'source_event_id': 'test:baseball:2', 'game_number': 2, 'game_time': '3:00 PM'}
+        store_schedule(self.conference, [base, second])
+        store_schedule(self.conference, [{**base, 'status': 'FINAL', 'away_score': 1, 'home_score': 0}])
+        self.assertEqual(ScheduledGame.objects.count(), 2)
+        self.assertEqual(ScheduledGame.objects.get(source_event_id='test:baseball:2').status, 'UPCOMING')
+
+    def test_program_abbreviations_are_distinct_per_sport(self):
+        softball = RealTeam.objects.create(name=self.away.name, abbreviation=self.away.abbreviation, sport='softball')
+        self.assertNotEqual(softball.pk, self.away.pk)
