@@ -3,10 +3,11 @@ import json
 import os
 
 from django.core.management.base import BaseCommand, CommandError
-from django.db.models import Q
+from django.db.models import Exists, OuterRef, Q
+from django.db.models.functions import ExtractYear
 
 from league.api_views import HITTING_FIELDS, PITCHING_FIELDS, DECISION_FIELDS
-from league.models import RealGame
+from league.models import ConferenceMembership, RealGame
 from league.transport import ingest_url, post_payload
 
 
@@ -40,7 +41,7 @@ class Command(BaseCommand):
     def add_arguments(self, parser):
         parser.add_argument('--start-date', required=True)
         parser.add_argument('--end-date', required=True)
-        parser.add_argument('--conference', help='Optional conference slug.')
+        parser.add_argument('--conference', help='Optional conference slug, or all for every real conference.')
         parser.add_argument('--sport', choices=('baseball', 'softball'), default='baseball')
         parser.add_argument('--send', action='store_true')
         parser.add_argument('--url', default=os.environ.get('INGEST_URL', ''))
@@ -53,8 +54,16 @@ class Command(BaseCommand):
             raise CommandError('End date must be on or after start date.')
         games = RealGame.objects.filter(date__range=(start, end), home_team__sport=options['sport']).select_related('home_team', 'away_team', 'winner').prefetch_related(
             'hitting_logs__player__real_team', 'pitching_logs__player__real_team').order_by('date', 'game_number', 'pk')
-        if options['conference']:
-            games = games.filter(Q(home_team__conference__slug=options['conference']) | Q(away_team__conference__slug=options['conference']))
+        # Membership is evaluated for each game's year, including a date range
+        # spanning realignment. Either participant can establish the boundary.
+        memberships = ConferenceMembership.objects.filter(
+            Q(team_id=OuterRef('home_team_id')) | Q(team_id=OuterRef('away_team_id')),
+            season=ExtractYear(OuterRef('date')), sport=options['sport'],
+        )
+        games = games.exclude(Q(home_team__conference__is_sample=True) | Q(away_team__conference__is_sample=True))
+        games = games.filter(~Exists(memberships.filter(conference__is_sample=True)))
+        if options['conference'] and options['conference'] != 'all':
+            games = games.filter(Exists(memberships.filter(conference__slug=options['conference'], conference__is_sample=False)))
         payload = {'sport': options['sport'], 'games': [game_payload(game) for game in games]}
         if not options['send']:
             self.stdout.write(json.dumps(payload, indent=2))

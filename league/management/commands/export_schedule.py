@@ -14,7 +14,7 @@ class Command(BaseCommand):
     def add_arguments(self, parser):
         parser.add_argument('--start-date')
         parser.add_argument('--end-date')
-        parser.add_argument('--conference')
+        parser.add_argument('--conference', help='Optional conference slug, or all for every real conference.')
         parser.add_argument('--season', type=int)
         parser.add_argument('--sport', choices=('baseball', 'softball'), default='baseball')
         parser.add_argument('--send', action='store_true')
@@ -23,7 +23,7 @@ class Command(BaseCommand):
         parser.add_argument('--dry-run', action='store_true')
 
     def handle(self, *args, **options):
-        games = ScheduledGame.objects.filter(sport=options['sport']).select_related('conference').order_by('date', 'pk')
+        games = ScheduledGame.objects.filter(sport=options['sport']).exclude(conference__is_sample=True).select_related('conference').order_by('date', 'pk')
         if bool(options['start_date']) != bool(options['end_date']):
             raise CommandError('Pass both --start-date and --end-date.')
         if options['start_date']:
@@ -31,7 +31,7 @@ class Command(BaseCommand):
             if end < start:
                 raise CommandError('End date must be on or after start date.')
             games = games.filter(date__range=(start, end))
-        if options['conference']:
+        if options['conference'] and options['conference'] != 'all':
             games = games.filter(conference__slug=options['conference'])
         if options['season']:
             games = games.filter(date__year=options['season'])
