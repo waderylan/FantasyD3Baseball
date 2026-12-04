@@ -103,3 +103,15 @@ class ScheduleConfidenceTests(TestCase):
         row.refresh_from_db()
         self.assertNotIn('display_fixture_key', row.source_details)
         self.assertEqual(row.source_details['event_id'], 'retained-source-id')
+
+    def test_api_replay_cannot_restore_a_quarantined_source_key(self):
+        key = 'v1:' + 'a' * 64
+        marker = {'event': 'first:baseball:1', 'error': 'School identity conflict', 'blocked_display_keys': [key]}
+        row = self.row(source_details={'identity_quarantine': marker, 'event_id': 'kept'})
+        response = self.post(self.payload(row, source_details={'display_fixture_key': key, 'event_id': 'old export'}))
+        self.assertEqual(response.status_code, 200)
+        row.refresh_from_db()
+        self.assertNotIn('display_fixture_key', row.source_details)
+        self.assertEqual(row.source_details['identity_quarantine'], marker)
+        self.row(conference=self.second)
+        self.assertEqual(self.count(), 2)

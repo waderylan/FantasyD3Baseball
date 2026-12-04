@@ -10,7 +10,7 @@ from urllib.parse import urljoin, urlsplit, urlunsplit
 from bs4 import BeautifulSoup
 
 from league.catalog_sources import CONFERENCES, conference_teams, school_aliases
-from league.sources import SourceError, canonical_url, fetch_source, normalize_name
+from league.sources import SourceError, canonical_url, fetch_source, normalize_name, school_source_hosts
 
 
 def _school_keys(values):
@@ -124,7 +124,8 @@ def recover_boxscore(game, *, capture_dir=None, refresh=False):
         opponent_keys = _school_keys([game[other_side + '_team_name'], *metadata.get('aliases', [])])
         for schedule_url in _school_urls(game, side):
             try:
-                rows = parse_school_schedule(fetch_source(schedule_url, capture_dir=capture_dir, refresh=refresh), source_url=schedule_url,
+                rows = parse_school_schedule(fetch_source(schedule_url, capture_dir=capture_dir, refresh=refresh,
+                                             expected_hosts=school_source_hosts(schedule_url)), source_url=schedule_url,
                                              season=game['date'].year, sport=game['sport'])
             except SourceError:
                 continue

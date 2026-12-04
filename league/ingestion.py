@@ -181,14 +181,21 @@ def store_schedule(conference, games, *, sport=None, start=None, end=None, compl
         except TeamIdentityConflict as exc:
             _schedule_conflict(game, exc, source_errors)
             quarantined.append(event_id)
-            if existing and isinstance(existing.source_details, dict) and 'display_fixture_key' in existing.source_details:
-                existing.source_details = {key: value for key, value in existing.source_details.items() if key != 'display_fixture_key'}
+            if existing and isinstance(existing.source_details, dict):
+                details = dict(existing.source_details)
+                prior = details.get('identity_quarantine') or {}
+                blocked = list(prior.get('blocked_display_keys', [])) if isinstance(prior, dict) else []
+                key = details.pop('display_fixture_key', None)
+                if key and key not in blocked:
+                    blocked.append(key)
+                details['identity_quarantine'] = {'event': event_id, 'error': str(exc), 'blocked_display_keys': blocked}
+                existing.source_details = details
                 existing.save(update_fields=['source_details'])
             continue
         fields = {key: value for key, value in game.items() if key not in ('away_source', 'home_source', 'unresolved_sides', 'duplicate_source_event_ids')}
         if game.get('duplicate_source_event_ids'):
             fields['source_details'] = {**fields.get('source_details', {}), 'duplicate_source_event_ids': game['duplicate_source_event_ids']}
-        preserve_schedule_metadata(existing, fields)
+        preserve_schedule_metadata(existing, fields, revalidated=True)
         scheduled, is_new = ScheduledGame.objects.update_or_create(
             source_event_id=event_id, defaults={**fields, 'conference': conference},
         )

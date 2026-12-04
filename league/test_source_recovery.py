@@ -1,5 +1,8 @@
 """Recovery checks against the official Hobart 2026 season schedule."""
 import datetime as dt
+import hashlib
+import json
+import tempfile
 from pathlib import Path
 from unittest.mock import patch
 
@@ -7,7 +10,7 @@ from bs4 import BeautifulSoup
 from django.test import SimpleTestCase
 
 from league.source_recovery import parse_school_schedule, recover_boxscore
-from league.sources import SourceError, read_capture
+from league.sources import SourceError, canonical_url, capture_source, read_capture
 
 
 FIXTURE = Path(__file__).parent / 'source_fixtures' / '2026' / 'eb01339d7d6047925c63d3769da7862002240d67a11ccb9071ffc59555374f81.source.json'
@@ -46,7 +49,17 @@ class OfficialSchoolRecoveryTests(SimpleTestCase):
              patch('league.source_recovery._school_urls', return_value=[SCHEDULE_URL]):
             recovered = recover_boxscore(self.game, capture_dir='review-cache', refresh=True)
         self.assertEqual(recovered['box_score_url'], BOX_URL)
-        fetch.assert_called_once_with(SCHEDULE_URL, capture_dir='review-cache', refresh=True)
+        fetch.assert_called_once_with(SCHEDULE_URL, capture_dir='review-cache', refresh=True, expected_hosts={'hwsathletics.com'})
+
+    def test_same_year_foreign_redirect_cannot_authorize_box_recovery(self):
+        with tempfile.TemporaryDirectory() as directory:
+            metadata = capture_source(self.content, url='https://foreign.example.edu/sports/baseball/schedule/2026', directory=directory)
+            index = Path(directory) / ('url-' + hashlib.sha256(canonical_url(SCHEDULE_URL).encode()).hexdigest() + '.index.json')
+            index.write_text(json.dumps({'metadata': metadata['metadata_file'], 'requested_url': SCHEDULE_URL,
+                                         'final_url': metadata['url']}), encoding='utf-8')
+            with patch('league.source_recovery._school_urls', side_effect=lambda game, side: [SCHEDULE_URL] if side == 'home' else []), \
+                    patch('socket.getaddrinfo', side_effect=AssertionError('Unexpected DNS')):
+                self.assertIsNone(recover_boxscore(self.game, capture_dir=directory))
 
     def test_another_opponent_on_the_same_day_is_not_a_doubleheader(self):
         rows = parse_school_schedule(self.content, source_url=SCHEDULE_URL, season=2026, sport='baseball')

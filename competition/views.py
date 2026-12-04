@@ -341,6 +341,7 @@ def games(request, league):
         scheduled, qs = scheduled.none(), qs.none()
     scheduled = scheduled.annotate(_fixture_identity=Case(
         When(status='FINAL', start_time_utc__isnull=False, home_score__isnull=False, away_score__isnull=False,
+             source_details__identity_quarantine__isnull=True,
              source_details__display_fixture_key__regex=r'^v1:[0-9a-f]{64}$',
              then=KeyTextTransform('display_fixture_key', 'source_details')),
         default=F('source_event_id'), output_field=CharField(),

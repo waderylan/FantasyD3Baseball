@@ -225,8 +225,16 @@ class ScheduleSnapshotConflictTests(TestCase):
         bad.refresh_from_db()
         stale.refresh_from_db()
         self.assertEqual(bad.status, 'FINAL')
-        self.assertEqual(bad.source_details, {'preserved': 'yes'})
+        self.assertNotIn('display_fixture_key', bad.source_details)
+        self.assertEqual(bad.source_details['preserved'], 'yes')
+        self.assertEqual(bad.source_details['identity_quarantine']['blocked_display_keys'], ['v1:' + 'a' * 64])
         self.assertEqual(stale.status, 'UPCOMING')
+        corrected = {**game, 'home_source': {'athletics_url': 'https://first.example.edu'},
+                     'source_details': {'display_fixture_key': 'v1:' + 'a' * 64}}
+        store_schedule(conference, [corrected], source_errors=[])
+        bad.refresh_from_db()
+        self.assertNotIn('identity_quarantine', bad.source_details)
+        self.assertEqual(bad.source_details['display_fixture_key'], 'v1:' + 'a' * 64)
 
     def test_dry_run_collects_the_same_conflict_without_changing_rows(self):
         conference, day, _, game = self.scenario()
