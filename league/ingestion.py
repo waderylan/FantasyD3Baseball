@@ -278,6 +278,10 @@ def store_game(game_data, prepared, *, force=False, dry_run=False):
                         athletics_url=(game_data.get('away_source') or {}).get('athletics_url'))
     home = resolve_team(game_data['home_team_name'], sport=game_data['sport'], create_opponent=True,
                         athletics_url=(game_data.get('home_source') or {}).get('athletics_url'))
+    # The fixture may not exist yet. Lock its participants in a fixed order so
+    # concurrent PostgreSQL imports cannot both create opposite orientations.
+    # SQLite serializes this transaction through its configured IMMEDIATE mode.
+    list(RealTeam.objects.select_for_update().filter(pk__in=[away.pk, home.pk]).order_by('pk').values_list('pk', flat=True))
     url = canonical_url(game_data['box_score_url'])
     game = RealGame.objects.select_for_update().filter(source_url=url).first()
     mirror_key = None
