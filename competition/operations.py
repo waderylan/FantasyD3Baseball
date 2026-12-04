@@ -20,7 +20,7 @@ def policy_for(league):
 
 def feature_enabled(league, feature):
     policy = policy_for(league)
-    return (policy.features if policy else default_features()).get(feature, False)
+    return {**default_features(), **(policy.features if policy else {})}.get(feature, False)
 
 
 def check_writable(league, actor, *, feature=None, roster=False):

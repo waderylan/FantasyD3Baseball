@@ -60,10 +60,15 @@ def context(request, **kwargs):
     from .operations import policy_for
     from .operations_models import default_features
     policy = policy_for(request.league)
+    features = {**default_features(), **(policy.features if policy else {})}
+    unread = 0
+    if features['notifications'] and request.team and not getattr(request, 'demo_mode', False):
+        from .community_models import Notification
+        unread = Notification.objects.filter(league=request.league, recipient=request.user, read_at__isnull=True).count()
     return {'league': request.league, 'my_team': request.team,
             'is_commissioner': request.league.commissioner_id == request.user.pk and not getattr(request, 'demo_mode', False),
             'position_choices': ['C', 'IF', 'OF', 'P'], 'slot_types': SLOT_CHOICES,
-            'features': policy.features if policy else default_features(), 'policy': policy,
+            'features': features, 'policy': policy, 'unread_notifications': unread,
             'demo_mode': getattr(request, 'demo_mode', False),
             'demo_teams': request.league.teams.all() if getattr(request, 'demo_mode', False) else [],
             'inspection_mode': getattr(request, 'inspection_mode', False), **kwargs}
@@ -425,7 +430,13 @@ def trades(request, league):
         return render_league(request, 'trades', trades=Trade.objects.filter(league=league).select_related('sender', 'receiver').prefetch_related('items__player'))
     if request.team is None:
         raise PermissionDenied
-    form = forms.TradeForm(request.POST or None, team=request.team)
+    initial = {}
+    receiver_id, player_id = request.GET.get('receiver', ''), request.GET.get('receive', '')
+    if all(raw.isascii() and raw.isdigit() and 0 < len(raw) <= 18 for raw in (receiver_id, player_id)):
+        if league.roster_entries.filter(team_id=int(receiver_id), player_id=int(player_id),
+                                       released_at__isnull=True).exclude(team=request.team).exists():
+            initial = {'receiver': receiver_id, 'receive': [player_id]}
+    form = forms.TradeForm(request.POST or None, team=request.team, initial=initial)
     if request.method == 'POST' and form.is_valid():
         receiver = get_object_or_404(league.teams, pk=form.cleaned_data['receiver'])
         try:

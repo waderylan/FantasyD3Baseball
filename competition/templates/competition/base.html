@@ -27,6 +27,8 @@
   <a href="{% url 'competition:standings' league.id %}">Standings</a>
   <a href="{% url 'competition:games' league.id %}">College games</a>
   <a href="{% url 'competition:trades' league.id %}">Trades</a>
+  {% if features.trade_block and features.trades %}<a href="{% url 'competition:trade_block' league.id %}">Trade block</a>{% endif %}
+  {% if features.notifications %}<a href="{% url 'competition:inbox' league.id %}">Inbox{% if unread_notifications %} ({{ unread_notifications }}){% endif %}</a>{% endif %}
   <a href="{% url 'competition:disputes' league.id %}">Stat disputes</a>
   {% if not demo_mode %}<a href="{% url 'competition:catalog_issues' league.id %}">Data issues</a>{% endif %}
   <a href="{% url 'competition:activity' league.id %}">Activity</a>

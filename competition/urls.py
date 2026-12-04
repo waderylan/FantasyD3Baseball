@@ -49,5 +49,8 @@ urlpatterns += preparation_patterns
 from .catalog_request_urls import urlpatterns as catalog_request_patterns
 urlpatterns += catalog_request_patterns
 
+from .community_urls import urlpatterns as community_patterns
+urlpatterns += community_patterns
+
 from .landing_urls import urlpatterns as landing_patterns
 urlpatterns = landing_patterns + urlpatterns

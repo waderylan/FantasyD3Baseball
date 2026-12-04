@@ -6,7 +6,8 @@ from django.utils import timezone
 
 
 def default_features():
-    return {'watchlist': True, 'draft_queue': True, 'autopick': False, 'trades': True, 'coaches': True}
+    return {'watchlist': True, 'draft_queue': True, 'autopick': False, 'trades': True, 'coaches': True,
+            'waivers': False, 'draft_clock': False, 'playoffs': True, 'notifications': True, 'trade_block': True}
 
 
 class LeaguePolicy(models.Model):
