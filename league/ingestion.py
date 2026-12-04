@@ -285,8 +285,11 @@ def store_game(game_data, prepared, *, force=False, dry_run=False):
     if game and (game.home_team_id != home.pk or game.away_team_id != away.pk or game.date != game_data['date'] or game.game_number != game_data['game_number']):
         raise SourceError('Source URL is already attached to a different fixture.')
     imported_team_ids = {player.real_team_id for kind in ('hitting', 'pitching') for player, stats in prepared[kind]}
+    scores_known = game_data['home_score'] is not None and game_data['away_score'] is not None
+    expected_winner = (home if game_data['home_score'] > game_data['away_score'] else
+                       away if game_data['away_score'] > game_data['home_score'] else None) if scores_known else None
     if game and not force:
-        identical = True
+        identical = not scores_known or game.winner_id == (expected_winner.pk if expected_winner else None)
         for kind, model in [('hitting', HittingGameLog), ('pitching', PitchingGameLog)]:
             fields = sorted({field for player, stats in prepared[kind] for field in stats})
             actual = {row['player_id']: {field: row[field] for field in fields}
@@ -317,7 +320,7 @@ def store_game(game_data, prepared, *, force=False, dry_run=False):
         wrong_season.delete()
         for player, stats in prepared[kind]:
             model.objects.update_or_create(game=game, player=player, defaults=stats)
-    if game_data['home_score'] is not None and game_data['away_score'] is not None:
-        game.winner = home if game_data['home_score'] > game_data['away_score'] else away if game_data['away_score'] > game_data['home_score'] else None
+    if scores_known:
+        game.winner = expected_winner
         game.save(update_fields=['winner'])
     return {'skipped': 0, 'lines': len(prepared['hitting']) + len(prepared['pitching']), 'removed_stale_logs': removed_stale}

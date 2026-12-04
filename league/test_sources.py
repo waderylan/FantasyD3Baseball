@@ -270,6 +270,21 @@ class CatalogImportTests(TestCase):
         self.assertEqual(result['skipped'], 0)
         self.assertEqual(HittingGameLog.objects.get(player=self.player).ab, 3)
 
+    def test_identical_lines_repair_missing_or_incorrect_winner_and_corrected_tie(self):
+        prepared = {'hitting': [(self.player, {'ab': 1})], 'pitching': [(self.player, {'outs': 3})]}
+        store_game(self.game, prepared)
+        original = RealGame.objects.get()
+        for stale_winner in (None, self.home):
+            RealGame.objects.filter(pk=original.pk).update(winner=stale_winner)
+            self.assertEqual(store_game(self.game, prepared)['skipped'], 0)
+            self.assertEqual(RealGame.objects.get().winner_id, self.away.pk)
+        tied = {**self.game, 'home_score': 1}
+        self.assertEqual(store_game(tied, prepared)['skipped'], 0)
+        self.assertIsNone(RealGame.objects.get().winner_id)
+        self.assertEqual(store_game(tied, prepared)['skipped'], 1)
+        self.assertEqual(RealGame.objects.get().pk, original.pk)
+        self.assertEqual((HittingGameLog.objects.count(), PitchingGameLog.objects.count()), (1, 1))
+
     def test_default_complete_import_removes_replaced_identity_and_keeps_opponent(self):
         stale = Player.objects.create(first_name='Stale', last_name='Name', position='C', real_team=self.away, season=2026)
         opponent = Player.objects.create(first_name='Opponent', last_name='Batter', position='C', real_team=self.home, season=2026)
