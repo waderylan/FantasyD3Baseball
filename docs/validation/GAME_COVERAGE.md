@@ -1,6 +1,7 @@
 # 2026 bounded game-source coverage
 
 - Audit date: December 4, 2026. Source implementation: `77caba0`.
+- Follow-up `14332cd` quarantines invalid calendar events; the follow-up results below retain the same original 100-game sample.
 - Scope: ten official conference feeds, baseball and softball, January 1 through December 31, 2026. The sample selects the earliest five final events per feed, ordered by date and source event ID.
 - Results: **100 finished games checked; 74 parsed complete batting and pitching tables; 60 passed calendar scores and roster identity preparation; 40 rejected.** Baseball: 28 validated / 22 rejected. Softball: 32 validated / 18 rejected.
 - Five games per feed test the sampled inputs. These results do not establish full-season completeness or cumulative statistical agreement.
@@ -119,3 +120,13 @@ These are source or identity failures, not missing zero values. Fixes need offic
 - ODAC softball `161323` on March 6: Eastern Mennonite has no away opponent identity; final score is 11–1.
 - ODAC softball `164339` on May 28 and `164344` on May 29: Batten has no away opponent identity; both final scores are 3–2.
 - These five records are retained in the full-year API capture. They must fail explicitly before database writes, or be recovered through independently verified official fixture identities. Dropping the records or guessing opponents would overstate coverage.
+
+## Calendar quarantine follow-up
+
+- Tested source change `14332cd` against the same captured feeds with network access disabled. All 100 sampled box scores retain the baseline result: 60 validated and 40 rejected.
+- Calendar validation now reports seven malformed finished events explicitly: the five ODAC records above, Little East softball `61615` on March 14, and NEWMAC softball `75111` on March 16. The latter two also have missing away opponent identities. The returned valid calendars contain 6,091 scheduled / 5,677 final / 5,666 final-with-URL events; the seven rejected final records remain separate reported errors.
+- Baseball exits 1 for 22 sampled game failures. Softball exits 1 for 18 sampled game failures plus seven calendar source errors. This keeps both game-level and calendar-level incompleteness visible.
+- Repeated the ODAC softball **apply** command with its full-year calendar and `--limit 5`. It stored all five sampled games, reported five quarantined calendar errors, and exited 1 without the former database constraint crash. Valid ODAC counts are 338 scheduled / 330 final / 330 final with URL.
+- Before that apply, backed up the isolated replay database to ignored `.local/before-quarantine-apply.sqlite3`; SHA-256: `1e93ff6385c60eb3a7621b0bab97ec29809dd73823373c8ca8372d67d49dad54`.
+- The independent captured-calendar regression checks all 20 feeds, pins all seven rejected event IDs, verifies the corresponding count reductions, and confirms strict parsing still rejects malformed finals when the caller does not supply an error collector.
+- Follow-up validation: all seven `league.test_game_coverage` tests passed in 35.594 seconds; process exit 0.

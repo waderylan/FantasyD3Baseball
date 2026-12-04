@@ -8,7 +8,7 @@ from bs4 import BeautifulSoup
 from django.test import SimpleTestCase
 
 from league.ingestion import validate_game_totals
-from league.sources import SourceError, parse_boxscore, read_capture
+from league.sources import SourceError, parse_boxscore, parse_calendar_json, read_capture
 
 
 FIXTURES = Path(__file__).parent / 'source_fixtures' / 'game_coverage2026'
@@ -98,6 +98,27 @@ class ConferenceGameCoverageTests(SimpleTestCase):
                 events = json.loads(payload)
                 self.assertIsInstance(events, list)
                 self.assertGreater(len(events), 0)
+
+    def test_seven_real_missing_opponents_remain_explicit_calendar_errors(self):
+        expected = {'littleeast': {61615}, 'newmac': {75111}, 'odac': {161303, 161304, 161323, 164339, 164344}}
+        captures = self.manifest['captures']
+        for feed in self.manifest['discovery']:
+            with self.subTest(conference=feed['conference'], sport=feed['sport']):
+                content, _ = read_capture(FIXTURES / captures[feed['calendar_api_url']]['metadata'])
+                options = {'conference_slug': feed['conference'], 'source_url': feed['calendar_url'],
+                           'sport': feed['sport'], 'start': dt.date(2026, 1, 1), 'end': dt.date(2026, 12, 31)}
+                errors = []
+                games = parse_calendar_json(content, **options, errors=errors)
+                missing = expected.get(feed['conference'], set()) if feed['sport'] == 'softball' else set()
+                self.assertEqual({error['source_id'] for error in errors}, missing)
+                self.assertEqual(len(games), feed['scheduled'] - len(missing))
+                self.assertEqual(sum(game['status'] == 'FINAL' for game in games), feed['finished'] - len(missing))
+                for game in games:
+                    self.assertTrue(game['away_team_name'])
+                    self.assertTrue(game['home_team_name'])
+                if missing:
+                    with self.assertRaises(SourceError):
+                        parse_calendar_json(content, **options)
 
     def test_all_sampled_boxes_replay_the_observed_parser_outcome(self):
         for case in self.manifest['cases']:
