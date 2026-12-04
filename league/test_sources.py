@@ -7,13 +7,15 @@ from pathlib import Path
 from django.test import SimpleTestCase, TestCase
 from django.core.management import call_command
 from unittest.mock import patch
+import os
 
 from league.ingestion import prepare_game_logs, store_game, store_schedule
 from league.catalog_discovery import discover_roster_source, parse_standings, standings_for_season
 from league.management.commands.backtest_sources import replay_manifest
 from league.management.commands.sync_rosters import store_roster, roster_difference
 from league.models import Conference, HittingGameLog, PitchingGameLog, Player, RealGame, RealTeam, ScheduledGame
-from league.sources import SourceError, canonical_url, capture_source, match_name, parse_boxscore, parse_calendar_json, parse_outs, parse_position, parse_roster, read_capture
+from league.sources import SourceError, canonical_url, capture_source, fetch_source, match_name, parse_boxscore, parse_calendar_json, parse_outs, parse_position, parse_roster, read_capture
+from league.management.commands.restore_source_cache import restore_cache
 
 
 FIXTURE_ROOT = Path(__file__).parent / 'source_fixtures' / '2026'
@@ -39,6 +41,20 @@ class CapturedSourceTests(SimpleTestCase):
             self.assertNotEqual(first['metadata_file'], second['metadata_file'])
             self.assertEqual(read_capture(Path(directory) / first['metadata_file'])[1]['url'], first['url'])
             self.assertEqual(read_capture(Path(directory) / second['metadata_file'])[1]['url'], second['url'])
+
+    def test_restored_capture_cache_runs_without_network(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            url = 'https://example.org/calendar?year=2026'
+            metadata = capture_source(b'[]', url=url, directory=root, content_type='application/json')
+            manifest = root / 'manifest.json'
+            manifest.write_text(json.dumps({'captures': {url: {'metadata': metadata['metadata_file'], 'final_url': url}}}))
+            cache = root / 'cache'
+            self.assertEqual(restore_cache(manifest, cache), 1)
+            with patch.dict(os.environ, {'FANTASY_SOURCE_OFFLINE': '1'}), patch('league.sources._public_url', side_effect=AssertionError('Network used')):
+                self.assertEqual(fetch_source(url, capture_dir=cache), b'[]')
+                with self.assertRaisesMessage(SourceError, 'offline source mode'):
+                    fetch_source('https://example.org/missing', capture_dir=cache)
 
     def test_source_url_keeps_encoded_identity_and_doubleheader_parameters(self):
         one = canonical_url('https://example.org/box?id=a%2Fb%2Bc&game=1&utm_source=x#stats')

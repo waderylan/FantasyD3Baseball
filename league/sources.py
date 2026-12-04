@@ -8,6 +8,7 @@ import hashlib
 import gzip
 import ipaddress
 import json
+import os
 import re
 import socket
 import time
@@ -71,6 +72,8 @@ def fetch_source(url, *, capture_dir=None, maximum_bytes=15_000_000, refresh=Fal
             if final_url != upgraded:
                 raise SourceError('Source cache identity differs from the requested URL. Refresh this source.')
         return content
+    if os.environ.get('FANTASY_SOURCE_OFFLINE', '').lower() in ('1', 'true', 'yes'):
+        raise SourceError(f'No captured response for {url}; offline source mode blocks network requests.')
     _public_url(url)
     request = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (compatible; FantasyD3Baseball/1.0)',
                                                   'Accept': 'text/html,application/json,application/pdf'})
