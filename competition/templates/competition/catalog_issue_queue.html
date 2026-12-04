@@ -1,0 +1,13 @@
+{% extends 'competition/base.html' %}
+{% block content %}
+<h1>Data issue queue</h1><p>Verify source data through catalog maintenance before marking a report resolved. Reviewing a report records a decision.</p>
+<form class="filters" method="get"><div><label for="issue-status">Status</label><select name="status" id="issue-status">{% for value,label in statuses %}<option value="{{ value }}" {% if selected_status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div><button>Filter</button></form>
+{% for issue in page %}<section class="panel">
+<div class="heading"><h2>#{{ issue.pk }} · {{ issue.get_kind_display }}</h2><span class="badge">{{ issue.get_status_display }}</span></div>
+<p><a href="{% url 'competition:catalog_issues' issue.league_id %}">{{ issue.league.name }}</a> · {{ issue.submitted_by.username }} · {{ issue.created_at|date:'M j, Y H:i' }}</p>
+<p>{{ issue.message|linebreaksbr }}</p><p><a href="{{ issue.source_url }}" rel="noopener noreferrer" target="_blank">Source page</a></p>
+{% if issue.resolution %}<p><strong>{{ issue.reviewed_by.username }}:</strong> {{ issue.resolution|linebreaksbr }}</p>{% endif %}
+{% if issue.status == 'pending' %}<form method="post">{% csrf_token %}<input type="hidden" name="issue_id" value="{{ issue.pk }}"><p><label for="note-{{ issue.pk }}">Review note</label><textarea name="note" id="note-{{ issue.pk }}" maxlength="2000" required></textarea></p><button name="status" value="resolved">Mark resolved</button> <button name="status" value="denied" class="secondary">Deny report</button></form>{% endif %}
+</section>{% empty %}<p class="empty">No reports with this status.</p>{% endfor %}
+{% include 'competition/pagination.html' %}
+{% endblock %}
