@@ -1,0 +1,34 @@
+{% extends 'competition/base.html' %}
+{% block content %}
+<h1>Playoffs</h1>
+<p>Completed weeks use frozen lineups and the scoring rules recorded when the bracket was generated. Equal scores require a commissioner decision with a reason.</p>
+{% if tournament %}
+  {% if tournament.champion %}<p class="panel"><strong>Champion: {{ tournament.champion.name }}</strong></p>{% endif %}
+  <h2>Seeds</h2>
+  <div class="table-wrap"><table><thead><tr><th>Seed</th><th>Team</th><th>W</th><th>L</th><th>T</th><th>Regular-season points</th></tr></thead><tbody>
+  {% for seed in tournament.seeding %}<tr><td>{{ seed.seed }}</td><td>{{ seed.name }}</td><td>{{ seed.wins }}</td><td>{{ seed.losses }}</td><td>{{ seed.ties }}</td><td>{{ seed.points_for }}</td></tr>{% endfor %}
+  </tbody></table></div>
+  <p class="muted">Seeds and regular-season records are retained with this bracket. Playoff results do not enter regular-season standings.</p>
+  {% for round in rounds %}
+  <section class="panel"><h2>{% if forloop.last %}Championship{% else %}Round {{ round.number }}{% endif %}</h2>
+  <p>{{ round.week.start_date }} to {{ round.week.end_date }}</p>
+  <div class="table-wrap"><table><thead><tr><th>Team</th><th>Points</th><th>Opponent</th><th>Points</th><th>Result</th></tr></thead><tbody>
+  {% for match in round.matches.all %}<tr>
+    <td>{{ match.home.name|default:'Awaiting winner' }}</td><td>{{ match.home_points|default_if_none:'—' }}</td>
+    <td>{% if match.state == 'bye' %}Bye{% else %}{{ match.away.name|default:'Awaiting winner' }}{% endif %}</td><td>{{ match.away_points|default_if_none:'—' }}</td>
+    <td>{% if match.winner %}{{ match.winner.name }} advances{% elif match.state == 'tied' %}Tied — decision required{% else %}Pending{% endif %}</td>
+  </tr>{% endfor %}</tbody></table></div>
+  {% for match in round.matches.all %}
+    {% if match.resolution_reason %}<p>Decision: {{ match.resolution_reason }}</p>{% endif %}
+    {% if match.resolution_form and is_commissioner %}<form method="post" action="{% url 'competition:playoff_resolve' league.id match.id %}">{% csrf_token %}<h3>Resolve {{ match.home.name }} / {{ match.away.name }}</h3>{{ match.resolution_form.as_p }}<button>Record tie decision</button></form>{% endif %}
+  {% endfor %}</section>
+  {% endfor %}
+  {% if is_commissioner %}<section class="panel"><h2>Process completed weeks</h2><p>Review source statistics before processing. Recorded results keep their points when source data or scoring settings change later.</p><form method="post">{% csrf_token %}<input type="hidden" name="action" value="process">{{ process_form.as_p }}<button>Process completed playoff weeks</button></form></section>{% endif %}
+{% else %}
+  <p>No bracket has been generated.</p>
+  {% if is_commissioner %}
+  <section class="panel"><h2>Playoff settings</h2><p>Winning percentage ranks teams first. The selected tiebreakers apply in order. Head-to-head applies only when tied teams faced each other equally.</p><form method="post">{% csrf_token %}<input type="hidden" name="action" value="configure">{{ config_form.as_p }}<button>Save playoff settings</button></form></section>
+  {% if config %}<section class="panel"><h2>Generate bracket</h2><p>The regular season must be completed. Leave seeds automatic to use the configured rules. If teams remain tied, choose every qualifying seed; manual choices can reorder tied teams only.</p><form method="post">{% csrf_token %}<input type="hidden" name="action" value="generate">{{ generate_form.as_p }}<button>Freeze seeds and generate bracket</button></form></section>{% endif %}
+  {% endif %}
+{% endif %}
+{% endblock %}

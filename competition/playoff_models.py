@@ -107,6 +107,10 @@ class PlayoffMatch(models.Model):
                 raise ValidationError('A final match requires a winner.')
             if self.state == 'final' and self.home_points == self.away_points and not self.resolution_reason.strip():
                 raise ValidationError('A resolved tie requires an audited reason.')
+            if self.state == 'final' and self.home_points != self.away_points:
+                expected = self.home_id if self.home_points > self.away_points else self.away_id
+                if self.winner_id != expected:
+                    raise ValidationError('The recorded winner must have the higher frozen score.')
         if self.state == 'bye' and (bool(self.home_id) == bool(self.away_id) or not self.winner_id):
             raise ValidationError('A bye requires exactly one participating winner.')
         if self.state == 'pending' and (self.winner_id or self.frozen_at):

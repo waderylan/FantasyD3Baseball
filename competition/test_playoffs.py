@@ -1,10 +1,14 @@
 import datetime as dt
+import io
 from decimal import Decimal
 from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
 from django.core.exceptions import PermissionDenied, ValidationError
-from django.test import TestCase
+from django.core.management import call_command
+from django.core.management.base import CommandError
+from django.test import Client, TestCase
+from django.urls import reverse
 
 from league.models import HittingGameLog, Player, RealGame, RealTeam
 from . import playoffs, scoring
@@ -41,7 +45,9 @@ class PlayoffServiceTests(TestCase):
         game = RealGame.objects.create(date=week.start_date, home_team=self.school, away_team=self.opponent)
         rows = []
         for index, amount in enumerate(singles):
-            values = (extra or {}).get(index, {})
+            values = dict((extra or {}).get(index, {}))
+            if values.get('hr'):
+                values.setdefault('rbi', values['hr'])
             rows.append(HittingGameLog.objects.create(game=game, player=self.players[index], ab=100,
                 hits=amount + values.get('hr', 0), **values))
         return rows
@@ -119,17 +125,17 @@ class PlayoffServiceTests(TestCase):
         self.today.return_value = dt.date(2026, 5, 25)
         playoffs.process_playoffs(self.league, actor=self.owner, reason='Finalize first-round results.')
         match = first.matches.get(position=2)
-        self.assertEqual((match.home_points, match.away_points, match.winner_id), (Decimal('6'), Decimal('8'), self.teams[1].pk))
+        self.assertEqual((match.home_points, match.away_points, match.winner_id), (Decimal('7'), Decimal('10'), self.teams[1].pk))
         self.assertEqual(first.matches.get(position=4).winner_id, self.teams[4].pk)
-        self.logs(second.week, [5, 6, 7, 0, 3, 0, 0, 0], {4: {'hr': 1}})
+        self.logs(second.week, [5, 6, 7, 0, 2, 0, 0, 0], {4: {'hr': 1}})
         changed = default_scoring(); changed['hr'] = '400'; self.league.scoring = changed; self.league.save(update_fields=['scoring'])
-        first_logs[1].hr = 9; first_logs[1].hits = 9; first_logs[1].save()
+        first_logs[1].hr = 9; first_logs[1].hits = 9; first_logs[1].rbi = 9; first_logs[1].save()
         self.today.return_value = dt.date(2026, 6, 1)
         playoffs.process_playoffs(self.league, actor=self.owner, reason='Finalize semifinal scores.')
         tied = second.matches.get(position=2)
         self.assertEqual((tied.state, tied.home_points, tied.away_points, tied.winner_id), ('tied', Decimal('7'), Decimal('7'), None))
         final_match = final.matches.get(); self.assertIsNone(final_match.away_id)
-        match.refresh_from_db(); self.assertEqual(match.away_points, Decimal('8'))
+        match.refresh_from_db(); self.assertEqual(match.away_points, Decimal('10'))
         playoffs.resolve_playoff_tie(self.league, tied, self.teams[4], actor=self.owner, reason='Commissioner resolved equal posted points.')
         final_match.refresh_from_db(); self.assertEqual(final_match.away_id, self.teams[4].pk)
         self.logs(final.week, [0, 9, 0, 0, 3, 0, 0, 0])
@@ -195,3 +201,89 @@ class PlayoffServiceTests(TestCase):
         self.configure(2); self.today.return_value = dt.date(2026, 5, 10)
         with self.assertRaises(ValidationError):
             playoffs.generate_bracket(self.league, actor=self.owner, reason='Regular season is still live.')
+
+    def test_member_read_commissioner_write_and_csrf(self):
+        url = reverse('competition:playoffs', args=[self.league.pk])
+        self.assertEqual(self.client.get(url).status_code, 302)
+        self.client.force_login(self.teams[1].owner)
+        self.assertContains(self.client.get(url), 'Playoffs')
+        self.assertEqual(self.client.post(url, {'action': 'generate'}).status_code, 403)
+        outsider = get_user_model().objects.create_user('outsider')
+        self.client.force_login(outsider); self.assertEqual(self.client.get(url).status_code, 404)
+        protected = Client(enforce_csrf_checks=True); protected.force_login(self.owner)
+        self.assertEqual(protected.post(url, {'action': 'generate'}).status_code, 403)
+
+    def test_config_form_rejects_foreign_week_without_writes(self):
+        foreign = League.objects.create(name='Foreign config', commissioner=self.owner, season=2026)
+        week = Week.objects.create(league=foreign, number=1, start_date=dt.date(2026, 5, 4), end_date=dt.date(2026, 5, 10))
+        self.client.force_login(self.owner)
+        response = self.client.post(reverse('competition:playoffs', args=[self.league.pk]), {'action': 'configure',
+            'config-size': '4', 'config-regular_end': week.pk, 'config-start_date': '2026-05-18',
+            'config-tiebreaker_1': 'points_for', 'config-reason': 'Foreign week must fail.'})
+        self.assertEqual(response.status_code, 200); self.assertFalse(PlayoffConfig.objects.exists())
+
+    def test_completed_tie_http_resolution_and_cross_league_paths(self):
+        tournament = self.generate(2); match = tournament.rounds.get().matches.get()
+        self.logs(match.round.week, [0] * 8); self.today.return_value = dt.date(2026, 5, 25)
+        playoffs.process_playoffs(self.league, actor=self.owner, reason='Freeze equal actual scores.')
+        self.client.force_login(self.owner)
+        page = self.client.get(reverse('competition:playoffs', args=[self.league.pk]))
+        self.assertContains(page, 'decision required')
+        other = League.objects.create(name='Other route', commissioner=self.owner, season=2026)
+        LeaguePolicy.objects.create(league=other, features={**default_features(), 'playoffs': True})
+        foreign = Team.objects.create(league=other, owner=self.owner, name='Foreign winner')
+        url = reverse('competition:playoff_resolve', args=[self.league.pk, match.pk])
+        self.client.post(url, {f'resolve-{match.pk}-winner': foreign.pk, f'resolve-{match.pk}-reason': 'Invalid foreign winner.'})
+        match.refresh_from_db(); self.assertIsNone(match.winner_id)
+        self.assertEqual(self.client.post(reverse('competition:playoff_resolve', args=[other.pk, match.pk]), {}).status_code, 404)
+        response = self.client.post(url, {f'resolve-{match.pk}-winner': self.teams[0].pk,
+            f'resolve-{match.pk}-reason': 'Reviewed the completed tied result.'}, follow=True)
+        self.assertEqual(response.status_code, 200)
+        match.refresh_from_db(); self.assertEqual(match.winner_id, self.teams[0].pk)
+
+    def test_processing_command_is_idempotent_and_checks_current_commissioner(self):
+        tournament = self.generate(2); week = tournament.rounds.get().week
+        self.logs(week, [3, 0, 1, 0, 0, 0, 0, 0]); self.today.return_value = dt.date(2026, 5, 25)
+        output = io.StringIO()
+        args = ['--league', str(self.league.pk), '--actor', str(self.owner.pk), '--reason', 'Finalize verified points.']
+        call_command('process_playoffs', *args, stdout=output)
+        before = SiteAudit.objects.count()
+        call_command('process_playoffs', *args, stdout=output)
+        self.assertEqual(SiteAudit.objects.count(), before)
+        self.assertIn('0 playoff changes', output.getvalue())
+        tournament.refresh_from_db(); self.assertEqual(tournament.champion_id, self.teams[0].pk)
+        with self.assertRaises(CommandError):
+            call_command('process_playoffs', '--league', str(self.league.pk), '--actor', str(self.teams[1].owner_id),
+                         '--reason', 'Not the commissioner.', stdout=io.StringIO())
+
+    def test_stale_commissioner_identity_cannot_configure_playoffs(self):
+        League.objects.filter(pk=self.league.pk).update(commissioner=self.teams[1].owner)
+        with self.assertRaises(PermissionDenied):self.configure()
+
+    def test_reset_hook_clears_protected_postseason_weeks_and_retains_audit_snapshot(self):
+        tournament = self.generate()
+        other = League.objects.create(name='Retained league', commissioner=self.owner, season=2026)
+        foreign = Week.objects.create(league=other, number=1, start_date=dt.date(2026, 5, 4), end_date=dt.date(2026, 5, 10))
+        snapshot = playoffs.clear_playoffs_for_reset(self.league)
+        self.assertEqual(snapshot['tournaments'][0]['id'], tournament.pk)
+        self.assertEqual(len(snapshot['matches']), 7)
+        self.assertEqual(list(self.league.weeks.values_list('pk', flat=True)), [self.regular.pk])
+        self.assertTrue(Week.objects.filter(pk=foreign.pk).exists())
+        self.assertFalse(PlayoffConfig.objects.filter(league=self.league).exists())
+        self.league.weeks.all().delete()
+
+    def test_explicit_sample_bracket_is_idempotent_and_publicly_read_only(self):
+        from .playoff_demo import seed_sample_playoffs
+        from .models import Lineup
+        with self.assertRaises(ValidationError):seed_sample_playoffs(self.league)
+        call_command('seed_demo', stdout=io.StringIO())
+        demo = League.objects.get(sport='baseball', policy__is_demo=True)
+        policy = demo.policy; policy.features['playoffs'] = True; policy.save()
+        tournament = seed_sample_playoffs(demo)
+        self.assertEqual(seed_sample_playoffs(demo).pk, tournament.pk)
+        self.assertEqual(tournament.rounds.count(), 2)
+        before = (PlayoffMatch.objects.count(), Week.objects.count(), Lineup.objects.count())
+        url = reverse('competition:playoffs', args=[demo.pk])
+        self.assertContains(self.client.get(url), 'Seeds')
+        self.assertEqual(self.client.post(url, {'action': 'process'}).status_code, 403)
+        self.assertEqual(before, (PlayoffMatch.objects.count(), Week.objects.count(), Lineup.objects.count()))

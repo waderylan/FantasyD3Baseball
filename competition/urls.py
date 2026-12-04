@@ -59,3 +59,5 @@ from .draft_clock_urls import urlpatterns as clock_patterns
 urlpatterns += clock_patterns
 from .waiver_urls import urlpatterns as waiver_patterns
 urlpatterns += waiver_patterns
+from .playoff_urls import urlpatterns as playoff_patterns
+urlpatterns += playoff_patterns

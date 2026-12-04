@@ -1,11 +1,13 @@
 """Authorized postseason seeding and manual, idempotent weekly processing."""
 import datetime as dt
+import json
 from copy import copy
 from collections import defaultdict
 from decimal import Decimal
 from fractions import Fraction
 
 from django.core.exceptions import ValidationError
+from django.core.serializers.json import DjangoJSONEncoder
 from django.db import transaction
 from django.utils import timezone
 
@@ -251,3 +253,25 @@ def resolve_playoff_tie(league, match, winner, *, actor, reason):
     operations._audit(league, actor, 'playoff_tie_resolved', reason, after={'match': match.pk, 'winner': winner.pk,
         'home_points': str(match.home_points), 'away_points': str(match.away_points)})
     return match
+
+
+@transaction.atomic
+def clear_playoffs_for_reset(league):
+    """Internal reset hook, after the caller's commissioner/confirmation checks.
+
+    Return retained audit data; clear postseason weeks before the caller clears
+    the regular schedule. This hook deliberately ignores feature flags so a
+    disabled postseason cannot strand protected week references.
+    """
+    tournaments = PlayoffTournament.objects.filter(league=league)
+    weeks = list(PlayoffRound.objects.filter(tournament__league=league).values_list('week_id', flat=True))
+    snapshot = {'tournaments': list(tournaments.values('id', 'season', 'seeding', 'standings_snapshot', 'rules', 'champion_id')),
+                'configuration': list(PlayoffConfig.objects.filter(league=league).values('size', 'regular_end_id', 'start_date', 'tiebreakers')),
+                'rounds': list(PlayoffRound.objects.filter(tournament__league=league).values('number', 'week_id', 'week__start_date', 'week__end_date')),
+                'matches': list(PlayoffMatch.objects.filter(round__tournament__league=league).values(
+                    'id', 'round__number', 'home_id', 'away_id', 'winner_id', 'state', 'home_points', 'away_points', 'frozen_at', 'score_snapshot', 'resolution_reason')),
+                'playoff_week_ids': weeks}
+    PlayoffConfig.objects.filter(league=league).delete()
+    tournaments.delete()
+    Week.objects.filter(league=league, pk__in=weeks).delete()
+    return json.loads(json.dumps(snapshot, cls=DjangoJSONEncoder))
