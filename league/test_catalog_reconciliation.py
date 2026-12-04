@@ -1,10 +1,12 @@
 """Regression coverage for audited identity merges and tenant history."""
 import datetime
 import io
+from contextlib import contextmanager
 from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
+from django.db import transaction
 from django.core.management import call_command
 from django.core.management.base import CommandError
 from django.test import TestCase
@@ -257,6 +259,22 @@ class CatalogReconciliationTests(TestCase):
                 self.assertEqual(list(Player.objects.values()), before)
                 self.assertFalse(SiteAudit.objects.exists())
                 get_user_model().objects.filter(pk=self.actor.pk).update(**{field: True})
+
+    def test_meta_role_revoked_at_transaction_entry_is_rechecked(self):
+        before = list(Player.objects.values())
+        real_atomic = transaction.atomic
+
+        @contextmanager
+        def revoke_before_entry(*args, **kwargs):
+            get_user_model().objects.filter(pk=self.actor.pk).update(is_staff=False)
+            with real_atomic(*args, **kwargs):
+                yield
+
+        with patch('league.catalog_reconciliation.transaction.atomic', revoke_before_entry):
+            with self.assertRaisesRegex(ValidationError, 'active staff superuser'):
+                self.apply()
+        self.assertEqual(list(Player.objects.values()), before)
+        self.assertFalse(SiteAudit.objects.exists())
 
     def test_audit_failure_rolls_back_merges_and_stat_transfers(self):
         log = PitchingGameLog.objects.create(player=self.duplicate, game=self.game, outs=1)

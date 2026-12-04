@@ -5,6 +5,8 @@ import io
 import json
 import tempfile
 from types import SimpleNamespace
+from contextlib import contextmanager
+from django.db import transaction
 from pathlib import Path
 from unittest.mock import patch
 
@@ -132,6 +134,21 @@ class GameReconciliationTests(TestCase):
                 self.assertEqual((list(RealGame.objects.values()), list(HittingGameLog.objects.values())), before)
                 self.assertFalse(SiteAudit.objects.exists())
                 get_user_model().objects.filter(pk=self.actor.pk).update(**{field: True})
+
+    def test_meta_role_revoked_at_transaction_entry_is_rechecked(self):
+        real_atomic = transaction.atomic
+
+        @contextmanager
+        def revoke_before_entry(*args, **kwargs):
+            get_user_model().objects.filter(pk=self.actor.pk).update(is_staff=False)
+            with real_atomic(*args, **kwargs):
+                yield
+
+        with patch('league.game_reconciliation.transaction.atomic', revoke_before_entry):
+            with self.assertRaisesRegex(ValidationError, 'active staff superuser'):
+                self.apply()
+        self.assertEqual(RealGame.objects.count(), 2)
+        self.assertFalse(SiteAudit.objects.exists())
 
     def test_tenant_disputes_and_overrides_keep_original_rows_and_league_boundaries(self):
         dispute = StatDispute.objects.create(league=self.league, team=self.team, player=self.player,
