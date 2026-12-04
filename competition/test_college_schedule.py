@@ -64,3 +64,21 @@ class CollegeScheduleTests(TestCase):
             self.assertEqual(response.status_code, 200)
             self.assertTrue(response.context['filter_form'].errors)
             self.assertEqual(response.context['schedule_page'].paginator.count, 0)
+
+    def test_shared_conference_games_deduplicate_before_pagination_without_merging_doubleheaders(self):
+        other = Conference.objects.create(slug='second-source', name='Second source')
+        self.league.conferences.add(other)
+        for conference, prefix in [(self.conference, 'first'), (other, 'second')]:
+            for number in range(60):
+                ScheduledGame.objects.create(conference=conference, sport='baseball', date=datetime.date(2026, 3, 2),
+                    source_event_id=f'{prefix}-{number}', home_team_name=f'Home {number}', away_team_name='Away',
+                    status='FINAL', home_score=3, away_score=1,
+                    source_details={'display_fixture_key': f'verified-key-{number}'})
+        self.fixture('DH-second', game_number=2, status='FINAL', home_score=3, away_score=1,
+                     source_details={'display_fixture_key': 'verified-second-game'})
+        self.fixture('unknown-identity-one')
+        self.fixture('unknown-identity-two')
+        response = self.client.get(self.url, {'schedule_page': 2})
+        self.assertEqual(response.context['schedule_page'].paginator.count, 63)
+        self.assertEqual(len(response.context['schedule_page']), 13)
+        self.assertEqual(ScheduledGame.objects.count(), 123)
