@@ -4,6 +4,7 @@ import gzip
 import hashlib
 import json
 import re
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -95,7 +96,15 @@ def _metadata_file(directory, name, metadata):
         return actual
 
 
-def merge_caches(sources, destination):
+def _verify_candidate(item):
+    directory, index = item
+    try:
+        return _candidate(directory, index), None
+    except (SourceError, OSError, ValueError, KeyError, TypeError) as exc:
+        return None, {'directory': str(directory), 'index': index.name, 'error': str(exc)}
+
+
+def merge_caches(sources, destination, *, progress=None):
     destination = Path(destination).resolve()
     directories = []
     for source in sources:
@@ -110,13 +119,16 @@ def merge_caches(sources, destination):
               'scanned': 0, 'verified': 0, 'skipped': [], 'selected': [], 'superseded': [],
               'selection': 'Newest verified retrieval timestamp; equal timestamps use SHA-256 and final URL as deterministic ties.'}
     winners = {}
-    for directory in directories:
-        for index in sorted(directory.glob('*.index.json')):
+    inputs = [(directory, index) for directory in directories for index in sorted(directory.glob('*.index.json'))]
+    # Local checksum reads are independent. Preserve input ordering when
+    # selecting winners so equal-date ties do not depend on thread timing.
+    with ThreadPoolExecutor(max_workers=8) as executor:
+        for candidate, error in executor.map(_verify_candidate, inputs):
             report['scanned'] += 1
-            try:
-                candidate = _candidate(directory, index)
-            except (SourceError, OSError, ValueError, KeyError, TypeError) as exc:
-                report['skipped'].append({'directory': str(directory), 'index': index.name, 'error': str(exc)})
+            if progress and report['scanned'] % 500 == 0:
+                progress('checked', report['scanned'], len(inputs))
+            if error:
+                report['skipped'].append(error)
                 continue
             report['verified'] += 1
             url = candidate['requested_url']
@@ -155,6 +167,8 @@ def merge_caches(sources, destination):
             stream.write(json.dumps(pointer, indent=2) + '\n')
         temporary.replace(index)
         report['selected'].append({**_provenance(candidate), 'output_metadata': actual_name})
+        if progress and len(report['selected']) % 500 == 0:
+            progress('materialized', len(report['selected']), len(winners))
     report['selected_count'] = len(report['selected'])
     report['skipped_count'] = len(report['skipped'])
     report['superseded_count'] = len(report['superseded'])

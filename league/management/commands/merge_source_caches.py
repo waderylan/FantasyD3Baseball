@@ -18,7 +18,8 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         try:
-            report = merge_caches(options['source'], options['destination'])
+            report = merge_caches(options['source'], options['destination'],
+                                  progress=lambda phase, count, total: self.stdout.write(f'{phase}: {count}/{total}'))
             path = Path(options['report'])
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
