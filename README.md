@@ -101,6 +101,14 @@ uv run playwright install chromium
 
 Missing positions remain explicit. `--allow-unknown-positions` retains verified athlete identities with `UNK`; those players cannot be drafted until a sourced position is available. Missing, contradictory, or unpublished source pages produce failed coverage records and a nonzero command exit.
 
+Combine local captures before an offline replay:
+
+```text
+uv run python manage.py merge_source_caches --source .local/roster-cache --source .local/game-cache --destination .local/combined-cache --report .local/cache-merge.json
+```
+
+The merger checks body checksums, filenames, requested URL hashes, and recorded redirect identities. It selects the newest verified capture per requested URL across every input and the existing destination, preserves retrieval dates and provenance, and writes compressed bodies with separate URL metadata. It retains existing files and reports skipped indexes, including legacy redirects without provable URL identity. Inspect the report before replaying incomplete sources. The command uses no HTTP or database writes.
+
 For a published new season, configure sources without copying membership, then discover and validate the requested year:
 
 ```text
