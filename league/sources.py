@@ -548,12 +548,12 @@ def _player_name(cell):
     text = re.sub(r'^(?:p|c|1b|2b|3b|ss|lf|cf|rf|of|dh|ph|pr)(?:/[a-z0-9]+)*\s+', '', text, flags=re.I)
     text = re.sub(r'\s+(?:p|c|1b|2b|3b|ss|lf|cf|rf|of|dh|ph|pr)(?:/[a-z0-9]+)*$', '', text, flags=re.I)
     # Abbreviated visiting-team names: J.COLLINS, M.O'NEILL, LSCHWARTZMAN.
-    match = re.fullmatch(r"([A-Za-z])\.([A-Za-z][A-Za-z'â€™\-]+)", text)
+    match = re.fullmatch(r"([A-Za-z])\.([A-Za-z][A-Za-z'\u2019\-]+)", text)
     if match:
         return match.group(1), match.group(2)
     if re.fullmatch(r"[A-Z][A-Z'\-]{3,}", text):
         return text[0], text[1:]
-    if re.fullmatch(r"[A-Za-z][A-Za-z'â€™\-]+", text):
+    if re.fullmatch(r"[A-Za-z][A-Za-z'\u2019\-]+", text):
         # Preserve surname-only opponent rows for totals validation. Matching
         # against a real roster still fails without a given name or initial.
         return '', text
@@ -604,7 +604,7 @@ def match_name(first, last, candidates):
 
 def _team_label(label, teams):
     cleaned = re.sub(r'\b(?:batting|hitting|pitching|stats|statistics)\b|\d+', ' ', label, flags=re.I)
-    cleaned = re.sub(r'[-â€“â€”:]|\s+', ' ', cleaned).strip()
+    cleaned = re.sub(r'[-\u2013\u2014:]|\s+', ' ', cleaned).strip()
     key = normalize_name(cleaned)
     matches = []
     for name, aliases in teams.items():
@@ -756,7 +756,7 @@ def _attribute_pitching_home_runs(soup, output, teams, explicit_hr):
         if table.caption is None:
             continue
         caption = table.caption.get_text(' ', strip=True)
-        inning = re.fullmatch(r'(.+?)\s*[-â€“â€”]\s*(Top|Bottom)\s+of\s+(\d+)(?:st|nd|rd|th)', caption, re.I)
+        inning = re.fullmatch(r'(.+?)\s*[-\u2013\u2014]\s*(Top|Bottom)\s+of\s+(\d+)(?:st|nd|rd|th)', caption, re.I)
         if not inning:
             continue
         offense = _team_label(inning.group(1), teams)
