@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://uticapioneers.com/sports/baseball/schedule/2026?grid=true",
+  "fetched_at": "2026-12-04T20:05:34.286763+00:00",
+  "sha256": "671ec31d494d85a6cf9bcf24d732fc0c90eb96d42ade7cf7229cc49cc0dbb18c",
+  "file": "671ec31d494d85a6cf9bcf24d732fc0c90eb96d42ade7cf7229cc49cc0dbb18c.html.gz",
+  "content_type": "text/html",
+  "metadata_file": "671ec31d494d85a6cf9bcf24d732fc0c90eb96d42ade7cf7229cc49cc0dbb18c-c1ce62669f16e278.source.json"
+}

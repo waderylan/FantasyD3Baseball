@@ -1,0 +1,739 @@
+{
+  "captures": {
+    "http://athletics.bowdoin.edu/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://athletics.bowdoin.edu/sports/baseball/schedule/2026?grid=true",
+      "metadata": "54b58db1540e77a4181641132a44b65e300d82e466f6200f34ff64c50ae932e8-c6693e913248d78a.source.json",
+      "review_error": "",
+      "sha256": "54b58db1540e77a4181641132a44b65e300d82e466f6200f34ff64c50ae932e8"
+    },
+    "http://athletics.carthage.edu/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://athletics.carthage.edu/sports/baseball/schedule/2026?grid=true",
+      "metadata": "498da3a66c09c963d0067b8b3dd5d4138d4660c25966891bab54f5d30ed699c6-a6fb56c77de4ed1e.source.json",
+      "review_error": "",
+      "sha256": "498da3a66c09c963d0067b8b3dd5d4138d4660c25966891bab54f5d30ed699c6"
+    },
+    "http://athletics.millikin.edu/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://athletics.millikin.edu/sports/baseball/schedule/2026?grid=true",
+      "metadata": "e8440ab5ea8a51d7c6ddd0b0d353ffe957235a62d1055824fca3078aaf7b606b-faefface23c453cb.source.json",
+      "review_error": "",
+      "sha256": "e8440ab5ea8a51d7c6ddd0b0d353ffe957235a62d1055824fca3078aaf7b606b"
+    },
+    "http://athletics.northpark.edu/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://athletics.northpark.edu/sports/baseball/schedule/2026?grid=true",
+      "metadata": "a4bb597fe0365eaaa19f8595a856b5dfc0d4fbd0cb971861eb62f449c75bae98-1f3f946a29b667ab.source.json",
+      "review_error": "",
+      "sha256": "a4bb597fe0365eaaa19f8595a856b5dfc0d4fbd0cb971861eb62f449c75bae98"
+    },
+    "http://athletics.northpark.edu/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://athletics.northpark.edu/sports/softball/schedule/2026?grid=true",
+      "metadata": "3549673cfc30df67f4f10078a058d4cf2ec1b9915d32de224acf45245622c68a-f80eed97ec30632f.source.json",
+      "review_error": "",
+      "sha256": "3549673cfc30df67f4f10078a058d4cf2ec1b9915d32de224acf45245622c68a"
+    },
+    "http://athletics.sjfc.edu/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://sjfathletics.com/sports/baseball/schedule/2026?grid=true",
+      "metadata": "e22f1481e6e9466256d6368f24f35c3326d2e565d156ee3bca4cbc7e4638e47c-4d81f09f99c448db.source.json",
+      "review_error": "",
+      "sha256": "e22f1481e6e9466256d6368f24f35c3326d2e565d156ee3bca4cbc7e4638e47c"
+    },
+    "http://athletics.uwsp.edu/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://athletics.uwsp.edu/sports/softball/schedule/2026?grid=true",
+      "metadata": "3bc273afa184818e2ad94fb438d1d9c276b5985eb8183529b0221577319ab54f-4dd69434f29f5f3c.source.json",
+      "review_error": "",
+      "sha256": "3bc273afa184818e2ad94fb438d1d9c276b5985eb8183529b0221577319ab54f"
+    },
+    "http://athletics.wheaton.edu/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://athletics.wheaton.edu/sports/baseball/schedule/2026?grid=true",
+      "metadata": "ab3fec3c557dd9c766599576e94e958e76cf837758e23913ca6533e4be50a4c3-dbf68ad4ac1d6494.source.json",
+      "review_error": "",
+      "sha256": "ab3fec3c557dd9c766599576e94e958e76cf837758e23913ca6533e4be50a4c3"
+    },
+    "http://athletics.wheaton.edu/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://athletics.wheaton.edu/sports/softball/schedule/2026?grid=true",
+      "metadata": "8c3876d97b0169729777672d14770e20e8f55903ba24e18da70083cbe3679aed-98e605b17b639257.source.json",
+      "review_error": "",
+      "sha256": "8c3876d97b0169729777672d14770e20e8f55903ba24e18da70083cbe3679aed"
+    },
+    "http://clarksonathletics.com/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://clarksonathletics.com/sports/baseball/schedule/2026?grid=true",
+      "metadata": "4d6da568f9f677528500cddba67ffc49a27a5fbceeb303ff0ce7645a8fd6534b-6a65260f52b9a84a.source.json",
+      "review_error": "",
+      "sha256": "4d6da568f9f677528500cddba67ffc49a27a5fbceeb303ff0ce7645a8fd6534b"
+    },
+    "http://gopios.com/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://gopios.com/sports/baseball/schedule/2026?grid=true",
+      "metadata": "c132e34a625dce5cff46b0501a54332a0a9037db40ef4e3b17d083199c9feae1-30a6932cc209c6b2.source.json",
+      "review_error": "",
+      "sha256": "c132e34a625dce5cff46b0501a54332a0a9037db40ef4e3b17d083199c9feae1"
+    },
+    "http://gowarriorathletics.com/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://gowarriorathletics.com/sports/softball/schedule/2026?grid=true",
+      "metadata": "4d847ba133c9699cdd407b960618efef055bd8e6a9cb0e5adb24fe568e21b377-600a13b73367f0a0.source.json",
+      "review_error": "",
+      "sha256": "4d847ba133c9699cdd407b960618efef055bd8e6a9cb0e5adb24fe568e21b377"
+    },
+    "http://muhlenbergsports.com/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://muhlenbergsports.com/sports/baseball/schedule/2026?grid=true",
+      "metadata": "68e6e423312901915de30a392411c436e9a95f5b0795053c2a330d6637d93d05-94928ca3a753cc55.source.json",
+      "review_error": "",
+      "sha256": "68e6e423312901915de30a392411c436e9a95f5b0795053c2a330d6637d93d05"
+    },
+    "http://northcentralcardinals.com/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://northcentralcardinals.com/sports/softball/schedule/2026?grid=true",
+      "metadata": "e315ef26e69dd92f6934146d65610058935629ca3dc8311202c56a5dd6c27d61-571988a2d3bcac37.source.json",
+      "review_error": "",
+      "sha256": "e315ef26e69dd92f6934146d65610058935629ca3dc8311202c56a5dd6c27d61"
+    },
+    "http://springfieldcollegepride.com/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://springfieldcollegepride.com/sports/softball/schedule/2026?grid=true",
+      "metadata": "0ed0e0af539f21f910486b5df437acf958dcb3a1c6790eddc4abb40d847503f6-eb4eff83ce58314e.source.json",
+      "review_error": "",
+      "sha256": "0ed0e0af539f21f910486b5df437acf958dcb3a1c6790eddc4abb40d847503f6"
+    },
+    "http://www.athletics.augustana.edu/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://athletics.augustana.edu/sports/baseball/schedule/2026?grid=true",
+      "metadata": "ace56700908f6c9b6e6f49f0906de8db73924808ad4c07a8734dddf3312de743-7fa943612e271913.source.json",
+      "review_error": "",
+      "sha256": "ace56700908f6c9b6e6f49f0906de8db73924808ad4c07a8734dddf3312de743"
+    },
+    "http://www.athletics.augustana.edu/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://athletics.augustana.edu/sports/softball/schedule/2026?grid=true",
+      "metadata": "9840f3f7da02032146e58e8f73b92416b1766516551f8289e866fa186e343257-2507e99444e2ac83.source.json",
+      "review_error": "",
+      "sha256": "9840f3f7da02032146e58e8f73b92416b1766516551f8289e866fa186e343257"
+    },
+    "http://www.bridgewatereagles.com/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://bridgewatereagles.com/sports/softball/schedule/2026?grid=true",
+      "metadata": "54135d22c25e140e190f8132d4c77a02ed6f20ebe449dce966231357a17f7866-2fdf983de87e32f5.source.json",
+      "review_error": "",
+      "sha256": "54135d22c25e140e190f8132d4c77a02ed6f20ebe449dce966231357a17f7866"
+    },
+    "http://www.clarkathletics.com/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://clarkathletics.com/sports/baseball/schedule/2026?grid=true",
+      "metadata": "2b871665b36ec62225e6869bb2c73a55e280438463276d8a29d25fbfa2025e72-327e445248f1f560.source.json",
+      "review_error": "",
+      "sha256": "2b871665b36ec62225e6869bb2c73a55e280438463276d8a29d25fbfa2025e72"
+    },
+    "http://www.clarkathletics.com/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://clarkathletics.com/sports/softball/schedule/2026?grid=true",
+      "metadata": "9ea745f2226f3f485c6d3ff2f510b8519377d3caf31364eb91c539a3c0aee4a0-9eb12bac642b6172.source.json",
+      "review_error": "",
+      "sha256": "9ea745f2226f3f485c6d3ff2f510b8519377d3caf31364eb91c539a3c0aee4a0"
+    },
+    "http://www.corsairathletics.com/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://corsairathletics.com/sports/baseball/schedule/2026?grid=true",
+      "metadata": "29eb927320515d6135b4fdd29048c374d7c77b1824590c71201c565d6c7d1b8f-530f054c2ef5e585.source.json",
+      "review_error": "",
+      "sha256": "29eb927320515d6135b4fdd29048c374d7c77b1824590c71201c565d6c7d1b8f"
+    },
+    "http://www.elmhurstbluejays.com/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://elmhurstbluejays.com/sports/baseball/schedule/2026?grid=true",
+      "metadata": "916e3b230bc62f7519fabe9b4578defed2888aa434b134150bbc16442b31ac9f-a8245d8a37e3745e.source.json",
+      "review_error": "",
+      "sha256": "916e3b230bc62f7519fabe9b4578defed2888aa434b134150bbc16442b31ac9f"
+    },
+    "http://www.gettysburgsports.com/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://gettysburgsports.com/sports/baseball/schedule/2026?grid=true",
+      "metadata": "6bd1a335ffe5f6c33bcb0818b6fc224198cc046922d26aec6d183ca840a2ac17-a8f1e2669f7693c1.source.json",
+      "review_error": "",
+      "sha256": "6bd1a335ffe5f6c33bcb0818b6fc224198cc046922d26aec6d183ca840a2ac17"
+    },
+    "http://www.iwusports.com/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://www.iwusports.com/sports/softball/schedule/2026?grid=true",
+      "metadata": "16bb138f7f43c1de6b1939210d245e3139e3e02fa3d74a801a702ac16426ba88-ef888bb6abe8f620.source.json",
+      "review_error": "",
+      "sha256": "16bb138f7f43c1de6b1939210d245e3139e3e02fa3d74a801a702ac16426ba88"
+    },
+    "http://www.keeneowls.com/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://keeneowls.com/sports/softball/schedule/2026?grid=true",
+      "metadata": "221f1ba4f846f78a35c52c612493cd2fc667c04cebf94b13a2f6c7c2c544f73c-079f29052e6a72a1.source.json",
+      "review_error": "",
+      "sha256": "221f1ba4f846f78a35c52c612493cd2fc667c04cebf94b13a2f6c7c2c544f73c"
+    },
+    "http://www.montclairathletics.com/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://montclairathletics.com/sports/baseball/schedule/2026?grid=true",
+      "metadata": "b7be3c3074cb6d0357a3efb0c9fbd73b437aea0da3ee8386bb289cb4e5a6b4a0-2cec5db7d47a3643.source.json",
+      "review_error": "",
+      "sha256": "b7be3c3074cb6d0357a3efb0c9fbd73b437aea0da3ee8386bb289cb4e5a6b4a0"
+    },
+    "http://www.njcugothicknights.com/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://keanathletics.com/",
+      "metadata": "093359cd6f4bc4e793998c2272e50e65f91ab98ba9082f366705784051ce75bd-76ed4e0f5361f916.source.json",
+      "review_error": "Capture redirected to an unverified school host.",
+      "sha256": "093359cd6f4bc4e793998c2272e50e65f91ab98ba9082f366705784051ce75bd"
+    },
+    "http://www.njcugothicknights.com/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://keanathletics.com/",
+      "metadata": "093359cd6f4bc4e793998c2272e50e65f91ab98ba9082f366705784051ce75bd-76ed4e0f5361f916.source.json",
+      "review_error": "Capture redirected to an unverified school host.",
+      "sha256": "093359cd6f4bc4e793998c2272e50e65f91ab98ba9082f366705784051ce75bd"
+    },
+    "http://www.ramapoathletics.com/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://ramapoathletics.com/sports/baseball/schedule/2026?grid=true",
+      "metadata": "3f59424f2474a81b6f3eef3cc3d4f5d4ef408c253b7960c7c34110920fb42d8a-cf5df637e8b0b1c5.source.json",
+      "review_error": "",
+      "sha256": "3f59424f2474a81b6f3eef3cc3d4f5d4ef408c253b7960c7c34110920fb42d8a"
+    },
+    "http://www.ramapoathletics.com/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://ramapoathletics.com/sports/softball/schedule/2026?grid=true",
+      "metadata": "b817348ea2f76b27417e9c2dc92188890a9cdfe7a912d58dd37b4fc650ef7cc1-8639263ddda8e5ac.source.json",
+      "review_error": "",
+      "sha256": "b817348ea2f76b27417e9c2dc92188890a9cdfe7a912d58dd37b4fc650ef7cc1"
+    },
+    "http://www.rowanathletics.com/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://www.rowanathletics.com/sports/baseball/schedule/2026?grid=true",
+      "metadata": "2076654c7726485e3c319723b3f71502f25eb73048693646e0e6d367dd932d4d-7b75a1a393570bbe.source.json",
+      "review_error": "",
+      "sha256": "2076654c7726485e3c319723b3f71502f25eb73048693646e0e6d367dd932d4d"
+    },
+    "http://www.rpiathletics.com/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://rpiathletics.com/sports/softball/schedule/2026?grid=true",
+      "metadata": "bb97fdaeabd00e8302f8da5e7781fe4f3363575db789f47791f95d7818a299c2-c4d2e3e8f3226d4d.source.json",
+      "review_error": "",
+      "sha256": "bb97fdaeabd00e8302f8da5e7781fe4f3363575db789f47791f95d7818a299c2"
+    },
+    "http://www.rutgersnewarkathletics.com/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://rutgersnewarkathletics.com/sports/baseball/schedule/2026?grid=true",
+      "metadata": "4b2e1ddec9efc341857dfeeac48f2d89cfcb0fcb5710d7e078d3f65355246890-74efbdedaa1818d0.source.json",
+      "review_error": "",
+      "sha256": "4b2e1ddec9efc341857dfeeac48f2d89cfcb0fcb5710d7e078d3f65355246890"
+    },
+    "http://www.salveathletics.com/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://salveathletics.com/sports/baseball/schedule/2026?grid=true",
+      "metadata": "7687244edd4b85b6b5893926fad6e39ce690a37375d0755843f60359c102cc72-8a3bffa3225a3537.source.json",
+      "review_error": "",
+      "sha256": "7687244edd4b85b6b5893926fad6e39ce690a37375d0755843f60359c102cc72"
+    },
+    "http://www.scarletraptors.com/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://scarletraptors.com/sports/baseball/schedule/2026?grid=true",
+      "metadata": "2b3ecc45af5171b5a1bd00b64da759678c3a1cb1d533291b6c3d88f7caf9401d-c39b3130f99a0045.source.json",
+      "review_error": "",
+      "sha256": "2b3ecc45af5171b5a1bd00b64da759678c3a1cb1d533291b6c3d88f7caf9401d"
+    },
+    "http://www.skidmoreathletics.com/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://skidmoreathletics.com/sports/baseball/schedule/2026?grid=true",
+      "metadata": "026f32248cac1027c324985f39dee0486e5674ae0ee78044619ee3e6ad068a15-51102a8d38e20d65.source.json",
+      "review_error": "",
+      "sha256": "026f32248cac1027c324985f39dee0486e5674ae0ee78044619ee3e6ad068a15"
+    },
+    "http://www.stocktonathletics.com/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://stocktonathletics.com/sports/baseball/schedule/2026?grid=true",
+      "metadata": "e4244c3e06fa64172dd1af6528f7290ab15a3ca0f508f056e00a6c8ee98e83a7-5154fbaa3e734ef6.source.json",
+      "review_error": "",
+      "sha256": "e4244c3e06fa64172dd1af6528f7290ab15a3ca0f508f056e00a6c8ee98e83a7"
+    },
+    "http://www.stocktonathletics.com/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://stocktonathletics.com/sports/softball/schedule/2026?grid=true",
+      "metadata": "bb37a04534bd74df2359037eb3c50ce1fa4dd49c1436d289699fd59318cbcd60-d446f1017baf4951.source.json",
+      "review_error": "",
+      "sha256": "bb37a04534bd74df2359037eb3c50ce1fa4dd49c1436d289699fd59318cbcd60"
+    },
+    "http://www.stoutbluedevils.com/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://stoutbluedevils.com/sports/baseball/schedule/2026?grid=true",
+      "metadata": "0b78d9bb1d0057903f9980eac592d244b73da48e8bdca07cdad641379a76df5a-1c650b97483f33a7.source.json",
+      "review_error": "",
+      "sha256": "0b78d9bb1d0057903f9980eac592d244b73da48e8bdca07cdad641379a76df5a"
+    },
+    "http://www.stoutbluedevils.com/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://stoutbluedevils.com/sports/softball/schedule/2026?grid=true",
+      "metadata": "7b0a89d64cd4e0554f56f9ba9714b02e61fec53d30255f36fb94dfa8f7eb4f22-15cc87f3b8da1196.source.json",
+      "review_error": "",
+      "sha256": "7b0a89d64cd4e0554f56f9ba9714b02e61fec53d30255f36fb94dfa8f7eb4f22"
+    },
+    "http://www.tcnjathletics.com/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://tcnjathletics.com/sports/baseball/schedule/2026?grid=true",
+      "metadata": "0369f02694febb2435e8e09e951333e5e53bb52469de8485a096208fac328b45-8637321374c27db7.source.json",
+      "review_error": "",
+      "sha256": "0369f02694febb2435e8e09e951333e5e53bb52469de8485a096208fac328b45"
+    },
+    "http://www.uwrfsports.com/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://uwrfsports.com/sports/softball/schedule/2026?grid=true",
+      "metadata": "0ed471c0a61db6376aa0290f2cb9362e2bd305c80c404ce47260037df89d1785-352c1b47516e89d1.source.json",
+      "review_error": "",
+      "sha256": "0ed471c0a61db6376aa0290f2cb9362e2bd305c80c404ce47260037df89d1785"
+    },
+    "http://www.vassarathletics.com/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://www.vassarathletics.com/sports/baseball/schedule/2026?grid=true",
+      "metadata": "14624621f936a68d4ee0106a7abe404a8a2bdf0fc74d05103a556f61af2ac61a-438bad8d9a1bf946.source.json",
+      "review_error": "",
+      "sha256": "14624621f936a68d4ee0106a7abe404a8a2bdf0fc74d05103a556f61af2ac61a"
+    },
+    "http://www.wpupioneers.com/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://www.wpupioneers.com/sports/baseball/schedule/2026?grid=true",
+      "metadata": "377eef360512e0efa9e09b8b7aed6bf739608bb43d38295de64e6612e6e979e0-039e2d67cad3e8f8.source.json",
+      "review_error": "",
+      "sha256": "377eef360512e0efa9e09b8b7aed6bf739608bb43d38295de64e6612e6e979e0"
+    },
+    "http://www.wpupioneers.com/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://www.wpupioneers.com/sports/softball/schedule/2026?grid=true",
+      "metadata": "0767bd4a264daa01db5e6bb9df3e390c2c065be2f2b7ef8eb4547e7d3d0ce4ff-ca5daca30ceec5e0.source.json",
+      "review_error": "",
+      "sha256": "0767bd4a264daa01db5e6bb9df3e390c2c065be2f2b7ef8eb4547e7d3d0ce4ff"
+    },
+    "https://athletics.amherst.edu/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://athletics.amherst.edu/sports/baseball/schedule/2026?grid=true",
+      "metadata": "fa986446e0709f64ffd8f8ad61c924c6a76139b8f5fd7c377c862167cddb549c-6ea9ab48a32c609b.source.json",
+      "review_error": "",
+      "sha256": "fa986446e0709f64ffd8f8ad61c924c6a76139b8f5fd7c377c862167cddb549c"
+    },
+    "https://athletics.amherst.edu/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://athletics.amherst.edu/sports/softball/schedule/2026?grid=true",
+      "metadata": "9fcd03353e314a724624b82c61963b78b2208719ff09eebc209b4b843b3fac9a-5ef55be17e587636.source.json",
+      "review_error": "",
+      "sha256": "9fcd03353e314a724624b82c61963b78b2208719ff09eebc209b4b843b3fac9a"
+    },
+    "https://athletics.bowdoin.edu/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://athletics.bowdoin.edu/sports/softball/schedule/2026?grid=true",
+      "metadata": "31fb8228d6af789d4b14043ed16b40d690f81d05b2f35ef769a821c5c9635c5a-b934470d77a2604f.source.json",
+      "review_error": "",
+      "sha256": "31fb8228d6af789d4b14043ed16b40d690f81d05b2f35ef769a821c5c9635c5a"
+    },
+    "https://athletics.carthage.edu/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://athletics.carthage.edu/sports/softball/schedule/2026?grid=true",
+      "metadata": "f48f112318f0ae775e817593bc33a3776d7464184200b5e0701c970f7e928dbb-1103fab8cf111b68.source.json",
+      "review_error": "",
+      "sha256": "f48f112318f0ae775e817593bc33a3776d7464184200b5e0701c970f7e928dbb"
+    },
+    "https://athletics.elmira.edu/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://athletics.elmira.edu/sports/baseball/schedule/2026?grid=true",
+      "metadata": "dd1fd38844e91ffe154432a652e8705434174579b64454164875b3ced3d32627-4a7179780199049b.source.json",
+      "review_error": "",
+      "sha256": "dd1fd38844e91ffe154432a652e8705434174579b64454164875b3ced3d32627"
+    },
+    "https://athletics.hamilton.edu/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://athletics.hamilton.edu/sports/baseball/schedule/2026?grid=true",
+      "metadata": "33818d5eab5adba09a7417a2a77ac77dd3c2e026b1a54167512d653115f2a262-9b360e2d50d45791.source.json",
+      "review_error": "",
+      "sha256": "33818d5eab5adba09a7417a2a77ac77dd3c2e026b1a54167512d653115f2a262"
+    },
+    "https://athletics.hamilton.edu/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://athletics.hamilton.edu/sports/softball/schedule/2026?grid=true",
+      "metadata": "c73797a7f825ed347d40cc5e0457cc393dcc80cc11fb338d80f5afb4f6b40b6e-9e453c011cc3b7d6.source.json",
+      "review_error": "",
+      "sha256": "c73797a7f825ed347d40cc5e0457cc393dcc80cc11fb338d80f5afb4f6b40b6e"
+    },
+    "https://athletics.houghton.edu/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://athletics.houghton.edu/sports/baseball/schedule/2026?grid=true",
+      "metadata": "c1a8d2c13f979c7c5225380b9f38517dc29cb617b175238533cfdd1bb2ef305e-946d6dd65b0357e2.source.json",
+      "review_error": "",
+      "sha256": "c1a8d2c13f979c7c5225380b9f38517dc29cb617b175238533cfdd1bb2ef305e"
+    },
+    "https://athletics.houghton.edu/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://athletics.houghton.edu/sports/softball/schedule/2026?grid=true",
+      "metadata": "7473341be36a5dcb5308a90d34e879f22bee058c594f8c5ff09c1a6ae94e1991-7762e1907198818e.source.json",
+      "review_error": "",
+      "sha256": "7473341be36a5dcb5308a90d34e879f22bee058c594f8c5ff09c1a6ae94e1991"
+    },
+    "https://athletics.middlebury.edu/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://athletics.middlebury.edu/sports/baseball/schedule/2026?grid=true",
+      "metadata": "76576ebf5b9c50a9525342407fdf1f8dd3dae13801d09270d36ac3373b328ef1-5491ee7eec94bac7.source.json",
+      "review_error": "",
+      "sha256": "76576ebf5b9c50a9525342407fdf1f8dd3dae13801d09270d36ac3373b328ef1"
+    },
+    "https://athletics.middlebury.edu/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://athletics.middlebury.edu/sports/softball/schedule/2026?grid=true",
+      "metadata": "0af821b56095b36fcf5b89745802000064d372e74285c3372592d8df701fbdf0-d8e6f1f3ccb9cd8f.source.json",
+      "review_error": "",
+      "sha256": "0af821b56095b36fcf5b89745802000064d372e74285c3372592d8df701fbdf0"
+    },
+    "https://athletics.wesleyan.edu/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://athletics.wesleyan.edu/sports/softball/schedule/2026?grid=true",
+      "metadata": "e75d2ad2d4c55eff3d30d63cfe08a103f302d24faf0d9567173751ea3825edeb-8b517eb00f180988.source.json",
+      "review_error": "",
+      "sha256": "e75d2ad2d4c55eff3d30d63cfe08a103f302d24faf0d9567173751ea3825edeb"
+    },
+    "https://athletics.wpi.edu/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://athletics.wpi.edu/sports/baseball/schedule/2026?grid=true",
+      "metadata": "e2129cf26ec9103d7b046f38d1ea9d474dce46c7fae91f8540fe56c015354384-11a76f766705c3e0.source.json",
+      "review_error": "",
+      "sha256": "e2129cf26ec9103d7b046f38d1ea9d474dce46c7fae91f8540fe56c015354384"
+    },
+    "https://athletics.wpi.edu/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://athletics.wpi.edu/sports/softball/schedule/2026?grid=true",
+      "metadata": "55f9e0821f185b10027c9e7d306bdceb40fc806f55ba0b2be0e9365e3cf55ed5-7e54463004c50802.source.json",
+      "review_error": "",
+      "sha256": "55f9e0821f185b10027c9e7d306bdceb40fc806f55ba0b2be0e9365e3cf55ed5"
+    },
+    "https://babsonathletics.com/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://babsonathletics.com/sports/baseball/schedule/2026?grid=true",
+      "metadata": "22b8ffcb752664aef36407fe251958d6d739a003a5e0133fda81a31b39579998-01f82a0552a41bdb.source.json",
+      "review_error": "",
+      "sha256": "22b8ffcb752664aef36407fe251958d6d739a003a5e0133fda81a31b39579998"
+    },
+    "https://babsonathletics.com/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://babsonathletics.com/sports/softball/schedule/2026?grid=true",
+      "metadata": "789b5f638d0977203daac6a9a90ceff8f1ca85b1b31f284a0587e140ab37888e-250276f3ab06f5f5.source.json",
+      "review_error": "",
+      "sha256": "789b5f638d0977203daac6a9a90ceff8f1ca85b1b31f284a0587e140ab37888e"
+    },
+    "https://bantamsports.com/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://bantamsports.com/sports/baseball/schedule/2026?grid=true",
+      "metadata": "7bc61e9def3e499df17d7c00ee1b9ee9f5a8149c0b0854ca2443f8c704a1e12c-49bb5be1e2891bc0.source.json",
+      "review_error": "",
+      "sha256": "7bc61e9def3e499df17d7c00ee1b9ee9f5a8149c0b0854ca2443f8c704a1e12c"
+    },
+    "https://bantamsports.com/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://bantamsports.com/sports/softball/schedule/2026?grid=true",
+      "metadata": "490e1b597c9ac3fa0fe8daf84938b3e1fcd6b8fcaafcd46dc239bfb5356d18df-685118c188e4cb59.source.json",
+      "review_error": "",
+      "sha256": "490e1b597c9ac3fa0fe8daf84938b3e1fcd6b8fcaafcd46dc239bfb5356d18df"
+    },
+    "https://bardathletics.com/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://bardathletics.com/sports/baseball/schedule/2026?grid=true",
+      "metadata": "29c547113c335ce4a6f6bf603b10be4146a7fe640e817246eb1119a37798be05-558af97716f86fcd.source.json",
+      "review_error": "",
+      "sha256": "29c547113c335ce4a6f6bf603b10be4146a7fe640e817246eb1119a37798be05"
+    },
+    "https://battenathletics.com/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://battenathletics.com/sports/baseball/schedule/2026?grid=true",
+      "metadata": "e326ea171035ad7eec6c993028a1a1af69ad6d0d94204b4780e99cc5e66e5850-ddce65c4a4794a94.source.json",
+      "review_error": "",
+      "sha256": "e326ea171035ad7eec6c993028a1a1af69ad6d0d94204b4780e99cc5e66e5850"
+    },
+    "https://dickinsonathletics.com/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://dickinsonathletics.com/sports/baseball/schedule/2026?grid=true",
+      "metadata": "08e4eeae3a427e2a148b3189323d54b4a9c8cc9c6e014fd705bf129ffbc81376-b81ed2e47cb2f246.source.json",
+      "review_error": "",
+      "sha256": "08e4eeae3a427e2a148b3189323d54b4a9c8cc9c6e014fd705bf129ffbc81376"
+    },
+    "https://dickinsonathletics.com/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://dickinsonathletics.com/sports/softball/schedule/2026?grid=true",
+      "metadata": "5b1628b1c1ad88770cb7d0658f9c28e03fa48cdd21d441f89a740465e37da369-9754889d9c740dc3.source.json",
+      "review_error": "",
+      "sha256": "5b1628b1c1ad88770cb7d0658f9c28e03fa48cdd21d441f89a740465e37da369"
+    },
+    "https://emersonlions.com/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://emersonlions.com/sports/baseball/schedule/2026?grid=true",
+      "metadata": "b2be63f580a446f482fe108a4120d48c8c3acbd68e1f31ff97c0e2a458fd4668-5713d8d9ab3e86dd.source.json",
+      "review_error": "",
+      "sha256": "b2be63f580a446f482fe108a4120d48c8c3acbd68e1f31ff97c0e2a458fd4668"
+    },
+    "https://emersonlions.com/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://emersonlions.com/sports/softball/schedule/2026?grid=true",
+      "metadata": "3cb1475835d8ea1379a4c873301db5d02f94278921b84716887461376232b988-5f48cbfd1732eea0.source.json",
+      "review_error": "",
+      "sha256": "3cb1475835d8ea1379a4c873301db5d02f94278921b84716887461376232b988"
+    },
+    "https://geneseoknights.com/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://geneseoknights.com/sports/softball/schedule/2026?grid=true",
+      "metadata": "e94c6bc17a18ba4e6db8dc85fea1e38af32f50a4c44d6ca2305c38740b8e1a8a-05f7ca3df0694130.source.json",
+      "review_error": "",
+      "sha256": "e94c6bc17a18ba4e6db8dc85fea1e38af32f50a4c44d6ca2305c38740b8e1a8a"
+    },
+    "https://gettysburgsports.com/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://gettysburgsports.com/sports/softball/schedule/2026?grid=true",
+      "metadata": "2f316b0cba5f71d740d1a2c206e5ec169b930a7dc4d3f1033bef8bb8a5b86da1-6bf2da34c79437f1.source.json",
+      "review_error": "",
+      "sha256": "2f316b0cba5f71d740d1a2c206e5ec169b930a7dc4d3f1033bef8bb8a5b86da1"
+    },
+    "https://gobatesbobcats.com/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://gobatesbobcats.com/sports/baseball/schedule/2026?grid=true",
+      "metadata": "66610a0712b4c86c4c0df0ae9f8f7def4db4f17da90f3e54e66818d8f3691696-559f76bf044bfaa0.source.json",
+      "review_error": "",
+      "sha256": "66610a0712b4c86c4c0df0ae9f8f7def4db4f17da90f3e54e66818d8f3691696"
+    },
+    "https://gobrockport.com/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://gobrockport.com/sports/baseball/schedule/2026?grid=true",
+      "metadata": "e5edb86f73a77e5de9644850a3db0a2a5fd12ef98d13ebaeefc55a7a3d8cde8c-6e2ad0a2b974f699.source.json",
+      "review_error": "",
+      "sha256": "e5edb86f73a77e5de9644850a3db0a2a5fd12ef98d13ebaeefc55a7a3d8cde8c"
+    },
+    "https://gobrockport.com/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://gobrockport.com/sports/softball/schedule/2026?grid=true",
+      "metadata": "5d2e406e3ca0eec791964cb9c65b256a1d4363c867a359c54ab1f7d581871182-2a3909a5a3ab6419.source.json",
+      "review_error": "",
+      "sha256": "5d2e406e3ca0eec791964cb9c65b256a1d4363c867a359c54ab1f7d581871182"
+    },
+    "https://godiplomats.com/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://godiplomats.com/sports/baseball/schedule/2026?grid=true",
+      "metadata": "9166c93eaab0823f46a9c8caa775d38ab040ea4c3232a83ffe48a4cc75b8bfea-2c704afc02bac78b.source.json",
+      "review_error": "",
+      "sha256": "9166c93eaab0823f46a9c8caa775d38ab040ea4c3232a83ffe48a4cc75b8bfea"
+    },
+    "https://godiplomats.com/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://godiplomats.com/sports/softball/schedule/2026?grid=true",
+      "metadata": "ee33503bcfe72e466bb613c68012335078bb13dfbb3a428969c57aa864693cd4-32c5a4ae2ca7eb17.source.json",
+      "review_error": "",
+      "sha256": "ee33503bcfe72e466bb613c68012335078bb13dfbb3a428969c57aa864693cd4"
+    },
+    "https://gopios.com/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://gopios.com/sports/softball/schedule/2026?grid=true",
+      "metadata": "743d833666fd1a3a98a09ecc75b2124a69a53d027310296b46d1850384b827ac-b77c78da643648c8.source.json",
+      "review_error": "",
+      "sha256": "743d833666fd1a3a98a09ecc75b2124a69a53d027310296b46d1850384b827ac"
+    },
+    "https://gosaxons.com/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://gosaxons.com/sports/softball/schedule/2026?grid=true",
+      "metadata": "9b36a7f310f39451d5c595f26afee47a2563e8aec6dfd19de7b14e630c5ade04-a640df40f8ea4de9.source.json",
+      "review_error": "",
+      "sha256": "9b36a7f310f39451d5c595f26afee47a2563e8aec6dfd19de7b14e630c5ade04"
+    },
+    "https://gotuftsjumbos.com/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://gotuftsjumbos.com/sports/baseball/schedule/2026?grid=true",
+      "metadata": "4666727a121c7f138d39a96cb57ad3649430885f0f86460bff57d5652e782e43-5bc6112f5454604e.source.json",
+      "review_error": "",
+      "sha256": "4666727a121c7f138d39a96cb57ad3649430885f0f86460bff57d5652e782e43"
+    },
+    "https://gotuftsjumbos.com/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://gotuftsjumbos.com/sports/softball/schedule/2026?grid=true",
+      "metadata": "0cd472aa06203fa86b142cb572a7e34796767295f06170c5f87189c24e1ba4f5-3fe9170d8172eec6.source.json",
+      "review_error": "",
+      "sha256": "0cd472aa06203fa86b142cb572a7e34796767295f06170c5f87189c24e1ba4f5"
+    },
+    "https://haverfordathletics.com/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://haverfordathletics.com/sports/baseball/schedule/2026?grid=true",
+      "metadata": "b7ccdf4bb9fdcfce318934030be8d1344fc58c89789bb649cd4b15750f931240-580197f1a6697552.source.json",
+      "review_error": "",
+      "sha256": "b7ccdf4bb9fdcfce318934030be8d1344fc58c89789bb649cd4b15750f931240"
+    },
+    "https://hopkinssports.com/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://hopkinssports.com/sports/baseball/schedule/2026?grid=true",
+      "metadata": "6402fbea4473998adb25a2d4ade4b2a1218344c27d1278bff90cc873e9bb3346-6dce6126e86da135.source.json",
+      "review_error": "",
+      "sha256": "6402fbea4473998adb25a2d4ade4b2a1218344c27d1278bff90cc873e9bb3346"
+    },
+    "https://hwsathletics.com/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://hwsathletics.com/sports/baseball/schedule/2026?grid=true",
+      "metadata": "eb01339d7d6047925c63d3769da7862002240d67a11ccb9071ffc59555374f81-ffe2e2d1756b5614.source.json",
+      "review_error": "",
+      "sha256": "eb01339d7d6047925c63d3769da7862002240d67a11ccb9071ffc59555374f81"
+    },
+    "https://keanathletics.com/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://keanathletics.com/sports/baseball/schedule/2026?grid=true",
+      "metadata": "b316b4bcd2b4f1032055fbaba5ed9c4acea60691bbe571eda18382113ef16394-af0a0cf9c496f60d.source.json",
+      "review_error": "",
+      "sha256": "b316b4bcd2b4f1032055fbaba5ed9c4acea60691bbe571eda18382113ef16394"
+    },
+    "https://keukaathletics.com/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://keukaathletics.com/sports/baseball/schedule/2026?grid=true",
+      "metadata": "b8ccbbad36004f594233d8baf5964f3539ddbcdd9c1253609a6567ce88fa63d1-ce21fc537b8983a0.source.json",
+      "review_error": "",
+      "sha256": "b8ccbbad36004f594233d8baf5964f3539ddbcdd9c1253609a6567ce88fa63d1"
+    },
+    "https://keukaathletics.com/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://keukaathletics.com/sports/softball/schedule/2026?grid=true",
+      "metadata": "14b911830ad7cfa02426dd5cef060eb40770f92b8f40d38879a753d0f1bcd011-3dee58f2c6afaf4f.source.json",
+      "review_error": "",
+      "sha256": "14b911830ad7cfa02426dd5cef060eb40770f92b8f40d38879a753d0f1bcd011"
+    },
+    "https://letsgopioneers.com/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://letsgopioneers.com/sports/softball/schedule/2026?grid=true",
+      "metadata": "e7e75573e835ed339bbd4fa0354584e416375a031b47e99f53af8dda83a04cd5-f48912fbe61da847.source.json",
+      "review_error": "",
+      "sha256": "e7e75573e835ed339bbd4fa0354584e416375a031b47e99f53af8dda83a04cd5"
+    },
+    "https://mcdanielathletics.com/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://mcdanielathletics.com/sports/softball/schedule/2026?grid=true",
+      "metadata": "cfd66f3fb3d0bcbcbcdd8769a1ab67d150c755a72ef1fc64e973d87934e6c0e5-a11599a9e822dddb.source.json",
+      "review_error": "",
+      "sha256": "cfd66f3fb3d0bcbcbcdd8769a1ab67d150c755a72ef1fc64e973d87934e6c0e5"
+    },
+    "https://mitathletics.com/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://mitathletics.com/sports/baseball/schedule/2026?grid=true",
+      "metadata": "55c9d6861f1db8651993a62b3fa7812e175a569e6c75f3e6f92314551717c670-f0ba6ec8339ffd30.source.json",
+      "review_error": "",
+      "sha256": "55c9d6861f1db8651993a62b3fa7812e175a569e6c75f3e6f92314551717c670"
+    },
+    "https://mitathletics.com/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://mitathletics.com/sports/softball/schedule/2026?grid=true",
+      "metadata": "ee6e139903010f7f4c65c70d7a61b60083d60c7217ecf1e0fc935b62b9cf3394-5a20df94c534dd3b.source.json",
+      "review_error": "",
+      "sha256": "ee6e139903010f7f4c65c70d7a61b60083d60c7217ecf1e0fc935b62b9cf3394"
+    },
+    "https://muhlenbergsports.com/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://muhlenbergsports.com/sports/softball/schedule/2026?grid=true",
+      "metadata": "46f281024d704afe538a76b9c10708c676b5f0dabc0f4846e5f65f0eddbb83b8-8ab2c328d4cab07c.source.json",
+      "review_error": "",
+      "sha256": "46f281024d704afe538a76b9c10708c676b5f0dabc0f4846e5f65f0eddbb83b8"
+    },
+    "https://ritathletics.com/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://ritathletics.com/sports/baseball/schedule/2026?grid=true",
+      "metadata": "9c02fbc73d2e63c79c177f1b053590cf40e35d8383409ab8846ab3ab767371c0-32443ca89096f984.source.json",
+      "review_error": "",
+      "sha256": "9c02fbc73d2e63c79c177f1b053590cf40e35d8383409ab8846ab3ab767371c0"
+    },
+    "https://saintsathletics.com/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://saintsathletics.com/sports/baseball/schedule/2026?grid=true",
+      "metadata": "ef60b813db6eaae443f0a3d128f264690a7627f7d86c7cc0ba3eff2d0123c9bc-9ebc06d90fb64795.source.json",
+      "review_error": "",
+      "sha256": "ef60b813db6eaae443f0a3d128f264690a7627f7d86c7cc0ba3eff2d0123c9bc"
+    },
+    "https://salveathletics.com/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://salveathletics.com/sports/softball/schedule/2026?grid=true",
+      "metadata": "4194bfe579f33475589dbc078d702451a0f1f7d2753f0395a1235cf1165715f0-ff33a991847b4cba.source.json",
+      "review_error": "",
+      "sha256": "4194bfe579f33475589dbc078d702451a0f1f7d2753f0395a1235cf1165715f0"
+    },
+    "https://southernmainehuskies.com/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://southernmainehuskies.com/sports/baseball/schedule/2026?grid=true",
+      "metadata": "1339973bedb3245db3f995bf152df546fec92eabdbac0197126e72d0241ac6ac-11e3174ec7588fd1.source.json",
+      "review_error": "",
+      "sha256": "1339973bedb3245db3f995bf152df546fec92eabdbac0197126e72d0241ac6ac"
+    },
+    "https://southernmainehuskies.com/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://southernmainehuskies.com/sports/softball/schedule/2026?grid=true",
+      "metadata": "916819dede8bd96cfe50fee2219a43844b0a5462d7bcde871374344f2c335e52-8c875f3c826e0246.source.json",
+      "review_error": "",
+      "sha256": "916819dede8bd96cfe50fee2219a43844b0a5462d7bcde871374344f2c335e52"
+    },
+    "https://springfieldcollegepride.com/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://springfieldcollegepride.com/sports/baseball/schedule/2026?grid=true",
+      "metadata": "b6437e7008f038d98689c5004ad0c92bf69c7d18c53f98681ba4191b34b66f70-3c29d6dea00df9b4.source.json",
+      "review_error": "",
+      "sha256": "b6437e7008f038d98689c5004ad0c92bf69c7d18c53f98681ba4191b34b66f70"
+    },
+    "https://swarthmoreathletics.com/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://swarthmoreathletics.com/sports/baseball/schedule/2026?grid=true",
+      "metadata": "e6249ba17648035cf27158a4824a7fbca24a0ab1bf52265b9d5b76264c6989be-a582aabe6f4ef702.source.json",
+      "review_error": "",
+      "sha256": "e6249ba17648035cf27158a4824a7fbca24a0ab1bf52265b9d5b76264c6989be"
+    },
+    "https://swarthmoreathletics.com/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://swarthmoreathletics.com/sports/softball/schedule/2026?grid=true",
+      "metadata": "7812fd2ca3e33d5ad773153b129d32298f469c5ca2250cd98d0b4e410025d925-d6c3ab1e70731558.source.json",
+      "review_error": "",
+      "sha256": "7812fd2ca3e33d5ad773153b129d32298f469c5ca2250cd98d0b4e410025d925"
+    },
+    "https://unionathletics.com/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://unionathletics.com/sports/baseball/schedule/2026?grid=true",
+      "metadata": "12fc27032e3746e0882a8673dd28292bc92e1927ce02b19c82b788e372a99f9c-4cbf26a76e4376a4.source.json",
+      "review_error": "",
+      "sha256": "12fc27032e3746e0882a8673dd28292bc92e1927ce02b19c82b788e372a99f9c"
+    },
+    "https://uofrathletics.com/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://uofrathletics.com/sports/baseball/schedule/2026?grid=true",
+      "metadata": "f183d62ddaba2781e97c3577995cb58c2b2fd3e739db8abbfb9d9104d12742c0-4e47b640b3277771.source.json",
+      "review_error": "",
+      "sha256": "f183d62ddaba2781e97c3577995cb58c2b2fd3e739db8abbfb9d9104d12742c0"
+    },
+    "https://ursinusathletics.com/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://ursinusathletics.com/sports/baseball/schedule/2026?grid=true",
+      "metadata": "38d50c732baafc1e77498f9058414978591883cb634bf2d3a267a6ed57ef6e15-56688ba8ac2d7919.source.json",
+      "review_error": "",
+      "sha256": "38d50c732baafc1e77498f9058414978591883cb634bf2d3a267a6ed57ef6e15"
+    },
+    "https://ursinusathletics.com/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://ursinusathletics.com/sports/softball/schedule/2026?grid=true",
+      "metadata": "d7f074c5942276730ce85a126375b234b61b425dea49b34e8caea5ee48e08082-8ce726f311185f6d.source.json",
+      "review_error": "",
+      "sha256": "d7f074c5942276730ce85a126375b234b61b425dea49b34e8caea5ee48e08082"
+    },
+    "https://washcollsports.com/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://washcollsports.com/sports/baseball/schedule/2026?grid=true",
+      "metadata": "5a838acdf09d8f24efc0e407262cb2dc67b6e827f8b86d9800fb10dcebcd711f-44037fb358d13bed.source.json",
+      "review_error": "",
+      "sha256": "5a838acdf09d8f24efc0e407262cb2dc67b6e827f8b86d9800fb10dcebcd711f"
+    },
+    "https://washcollsports.com/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://washcollsports.com/sports/softball/schedule/2026?grid=true",
+      "metadata": "38efa4c9ee2a10796d1dc496cfc29b9980600895227602b1a7e2b523ceb98bfc-072da2cff25e0020.source.json",
+      "review_error": "",
+      "sha256": "38efa4c9ee2a10796d1dc496cfc29b9980600895227602b1a7e2b523ceb98bfc"
+    },
+    "https://westconnathletics.com/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://westconnathletics.com/sports/baseball/schedule/2026?grid=true",
+      "metadata": "38283c140a8cfe77ab997771e275d6b8718b7caa0d84d37a9d865d4c14b80d4e-53d4629ee2151a2b.source.json",
+      "review_error": "",
+      "sha256": "38283c140a8cfe77ab997771e275d6b8718b7caa0d84d37a9d865d4c14b80d4e"
+    },
+    "https://westconnathletics.com/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://westconnathletics.com/sports/softball/schedule/2026?grid=true",
+      "metadata": "780b96dd7d4a4da8b70d8eea92eebaf9deed8be60a9bd12e21b44173b8069721-fdc98da96b490cee.source.json",
+      "review_error": "",
+      "sha256": "780b96dd7d4a4da8b70d8eea92eebaf9deed8be60a9bd12e21b44173b8069721"
+    },
+    "https://wheatoncollegelyons.com/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://wheatoncollegelyons.com/sports/baseball/schedule/2026?grid=true",
+      "metadata": "d3b168165e527373dbf9461ab5cec19d19aa50f7941bc11d5ce457cfca34aa87-3d8f549e0bd032e4.source.json",
+      "review_error": "",
+      "sha256": "d3b168165e527373dbf9461ab5cec19d19aa50f7941bc11d5ce457cfca34aa87"
+    },
+    "https://wheatoncollegelyons.com/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://wheatoncollegelyons.com/sports/softball/schedule/2026?grid=true",
+      "metadata": "4c93da40fbdc3759241f287096c1d894ea51e48eb31625d47051632c89d4b716-f4d994549f9f8fd6.source.json",
+      "review_error": "",
+      "sha256": "4c93da40fbdc3759241f287096c1d894ea51e48eb31625d47051632c89d4b716"
+    },
+    "https://wildcats.sunypoly.edu/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://wildcats.sunypoly.edu/sports/baseball/schedule/2026?grid=true",
+      "metadata": "360efcac9550f8ffd3431f2c12c7ccad196aba3149b8d58e4456e2abfeb0b732-d3bbf0bb619ae607.source.json",
+      "review_error": "",
+      "sha256": "360efcac9550f8ffd3431f2c12c7ccad196aba3149b8d58e4456e2abfeb0b732"
+    },
+    "https://wildcats.sunypoly.edu/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://wildcats.sunypoly.edu/sports/softball/schedule/2026?grid=true",
+      "metadata": "688454be13eaa33a0f303f407928cfb707b8f163cea31377fe60b05c9e109229-01192ae72ce21247.source.json",
+      "review_error": "",
+      "sha256": "688454be13eaa33a0f303f407928cfb707b8f163cea31377fe60b05c9e109229"
+    },
+    "https://www.beaconsathletics.com/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://beaconsathletics.com/sports/baseball/schedule/2026?grid=true",
+      "metadata": "c7ad75c4b98039465805ed7c01d324acfc0ab2751af95804dd84d295da63175d-5d8e1fc0991e8522.source.json",
+      "review_error": "",
+      "sha256": "c7ad75c4b98039465805ed7c01d324acfc0ab2751af95804dd84d295da63175d"
+    },
+    "https://www.castletonsports.com/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://castletonsports.com/sports/baseball/schedule/2026?grid=true",
+      "metadata": "534d25058217b6a2eafd4badb126b64c51d269731d58defc8994288950aee459-f3f709649578871a.source.json",
+      "review_error": "",
+      "sha256": "534d25058217b6a2eafd4badb126b64c51d269731d58defc8994288950aee459"
+    },
+    "https://www.elmhurstbluejays.com/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://elmhurstbluejays.com/sports/softball/schedule/2026?grid=true",
+      "metadata": "15b7d9ef51df87fece207df128dfe3b7b084a6df77ecb2c4fcf6a5d23850c8f6-03c50d213800bf31.source.json",
+      "review_error": "",
+      "sha256": "15b7d9ef51df87fece207df128dfe3b7b084a6df77ecb2c4fcf6a5d23850c8f6"
+    },
+    "https://www.hartwickhawks.com/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://www.hartwickhawks.com/sports/softball/schedule/2026?grid=true",
+      "metadata": "282bc49f7f83c68e8386b372a4a8a1b2a465f90b90e275da73d4daca652e841d-bf46bef8f21067ae.source.json",
+      "review_error": "",
+      "sha256": "282bc49f7f83c68e8386b372a4a8a1b2a465f90b90e275da73d4daca652e841d"
+    },
+    "https://www.rutgersnewarkathletics.com/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://rutgersnewarkathletics.com/sports/softball/schedule/2026?grid=true",
+      "metadata": "2034df63d20658105ca73ce4bd2fefe4d49b4ed4ccd96acc7983a27aa510b97f-65aacad7b17b727d.source.json",
+      "review_error": "",
+      "sha256": "2034df63d20658105ca73ce4bd2fefe4d49b4ed4ccd96acc7983a27aa510b97f"
+    },
+    "https://www.tcnjathletics.com/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://tcnjathletics.com/sports/softball/schedule/2026?grid=true",
+      "metadata": "4dc4e61293eaea91668e76bfe5f1d959cf869ea6e86cce22769fc26c3d9c6afc-1ded7b5f6c50f464.source.json",
+      "review_error": "",
+      "sha256": "4dc4e61293eaea91668e76bfe5f1d959cf869ea6e86cce22769fc26c3d9c6afc"
+    },
+    "https://www.ucpioneers.com/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://uticapioneers.com/sports/baseball/schedule/2026?grid=true",
+      "metadata": "671ec31d494d85a6cf9bcf24d732fc0c90eb96d42ade7cf7229cc49cc0dbb18c-c1ce62669f16e278.source.json",
+      "review_error": "",
+      "sha256": "671ec31d494d85a6cf9bcf24d732fc0c90eb96d42ade7cf7229cc49cc0dbb18c"
+    },
+    "https://www.uscgasports.com/sports/baseball/schedule/2026?grid=true": {
+      "final_url": "https://coastguardathletics.com/sports/baseball/schedule/2026?grid=true",
+      "metadata": "0b18c0d8775c4d9f1c8ba52a88c716924e08c311b8f1f5b8bf01caaf06b49dfb-d63d9417edfa21e7.source.json",
+      "review_error": "",
+      "sha256": "0b18c0d8775c4d9f1c8ba52a88c716924e08c311b8f1f5b8bf01caaf06b49dfb"
+    },
+    "https://www.uscgasports.com/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://coastguardathletics.com/sports/softball/schedule/2026?grid=true",
+      "metadata": "9dadff2371f389a93f362b1dc6a06f4be043887a3c461c922e8b4a81aa18fded-d42dcd10f9cec112.source.json",
+      "review_error": "",
+      "sha256": "9dadff2371f389a93f362b1dc6a06f4be043887a3c461c922e8b4a81aa18fded"
+    },
+    "https://www.uwoshkoshtitans.com/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://uwoshkoshtitans.com/sports/softball/schedule/2026?grid=true",
+      "metadata": "e193dccce11c220903353b6906be6e3c361a51dad7fa2d21c3ff4c7066fcd55a-85c6b1585706ecc4.source.json",
+      "review_error": "",
+      "sha256": "e193dccce11c220903353b6906be6e3c361a51dad7fa2d21c3ff4c7066fcd55a"
+    },
+    "https://www.uwwsports.com/sports/softball/schedule/2026?grid=true": {
+      "final_url": "https://uwwsports.com/sports/softball/schedule/2026?grid=true",
+      "metadata": "2af46a7aa9950eb9bba858c4b56d31ffa72931ca9571f189bf528b6486efdf26-2dc626d37eb84832.source.json",
+      "review_error": "",
+      "sha256": "2af46a7aa9950eb9bba858c4b56d31ffa72931ca9571f189bf528b6486efdf26"
+    }
+  },
+  "schema": 1,
+  "scope": "Official member-school schedule captures from the 20 audited conference/sport feeds. Calendar inputs remain in ../game_coverage2026/manifest.json.",
+  "season": 2026
+}

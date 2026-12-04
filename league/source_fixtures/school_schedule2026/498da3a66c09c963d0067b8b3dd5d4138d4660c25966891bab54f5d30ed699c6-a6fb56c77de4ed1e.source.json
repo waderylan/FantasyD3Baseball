@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://athletics.carthage.edu/sports/baseball/schedule/2026?grid=true",
+  "fetched_at": "2026-12-04T19:51:43.573629+00:00",
+  "sha256": "498da3a66c09c963d0067b8b3dd5d4138d4660c25966891bab54f5d30ed699c6",
+  "file": "498da3a66c09c963d0067b8b3dd5d4138d4660c25966891bab54f5d30ed699c6.html.gz",
+  "content_type": "text/html",
+  "metadata_file": "498da3a66c09c963d0067b8b3dd5d4138d4660c25966891bab54f5d30ed699c6-a6fb56c77de4ed1e.source.json"
+}

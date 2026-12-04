@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://athletics.amherst.edu/sports/baseball/schedule/2026?grid=true",
+  "fetched_at": "2026-12-04T19:37:17.790029+00:00",
+  "sha256": "fa986446e0709f64ffd8f8ad61c924c6a76139b8f5fd7c377c862167cddb549c",
+  "file": "fa986446e0709f64ffd8f8ad61c924c6a76139b8f5fd7c377c862167cddb549c.html.gz",
+  "content_type": "text/html",
+  "metadata_file": "fa986446e0709f64ffd8f8ad61c924c6a76139b8f5fd7c377c862167cddb549c-6ea9ab48a32c609b.source.json"
+}

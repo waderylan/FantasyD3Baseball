@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://gopios.com/sports/baseball/schedule/2026?grid=true",
+  "fetched_at": "2026-12-04T19:53:47.172152+00:00",
+  "sha256": "c132e34a625dce5cff46b0501a54332a0a9037db40ef4e3b17d083199c9feae1",
+  "file": "c132e34a625dce5cff46b0501a54332a0a9037db40ef4e3b17d083199c9feae1.html.gz",
+  "content_type": "text/html",
+  "metadata_file": "c132e34a625dce5cff46b0501a54332a0a9037db40ef4e3b17d083199c9feae1-30a6932cc209c6b2.source.json"
+}

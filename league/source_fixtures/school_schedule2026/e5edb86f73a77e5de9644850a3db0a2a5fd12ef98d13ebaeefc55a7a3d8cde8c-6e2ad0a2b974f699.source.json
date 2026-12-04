@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://gobrockport.com/sports/baseball/schedule/2026?grid=true",
+  "fetched_at": "2026-12-04T20:04:26.745898+00:00",
+  "sha256": "e5edb86f73a77e5de9644850a3db0a2a5fd12ef98d13ebaeefc55a7a3d8cde8c",
+  "file": "e5edb86f73a77e5de9644850a3db0a2a5fd12ef98d13ebaeefc55a7a3d8cde8c.html.gz",
+  "content_type": "text/html",
+  "metadata_file": "e5edb86f73a77e5de9644850a3db0a2a5fd12ef98d13ebaeefc55a7a3d8cde8c-6e2ad0a2b974f699.source.json"
+}

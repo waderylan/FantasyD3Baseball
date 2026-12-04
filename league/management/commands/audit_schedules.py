@@ -17,10 +17,11 @@ class Command(BaseCommand):
         parser.add_argument('--conference', action='append')
         parser.add_argument('--manifest', default=str(Path(__file__).resolve().parents[2] / 'source_fixtures' / 'game_coverage2026' / 'manifest.json'))
         parser.add_argument('--report')
+        parser.add_argument('--capture-dir', action='append', help='Read cached official school schedules from this directory; repeat for several workers. No downloads.')
 
     def handle(self, *args, **options):
         try:
-            report = audit_schedules(manifest_path=options['manifest'], season=options['season'], sport=options['sport'], conferences=options['conference'])
+            report = audit_schedules(manifest_path=options['manifest'], season=options['season'], sport=options['sport'], conferences=options['conference'], capture_dirs=options['capture_dir'])
         except (SourceError, OSError, KeyError, TypeError, ValueError) as exc:
             raise CommandError(str(exc)) from exc
         output = json.dumps(report, indent=2, sort_keys=True) + '\n'

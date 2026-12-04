@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://athletics.bowdoin.edu/sports/baseball/schedule/2026?grid=true",
+  "fetched_at": "2026-12-04T19:39:06.311695+00:00",
+  "sha256": "54b58db1540e77a4181641132a44b65e300d82e466f6200f34ff64c50ae932e8",
+  "file": "54b58db1540e77a4181641132a44b65e300d82e466f6200f34ff64c50ae932e8.html.gz",
+  "content_type": "text/html",
+  "metadata_file": "54b58db1540e77a4181641132a44b65e300d82e466f6200f34ff64c50ae932e8-c6693e913248d78a.source.json"
+}

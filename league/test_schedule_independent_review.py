@@ -243,7 +243,7 @@ class OfflineScheduleAuditCommandTests(SimpleTestCase):
     def test_full_scope_matches_independent_oracle_without_database_or_network(self):
         from .schedule_audit import audit_schedules
         with patch('socket.getaddrinfo', side_effect=AssertionError('Audit attempted DNS')):
-            report = audit_schedules(manifest_path=ROOT / 'manifest.json', season=2026, sport='all')
+            report = audit_schedules(manifest_path=ROOT / 'manifest.json', season=2026, sport='all', capture_dirs=[])
         independent = build_report()
         for field in ('raw_rows', 'parsed_rows', 'status_counts', 'utc_day_crossings', 'neutral_false_rows', 'neutral_unknown_rows', 'paired_id_rows'):
             self.assertEqual(report[field], independent[field], field)
@@ -255,7 +255,7 @@ class OfflineScheduleAuditCommandTests(SimpleTestCase):
 
     def test_command_filters_sources_and_writes_json_even_on_source_failure(self):
         output = io.StringIO()
-        call_command('audit_schedules', season=2026, sport='baseball', conference=['nescac'], stdout=output)
+        call_command('audit_schedules', season=2026, sport='baseball', conference=['nescac'], capture_dir=[], stdout=output)
         report = json.loads(output.getvalue())
         self.assertEqual((len(report['feeds']), report['raw_rows'], report['parsed_rows']), (1, 288, 288))
         self.assertEqual(report['failures'], 0)
@@ -263,7 +263,7 @@ class OfflineScheduleAuditCommandTests(SimpleTestCase):
             output = io.StringIO()
             filename = Path(directory) / 'audit.json'
             with self.assertRaises(CommandError):
-                call_command('audit_schedules', season=2026, sport='softball', conference=['cciw'], report=str(filename), stdout=output)
+                call_command('audit_schedules', season=2026, sport='softball', conference=['cciw'], capture_dir=[], report=str(filename), stdout=output)
             report = json.loads(output.getvalue())
             self.assertEqual(report['failures'], 4)
             self.assertEqual(json.loads(filename.read_text(encoding='utf-8')), report)
