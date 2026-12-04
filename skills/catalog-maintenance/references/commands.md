@@ -77,3 +77,15 @@ uv run python manage.py audit_catalog --season 2026 --sport all --report .local/
 ```
 
 - For broad parser validation, run full date windows without `--limit`; a sample cannot establish full-season behavior. Use an isolated `FANTASY_DATABASE_PATH`, captured responses, and `--dry-run` for checks that must not alter catalog records. Keep per-source outcomes, source hashes, and independent cumulative comparisons separate from parser-only success.
+- Preview existing fixture corrections against a complete local source cache. This command never downloads missing evidence. Back up the configured database before applying:
+
+```powershell
+uv run python manage.py reconcile_game_catalog --season 2026 --sport baseball --conference liberty --capture-dir .local/catalog-run/captures --report .local/catalog-run/game-identity-preview.json
+uv run python manage.py backup_catalog --output .local/catalog-run/before-game-reconciliation.sqlite3
+uv run python manage.py reconcile_game_catalog --season 2026 --sport baseball --conference liberty --capture-dir .local/catalog-run/captures --apply --actor rwade --report .local/catalog-run/game-identity-applied.json
+uv run python manage.py reconcile_game_catalog --season 2026 --sport baseball --conference liberty --capture-dir .local/catalog-run/captures --report .local/catalog-run/game-identity-after.json
+uv run python manage.py audit_catalog --season 2026 --sport all --report .local/catalog-run/catalog-integrity-after.json
+```
+
+- Fixture reconciliation preserves canonical game primary keys, transfers disputes and league-local overrides, and records every replaced or removed source row in protected `SiteAudit` entries. Canonical URL aliases and independently validated equivalent box scores may identify duplicate fixtures. Different league-local corrections block the transaction; source ambiguities remain in `pending_sources` while independently verified repairs may apply. A nonzero exit can therefore follow successful audited repairs; inspect `applied`, pending sources, and the follow-up preview.
+- Two reviewed 2026 Bard/Skidmore mirror pairs use an explicit current-calendar source authority policy. Both response hashes, date, opponents, final scores, and complete player identity sets must match the review. The preview exposes all published scoring differences; apply archives them with the exact policy reason. This does not prove agreement with independent season totals. Every other differing mirror remains unresolved.

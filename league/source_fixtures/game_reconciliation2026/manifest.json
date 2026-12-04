@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "season": 2026,
+  "sport": "baseball",
+  "captures": {
+    "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPC%2BsQleZi8JkXEdg01fPnPPVXaFLa%2FDUappgLx6QlRE7pbLFUGSfWBhg1hOwGrhPjh42i9SYtHZQt18ysH6e9cqQ029gudeqryLVAe0C0VLqkDnF3nHFTkexhTqS9RFIm&path=baseball": {
+      "metadata": "bfcd44ba800a5adef8275d0efaba056a5fc6b410d538c76832adde217e3ed953-f3578d4b31570361.source.json",
+      "final_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPC%2BsQleZi8JkXEdg01fPnPPVXaFLa%2FDUappgLx6QlRE7pbLFUGSfWBhg1hOwGrhPjh42i9SYtHZQt18ysH6e9cqQ029gudeqryLVAe0C0VLqkDnF3nHFTkexhTqS9RFIm&path=baseball"
+    },
+    "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPfMV%2F0b8uP0xUxYZ22cfrJnBC0lkC%2B%2BphJkWjaTCchxzNJ1%2FAiftUqHEvM4TVfomaF%2BBsE7c%2FnST8LYkImAKPsvwYBy0aWpYjpDIevZm14jQ%3D&path=baseball": {
+      "metadata": "6b4b9296e42b3a2d8724cc0103fdf409f3a4f0d0f76b441f283aef2c2a9a3544-5c705ff8823ce234.source.json",
+      "final_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPfMV%2F0b8uP0xUxYZ22cfrJnBC0lkC%2B%2BphJkWjaTCchxzNJ1%2FAiftUqHEvM4TVfomaF%2BBsE7c%2FnST8LYkImAKPsvwYBy0aWpYjpDIevZm14jQ%3D&path=baseball"
+    },
+    "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPfMV%2F0b8uP0xUxYZ22cfrJnBC0lkC%2B%2BphJkWjaTCchxzNJ1%2FAiftUqHEvM4TVfomaSmvsdWICA57HlaaQ8FVVmMU7ETBGr5kfexWELHbA36c%3D&path=baseball": {
+      "metadata": "cac5d50db6dab0ad786f23966b5479a4f8c8543d11c5178534e047e1a85d48b4-ba44deb4c342be25.source.json",
+      "final_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPfMV%2F0b8uP0xUxYZ22cfrJnBC0lkC%2B%2BphJkWjaTCchxzNJ1%2FAiftUqHEvM4TVfomaSmvsdWICA57HlaaQ8FVVmMU7ETBGr5kfexWELHbA36c%3D&path=baseball"
+    },
+    "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPuUnsarsKpG7C5eyWvvOCaIqWL%2FgmUFKaJCCL4mCHwTF%2BMMWUm3QZSaCkF25N3HE5Fk6SOwdLShse4i5oKmFHpw0pht4elQ6o94eVJvMLy%2B4%3D&path=baseball": {
+      "metadata": "d821121d43d205fcb90b82448bde049705ef04f7169d4337ce50be6342089034-4a61cbdf18f6d89e.source.json",
+      "final_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPuUnsarsKpG7C5eyWvvOCaIqWL%2FgmUFKaJCCL4mCHwTF%2BMMWUm3QZSaCkF25N3HE5Fk6SOwdLShse4i5oKmFHpw0pht4elQ6o94eVJvMLy%2B4%3D&path=baseball"
+    },
+    "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPfMV%2F0b8uP0xUxYZ22cfrJnBC0lkC%2B%2BphJkWjaTCchxzNJ1%2FAiftUqHEvM4TVfomaIM%2FqxYgFflUKnhYP%2FTrDfrHYVtBw8OyMPX6pLJLyM3s%3D&path=baseball": {
+      "metadata": "0a3cf0ab88b883cf2abb7951492bf04095c1336b4174ae95a88d521725ae158f-3ccf6f4346248535.source.json",
+      "final_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPfMV%2F0b8uP0xUxYZ22cfrJnBC0lkC%2B%2BphJkWjaTCchxzNJ1%2FAiftUqHEvM4TVfomaIM%2FqxYgFflUKnhYP%2FTrDfrHYVtBw8OyMPX6pLJLyM3s%3D&path=baseball"
+    },
+    "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPfMV%2F0b8uP0xUxYZ22cfrJnBC0lkC%2B%2BphJkWjaTCchxzNJ1%2FAiftUqHEvM4TVfomatx228LgrYcR9TsgUySxgwW4fToYgh6Agb6ghX4WWIDI%3D&path=baseball": {
+      "metadata": "54761cb9bb3eb0262b2d99dcde5d89d947342476127d72ded0e008bfe7f37545-6e97d943ec650228.source.json",
+      "final_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPfMV%2F0b8uP0xUxYZ22cfrJnBC0lkC%2B%2BphJkWjaTCchxzNJ1%2FAiftUqHEvM4TVfomatx228LgrYcR9TsgUySxgwW4fToYgh6Agb6ghX4WWIDI%3D&path=baseball"
+    },
+    "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPC%2BsQleZi8JkXEdg01fPnPPVXaFLa%2FDUappgLx6QlRE7pbLFUGSfWBhg1hOwGrhPjQTO4zNiACechen99KBHbskPhw9W1QYNyDjafCZyFk%2F3zVaMsxVtldAGtaDdgZUEm&path=baseball": {
+      "metadata": "410427d1cac08c20feeffc16cd60664a593f10684854c33751e8713d645ebfbd-8e5cf74e7f52ae5f.source.json",
+      "final_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPC%2BsQleZi8JkXEdg01fPnPPVXaFLa%2FDUappgLx6QlRE7pbLFUGSfWBhg1hOwGrhPjQTO4zNiACechen99KBHbskPhw9W1QYNyDjafCZyFk%2F3zVaMsxVtldAGtaDdgZUEm&path=baseball"
+    }
+  },
+  "reviews": [
+    {
+      "event": "liberty:baseball:67921",
+      "date": "2026-03-11",
+      "away": "Wheaton (Mass.)",
+      "home": "University of Rochester",
+      "score": "9-10",
+      "conflicting_calendar_field": "away_source.athletics_url",
+      "conflicting_value": "http://athletics.wesleyan.edu",
+      "conclusion": "Calendar school display and complete dated official box score establish Wheaton (Mass.) versus Rochester. Resolve the opponent through its verified Wheaton (Mass.) roster identity; preserve the conflicting athletics URL as source evidence rather than changing it.",
+      "roster_source": "https://wheatoncollegelyons.com/sports/baseball/roster/2026",
+      "roster_sha256": "c3d4701e0ee49e292d98d43a551ad022d2d1f03a54a3bb176de3749ac625a974"
+    }
+  ],
+  "aliases": [
+    {
+      "season": 2026,
+      "sport": "baseball",
+      "conference": "liberty",
+      "event": "liberty:baseball:67754",
+      "legacy_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPuUnsarsKpG7C5eyWvvOCaIqWL%2FgmUFKaJCCL4mCHwTF%2BMMWUm3QZSaCkF25N3HE5Fk6SOwdLShse4i5oKmFHpw0pht4elQ6o94eVJvMLy%2B4%3D&path=baseball",
+      "canonical_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPC%2BsQleZi8JkXEdg01fPnPPVXaFLa%2FDUappgLx6QlRE7pbLFUGSfWBhg1hOwGrhPjQTO4zNiACechen99KBHbskPhw9W1QYNyDjafCZyFk%2F3zVaMsxVtldAGtaDdgZUEm&path=baseball",
+      "legacy_sha256": "d821121d43d205fcb90b82448bde049705ef04f7169d4337ce50be6342089034",
+      "canonical_sha256": "410427d1cac08c20feeffc16cd60664a593f10684854c33751e8713d645ebfbd",
+      "reason": "Complete official batting and pitching payloads agree exactly. The legacy URL was attached to the wrong schools; both source titles/date and tables establish the Rochester/Ithaca fixture."
+    }
+  ],
+  "equivalent_source_pairs": [
+    {
+      "legacy_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPfMV%2F0b8uP0xUxYZ22cfrJnBC0lkC%2B%2BphJkWjaTCchxzNJ1%2FAiftUqHEvM4TVfomaF%2BBsE7c%2FnST8LYkImAKPsvwYBy0aWpYjpDIevZm14jQ%3D&path=baseball",
+      "canonical_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPfMV%2F0b8uP0xUxYZ22cfrJnBC0lkC%2B%2BphJkWjaTCchxzNJ1%2FAiftUqHEvM4TVfomaIM%2FqxYgFflUKnhYP%2FTrDfrHYVtBw8OyMPX6pLJLyM3s%3D&path=baseball"
+    },
+    {
+      "legacy_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPfMV%2F0b8uP0xUxYZ22cfrJnBC0lkC%2B%2BphJkWjaTCchxzNJ1%2FAiftUqHEvM4TVfomaSmvsdWICA57HlaaQ8FVVmMU7ETBGr5kfexWELHbA36c%3D&path=baseball",
+      "canonical_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPfMV%2F0b8uP0xUxYZ22cfrJnBC0lkC%2B%2BphJkWjaTCchxzNJ1%2FAiftUqHEvM4TVfomatx228LgrYcR9TsgUySxgwW4fToYgh6Agb6ghX4WWIDI%3D&path=baseball"
+    },
+    {
+      "legacy_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPuUnsarsKpG7C5eyWvvOCaIqWL%2FgmUFKaJCCL4mCHwTF%2BMMWUm3QZSaCkF25N3HE5Fk6SOwdLShse4i5oKmFHpw0pht4elQ6o94eVJvMLy%2B4%3D&path=baseball",
+      "canonical_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPC%2BsQleZi8JkXEdg01fPnPPVXaFLa%2FDUappgLx6QlRE7pbLFUGSfWBhg1hOwGrhPjQTO4zNiACechen99KBHbskPhw9W1QYNyDjafCZyFk%2F3zVaMsxVtldAGtaDdgZUEm&path=baseball"
+    }
+  ],
+  "mirror_conflicts": [
+    {
+      "event": "liberty:baseball:67991",
+      "legacy_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPfMV%2F0b8uP0xUxYZ22cfrJnBC0lkC%2B%2BphJkWjaTCchxzNJ1%2FAiftUqHEvM4TVfomaF%2BBsE7c%2FnST8LYkImAKPsvwYBy0aWpYjpDIevZm14jQ%3D&path=baseball",
+      "canonical_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPfMV%2F0b8uP0xUxYZ22cfrJnBC0lkC%2B%2BphJkWjaTCchxzNJ1%2FAiftUqHEvM4TVfomaIM%2FqxYgFflUKnhYP%2FTrDfrHYVtBw8OyMPX6pLJLyM3s%3D&path=baseball",
+      "legacy_sha256": "6b4b9296e42b3a2d8724cc0103fdf409f3a4f0d0f76b441f283aef2c2a9a3544",
+      "canonical_sha256": "0a3cf0ab88b883cf2abb7951492bf04095c1336b4174ae95a88d521725ae158f",
+      "fixture": {
+        "date": "2026-03-21",
+        "away_team_name": "Skidmore College",
+        "home_team_name": "Bard College",
+        "away_score": 12,
+        "home_score": 3,
+        "game_number": 1
+      },
+      "reason": "resolved official mirror conflict using current calendar-linked source",
+      "requirements": [
+        "Exact pinned body hashes for both published sources.",
+        "Matching date, opponents, both final scores, and complete batting/pitching player identity sets.",
+        "Archive all prior raw rows, both source responses, and every field difference."
+      ],
+      "limitation": "This policy establishes current calendar source authority; it does not establish independent season-total agreement."
+    },
+    {
+      "event": "liberty:baseball:67993",
+      "legacy_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPfMV%2F0b8uP0xUxYZ22cfrJnBC0lkC%2B%2BphJkWjaTCchxzNJ1%2FAiftUqHEvM4TVfomaSmvsdWICA57HlaaQ8FVVmMU7ETBGr5kfexWELHbA36c%3D&path=baseball",
+      "canonical_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPfMV%2F0b8uP0xUxYZ22cfrJnBC0lkC%2B%2BphJkWjaTCchxzNJ1%2FAiftUqHEvM4TVfomatx228LgrYcR9TsgUySxgwW4fToYgh6Agb6ghX4WWIDI%3D&path=baseball",
+      "legacy_sha256": "cac5d50db6dab0ad786f23966b5479a4f8c8543d11c5178534e047e1a85d48b4",
+      "canonical_sha256": "54761cb9bb3eb0262b2d99dcde5d89d947342476127d72ded0e008bfe7f37545",
+      "fixture": {
+        "date": "2026-03-21",
+        "away_team_name": "Skidmore College",
+        "home_team_name": "Bard College",
+        "away_score": 6,
+        "home_score": 7,
+        "game_number": 2
+      },
+      "reason": "resolved official mirror conflict using current calendar-linked source",
+      "requirements": [
+        "Exact pinned body hashes for both published sources.",
+        "Matching date, opponents, both final scores, and complete batting/pitching player identity sets.",
+        "Archive all prior raw rows, both source responses, and every field difference."
+      ],
+      "limitation": "This policy establishes current calendar source authority; it does not establish independent season-total agreement."
+    }
+  ]
+}
