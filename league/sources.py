@@ -496,7 +496,16 @@ def _team_label(label, teams):
             return frozenset(substitutions.get(token, token) for token in tokens if token not in ignored)
         token_key = display_tokens(cleaned)
         if token_key:
+            def qualifiers(value):
+                variants = {'ct': 'connecticut', 'conn': 'connecticut', 'ma': 'massachusetts',
+                            'mass': 'massachusetts', 'me': 'maine', 'ny': 'newyork',
+                            'nc': 'northcarolina', 'ri': 'rhodeisland', 'tx': 'texas',
+                            'pa': 'pennsylvania', 'mn': 'minnesota', 'il': 'illinois'}
+                return {variants.get(normalize_name(part), normalize_name(part))
+                        for part in re.findall(r'\(([^)]*)\)', value)}
+            source_qualifiers = qualifiers(cleaned)
             matches = [name for name, aliases in teams.items()
+                       if not (source_qualifiers and qualifiers(name) and source_qualifiers != qualifiers(name))
                        if token_key in {display_tokens(alias) for alias in [name, *aliases]}]
     if len(matches) != 1:
         raise SourceError(f'Cannot identify stat table team {label!r}; configure an exact school alias.')

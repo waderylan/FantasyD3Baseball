@@ -22,6 +22,16 @@ FIXTURE_ROOT = Path(__file__).parent / 'source_fixtures' / '2026'
 
 
 class CapturedSourceTests(SimpleTestCase):
+    def test_team_display_fallback_rejects_conflicting_geographic_qualifiers(self):
+        from league.sources import _team_label
+        teams = {'Trinity University (TX)': ['Trinity'], 'Other College': []}
+        self.assertEqual(_team_label('Trinity (Texas) 1', teams), 'Trinity University (TX)')
+        with self.assertRaisesMessage(SourceError, 'Cannot identify'):
+            _team_label('Trinity (Conn.) 1', teams)
+        teams = {'Johnson & Wales (RI)': ['Johnson & Wales'], 'Other College': []}
+        with self.assertRaisesMessage(SourceError, 'Cannot identify'):
+            _team_label('Johnson & Wales (Charlotte) 1', teams)
+
     def test_school_name_alias_keeps_jwu_campuses_separate(self):
         event = {'id': 1, 'date': '2026-03-01T12:00:00', 'location_indicator': 'H',
                  'school': {'title': 'Clark University'}, 'opponent': {'title': 'Johnson & Wales (N.C.)'}}
