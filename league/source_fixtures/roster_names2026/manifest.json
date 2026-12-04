@@ -1,0 +1,21 @@
+{
+  "season": 2026,
+  "captures": {
+    "https://www.uwlathletics.com/sports/baseball/roster/2026": {
+      "metadata": "901ae7d4a2d0fd1a6309d294158aa30dfaa431ace6b15dbd7cd31f86f3d9e326-5db51914acbf4331.source.json",
+      "sport": "baseball"
+    },
+    "https://www.uwlathletics.com/sports/softball/roster/2026": {
+      "metadata": "623fba4afbcb9d5fb2c568de759f63cf4b82c86d6ec3a62b944d00906312da04-3d37bd9b9989fef5.source.json",
+      "sport": "softball"
+    },
+    "https://www.iwusports.com/sports/baseball/roster/2026": {
+      "metadata": "485890202c4e253898e69135050e83a4d4b3d53d6f941e4d1cfbbbc0c607d863-369ac0f072197f3e.source.json",
+      "sport": "baseball"
+    },
+    "https://athletics.ithaca.edu/sports/baseball/roster/2026": {
+      "metadata": "390d2a5dbb68476ffcbcdab1fe0f7d727067967027f836cea1ebd969ad2d3dc1-99ae727ad0e0f5f9.source.json",
+      "sport": "baseball"
+    }
+  }
+}

@@ -233,6 +233,35 @@ def _roster_position(value, *, allow_unknown_positions):
         return 'UNK'
 
 
+def _roster_name(anchor, *, cell=None):
+    """Use explicit name boundaries and remove only identified UI decorations."""
+    cleaned = BeautifulSoup(str(anchor), 'html.parser')
+    for decoration in cleaned.select('.sidearm-roster-player-jersey,.sidearm-roster-player-jersey-number,.jersey-number,.sidearm-roster-player-position,.sidearm-roster-player-position-long-short,.sr-only,.visually-hidden,button'):
+        decoration.decompose()
+    displayed = cleaned.get_text(' ', strip=True)
+    aria = re.fullmatch(r'(.+?)\s+-\s+View Full Bio', anchor.get('aria-label', ''), re.I)
+    corroborating = {normalize_name(displayed)}
+    if aria:
+        corroborating.add(normalize_name(aria[1]))
+    # Sidearm's table data-sort explicitly distinguishes compound given names
+    # from compound family names. A matching full-name source must corroborate it.
+    ordered = cell.get('data-sort', '') if cell is not None else ''
+    if ordered and ',' in ordered:
+        first, last = _split_full_name(ordered)
+        if normalize_name(first + ' ' + last) not in corroborating:
+            raise SourceError('Structured roster name disagrees with its linked athlete label.')
+    else:
+        first_node = cleaned.select_one('.sidearm-roster-player-first-name')
+        last_node = cleaned.select_one('.sidearm-roster-player-last-name')
+        if first_node is not None and last_node is not None:
+            first, last = first_node.get_text(' ', strip=True), last_node.get_text(' ', strip=True)
+        else:
+            first, last = _split_full_name(displayed)
+    if not first or not last or re.search(r'\d', first + last):
+        raise SourceError('Roster athlete name contains unexplained numeric decoration or an empty name.')
+    return first, last
+
+
 def parse_roster(html, *, source_url, season, sport='baseball', position_overrides=None, allow_unknown_positions=False):
     soup = BeautifulSoup(html, 'html.parser')
     headings = ' '.join(tag.get_text(' ', strip=True) for tag in soup.select('title, h1, h2, table caption'))
@@ -256,8 +285,7 @@ def parse_roster(html, *, source_url, season, sport='baseball', position_overrid
                 raise SourceError('Roster row is missing a player name or position cell.')
             name_cell = cells[name_index]
             anchor = name_cell.find('a', href=True)
-            full_name = anchor.get_text(' ', strip=True) if anchor else name_cell.get_text(' ', strip=True)
-            first, last = _split_full_name(full_name)
+            first, last = _roster_name(anchor if anchor else name_cell, cell=name_cell)
             href = urllib.parse.urljoin(source_url, anchor['href']) if anchor else ''
             source_id = urllib.parse.urlsplit(href).path.rstrip('/').split('/')[-1] if href else ''
             raw_position = cells[position_index].get_text(' ', strip=True)
@@ -275,7 +303,7 @@ def parse_roster(html, *, source_url, season, sport='baseball', position_overrid
             position = row.select_one('.sidearm-roster-player-position, .sidearm-roster-player-position-long-short')
             if name is None or position is None:
                 raise SourceError('Roster cards are missing a name or position.')
-            first, last = _split_full_name(name.get_text(' ', strip=True))
+            first, last = _roster_name(name)
             href = urllib.parse.urljoin(source_url, name.get('href', ''))
             year = row.select_one('.sidearm-roster-player-academic-year')
             players.append({'first_name': first, 'last_name': last, 'position': _roster_position(position.get_text(' ', strip=True), allow_unknown_positions=allow_unknown_positions),
@@ -578,6 +606,12 @@ def _strip_suffix(value):
 
 def match_name(first, last, candidates):
     """Return one exact/initial match. Never match across teams or seasons."""
+    full_key = normalize_name(_strip_suffix(f'{first} {last}'))
+    full_matches = [row for row in candidates if normalize_name(_strip_suffix(f'{row["first_name"]} {row["last_name"]}')) == full_key]
+    if len(full_matches) == 1:
+        return full_matches[0]
+    if len(full_matches) > 1:
+        raise SourceError(f'Ambiguous complete player name: {first} {last}.')
     first_key = normalize_name(first)
     last_key = normalize_name(_strip_suffix(last))
     found = [row for row in candidates if normalize_name(_strip_suffix(row['last_name'])) == last_key
