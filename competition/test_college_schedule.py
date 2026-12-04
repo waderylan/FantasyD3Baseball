@@ -4,7 +4,7 @@ from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
 
-from league.models import Conference, ScheduledGame
+from league.models import Conference, ConferenceMembership, Player, RealGame, RealTeam, ScheduledGame
 from .models import League, Team
 
 
@@ -42,13 +42,20 @@ class CollegeScheduleTests(TestCase):
             self.assertNotContains(response, marker)
 
     def test_date_status_and_removed_event_filters(self):
+        school = RealTeam.objects.create(name='Selected school', abbreviation='SEL', conference=self.conference)
+        other = RealTeam.objects.create(name='Opponent school', abbreviation='OPP')
+        ConferenceMembership.objects.create(team=school, conference=self.conference, season=2026, sport='baseball')
+        Player.objects.create(real_team=school, first_name='Real', last_name='Player', season=2026, position='IF')
+        RealGame.objects.create(home_team=school, away_team=other, date=datetime.date(2026, 4, 3))
         self.fixture('old-final', status='FINAL', away_score=1, home_score=2)
         self.fixture('postponed', status='POSTPONED', date=datetime.date(2026, 4, 3))
         self.fixture('removed', status='REMOVED', date=datetime.date(2026, 4, 3))
         response = self.client.get(self.url)
         self.assertEqual(response.context['schedule_page'].paginator.count, 2)
+        self.assertEqual(response.context['page'].paginator.count, 1)
         response = self.client.get(self.url, {'date_from': '2026-04-01', 'date_to': '2026-04-30', 'status': 'POSTPONED'})
         self.assertEqual([game.home_team_name for game in response.context['schedule_page']], ['postponed'])
+        self.assertEqual(response.context['page'].paginator.count, 0)
 
     def test_invalid_date_range_is_reported_without_showing_unfiltered_games(self):
         self.fixture('should-not-appear')

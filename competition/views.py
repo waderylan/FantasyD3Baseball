@@ -333,6 +333,8 @@ def games(request, league):
             scheduled = scheduled.filter(date__lte=values['date_to'])
             qs = qs.filter(date__lte=values['date_to'])
         scheduled = scheduled.filter(status=values['status']) if values['status'] else scheduled.exclude(status='REMOVED')
+        if values['status'] and values['status'] != 'FINAL':
+            qs = qs.none()
     else:
         scheduled, qs = scheduled.none(), qs.none()
     query = request.GET.copy()
