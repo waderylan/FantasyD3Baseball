@@ -86,7 +86,18 @@
             }
           }
         }
-      }
+      },
+      "player_checks": [
+        {
+          "kind": "hitting",
+          "team": "Rochester Institute of Technology",
+          "first_name": "Max",
+          "last_name": "Matteucci",
+          "stats": {
+            "doubles": 1
+          }
+        }
+      ]
     },
     {
       "name": "liberty baseball boxscore 2026-03-29 2",
@@ -145,7 +156,19 @@
             }
           }
         }
-      }
+      },
+      "player_checks": [
+        {
+          "kind": "hitting",
+          "team": "Rochester Institute of Technology",
+          "first_name": "Max",
+          "last_name": "Matteucci",
+          "stats": {
+            "doubles": 1,
+            "hr": 1
+          }
+        }
+      ]
     },
     {
       "name": "liberty baseball published season totals",
@@ -519,7 +542,18 @@
             }
           }
         }
-      }
+      },
+      "player_checks": [
+        {
+          "kind": "hitting",
+          "team": "Williams",
+          "first_name": "Quinn",
+          "last_name": "Carlesimo",
+          "stats": {
+            "doubles": 1
+          }
+        }
+      ]
     },
     {
       "name": "nescac baseball boxscore 2026-04-01 2",
@@ -579,7 +613,20 @@
             }
           }
         }
-      }
+      },
+      "player_checks": [
+        {
+          "kind": "hitting",
+          "team": "Babson College ",
+          "first_name": "Robert",
+          "last_name": "Christensen",
+          "stats": {
+            "doubles": 1,
+            "cs": 1,
+            "hbp": 1
+          }
+        }
+      ]
     },
     {
       "name": "nescac baseball published season totals",
@@ -925,7 +972,18 @@
             }
           }
         }
-      }
+      },
+      "player_checks": [
+        {
+          "kind": "hitting",
+          "team": "Susquehanna ",
+          "first_name": "Michael",
+          "last_name": "Girardi",
+          "stats": {
+            "hbp": 1
+          }
+        }
+      ]
     },
     {
       "name": "centennial baseball boxscore 2026-03-21 2",
@@ -981,7 +1039,18 @@
             }
           }
         }
-      }
+      },
+      "player_checks": [
+        {
+          "kind": "hitting",
+          "team": "Susquehanna ",
+          "first_name": "Michael",
+          "last_name": "Girardi",
+          "stats": {
+            "doubles": 1
+          }
+        }
+      ]
     },
     {
       "name": "centennial baseball published season totals",
@@ -1328,7 +1397,18 @@
             }
           }
         }
-      }
+      },
+      "player_checks": [
+        {
+          "kind": "hitting",
+          "team": "Massachusetts Institute of Technology",
+          "first_name": "Dalton",
+          "last_name": "Chi",
+          "stats": {
+            "sb": 2
+          }
+        }
+      ]
     },
     {
       "name": "newmac baseball boxscore 2026-04-01 2",
@@ -1388,7 +1468,18 @@
             }
           }
         }
-      }
+      },
+      "player_checks": [
+        {
+          "kind": "hitting",
+          "team": "Springfield College",
+          "first_name": "Tyler",
+          "last_name": "Casey",
+          "stats": {
+            "sb": 1
+          }
+        }
+      ]
     },
     {
       "name": "newmac baseball published season totals",
@@ -1709,7 +1800,18 @@
             }
           }
         }
-      }
+      },
+      "player_checks": [
+        {
+          "kind": "hitting",
+          "team": "Clarkson University",
+          "first_name": "Isabel",
+          "last_name": "Haspil",
+          "stats": {
+            "doubles": 1
+          }
+        }
+      ]
     },
     {
       "name": "liberty softball boxscore 2026-04-01 2",
@@ -1768,7 +1870,19 @@
             }
           }
         }
-      }
+      },
+      "player_checks": [
+        {
+          "kind": "hitting",
+          "team": "Ithaca College",
+          "first_name": "Molly",
+          "last_name": "Gibson",
+          "stats": {
+            "doubles": 2,
+            "sb": 1
+          }
+        }
+      ]
     },
     {
       "name": "liberty softball published season totals",
@@ -2066,7 +2180,19 @@
             }
           }
         }
-      }
+      },
+      "player_checks": [
+        {
+          "kind": "hitting",
+          "team": "Ithaca ",
+          "first_name": "Molly",
+          "last_name": "Gibson",
+          "stats": {
+            "doubles": 2,
+            "sb": 1
+          }
+        }
+      ]
     },
     {
       "name": "nescac softball boxscore 2026-04-03 2",
@@ -2121,7 +2247,18 @@
             }
           }
         }
-      }
+      },
+      "player_checks": [
+        {
+          "kind": "hitting",
+          "team": "Bates",
+          "first_name": "Maya",
+          "last_name": "Lee",
+          "stats": {
+            "sb": 1
+          }
+        }
+      ]
     },
     {
       "name": "nescac softball published season totals",
@@ -2468,7 +2605,18 @@
             }
           }
         }
-      }
+      },
+      "player_checks": [
+        {
+          "kind": "hitting",
+          "team": "Lancaster Bible",
+          "first_name": "Rebekah",
+          "last_name": "Hoover",
+          "stats": {
+            "doubles": 1
+          }
+        }
+      ]
     },
     {
       "name": "centennial softball boxscore 2026-03-26 2",
@@ -2525,7 +2673,19 @@
             }
           }
         }
-      }
+      },
+      "player_checks": [
+        {
+          "kind": "hitting",
+          "team": "Lancaster Bible",
+          "first_name": "Kendall",
+          "last_name": "Jackman",
+          "stats": {
+            "doubles": 1,
+            "cs": 1
+          }
+        }
+      ]
     },
     {
       "name": "centennial softball published season totals",
@@ -2848,7 +3008,20 @@
             }
           }
         }
-      }
+      },
+      "player_checks": [
+        {
+          "kind": "hitting",
+          "team": "Massachusetts Institute of Technology",
+          "first_name": "Layla",
+          "last_name": "Thiessen",
+          "stats": {
+            "doubles": 1,
+            "sb": 2,
+            "cs": 1
+          }
+        }
+      ]
     },
     {
       "name": "newmac softball boxscore 2026-04-03 2",
@@ -2909,7 +3082,18 @@
             }
           }
         }
-      }
+      },
+      "player_checks": [
+        {
+          "kind": "hitting",
+          "team": "Springfield College",
+          "first_name": "Amelia",
+          "last_name": "DeRosa",
+          "stats": {
+            "sb": 1
+          }
+        }
+      ]
     },
     {
       "name": "newmac softball published season totals",

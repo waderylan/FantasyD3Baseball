@@ -6,11 +6,35 @@ URLs containing ``{season}`` are expanded by the catalog commands.
 
 DIRECTORY_URL = 'https://www.ncsasports.org/baseball/division-3-colleges'
 
+# Exact school display variants, scoped to the athletics host supplied by the
+# official conference feed. They cannot match an unrelated matchup opponent.
+SOURCE_HOST_ALIASES = {
+    'castletonsports.com': ['Castleton', 'Vermont State Castleton', 'VTSU Castleton'],
+    'athletics.pittbradford.org': ['Pittsburgh-Bradford', 'Pitt.-Bradford'],
+    'msmcknights.com': ["Mount Saint Mary's (N.Y.)", 'Mount Saint Mary', 'Mt. St. Mary (N.Y.)'],
+    'sagegators.com': ['Sage', 'Russell Sage'],
+}
+
 # Official roster typo: the Pos. cell contains B/T. The linked 2026 biography
 # identifies his pitching appearances. Keep corrections explicit and sourced.
 ROSTER_POSITION_CORRECTIONS = {
     ('BAB', 'baseball', 2026): {
         '9498': {'position': 'P', 'source_url': 'https://babsonathletics.com/sports/baseball/roster/graydon-vyse/9498'},
+    },
+}
+
+# Box-score display names differ from official roster names. Targets use the
+# school's own player ID; each alias is limited to one team, sport, and season.
+PLAYER_NAME_ALIASES = {
+    ('UNI', 'baseball', 2026): {
+        'benjaminraphael': {'source_id': '18738', 'source_url': 'https://unionathletics.com/sports/baseball/roster/ben-raphael/18738'},
+    },
+    ('BARD', 'baseball', 2026): {
+        'charlielehr': {'source_id': '7948', 'source_url': 'https://bardathletics.com/sports/baseball/roster/charles-lehr/7948'},
+        'charlesboucher': {'source_id': '7938', 'source_url': 'https://bardathletics.com/sports/baseball/roster/charles-antoine-boucher/7938'},
+    },
+    ('IC', 'baseball', 2026): {
+        'walkeriii': {'source_id': '24934', 'source_url': 'https://athletics.ithaca.edu/sports/baseball/roster/sheldon-jay-walker-iii/24934'},
     },
 }
 

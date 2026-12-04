@@ -1,0 +1,187 @@
+"""Discover annual membership from official standings and validate school rosters."""
+import datetime as dt
+import hashlib
+import re
+import urllib.parse
+
+from bs4 import BeautifulSoup
+from django.db import transaction
+
+from league.ingestion import discover_games, resolve_team
+from league.management.commands.sync_rosters import store_roster
+from league.models import ConferenceMembership, RealTeam
+from league.sources import SourceError, canonical_url, fetch_source, normalize_name, parse_roster
+
+
+def parse_standings(content, *, source_url, season, sport):
+    soup = BeautifulSoup(content, 'html.parser')
+    table = next((table for table in soup.select('table') if table.caption and
+                  re.search(rf'\b{season}\b.*{sport}.*standings', table.caption.get_text(' ', strip=True), re.I)), None)
+    if table is None:
+        raise SourceError(f'Official standings do not identify {season} {sport}.')
+    members = {}
+    for row in table.select('tbody tr'):
+        cells = row.find_all(['td', 'th'], recursive=False)
+        if not cells:
+            continue
+        anchor = next((cell.find('a', href=True) for cell in cells[:2] if cell.find('a', href=True)
+                       and cell.find('a', href=True).get_text(' ', strip=True)), None)
+        if anchor is None:
+            continue
+        label = anchor.get_text(' ', strip=True)
+        if not label:
+            continue
+        image = row.find('img', src=True)
+        members[label] = {'label': label, 'schedule_url': urllib.parse.urljoin(source_url, anchor['href']),
+                          'logo_url': urllib.parse.urljoin(source_url, image['src']) if image else ''}
+    if not members:
+        raise SourceError('No schools found in official season standings.')
+    return list(members.values())
+
+
+def standings_for_season(conference, *, season, sport, capture_dir=None, refresh=True):
+    url = conference.website_url.rstrip('/') + '/standings.aspx?' + urllib.parse.urlencode({'path': sport})
+    content = fetch_source(url, capture_dir=capture_dir, refresh=refresh)
+    try:
+        return url, parse_standings(content, source_url=url, season=season, sport=sport)
+    except SourceError:
+        soup = BeautifulSoup(content, 'html.parser')
+        options = [option for option in soup.select('select option')
+                   if re.search(rf'^\s*{season}\b.*{sport}', option.get_text(' ', strip=True), re.I)]
+        if len(options) != 1 or not re.fullmatch(r'\d+', options[0].get('value', '')):
+            raise SourceError(f'No published {season} {sport} standings are linked by {conference}.')
+        url += '&standings=' + options[0]['value']
+        content = fetch_source(url, capture_dir=capture_dir, refresh=refresh)
+        return url, parse_standings(content, source_url=url, season=season, sport=sport)
+
+
+def discover_roster_source(*, athletics_url, existing_url, season, sport, capture_dir=None, position_overrides=None, refresh=False):
+    candidates = []
+    if existing_url:
+        candidates.append(existing_url.format(season=season))
+    if athletics_url:
+        base = canonical_url(athletics_url)
+        candidates.extend([urllib.parse.urljoin(base, f'/sports/{sport}/roster/{season}'),
+                           urllib.parse.urljoin(base, f'/roster.aspx?path={sport}&season={season}')])
+    failures = []
+    checked = set()
+    for url in candidates:
+        if url in checked:
+            continue
+        checked.add(url)
+        try:
+            content = fetch_source(url, capture_dir=capture_dir, refresh=refresh)
+            players = parse_roster(content, source_url=url, season=season, sport=sport, position_overrides=position_overrides)
+            return {'url': url, 'players': len(players), 'photos': sum(bool(player['photo_url']) for player in players)}
+        except SourceError as exc:
+            failures.append({'url': url, 'error': str(exc)})
+    # A school's sport page can expose a nonstandard roster route. Discover its
+    # real link, then verify the season heading rather than rewriting it blindly.
+    if athletics_url:
+        landing_url = urllib.parse.urljoin(athletics_url, f'/sports/{sport}')
+        try:
+            soup = BeautifulSoup(fetch_source(landing_url, capture_dir=capture_dir, refresh=refresh), 'html.parser')
+            links = []
+            for anchor in soup.select('a[href]'):
+                href = urllib.parse.urljoin(landing_url, anchor['href'])
+                text = anchor.get_text(' ', strip=True).lower()
+                if ('roster' in href.lower() or 'roster' in text) and (sport in href.lower() or sport in text):
+                    links.append(href)
+            for url in dict.fromkeys(links):
+                if url in checked:
+                    continue
+                checked.add(url)
+                try:
+                    players = parse_roster(fetch_source(url, capture_dir=capture_dir, refresh=refresh), source_url=url,
+                                           season=season, sport=sport, position_overrides=position_overrides)
+                    return {'url': url, 'players': len(players), 'photos': sum(bool(player['photo_url']) for player in players)}
+                except SourceError as exc:
+                    failures.append({'url': url, 'error': str(exc)})
+        except SourceError as exc:
+            failures.append({'url': landing_url, 'error': str(exc)})
+    raise SourceError(f'No verified {season} {sport} roster source. Attempts: {failures}')
+
+
+def discover_conference(conference, *, season, sport, capture_dir=None, refresh=True):
+    from league.catalog_sources import ROSTER_POSITION_CORRECTIONS
+    standings_url, members = standings_for_season(conference, season=season, sport=sport, capture_dir=capture_dir, refresh=refresh)
+    games = discover_games(conference, sport=sport, start=dt.date(season, 1, 1), end=dt.date(season, 12, 31), capture_dir=capture_dir, refresh=refresh)
+    school_metadata = {}
+    for game in games:
+        for side in ('away', 'home'):
+            name = game[side + '_team_name']
+            metadata = game[side + '_source']
+            school_metadata.setdefault(name, metadata)
+    report = {'conference': conference.slug, 'season': season, 'sport': sport,
+              'standings_url': standings_url, 'members': [], 'removed_team_ids': [], 'failures': 0}
+    found_ids = set()
+    for member in members:
+        item = {**member, 'status': 'error'}
+        try:
+            try:
+                existing = resolve_team(member['label'], sport=sport)
+            except SourceError:
+                existing = None
+            candidates = [(name, data) for name, data in school_metadata.items()
+                          if normalize_name(member['label']) in {normalize_name(value) for value in [name, *data['aliases']]}]
+            if existing:
+                name = existing.name
+                found_ids.add(existing.pk)
+                candidates = [(other_name, data) for other_name, data in school_metadata.items()
+                              if normalize_name(other_name) in {normalize_name(value) for value in [existing.name, existing.abbreviation, *existing.aliases]}]
+            elif len(candidates) == 1:
+                name = candidates[0][0]
+            else:
+                raise SourceError('School label could not be mapped to one official calendar program.')
+            if len(candidates) > 1:
+                raise SourceError('School has conflicting official calendar identities.')
+            metadata = candidates[0][1] if candidates else {}
+            athletics_url = metadata.get('athletics_url') or ''
+            if not athletics_url and existing and existing.roster_url:
+                parsed = urllib.parse.urlsplit(existing.roster_url)
+                athletics_url = urllib.parse.urlunsplit((parsed.scheme, parsed.netloc, '/', '', ''))
+            corrections = ROSTER_POSITION_CORRECTIONS.get((existing.abbreviation, sport, season), {}) if existing else {}
+            roster = discover_roster_source(athletics_url=athletics_url, existing_url=existing.roster_url if existing else '',
+                                             season=season, sport=sport, capture_dir=capture_dir,
+                                             position_overrides={key: value['position'] for key, value in corrections.items()}, refresh=refresh)
+            item.update(status='ready', team_id=existing.pk if existing else None, name=name,
+                        abbreviation=existing.abbreviation if existing else 'X' + hashlib.sha256((sport + name).encode()).hexdigest()[:8].upper(),
+                        aliases=list(dict.fromkeys([member['label'], *metadata.get('aliases', []), *(existing.aliases if existing else [])])),
+                        roster=roster, position_corrections=corrections)
+        except SourceError as exc:
+            item['error'] = str(exc)
+            report['failures'] += 1
+        report['members'].append(item)
+    existing_ids = set(ConferenceMembership.objects.filter(conference=conference, sport=sport, season=season).values_list('team_id', flat=True))
+    report['removed_team_ids'] = sorted(existing_ids - found_ids)
+    return report
+
+
+@transaction.atomic
+def apply_discovery(conference, report, *, capture_dir=None, allow_removals=False):
+    if report['failures'] or any(member['status'] != 'ready' for member in report['members']):
+        raise SourceError('Discovery has unresolved schools; no catalog changes applied.')
+    if report['removed_team_ids'] and not allow_removals:
+        raise SourceError('Membership removals require --allow-removals after reviewing the output manifest.')
+    for member in report['members']:
+        team = RealTeam.objects.select_for_update().filter(pk=member['team_id']).first() if member['team_id'] else None
+        if team is None:
+            team = RealTeam(name=member['name'], abbreviation=member['abbreviation'], sport=report['sport'])
+        url = member['roster']['url']
+        team.roster_url = re.sub(rf'(?<=/){report["season"]}(?=/|$)', '{season}', url)
+        team.roster_url = team.roster_url.replace(f'season={report["season"]}', 'season={season}')
+        team.aliases = member['aliases']
+        team.logo_url = member['logo_url']
+        team.conference = conference
+        team.full_clean()
+        team.save()
+        membership, _ = ConferenceMembership.objects.get_or_create(team=team, season=report['season'],
+                                                                   defaults={'conference': conference, 'sport': report['sport'], 'source_url': report['standings_url']})
+        if membership.conference_id != conference.pk or membership.sport != report['sport']:
+            raise SourceError(f'{team} already has conflicting season membership.')
+        players = parse_roster(fetch_source(url, capture_dir=capture_dir), source_url=url, season=report['season'], sport=report['sport'],
+                               position_overrides={key: value['position'] for key, value in member['position_corrections'].items()})
+        store_roster(team, players)
+    if allow_removals:
+        ConferenceMembership.objects.filter(pk__in=ConferenceMembership.objects.filter(conference=conference, season=report['season'],
+                                                                                     team_id__in=report['removed_team_ids']).values('pk')).delete()

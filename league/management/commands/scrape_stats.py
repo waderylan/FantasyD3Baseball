@@ -5,7 +5,7 @@ from pathlib import Path
 
 from django.core.management.base import BaseCommand, CommandError
 
-from league.ingestion import date_argument, discover_games, prepare_game_logs, resolve_team, selected_conferences, store_game, store_schedule
+from league.ingestion import date_argument, discover_games, prepare_game_logs, resolve_team, selected_conferences, store_game, store_schedule, validate_game_totals
 from league.models import ConferenceMembership
 from league.sources import SourceError, fetch_source, parse_boxscore
 
@@ -23,6 +23,7 @@ class Command(BaseCommand):
         parser.add_argument('--report')
         parser.add_argument('--dry-run', action='store_true')
         parser.add_argument('--force', action='store_true')
+        parser.add_argument('--refresh', action='store_true', help='Refresh captured source responses.')
         parser.add_argument('--limit', type=int, help='Process at most this many finished games per conference.')
         parser.add_argument('--url', help='Process only this exact box score URL found in the selected calendar window.')
 
@@ -43,7 +44,7 @@ class Command(BaseCommand):
                   'games': [], 'discovery': [], 'failures': 0}
         for conference in conferences:
             try:
-                games = discover_games(conference, sport=options['sport'], start=start, end=end, capture_dir=options['capture_dir'])
+                games = discover_games(conference, sport=options['sport'], start=start, end=end, capture_dir=options['capture_dir'], refresh=options['refresh'])
                 if not options['dry_run']:
                     store_schedule(conference, games)
                 finished = [game for game in games if game['status'] == 'FINAL']
@@ -80,7 +81,8 @@ class Command(BaseCommand):
                         except SourceError:
                             pass
                         aliases[name] = values
-                    parsed = parse_boxscore(fetch_source(game['box_score_url'], capture_dir=options['capture_dir']), teams=aliases, game_date=game['date'])
+                    parsed = parse_boxscore(fetch_source(game['box_score_url'], capture_dir=options['capture_dir'], refresh=options['refresh']), teams=aliases, game_date=game['date'], sport=options['sport'])
+                    validate_game_totals(parsed, game)
                     prepared = prepare_game_logs(parsed, game_date=game['date'], sport=options['sport'], imported_teams=imported_teams)
                     result = store_game(game, prepared, force=options['force'], dry_run=options['dry_run'])
                     item.update(status='ok', omitted_teams=prepared['omitted_teams'], **result)

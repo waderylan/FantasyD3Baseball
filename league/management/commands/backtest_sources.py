@@ -30,7 +30,8 @@ def replay_manifest(path):
                           'box_scores': sum(bool(game['box_score_url']) for game in games),
                           'doubleheader_games': sum(game['game_number'] > 1 for game in games)}
             elif case['kind'] == 'boxscore':
-                parsed = parse_boxscore(content, teams=case['teams'], game_date=dt.date.fromisoformat(case['date']) if case.get('date') else None)
+                parsed = parse_boxscore(content, teams=case['teams'], game_date=dt.date.fromisoformat(case['date']) if case.get('date') else None,
+                                         sport=case.get('sport'))
                 actual = {'hitting_rows': sum(map(len, parsed['hitting'].values())),
                           'pitching_rows': sum(map(len, parsed['pitching'].values())), 'totals': parsed['totals']}
                 # Expected player-level extras guard notes parsing that team totals omit.

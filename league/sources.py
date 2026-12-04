@@ -57,7 +57,20 @@ def fetch_source(url, *, capture_dir=None, maximum_bytes=15_000_000, refresh=Fal
         filename = pointer['metadata']
         if Path(filename).name != filename:
             raise SourceError('Invalid source cache metadata path.')
-        return read_capture(cache_index.parent / filename)[0]
+        content, metadata = read_capture(cache_index.parent / filename)
+        if pointer.get('requested_url', url) != url:
+            raise SourceError('Source cache index does not identify the requested URL.')
+        final_url = canonical_url(metadata['url'])
+        if pointer.get('final_url'):
+            if final_url != pointer['final_url']:
+                raise SourceError('Source cache metadata URL differs from the captured redirect destination.')
+        elif final_url != url:
+            # Earlier captures have no redirect provenance; only an HTTP to
+            # HTTPS upgrade on the same public URL can be verified locally.
+            upgraded = urllib.parse.urlsplit(url)._replace(scheme='https').geturl()
+            if final_url != upgraded:
+                raise SourceError('Source cache identity differs from the requested URL. Refresh this source.')
+        return content
     _public_url(url)
     request = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (compatible; FantasyD3Baseball/1.0)',
                                                   'Accept': 'text/html,application/json,application/pdf'})
@@ -73,7 +86,8 @@ def fetch_source(url, *, capture_dir=None, maximum_bytes=15_000_000, refresh=Fal
         raise SourceError(f'Source exceeds {maximum_bytes} bytes: {url}')
     if capture_dir:
         metadata = capture_source(content, url=final_url, directory=capture_dir, content_type=content_type)
-        cache_index.write_text(json.dumps({'metadata': metadata['sha256'] + '.source.json'}) + '\n', encoding='utf-8')
+        cache_index.write_text(json.dumps({'metadata': metadata['sha256'] + '.source.json',
+                                          'requested_url': url, 'final_url': canonical_url(final_url)}) + '\n', encoding='utf-8')
     return content
 
 
@@ -172,7 +186,9 @@ def parse_roster(html, *, source_url, season, sport='baseball', position_overrid
         for row in table.select('tbody tr'):
             cells = row.find_all(['td', 'th'], recursive=False)
             if len(cells) <= max(name_index, position_index):
-                continue
+                if not row.get_text(' ', strip=True):
+                    continue
+                raise SourceError('Roster row is missing a player name or position cell.')
             name_cell = cells[name_index]
             anchor = name_cell.find('a', href=True)
             full_name = anchor.get_text(' ', strip=True) if anchor else name_cell.get_text(' ', strip=True)
@@ -285,8 +301,11 @@ def parse_calendar_json(content, *, conference_slug, source_url, start, end, spo
                 'away_score': away_score, 'home_score': home_score, 'status': status,
                 'box_score_url': box_url, 'game_number': 1, 'sport': sport}
         for side, source_team in [('away', away), ('home', home)]:
+            from league.catalog_sources import SOURCE_HOST_ALIASES
+            athletics_host = (urllib.parse.urlsplit(source_team.get('athletics_website') or '').hostname or '').lower().removeprefix('www.')
             item[side + '_source'] = {
-                'aliases': list(dict.fromkeys(str(source_team[key]) for key in ('short_display', 'schedule_display', 'abbreviation', 'statcrew_team_id') if source_team.get(key))),
+                'aliases': list(dict.fromkeys([*(str(source_team[key]) for key in ('short_display', 'schedule_display', 'abbreviation', 'statcrew_team_id') if source_team.get(key)),
+                                               *SOURCE_HOST_ALIASES.get(athletics_host, [])])),
                 'logo_url': urllib.parse.urljoin(source_url, (source_team.get('image') or {}).get('url', '')) if (source_team.get('image') or {}).get('url') else '',
                 'athletics_url': source_team.get('athletics_website') or '',
             }
@@ -341,6 +360,10 @@ def _player_name(cell):
         return match.group(1), match.group(2)
     if re.fullmatch(r"[A-Z][A-Z'\-]{3,}", text):
         return text[0], text[1:]
+    if re.fullmatch(r"[A-Za-z][A-Za-z'’\-]+", text):
+        # Preserve surname-only opponent rows for totals validation. Matching
+        # against a real roster still fails without a given name or initial.
+        return '', text
     return _split_full_name(text)
 
 
@@ -368,9 +391,10 @@ def match_name(first, last, candidates):
     # Statcrew's fixed-width player field truncates the entire name at 12
     # characters. Restrict prefix matching to that known format and a long
     # surname prefix; ambiguous siblings remain errors.
-    if len(f'{first} {last}') == 12 and len(last_key) >= 7:
+    if len(f'{first} {last}') == 12 and len(last_key) >= 4:
         found = [row for row in candidates if normalize_name(_strip_suffix(row['last_name'])).startswith(last_key)
-                 and normalize_name(row['first_name']).startswith(first_key)]
+                 and (normalize_name(row['first_name']).startswith(first_key) if len(first_key) == 1 or first.endswith('.')
+                      else normalize_name(row['first_name']) == first_key)]
         if len(found) == 1:
             return found[0]
         if len(found) > 1:
@@ -394,14 +418,21 @@ def _team_label(label, teams):
         if key in {normalize_name(alias) for alias in [name, *aliases]}:
             matches.append(name)
     if not matches:
+        for name in teams:
+            words = re.findall(r'[a-z]+', name.lower())
+            initialism = ''.join(word[0] for word in words if word not in {'of', 'and'})
+            if len(initialism) >= 3 and key == initialism:
+                matches.append(name)
+    if not matches:
         # Publisher display conventions differ between conference feeds and
         # box scores. Only exact normalized token sets within the known two
         # opponents qualify; never choose by overlap or roster size.
         def display_tokens(value):
             value = re.sub(r'\([^)]*\)', '', value.lower())
-            substitutions = {'wash': 'washington', 'jeff': 'jefferson', 'penn': 'pennsylvania'}
+            substitutions = {'wash': 'washington', 'jeff': 'jefferson', 'penn': 'pennsylvania',
+                             'mt': 'mount', 'wis': 'wisconsin', 'wm': 'william', 'conn': 'connecticut'}
             tokens = re.findall(r'[a-z]+', value)
-            ignored = {'the', 'of', 'and', 'college', 'university', 'suny', 'st', 'saint', 'state'}
+            ignored = {'the', 'of', 'and', 'college', 'col', 'university', 'u', 'suny', 'st', 'saint', 'state'}
             return frozenset(substitutions.get(token, token) for token in tokens if token not in ignored)
         token_key = display_tokens(cleaned)
         if token_key:
@@ -439,7 +470,7 @@ def _notes_for_table(table, players):
             player[field] = value
 
 
-def parse_boxscore(html, *, teams, game_date=None):
+def parse_boxscore(html, *, teams, game_date=None, sport=None):
     """Parse HTML box score; teams maps canonical team names to exact aliases.
 
     Batting notes supply extra-base hits, stolen bases, CS, and HBP when those
@@ -449,6 +480,12 @@ def parse_boxscore(html, *, teams, game_date=None):
     if isinstance(html, bytes) and html.startswith(b'%PDF'):
         raise SourceError('PDF-only box scores require a manually verified JSON import; HTML adapter does not guess PDF columns.')
     soup = BeautifulSoup(html, 'html.parser')
+    if sport is not None:
+        if sport not in ('baseball', 'softball'):
+            raise SourceError('Sport must be baseball or softball.')
+        heading_text = ' '.join(tag.get_text(' ', strip=True) for tag in soup.select('title, h1'))
+        if not re.search(rf'\b{sport}\b', heading_text, re.I):
+            raise SourceError(f'Box score does not identify {sport}.')
     if game_date is not None:
         title = soup.title.get_text(' ', strip=True) if soup.title else ''
         date_match = re.search(r'\b(\d{1,2})/(\d{1,2})/(\d{4})\b', title)
@@ -469,7 +506,9 @@ def parse_boxscore(html, *, teams, game_date=None):
         if table.caption and re.search(r'\b(?:composite|season|cumulative)\b', table.caption.get_text(), re.I):
             continue
         headers = [cell.get_text(' ', strip=True).upper() for cell in table.select('thead tr:last-child th')]
-        if {'AB', 'H', 'RBI', 'BB', 'SO'} <= set(headers):
+        if ('AB' in headers or 'IP' in headers) and 'H' in headers and len(set(headers)) != len(headers):
+            raise SourceError('Stat table contains duplicate column headers.')
+        if {'AB', 'R', 'H', 'RBI', 'BB', 'SO'} <= set(headers):
             kind = 'hitting'
             columns = HITTING_COLUMNS
         elif {'IP', 'H', 'R', 'ER', 'BB', 'SO'} <= set(headers):
@@ -490,8 +529,10 @@ def parse_boxscore(html, *, teams, game_date=None):
         total_values = None
         for row in table.select('tbody tr, tfoot tr'):
             cells = row.find_all(['td', 'th'], recursive=False)
-            if len(cells) < len(headers):
-                continue
+            if len(cells) != len(headers):
+                if not row.get_text(' ', strip=True):
+                    continue
+                raise SourceError(f'{team} {kind} row has fewer cells than the source header.')
             name_raw = cells[name_index].get_text(' ', strip=True)
             is_total = bool(re.fullmatch(r'Totals?:?', name_raw, re.I))
             record = {}
@@ -500,7 +541,7 @@ def parse_boxscore(html, *, teams, game_date=None):
                     record[field] = 0
                     continue
                 value = cells[index[column]].get_text(' ', strip=True)
-                if is_total and value == '':
+                if is_total and value == '' and field == 'outs':
                     continue
                 record[field] = parse_outs(value) if field == 'outs' else _number(value, f'{team} {column}')
             if is_total:
@@ -536,6 +577,14 @@ def parse_boxscore(html, *, teams, game_date=None):
     for name in teams:
         if name not in output['hitting'] or name not in output['pitching']:
             raise SourceError(f'Missing batting or pitching table for {name}.')
+    if len(teams) == 2:
+        first, second = teams
+        for offense, defense in [(first, second), (second, first)]:
+            for field in ('runs', 'hits'):
+                batting_total = sum(record[field] for record in output['hitting'][offense])
+                pitching_total = sum(record[field] for record in output['pitching'][defense])
+                if batting_total != pitching_total:
+                    raise SourceError(f'{offense} batting {field} differ from {defense} pitching totals.')
     return output
 
 

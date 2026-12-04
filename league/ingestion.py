@@ -38,17 +38,28 @@ def selected_conferences(slugs):
     return conferences
 
 
-def discover_games(conference, *, sport, start, end, capture_dir=None):
+def discover_games(conference, *, sport, start, end, capture_dir=None, refresh=False):
     if conference.adapter != 'sidearm':
         raise SourceError(f'Unsupported source adapter {conference.adapter!r}.')
     calendar_url = conference.softball_calendar_url if sport == 'softball' else conference.calendar_url
     if not calendar_url:
         raise SourceError(f'No {sport} calendar source configured for {conference}.')
-    page = fetch_source(calendar_url, capture_dir=capture_dir)
+    page = fetch_source(calendar_url, capture_dir=capture_dir, refresh=refresh)
     api_url = calendar_api_url(page, calendar_url=calendar_url, start=start, end=end)
-    content = fetch_source(api_url, capture_dir=capture_dir)
+    content = fetch_source(api_url, capture_dir=capture_dir, refresh=refresh)
     return parse_calendar_json(content, conference_slug=conference.slug, source_url=calendar_url,
                                sport=sport, start=start, end=end)
+
+
+def validate_game_totals(parsed, game):
+    """Distinguish same-day games using independently published final scores."""
+    for side in ('away', 'home'):
+        score = game.get(side + '_score')
+        if score is not None:
+            team = game[side + '_team_name']
+            runs = sum(record['runs'] for record in parsed['hitting'][team])
+            if runs != score:
+                raise SourceError(f'{team} box-score runs {runs} differ from calendar final score {score}.')
 
 
 @transaction.atomic
@@ -75,6 +86,7 @@ def store_schedule(conference, games):
 def prepare_game_logs(parsed, *, game_date, sport, imported_teams=None):
     """Resolve all rows before writing. Opponents outside the imported universe are explicit coverage omissions."""
     prepared = {'hitting': [], 'pitching': [], 'unmatched': [], 'omitted_teams': []}
+    from league.catalog_sources import PLAYER_NAME_ALIASES
     for kind in ('hitting', 'pitching'):
         for team_name, records in parsed[kind].items():
             try:
@@ -94,6 +106,14 @@ def prepare_game_logs(parsed, *, game_date, sport, imported_teams=None):
             seen = set()
             for record in records:
                 match = match_name(record['first_name'], record['last_name'], candidates)
+                if match is None:
+                    key = normalize_name(record['first_name'] + ' ' + record['last_name'])
+                    alias = PLAYER_NAME_ALIASES.get((team.abbreviation, sport, game_date.year), {}).get(key)
+                    if alias:
+                        targets = [candidate for candidate in candidates if candidate['player'].source_id == alias['source_id']]
+                        if len(targets) != 1:
+                            raise SourceError(f'Configured player alias {key!r} has no unique official roster identity.')
+                        match = targets[0]
                 if match is None:
                     prepared['unmatched'].append(f'{team.abbreviation} {record["first_name"]} {record["last_name"]}')
                     continue
@@ -121,7 +141,7 @@ def store_game(game_data, prepared, *, force=False, dry_run=False):
     if game is None:
         game = RealGame.objects.select_for_update().filter(date=game_data['date'], away_team=away,
                                                           home_team=home, game_number=game_data['game_number']).first()
-    if game and (game.home_team_id != home.pk or game.away_team_id != away.pk or game.date != game_data['date']):
+    if game and (game.home_team_id != home.pk or game.away_team_id != away.pk or game.date != game_data['date'] or game.game_number != game_data['game_number']):
         raise SourceError('Source URL is already attached to a different fixture.')
     if game and not force:
         complete = all(model.objects.filter(game=game, player_id__in=[player.pk for player, stats in prepared[kind]]).count() == len(prepared[kind])

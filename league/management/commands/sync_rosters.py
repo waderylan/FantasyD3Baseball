@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 
+from django.core.exceptions import ValidationError
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
@@ -25,12 +26,16 @@ def store_roster(team, records):
                     raise SourceError(f'Ambiguous existing roster identity: {record["first_name"]} {record["last_name"]}.')
                 player = matches[0] if matches else None
             if player is None:
-                Player.objects.create(real_team=team, **record)
+                player = Player(real_team=team, **record)
+                player.full_clean()
+                player.save()
                 created += 1
             else:
                 if player.source_id and record['source_id'] and player.source_id != record['source_id']:
                     raise SourceError(f'Source ID changed for {player}; verify identity in admin.')
                 for field, value in record.items():
+                    if field in ('source_id', 'source_url', 'photo_url') and not value and getattr(player, field):
+                        continue
                     setattr(player, field, value)
                 player.full_clean()
                 player.save(update_fields=list(record))
@@ -49,6 +54,7 @@ class Command(BaseCommand):
         parser.add_argument('--capture-dir')
         parser.add_argument('--report')
         parser.add_argument('--dry-run', action='store_true')
+        parser.add_argument('--refresh', action='store_true')
 
     def handle(self, *args, **options):
         season = options['season']
@@ -70,7 +76,7 @@ class Command(BaseCommand):
             url = team.roster_url.format(season=season)
             item = {'team': team.abbreviation, 'url': url}
             try:
-                content = fetch_source(url, capture_dir=options['capture_dir'])
+                content = fetch_source(url, capture_dir=options['capture_dir'], refresh=options['refresh'])
                 corrections = ROSTER_POSITION_CORRECTIONS.get((team.abbreviation, options['sport'], season), {})
                 records = parse_roster(content, source_url=url, season=season, sport=options['sport'],
                                        position_overrides={key: value['position'] for key, value in corrections.items()})
@@ -79,7 +85,7 @@ class Command(BaseCommand):
                 result = {} if options['dry_run'] else store_roster(team, records)
                 item.update(status='ok', players=len(records), **result)
                 self.stdout.write(f'{team.abbreviation}: {len(records)} players validated.')
-            except (SourceError, ValueError) as exc:
+            except (SourceError, ValueError, ValidationError) as exc:
                 item.update(status='error', error=str(exc))
                 report['failures'] += 1
                 self.stderr.write(f'{team.abbreviation}: {exc}')

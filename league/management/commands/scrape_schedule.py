@@ -20,6 +20,7 @@ class Command(BaseCommand):
         parser.add_argument('--capture-dir')
         parser.add_argument('--report')
         parser.add_argument('--dry-run', action='store_true')
+        parser.add_argument('--refresh', action='store_true')
 
     def handle(self, *args, **options):
         try:
@@ -35,7 +36,7 @@ class Command(BaseCommand):
         for conference in conferences:
             item = {'conference': conference.slug}
             try:
-                games = discover_games(conference, sport=options['sport'], start=start, end=end, capture_dir=options['capture_dir'])
+                games = discover_games(conference, sport=options['sport'], start=start, end=end, capture_dir=options['capture_dir'], refresh=options['refresh'])
                 result = {} if options['dry_run'] else store_schedule(conference, games)
                 item.update(status='ok', games=len(games), **result)
                 self.stdout.write(f'{conference.name}: {len(games)} games validated.')

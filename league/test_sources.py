@@ -5,8 +5,10 @@ import tempfile
 from pathlib import Path
 
 from django.test import SimpleTestCase, TestCase
+from unittest.mock import patch
 
 from league.ingestion import prepare_game_logs, store_game, store_schedule
+from league.catalog_discovery import discover_roster_source, parse_standings, standings_for_season
 from league.management.commands.backtest_sources import replay_manifest
 from league.management.commands.sync_rosters import store_roster
 from league.models import Conference, HittingGameLog, PitchingGameLog, Player, RealGame, RealTeam, ScheduledGame
@@ -76,6 +78,26 @@ class CapturedSourceTests(SimpleTestCase):
         content, metadata = read_capture(FIXTURE_ROOT / case['capture'])
         with self.assertRaisesMessage(SourceError, 'differs from calendar'):
             parse_boxscore(content, teams=case['teams'], game_date=dt.date(2027, 1, 1))
+
+    def test_future_season_discovery_rejects_unpublished_standings(self):
+        conference = Conference(name='Test', slug='test', website_url='https://example.org')
+        with patch('league.catalog_discovery.fetch_source', return_value=b'<title>2026 Baseball Standings</title>'):
+            with self.assertRaisesMessage(SourceError, 'No published 2027'):
+                standings_for_season(conference, season=2027, sport='baseball')
+
+    def test_roster_discovery_follows_school_navigation_and_validates_year(self):
+        roster = b'<title>2027 Softball Roster</title><table><thead><tr><th>Name</th><th>Pos.</th></tr></thead><tbody><tr><td><a href="/players/42">Jane Doe</a></td><td>P</td></tr></tbody></table>'
+        landing = b'<a href="/teams/softball/2027/players">Softball Roster</a>'
+        def source(url, **kwargs):
+            if url == 'https://school.example/sports/softball':
+                return landing
+            if url == 'https://school.example/teams/softball/2027/players':
+                return roster
+            raise SourceError('Route missing')
+        with patch('league.catalog_discovery.fetch_source', side_effect=source):
+            discovered = discover_roster_source(athletics_url='https://school.example', existing_url='', season=2027, sport='softball')
+            self.assertEqual(discovered['players'], 1)
+            self.assertEqual(discovered['url'], 'https://school.example/teams/softball/2027/players')
 
 
 class CatalogImportTests(TestCase):
