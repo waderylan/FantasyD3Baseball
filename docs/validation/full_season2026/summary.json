@@ -1,0 +1,638 @@
+{
+  "schema": 1,
+  "season": 2026,
+  "offline": true,
+  "database_writes": false,
+  "catalog": {
+    "season": 2026,
+    "observed_at": "2026-12-04T21:15:58.202431+00:00",
+    "code_revision": "f935164c0b653b794326f0afe5e394b97104b83a",
+    "sha256": "cb588baaefae374f39cca1c2aa1d11cc41b3762cdd97d01487cc14cf7064695e",
+    "players": {
+      "baseball": 3822,
+      "softball": 2037
+    },
+    "unknown_positions": {
+      "baseball": 29,
+      "softball": 20
+    },
+    "memberships": 193,
+    "cache_merge_report_sha256": "781f177e16e76418cdf6c2c9a679b4f5a374af4d38876dc7fd7906e4d1137581",
+    "audit_code_revision": "6de8a7fc86906fc79a03a9fe0c18286a98085a99",
+    "copy_method": "sqlite_backup_api",
+    "immutable_readonly": true
+  },
+  "fingerprint": "6c9adbab19d38e5ee36e4563693b966a5c1c45c940368a5db0b1bad1f497cc1c",
+  "attempted": 5675,
+  "parsed": 5086,
+  "calendar_scores_validated": 5079,
+  "independent_totals_validated": 5079,
+  "identity_validated": 4737,
+  "accepted": 4737,
+  "rejected": 938,
+  "accepted_prepared_lines": 104731,
+  "accepted_recoveries": 21,
+  "error_categories": {
+    "boxscore_format_or_identity": 445,
+    "calendar_score_or_totals": 7,
+    "missing_boxscore_url": 3,
+    "missing_cached_response": 87,
+    "roster_identity": 342,
+    "school_identity": 1,
+    "source_date": 53
+  },
+  "error_classes": {
+    "SourceError": 937,
+    "TeamIdentityConflict": 1
+  },
+  "scheduled_contexts": 6088,
+  "final_contexts": 5675,
+  "final_contexts_with_boxscore": 5664,
+  "calendar_quarantines": 9,
+  "duplicate_calendar_events": 1,
+  "distinct_primary_urls": 5660,
+  "contexts_with_verified_primary_capture": 5585,
+  "distinct_verified_primary_urls": 5581,
+  "recovery_attempts": 623,
+  "recovery_candidates_selected": 379,
+  "all_discovered_finals_attempted": true,
+  "by_feed": [
+    {
+      "conference": "cciw",
+      "sport": "baseball",
+      "scheduled": 278,
+      "finished": 273,
+      "with_boxscore": 272,
+      "source_errors": [],
+      "attempted": 273,
+      "parsed": 261,
+      "calendar_scores_validated": 260,
+      "independent_totals_validated": 260,
+      "identity_validated": 231,
+      "accepted": 231,
+      "rejected": 42,
+      "accepted_prepared_lines": 5658,
+      "accepted_recoveries": 3,
+      "error_categories": {
+        "boxscore_format_or_identity": 1,
+        "calendar_score_or_totals": 1,
+        "roster_identity": 29,
+        "source_date": 11
+      },
+      "error_classes": {
+        "SourceError": 42
+      }
+    },
+    {
+      "conference": "centennial",
+      "sport": "baseball",
+      "scheduled": 339,
+      "finished": 307,
+      "with_boxscore": 307,
+      "source_errors": [],
+      "attempted": 307,
+      "parsed": 298,
+      "calendar_scores_validated": 298,
+      "independent_totals_validated": 298,
+      "identity_validated": 291,
+      "accepted": 291,
+      "rejected": 16,
+      "accepted_prepared_lines": 7232,
+      "accepted_recoveries": 0,
+      "error_categories": {
+        "boxscore_format_or_identity": 2,
+        "roster_identity": 7,
+        "source_date": 7
+      },
+      "error_classes": {
+        "SourceError": 16
+      }
+    },
+    {
+      "conference": "empire8",
+      "sport": "baseball",
+      "scheduled": 273,
+      "finished": 239,
+      "with_boxscore": 236,
+      "source_errors": [],
+      "attempted": 239,
+      "parsed": 216,
+      "calendar_scores_validated": 216,
+      "independent_totals_validated": 216,
+      "identity_validated": 184,
+      "accepted": 184,
+      "rejected": 55,
+      "accepted_prepared_lines": 4843,
+      "accepted_recoveries": 0,
+      "error_categories": {
+        "boxscore_format_or_identity": 19,
+        "roster_identity": 32,
+        "source_date": 4
+      },
+      "error_classes": {
+        "SourceError": 55
+      }
+    },
+    {
+      "conference": "liberty",
+      "sport": "baseball",
+      "scheduled": 344,
+      "finished": 295,
+      "with_boxscore": 294,
+      "source_errors": [],
+      "attempted": 295,
+      "parsed": 290,
+      "calendar_scores_validated": 290,
+      "independent_totals_validated": 290,
+      "identity_validated": 290,
+      "accepted": 290,
+      "rejected": 5,
+      "accepted_prepared_lines": 7286,
+      "accepted_recoveries": 2,
+      "error_categories": {
+        "boxscore_format_or_identity": 3,
+        "school_identity": 1,
+        "source_date": 1
+      },
+      "error_classes": {
+        "SourceError": 4,
+        "TeamIdentityConflict": 1
+      }
+    },
+    {
+      "conference": "littleeast",
+      "sport": "baseball",
+      "scheduled": 306,
+      "finished": 274,
+      "with_boxscore": 274,
+      "source_errors": [],
+      "attempted": 274,
+      "parsed": 229,
+      "calendar_scores_validated": 229,
+      "independent_totals_validated": 229,
+      "identity_validated": 202,
+      "accepted": 202,
+      "rejected": 72,
+      "accepted_prepared_lines": 4844,
+      "accepted_recoveries": 1,
+      "error_categories": {
+        "boxscore_format_or_identity": 43,
+        "missing_cached_response": 1,
+        "roster_identity": 27,
+        "source_date": 1
+      },
+      "error_classes": {
+        "SourceError": 72
+      }
+    },
+    {
+      "conference": "nescac",
+      "sport": "baseball",
+      "scheduled": 288,
+      "finished": 271,
+      "with_boxscore": 271,
+      "source_errors": [],
+      "attempted": 271,
+      "parsed": 266,
+      "calendar_scores_validated": 266,
+      "independent_totals_validated": 266,
+      "identity_validated": 265,
+      "accepted": 265,
+      "rejected": 6,
+      "accepted_prepared_lines": 6314,
+      "accepted_recoveries": 0,
+      "error_categories": {
+        "boxscore_format_or_identity": 4,
+        "roster_identity": 1,
+        "source_date": 1
+      },
+      "error_classes": {
+        "SourceError": 6
+      }
+    },
+    {
+      "conference": "newmac",
+      "sport": "baseball",
+      "scheduled": 295,
+      "finished": 268,
+      "with_boxscore": 268,
+      "source_errors": [],
+      "attempted": 268,
+      "parsed": 210,
+      "calendar_scores_validated": 210,
+      "independent_totals_validated": 210,
+      "identity_validated": 207,
+      "accepted": 207,
+      "rejected": 61,
+      "accepted_prepared_lines": 4911,
+      "accepted_recoveries": 1,
+      "error_categories": {
+        "boxscore_format_or_identity": 17,
+        "missing_cached_response": 40,
+        "roster_identity": 3,
+        "source_date": 1
+      },
+      "error_classes": {
+        "SourceError": 61
+      }
+    },
+    {
+      "conference": "njac",
+      "sport": "baseball",
+      "scheduled": 315,
+      "finished": 314,
+      "with_boxscore": 314,
+      "source_errors": [],
+      "attempted": 314,
+      "parsed": 265,
+      "calendar_scores_validated": 265,
+      "independent_totals_validated": 265,
+      "identity_validated": 249,
+      "accepted": 249,
+      "rejected": 65,
+      "accepted_prepared_lines": 5982,
+      "accepted_recoveries": 1,
+      "error_categories": {
+        "boxscore_format_or_identity": 48,
+        "roster_identity": 16,
+        "source_date": 1
+      },
+      "error_classes": {
+        "SourceError": 65
+      }
+    },
+    {
+      "conference": "odac",
+      "sport": "baseball",
+      "scheduled": 371,
+      "finished": 338,
+      "with_boxscore": 338,
+      "source_errors": [],
+      "attempted": 338,
+      "parsed": 327,
+      "calendar_scores_validated": 327,
+      "independent_totals_validated": 327,
+      "identity_validated": 299,
+      "accepted": 299,
+      "rejected": 39,
+      "accepted_prepared_lines": 7903,
+      "accepted_recoveries": 0,
+      "error_categories": {
+        "boxscore_format_or_identity": 11,
+        "roster_identity": 28
+      },
+      "error_classes": {
+        "SourceError": 39
+      }
+    },
+    {
+      "conference": "wiac",
+      "sport": "baseball",
+      "scheduled": 219,
+      "finished": 219,
+      "with_boxscore": 218,
+      "source_errors": [],
+      "attempted": 219,
+      "parsed": 138,
+      "calendar_scores_validated": 138,
+      "independent_totals_validated": 138,
+      "identity_validated": 126,
+      "accepted": 126,
+      "rejected": 93,
+      "accepted_prepared_lines": 3440,
+      "accepted_recoveries": 0,
+      "error_categories": {
+        "boxscore_format_or_identity": 76,
+        "missing_boxscore_url": 1,
+        "missing_cached_response": 2,
+        "roster_identity": 12,
+        "source_date": 2
+      },
+      "error_classes": {
+        "SourceError": 93
+      }
+    },
+    {
+      "conference": "cciw",
+      "sport": "softball",
+      "scheduled": 290,
+      "finished": 284,
+      "with_boxscore": 279,
+      "source_errors": [
+        {
+          "date": "2026-03-25T13:00:00",
+          "error": "Final calendar event 88185 is missing its final scores.",
+          "record_index": 116,
+          "source_id": 88185,
+          "source_url": "https://cciw.org/calendar.aspx?path=softball"
+        },
+        {
+          "date": "2026-03-25T15:00:00",
+          "error": "Final calendar event 88186 is missing its final scores.",
+          "record_index": 118,
+          "source_id": 88186,
+          "source_url": "https://cciw.org/calendar.aspx?path=softball"
+        }
+      ],
+      "attempted": 284,
+      "parsed": 279,
+      "calendar_scores_validated": 278,
+      "independent_totals_validated": 278,
+      "identity_validated": 230,
+      "accepted": 230,
+      "rejected": 54,
+      "accepted_prepared_lines": 4433,
+      "accepted_recoveries": 5,
+      "error_categories": {
+        "boxscore_format_or_identity": 1,
+        "calendar_score_or_totals": 1,
+        "missing_boxscore_url": 2,
+        "roster_identity": 48,
+        "source_date": 2
+      },
+      "error_classes": {
+        "SourceError": 54
+      }
+    },
+    {
+      "conference": "centennial",
+      "sport": "softball",
+      "scheduled": 309,
+      "finished": 279,
+      "with_boxscore": 279,
+      "source_errors": [],
+      "attempted": 279,
+      "parsed": 269,
+      "calendar_scores_validated": 268,
+      "independent_totals_validated": 268,
+      "identity_validated": 265,
+      "accepted": 265,
+      "rejected": 14,
+      "accepted_prepared_lines": 4925,
+      "accepted_recoveries": 1,
+      "error_categories": {
+        "calendar_score_or_totals": 1,
+        "roster_identity": 3,
+        "source_date": 10
+      },
+      "error_classes": {
+        "SourceError": 14
+      }
+    },
+    {
+      "conference": "empire8",
+      "sport": "softball",
+      "scheduled": 332,
+      "finished": 310,
+      "with_boxscore": 310,
+      "source_errors": [],
+      "attempted": 310,
+      "parsed": 291,
+      "calendar_scores_validated": 291,
+      "independent_totals_validated": 291,
+      "identity_validated": 287,
+      "accepted": 287,
+      "rejected": 23,
+      "accepted_prepared_lines": 5894,
+      "accepted_recoveries": 7,
+      "error_categories": {
+        "boxscore_format_or_identity": 14,
+        "roster_identity": 4,
+        "source_date": 5
+      },
+      "error_classes": {
+        "SourceError": 23
+      }
+    },
+    {
+      "conference": "liberty",
+      "sport": "softball",
+      "scheduled": 268,
+      "finished": 237,
+      "with_boxscore": 237,
+      "source_errors": [],
+      "attempted": 237,
+      "parsed": 228,
+      "calendar_scores_validated": 225,
+      "independent_totals_validated": 225,
+      "identity_validated": 222,
+      "accepted": 222,
+      "rejected": 15,
+      "accepted_prepared_lines": 4028,
+      "accepted_recoveries": 0,
+      "error_categories": {
+        "boxscore_format_or_identity": 9,
+        "calendar_score_or_totals": 3,
+        "roster_identity": 3
+      },
+      "error_classes": {
+        "SourceError": 15
+      }
+    },
+    {
+      "conference": "littleeast",
+      "sport": "softball",
+      "scheduled": 313,
+      "finished": 269,
+      "with_boxscore": 269,
+      "source_errors": [
+        {
+          "date": "2026-03-14T14:30:00",
+          "error": "Finished calendar event 61615 is missing its away participant identity.",
+          "record_index": 30,
+          "source_id": 61615,
+          "source_url": "https://littleeast.com/calendar.aspx?path=softball"
+        }
+      ],
+      "attempted": 269,
+      "parsed": 218,
+      "calendar_scores_validated": 218,
+      "independent_totals_validated": 218,
+      "identity_validated": 182,
+      "accepted": 182,
+      "rejected": 87,
+      "accepted_prepared_lines": 3426,
+      "accepted_recoveries": 0,
+      "error_categories": {
+        "boxscore_format_or_identity": 45,
+        "missing_cached_response": 4,
+        "roster_identity": 36,
+        "source_date": 2
+      },
+      "error_classes": {
+        "SourceError": 87
+      }
+    },
+    {
+      "conference": "nescac",
+      "sport": "softball",
+      "scheduled": 307,
+      "finished": 293,
+      "with_boxscore": 293,
+      "source_errors": [],
+      "attempted": 293,
+      "parsed": 288,
+      "calendar_scores_validated": 288,
+      "independent_totals_validated": 288,
+      "identity_validated": 283,
+      "accepted": 283,
+      "rejected": 10,
+      "accepted_prepared_lines": 5335,
+      "accepted_recoveries": 0,
+      "error_categories": {
+        "boxscore_format_or_identity": 4,
+        "roster_identity": 5,
+        "source_date": 1
+      },
+      "error_classes": {
+        "SourceError": 10
+      }
+    },
+    {
+      "conference": "newmac",
+      "sport": "softball",
+      "scheduled": 333,
+      "finished": 305,
+      "with_boxscore": 305,
+      "source_errors": [
+        {
+          "date": "2026-03-16T10:00:00",
+          "error": "Finished calendar event 75111 is missing its home participant identity.",
+          "record_index": 65,
+          "source_id": 75111,
+          "source_url": "https://newmacsports.com/calendar.aspx?path=softball"
+        }
+      ],
+      "attempted": 305,
+      "parsed": 251,
+      "calendar_scores_validated": 251,
+      "independent_totals_validated": 251,
+      "identity_validated": 251,
+      "accepted": 251,
+      "rejected": 54,
+      "accepted_prepared_lines": 4727,
+      "accepted_recoveries": 0,
+      "error_categories": {
+        "boxscore_format_or_identity": 17,
+        "missing_cached_response": 37
+      },
+      "error_classes": {
+        "SourceError": 54
+      }
+    },
+    {
+      "conference": "njac",
+      "sport": "softball",
+      "scheduled": 305,
+      "finished": 305,
+      "with_boxscore": 305,
+      "source_errors": [],
+      "attempted": 305,
+      "parsed": 258,
+      "calendar_scores_validated": 258,
+      "independent_totals_validated": 258,
+      "identity_validated": 243,
+      "accepted": 243,
+      "rejected": 62,
+      "accepted_prepared_lines": 4702,
+      "accepted_recoveries": 0,
+      "error_categories": {
+        "boxscore_format_or_identity": 45,
+        "roster_identity": 15,
+        "source_date": 2
+      },
+      "error_classes": {
+        "SourceError": 62
+      }
+    },
+    {
+      "conference": "odac",
+      "sport": "softball",
+      "scheduled": 338,
+      "finished": 330,
+      "with_boxscore": 330,
+      "source_errors": [
+        {
+          "date": "2026-03-02T14:00:00",
+          "error": "Finished calendar event 161303 is missing its home participant identity.",
+          "record_index": 58,
+          "source_id": 161303,
+          "source_url": "https://odaconline.com/calendar.aspx?path=softball"
+        },
+        {
+          "date": "2026-03-02T16:00:00",
+          "error": "Finished calendar event 161304 is missing its home participant identity.",
+          "record_index": 59,
+          "source_id": 161304,
+          "source_url": "https://odaconline.com/calendar.aspx?path=softball"
+        },
+        {
+          "date": "2026-03-06T13:30:00",
+          "error": "Finished calendar event 161323 is missing its home participant identity.",
+          "record_index": 75,
+          "source_id": 161323,
+          "source_url": "https://odaconline.com/calendar.aspx?path=softball"
+        },
+        {
+          "date": "2026-05-28T11:00:00",
+          "error": "Finished calendar event 164339 is missing its away participant identity.",
+          "record_index": 341,
+          "source_id": 164339,
+          "source_url": "https://odaconline.com/calendar.aspx?path=softball"
+        },
+        {
+          "date": "2026-05-29T13:30:00",
+          "error": "Finished calendar event 164344 is missing its away participant identity.",
+          "record_index": 342,
+          "source_id": 164344,
+          "source_url": "https://odaconline.com/calendar.aspx?path=softball"
+        }
+      ],
+      "attempted": 330,
+      "parsed": 319,
+      "calendar_scores_validated": 319,
+      "independent_totals_validated": 319,
+      "identity_validated": 269,
+      "accepted": 269,
+      "rejected": 61,
+      "accepted_prepared_lines": 5643,
+      "accepted_recoveries": 0,
+      "error_categories": {
+        "boxscore_format_or_identity": 8,
+        "missing_cached_response": 1,
+        "roster_identity": 50,
+        "source_date": 2
+      },
+      "error_classes": {
+        "SourceError": 61
+      }
+    },
+    {
+      "conference": "wiac",
+      "sport": "softball",
+      "scheduled": 265,
+      "finished": 265,
+      "with_boxscore": 265,
+      "source_errors": [],
+      "attempted": 265,
+      "parsed": 185,
+      "calendar_scores_validated": 184,
+      "independent_totals_validated": 184,
+      "identity_validated": 161,
+      "accepted": 161,
+      "rejected": 104,
+      "accepted_prepared_lines": 3205,
+      "accepted_recoveries": 0,
+      "error_categories": {
+        "boxscore_format_or_identity": 78,
+        "calendar_score_or_totals": 1,
+        "missing_cached_response": 2,
+        "roster_identity": 23
+      },
+      "error_classes": {
+        "SourceError": 104
+      }
+    }
+  ],
+  "manifest_sha256": "c03902847ec3187bb242fc23a006369708918c02d26c134b88dc1d50bd1d8eb0"
+}

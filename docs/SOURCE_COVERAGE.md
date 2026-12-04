@@ -1,38 +1,36 @@
 # Source coverage and validation
 
-Checked December 4, 2026, against official 2026 school and conference pages. Baseball and softball use separate memberships, rosters, and statistics.
+- Checked December 4, 2026, against captured official 2026 conference and school sources. Baseball and softball have separate season memberships, rosters, and statistics.
 
-## Membership and rosters
+## Membership and player identities
 
-- Ten conference organizations: Liberty League, NESCAC, Centennial, NEWMAC, ODAC, WIAC, CCIW, Empire 8, NJAC, and Little East.
-- All 193 registered memberships match 20 official sport-specific standings: 96 baseball and 97 softball programs.
-- 191 available complete rosters provide 5,816 athlete identities. Of these, 187 rosters have complete positions; four contain six athletes whose positions remain unpublished.
-- NJCU baseball and softball roster URLs redirect to a different school's Gameday page. Both remain blocked; no roster is substituted.
-- Six players retain `UNK` with explicit opt-in. They appear as pending and cannot be drafted. School biography recovery checks exact athlete identity, sport, and season before supplying a position.
-- A database may retain additional athletes with historical records who are absent from a currently published roster. Imports report these identities and preserve their history for review.
-
-The [roster manifest](../league/source_fixtures/roster_audit2026/manifest.json) records every membership, roster source, response digest, photo count, biography recovery, pending position, and blocked school. All 191 available rosters replay offline. Captured images are source URLs; the UI retains names and initials when remote images fail.
-
-The [NCSA baseball directory](https://www.ncsasports.org/baseball/division-3-colleges), [NCSA softball directory](https://www.ncsasports.org/softball/division-3-colleges), and [D3baseball conference directory](https://www.d3baseball.com/conferences) are discovery references. Their school/conference labels do not establish season membership. Add conferences through official standings and the rerunnable discovery workflow.
+- Ten configured conferences provide twenty sport-specific feeds: Liberty, NESCAC, Centennial, NEWMAC, ODAC, WIAC, CCIW, Empire 8, NJAC, and Little East.
+- The catalog contains 193 verified annual memberships: 96 baseball and 97 softball programs.
+- Published roster sources provide 5,816 identities across 191 available programs. Verified played-athlete statistics add 43 season identities, for a frozen audit catalog of 5,859 players: 3,822 baseball and 2,037 softball.
+- Forty-nine players retain `UNK` positions and remain ineligible for drafting. A season identity can support historical game matching without an invented position.
+- NJCU baseball and softball roster sources remain unavailable and are blocked rather than replaced with another school. Statistics supplements parsed 189 of 193 program sources; the two Sage and two NJCU statistics routes remain blocked.
+- Ninety-three statistics rows across 21 programs lack verified biography links. Those rows are not proof of 93 distinct missing athletes and are not guessed into the catalog.
+- [Roster source evidence](../league/source_fixtures/roster_audit2026/manifest.json) records official membership/roster URLs, capture digests, biography recovery, and unavailable sources. Athlete images use available source URLs with initials as a fallback.
 
 ## Games and statistics
 
-The twenty full-year calendar feeds contain 6,091 valid scheduled entries, including 5,677 finals and 5,666 finals with a box-score URL. Seven invalid final events lack a usable opponent identity and are reported separately. Counts are per feed; a physical game can appear in multiple conferences.
+- Full-year calendars contain **6,088 valid scheduled contexts, 5,675 finals, and 5,664 finals with box-score URLs**. Nine malformed final records remain quarantined; one exact duplicate is retained in provenance.
+- Counts are per conference/sport event context. A physical game can appear in more than one conference.
 
-An independent bounded audit checks the earliest five final games from each conference/sport feed:
-
-| Check | Result |
+| Full offline source audit | Result |
 | --- | ---: |
-| Sampled games | 100 |
-| Complete batting and pitching tables parsed | 94 |
-| Calendar scores and selected-conference roster identities validated | 77 |
-| Rejected with explicit reasons | 23 |
-| Baseball validated / rejected | 36 / 14 |
-| Softball validated / rejected | 41 / 9 |
+| Final contexts attempted | 5,675 |
+| Adapter payloads parsed | 5,086 |
+| Calendar scores and independent totals validated | 5,079 |
+| Complete roster identity preparation accepted | 4,737 |
+| Rejected with recorded reasons | 938 |
+| Accepted player-log rows prepared | 104,731 |
+| Accepted official-school recoveries | 21 |
 
-Rejections include conflicting dates/opponents, contradictory published totals, unsupported or incomplete player identities, and broken links. The importer does not guess a matching player or coerce malformed fields to zero. See the [game coverage report](validation/GAME_COVERAGE.md) for exact events, expected outcomes, and reproduction.
-
-The captured parser suite independently checks table totals and selected player statistics. `backtest_season` separately compares imported game aggregates against published cumulative statistics. **A fully reconciled 2026 season has not been established across all ten conferences.** A sample pass, calendar count, or parsed roster does not establish complete season scoring. Review ingestion and cumulative reports before starting a real scoring season.
+- All twenty feeds completed with no unexpected exceptions. Rejections include unresolved player identities, unrecognized school displays, unavailable captures, contradictory dates/opponents, and published score conflicts. The importer does not guess players or coerce malformed statistics to zero.
+- [Full-season audit](validation/FULL_SEASON_AUDIT.md) provides per-feed counts, failure categories, concrete source URLs, reproduction commands, and a sanitized compressed manifest containing every outcome.
+- The [bounded fixture report](validation/GAME_COVERAGE.md) documents the separate earliest-five-per-feed regression corpus. It is not the full-season import result.
+- Read-only source validation, actual database application, and independent cumulative reconciliation are separate checks. A fully reconciled 2026 season across all ten conferences has not been established.
 
 ## Reproduce source checks
 
@@ -43,6 +41,5 @@ uv run python manage.py restore_source_cache --manifest league/source_fixtures/r
 uv run python manage.py restore_source_cache --manifest league/source_fixtures/game_coverage2026/manifest.json --cache-dir .local/captures
 ```
 
-Set `FANTASY_SOURCE_OFFLINE=1` to forbid HTTP and browser fallback requests. Use a separate `FANTASY_DATABASE_PATH` for import/backtest experiments. Captures verify SHA-256 and requested/final URL provenance before replay.
-
-For a new season, follow the [catalog maintenance skill](../skills/catalog-maintenance/SKILL.md). Configure source templates with `setup_catalog --sources-only`, discover the explicit year, inspect the report, then apply verified memberships and rosters. Membership removals need an explicit reviewed flag. Source-wide edits belong to the meta commissioner; league commissioners can submit data issues without changing shared records.
+- Set `FANTASY_SOURCE_OFFLINE=1` to forbid HTTP and browser fallback. Use a separate `FANTASY_DATABASE_PATH` for experiments. Cache replay verifies response checksums and requested/final URL identities.
+- Source maintenance belongs to the meta commissioner. Follow the [catalog maintenance workflow](../skills/catalog-maintenance/SKILL.md) for new seasons, official discovery, captured proof, validation, and application. Discovery directories alone do not establish annual conference membership.
