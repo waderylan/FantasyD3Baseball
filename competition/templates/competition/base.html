@@ -13,12 +13,13 @@
 {% if user.is_authenticated %}
 <button class="nav-toggle" type="button" aria-controls="navigation" aria-expanded="false">Menu</button>
 <nav class="sidebar" id="navigation" aria-label="Main navigation">
-  <a class="brand" href="{% url 'competition:leagues' %}">Fantasy D3 Baseball</a>
+  <a class="brand" href="{% url 'competition:leagues' %}">Fantasy D3</a>
   {% if league %}
-  <div class="league-name">{{ league.name }}<small>{{ league.season }} season</small></div>
+  <div class="league-name">{{ league.name }}<small>{{ league.season }} {{ league.get_sport_display }}</small></div>
   <a href="{% url 'competition:overview' league.id %}">Overview</a>
   {% if my_team %}<a href="{% url 'competition:roster' league.id my_team.id %}">My roster</a>{% endif %}
   <a href="{% url 'competition:players' league.id %}">Players</a>
+  <a href="{% url 'competition:coaches' league.id %}">Coaches</a>
   <a href="{% url 'competition:draft' league.id %}">Draft</a>
   <a href="{% url 'competition:schedule' league.id %}">Fantasy schedule</a>
   <a href="{% url 'competition:standings' league.id %}">Standings</a>
@@ -29,6 +30,8 @@
   {% if is_commissioner %}<a class="commissioner" href="{% url 'competition:settings' league.id %}">Commissioner</a>{% endif %}
   {% endif %}
   <div class="nav-bottom"><a href="{% url 'competition:leagues' %}">My leagues</a><span>{{ user.username }}</span>
+  {% if league and my_team %}<a href="{% url 'competition:team_settings' league.id %}">Team settings</a>{% endif %}
+  <a href="{% url 'competition:password' %}">Change password</a>
   <form action="{% url 'competition:logout' %}" method="post">{% csrf_token %}<button class="nav-logout">Log out</button></form></div>
 </nav>
 {% endif %}

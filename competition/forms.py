@@ -16,6 +16,7 @@ class RegisterForm(UserCreationForm):
 class LeagueForm(forms.Form):
     name = forms.CharField(max_length=100, label='League name')
     team_name = forms.CharField(max_length=100, label='Your team name')
+    sport = forms.ChoiceField(choices=[('baseball', 'Baseball'), ('softball', 'Softball')])
     season = forms.IntegerField(min_value=2020, max_value=2100, initial=datetime.date.today().year)
     conferences = forms.ModelMultipleChoiceField(queryset=Conference.objects.all(), widget=forms.CheckboxSelectMultiple)
     roster_size = forms.IntegerField(min_value=1, max_value=18, initial=18,
@@ -24,6 +25,10 @@ class LeagueForm(forms.Form):
 
 class JoinForm(forms.Form):
     team_name = forms.CharField(max_length=100, label='Your team name')
+
+
+class TeamSettingsForm(forms.Form):
+    name = forms.CharField(max_length=100, label='Team name')
 
 
 class InviteForm(forms.Form):

@@ -1,6 +1,6 @@
 {% extends 'competition/base.html' %}
 {% block content %}
-<h1>Fantasy D3 Baseball</h1><p>Log in to manage your teams and leagues.</p>
+<h1>Fantasy D3</h1><p>Baseball and softball leagues with your friends.</p>
 <div class="panel"><form method="post">{% csrf_token %}{{ form.as_p }}<input type="hidden" name="next" value="{{ next }}"><button>Log in</button></form></div>
-<p><a href="{% url 'competition:register' %}">Create account</a></p>
+<p><a href="{% url 'competition:register' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Create account</a></p>
 {% endblock %}

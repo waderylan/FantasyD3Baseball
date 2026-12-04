@@ -12,6 +12,7 @@ from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 
 from league.models import Coach, Player, RealGame, ScheduledGame, SLOT_CHOICES, SLOT_LIMITS
@@ -46,6 +47,13 @@ def error_message(request, exc):
     messages.error(request, ' '.join(exc.messages))
 
 
+def posted_id(request, key):
+    raw = request.POST.get(key, '')
+    if not raw.isascii() or not raw.isdigit() or len(raw) > 18 or int(raw) < 1:
+        raise Http404
+    return int(raw)
+
+
 def commissioner(request, league):
     if league.commissioner_id != request.user.pk:
         raise PermissionDenied
@@ -62,8 +70,11 @@ def filtered_players(request, qs):
         qs = qs.filter(Q(first_name__icontains=word) | Q(last_name__icontains=word))
     if request.GET.get('position') in {'C', 'IF', 'OF', 'P'}:
         qs = qs.filter(position=request.GET['position'])
-    if request.GET.get('school', '').isdigit():
-        qs = qs.filter(real_team_id=int(request.GET['school']))
+    school_id = request.GET.get('school', '')
+    if school_id:
+        if not school_id.isascii() or not school_id.isdigit() or len(school_id) > 18:
+            return qs.none()
+        qs = qs.filter(real_team_id=int(school_id))
     return qs
 
 
@@ -75,13 +86,19 @@ def leagues(request):
 
 def register(request):
     if request.user.is_authenticated:
+        next_url = request.GET.get('next', '')
+        if url_has_allowed_host_and_scheme(next_url, allowed_hosts={request.get_host()}, require_https=request.is_secure()):
+            return redirect(next_url)
         return redirect('competition:leagues')
     form = forms.RegisterForm(request.POST or None)
     if request.method == 'POST' and form.is_valid():
         user = form.save()
         login(request, user)
+        next_url = request.POST.get('next', '')
+        if url_has_allowed_host_and_scheme(next_url, allowed_hosts={request.get_host()}, require_https=request.is_secure()):
+            return redirect(next_url)
         return redirect('competition:leagues')
-    return render(request, 'competition/form.html', {'form': form, 'title': 'Create account', 'button': 'Create account'})
+    return render(request, 'competition/form.html', {'form': form, 'title': 'Create account', 'button': 'Create account', 'next': request.GET.get('next', '')})
 
 
 @login_required
@@ -208,7 +225,7 @@ def draft_action(request, league, action):
                 raise ValidationError([str(e) for errors in form.errors.values() for e in errors])
             services.start_draft(league, actor=request.user, **form.cleaned_data)
         elif action == 'pick':
-            player = get_object_or_404(services.eligible_players(league), pk=request.POST.get('player_id', '0'))
+            player = get_object_or_404(services.eligible_players(league), pk=posted_id(request, 'player_id'))
             try:
                 expected = int(request.POST.get('expected_pick', ''))
             except ValueError:
@@ -283,7 +300,7 @@ def settings_view(request, league):
             messages.success(request, 'Player pool saved.')
             return redirect('competition:settings', league_id=league.pk)
         if action == 'freeze':
-            week = get_object_or_404(league.weeks, pk=request.POST.get('week_id', '0'))
+            week = get_object_or_404(league.weeks, pk=posted_id(request, 'week_id'))
             services.freeze_week(week, actor=request.user)
             messages.success(request, 'Lineups locked for this week.')
             return redirect('competition:settings', league_id=league.pk)
@@ -345,7 +362,7 @@ def disputes(request, league):
         action = request.POST.get('action', 'submit')
         try:
             if action in {'approve', 'deny', 'cancel'}:
-                dispute = get_object_or_404(StatDispute, league=league, pk=request.POST.get('dispute_id', '0'))
+                dispute = get_object_or_404(StatDispute, league=league, pk=posted_id(request, 'dispute_id'))
                 if action == 'cancel':
                     services.cancel_dispute(dispute, actor=request.user)
                 else:
@@ -362,3 +379,45 @@ def disputes(request, league):
             else:
                 error_message(request, exc)
     return render_league(request, 'disputes', form=form, kind=kind, disputes=StatDispute.objects.filter(league=league).select_related('player', 'game__away_team', 'game__home_team', 'team'))
+
+
+@member
+def team_settings(request, league):
+    if request.team is None:
+        raise PermissionDenied
+    form = forms.TeamSettingsForm(request.POST or None, initial={'name': request.team.name})
+    if request.method == 'POST' and form.is_valid():
+        try:
+            services.update_team_name(request.team, actor=request.user, **form.cleaned_data)
+            messages.success(request, 'Team name saved.')
+            return redirect('competition:team_settings', league_id=league.pk)
+        except ValidationError as exc:
+            form.add_error(None, exc)
+    return render_league(request, 'team_settings', form=form)
+
+
+@member
+def coaches(request, league):
+    from .models import CoachRosterEntry
+    owned = {entry.coach_id: entry.team for entry in CoachRosterEntry.objects.filter(league=league, released_at__isnull=True).select_related('team')}
+    rows = [{'coach': coach, 'team': owned.get(coach.pk), 'points': scoring.coach_points(coach, league)} for coach in services.eligible_coaches(league)]
+    return render_league(request, 'coaches', rows=rows)
+
+
+@member
+@require_POST
+def coach_action(request, league, coach_id, action):
+    if request.team is None:
+        raise PermissionDenied
+    coach = get_object_or_404(services.eligible_coaches(league), pk=coach_id)
+    try:
+        if action == 'add':
+            services.add_coach(request.team, coach, actor=request.user)
+        elif action == 'drop':
+            services.drop_coach(request.team, coach, actor=request.user)
+        else:
+            raise Http404
+        messages.success(request, 'Coach roster updated.')
+    except ValidationError as exc:
+        error_message(request, exc)
+    return redirect('competition:coaches', league_id=league.pk)
