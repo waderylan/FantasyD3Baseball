@@ -24,6 +24,7 @@ uv run python manage.py runserver
 - Demo leagues and sample conferences are isolated and read-only. Never use real league data in public demos.
 - Add regression tests for authorization, ingestion, scoring, roster transactions, and drafting changes.
 - Do not connect to or deploy to PythonAnywhere during development.
+- Deployment and CI are deferred. Run checks locally; keep hosted workflows manual-only and do not dispatch them.
 - Do not commit secrets, databases, local snapshots, or downloaded browser state.
 - Commit subjects need a body with 1–4 `-` bullets describing the change.
 - Keep CLAUDE.md as the single line `@AGENTS.md`.

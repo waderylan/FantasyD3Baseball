@@ -63,4 +63,4 @@ After backing up the destination, an authorized operator can import the trusted 
 
 ## Automation
 
-CI runs schema checks, tests, and production static collection. Capture workflows run only when manually dispatched and produce artifacts. They do not send to PythonAnywhere or restart a hosted service. Review artifact coverage before any separately authorized send or deployment.
+CI and deployment are deferred. Workflows are manual-only and are not part of current validation. Run schema checks, tests, and static collection locally. Capture workflows remain saved as operator references; do not dispatch them during this work. They do not send to PythonAnywhere or restart a hosted service.
