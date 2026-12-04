@@ -35,24 +35,32 @@ class Command(BaseCommand):
                 self._seed_programs(conference, slug, sport, season)
 
     def _seed_programs(self, conference, slug, sport, season):
-            count = 0
-            for name, abbreviation, domain in conference_teams(slug, sport):
-                team = RealTeam.objects.filter(abbreviation=abbreviation, sport=sport).first()
-                if team is None:
-                    team = RealTeam.objects.filter(name__iexact=name, sport=sport).first()
-                if team is None:
-                    team = RealTeam(name=name, abbreviation=abbreviation, sport=sport)
-                team.conference = conference
-                team.aliases = list(dict.fromkeys([*team.aliases, *school_aliases(name, abbreviation)]))
-                if not team.roster_url:
-                    team.roster_url = f'https://{domain}/sports/{sport}/roster/{{season}}'
-                team.save()
-                membership, created = ConferenceMembership.objects.get_or_create(
-                    team=team, season=season,
-                    defaults={'conference': conference, 'sport': sport,
-                              'source_url': conference.roster_directory_url.replace('path=baseball', f'path={sport}')},
-                )
-                if not created and membership.conference_id != conference.pk:
-                    raise CommandError(f'{team} already belongs to another conference in {season}.')
-                count += 1
-            self.stdout.write(f'{conference.name}: {count} {sport} programs configured for {season}.')
+        count = 0
+        for name, abbreviation, domain in conference_teams(slug, sport):
+            team = RealTeam.objects.filter(abbreviation=abbreviation, sport=sport).first()
+            if team is None:
+                named = list(RealTeam.objects.filter(name__iexact=name, sport=sport))
+                if len(named) > 1:
+                    raise CommandError(f'Multiple existing programs match {name}; reconcile their identities first.')
+                team = named[0] if named else None
+            if team is None:
+                team = RealTeam(name=name, abbreviation=abbreviation, sport=sport)
+            if RealTeam.objects.filter(name__iexact=name, sport=sport).exclude(pk=team.pk).exists():
+                raise CommandError(f'The canonical name and abbreviation for {name} identify different programs.')
+            previous_labels = [team.name, team.abbreviation]
+            # Keep stable wire identities across independently seeded databases,
+            # while retaining the original row and every statistics reference.
+            team.name, team.abbreviation, team.conference = name, abbreviation, conference
+            team.aliases = list(dict.fromkeys([*team.aliases, *previous_labels, *school_aliases(name, abbreviation)]))
+            if not team.roster_url:
+                team.roster_url = f'https://{domain}/sports/{sport}/roster/{{season}}'
+            team.save()
+            membership, created = ConferenceMembership.objects.get_or_create(
+                team=team, season=season,
+                defaults={'conference': conference, 'sport': sport,
+                          'source_url': conference.roster_directory_url.replace('path=baseball', f'path={sport}')},
+            )
+            if not created and (membership.conference_id != conference.pk or membership.sport != sport):
+                raise CommandError(f'{team} already has conflicting conference or sport membership in {season}.')
+            count += 1
+        self.stdout.write(f'{conference.name}: {count} {sport} programs configured for {season}.')

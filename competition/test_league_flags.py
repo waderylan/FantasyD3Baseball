@@ -1,4 +1,5 @@
 import datetime
+from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
@@ -12,7 +13,9 @@ from .operations_models import default_features
 
 
 class CoachFlagTests(TestCase):
-    def test_disabling_coaches_preserves_locked_week_and_removes_future_coach(self):
+    @patch('django.utils.timezone.now')
+    def test_disabling_coaches_preserves_locked_week_and_removes_future_coach(self, now):
+        now.return_value = timezone.make_aware(datetime.datetime(2026, 12, 4, 12))
         owner = get_user_model().objects.create_user(username='coach-control')
         conference = Conference.objects.create(name='Source Conference', slug='coach-source')
         home = RealTeam.objects.create(name='Home School', abbreviation='HOM', conference=conference)

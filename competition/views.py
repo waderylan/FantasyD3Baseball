@@ -44,9 +44,11 @@ def member(view):
         if getattr(request, 'demo_mode', False):
             return redirect('competition:overview', league_id=request.demo_league_id)
         team = league.teams.filter(owner=request.user).first()
-        if team is None and league.commissioner_id != request.user.pk and not request.user.is_superuser:
+        from fantasy_baseball.admin_site import is_meta_admin
+        may_inspect = request.user.is_superuser and is_meta_admin(request.user)
+        if team is None and league.commissioner_id != request.user.pk and not may_inspect:
             raise Http404('League not found.')
-        request.inspection_mode = team is None and request.user.is_superuser
+        request.inspection_mode = team is None and may_inspect
         request.league, request.team = league, team
         return view(request, league, *args, **kwargs)
     return wrapped

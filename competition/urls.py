@@ -46,5 +46,8 @@ urlpatterns = [
 from .preparation_urls import urlpatterns as preparation_patterns
 urlpatterns += preparation_patterns
 
+from .catalog_request_urls import urlpatterns as catalog_request_patterns
+urlpatterns += catalog_request_patterns
+
 from .landing_urls import urlpatterns as landing_patterns
 urlpatterns = landing_patterns + urlpatterns

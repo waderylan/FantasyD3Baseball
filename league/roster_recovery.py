@@ -134,7 +134,7 @@ def fetch_rendered_roster(url, *, season, sport, capture_dir=None):
     try:
         from playwright.sync_api import Error as BrowserError, sync_playwright
     except ImportError as exc:
-        raise SourceError('Browser recovery requires uv sync --extra dev.') from exc
+        raise SourceError('Browser recovery requires uv sync --group dev.') from exc
     url = canonical_url(url)
     _public_url(url)
     try:

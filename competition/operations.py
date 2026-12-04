@@ -52,7 +52,7 @@ def _admin(league, actor):
 
 
 def _site_admin(actor):
-    if actor is None or not actor.is_authenticated or not get_user_model().objects.filter(pk=actor.pk, is_active=True, is_superuser=True).exists():
+    if actor is None or not actor.is_authenticated or not get_user_model().objects.filter(pk=actor.pk, is_active=True, is_staff=True, is_superuser=True).exists():
         raise PermissionDenied('Only the site administrator can do this.')
 
 
