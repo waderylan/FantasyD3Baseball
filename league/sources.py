@@ -371,11 +371,12 @@ def _calendar_event(event, *, conference_slug, source_url, start, end, sport):
     if unresolved:
         item['unresolved_sides'] = unresolved
     for side, source_team in [('away', away), ('home', home)]:
-        from league.catalog_sources import SOURCE_HOST_ALIASES
+        from league.catalog_sources import SOURCE_HOST_ALIASES, SOURCE_NAME_ALIASES
         athletics_host = (urllib.parse.urlsplit(source_team.get('athletics_website') or '').hostname or '').lower().removeprefix('www.')
         item[side + '_source'] = {
             'aliases': list(dict.fromkeys([*(str(source_team[key]) for key in ('short_display', 'schedule_display', 'abbreviation', 'statcrew_team_id') if source_team.get(key)),
-                                           *SOURCE_HOST_ALIASES.get(athletics_host, [])])),
+                                           *SOURCE_HOST_ALIASES.get(athletics_host, []),
+                                           *SOURCE_NAME_ALIASES.get(normalize_name(source_team.get('title') or ''), [])])),
             'logo_url': urllib.parse.urljoin(source_url, (source_team.get('image') or {}).get('url', '')) if (source_team.get('image') or {}).get('url') else '',
             'athletics_url': source_team.get('athletics_website') or '',
         }

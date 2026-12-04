@@ -22,6 +22,17 @@ FIXTURE_ROOT = Path(__file__).parent / 'source_fixtures' / '2026'
 
 
 class CapturedSourceTests(SimpleTestCase):
+    def test_school_name_alias_keeps_jwu_campuses_separate(self):
+        event = {'id': 1, 'date': '2026-03-01T12:00:00', 'location_indicator': 'H',
+                 'school': {'title': 'Clark University'}, 'opponent': {'title': 'Johnson & Wales (N.C.)'}}
+        game = parse_calendar_json(json.dumps([event]), conference_slug='test', source_url='https://example.org',
+                                   start=dt.date(2026, 1, 1), end=dt.date(2026, 12, 31))[0]
+        self.assertIn('Johnson & Wales (Charlotte)', game['away_source']['aliases'])
+        event['opponent']['title'] = 'Johnson & Wales (RI)'
+        game = parse_calendar_json(json.dumps([event]), conference_slug='test', source_url='https://example.org',
+                                   start=dt.date(2026, 1, 1), end=dt.date(2026, 12, 31))[0]
+        self.assertNotIn('Johnson & Wales (Charlotte)', game['away_source']['aliases'])
+
     def test_statcrew_truncation_with_long_given_name_is_unique(self):
         player = {'first_name': 'Christian', 'last_name': 'Clark'}
         self.assertEqual(match_name('Christian', 'Cl', [player]), player)

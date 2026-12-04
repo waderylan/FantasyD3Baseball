@@ -27,6 +27,14 @@ SOURCE_HOST_ALIASES = {
     'athletics.uwsp.edu': ['UW-Stevens Point', 'Wis.-Stevens Point'],
     'johnjayathletics.com': ['John Jay', 'John Jay College'],
     'charlotte.jwuathletics.com': ['Johnson & Wales (Charlotte)', 'Johnson & Wales (N.C.)'],
+    'emuroyals.com': ['East. Mennonite', 'Eastern Mennonite'],
+}
+
+# The official Charlotte schedule identifies the North Carolina campus.
+# https://charlotte.jwuathletics.com/sports/softball/schedule/2026
+# A few conference entries omit this school's athletics URL entirely.
+SOURCE_NAME_ALIASES = {
+    'johnsonwalesnc': ['Johnson & Wales (Charlotte)'],
 }
 
 # Official roster typo: the Pos. cell contains B/T. The linked 2026 biography
