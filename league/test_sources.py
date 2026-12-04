@@ -26,6 +26,7 @@ class CapturedSourceTests(SimpleTestCase):
         from league.sources import _team_label
         teams = {'Trinity University (TX)': ['Trinity'], 'Other College': []}
         self.assertEqual(_team_label('Trinity (Texas) 1', teams), 'Trinity University (TX)')
+        self.assertEqual(_team_label("Saint Mary's (Minn.) 10", {"Saint Mary's (MN)": [], 'Other College': []}), "Saint Mary's (MN)")
         with self.assertRaisesMessage(SourceError, 'Cannot identify'):
             _team_label('Trinity (Conn.) 1', teams)
         teams = {'Johnson & Wales (RI)': ['Johnson & Wales'], 'Other College': []}

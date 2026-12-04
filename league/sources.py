@@ -500,7 +500,7 @@ def _team_label(label, teams):
                 variants = {'ct': 'connecticut', 'conn': 'connecticut', 'ma': 'massachusetts',
                             'mass': 'massachusetts', 'me': 'maine', 'ny': 'newyork',
                             'nc': 'northcarolina', 'ri': 'rhodeisland', 'tx': 'texas',
-                            'pa': 'pennsylvania', 'mn': 'minnesota', 'il': 'illinois'}
+                            'pa': 'pennsylvania', 'mn': 'minnesota', 'minn': 'minnesota', 'il': 'illinois'}
                 return {variants.get(normalize_name(part), normalize_name(part))
                         for part in re.findall(r'\(([^)]*)\)', value)}
             source_qualifiers = qualifiers(cleaned)
