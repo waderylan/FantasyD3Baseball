@@ -47,6 +47,7 @@ class LoginThrottle(models.Model):
 class League(models.Model):
     STATUS_CHOICES = [('setup', 'Setup'), ('drafting', 'Drafting'), ('active', 'Active')]
     name = models.CharField(max_length=100)
+    sport = models.CharField(max_length=10, choices=[('baseball', 'Baseball'), ('softball', 'Softball')], default='baseball')
     season = models.PositiveSmallIntegerField(validators=[MinValueValidator(2000), MaxValueValidator(2100)])
     commissioner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name='commissioned_leagues')
     conferences = models.ManyToManyField('league.Conference', related_name='fantasy_leagues')

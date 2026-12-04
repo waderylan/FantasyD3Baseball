@@ -5,11 +5,12 @@ Roster changes update the live lineup for future weeks. Started weeks are frozen
 before changes, and ownership/slot intervals are retained for historical scoring.
 """
 import datetime
+from collections import defaultdict, deque
 from decimal import Decimal
 
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import IntegrityError, transaction
-from django.db.models import Exists, F, OuterRef, Q
+from django.db.models import Count, Exists, F, OuterRef, Q
 from django.utils import timezone
 
 from league.models import Coach, Conference, ConferenceMembership, Player
@@ -68,16 +69,16 @@ def _conference_ids(conference_ids):
 
 def eligible_players(league):
     """Catalog players in this league's season and selected conferences."""
-    memberships = ConferenceMembership.objects.filter(team_id=OuterRef('real_team_id'), season=league.season)
-    return Player.objects.filter(season=league.season).annotate(
+    memberships = ConferenceMembership.objects.filter(team_id=OuterRef('real_team_id'), season=league.season, sport=league.sport)
+    return Player.objects.filter(season=league.season, real_team__sport=league.sport).annotate(
         _has_membership=Exists(memberships),
         _selected_membership=Exists(memberships.filter(conference__in=league.conferences.all())),
     ).filter(Q(_selected_membership=True) | Q(_has_membership=False, real_team__conference__in=league.conferences.all())).select_related('real_team')
 
 
 def eligible_coaches(league):
-    memberships = ConferenceMembership.objects.filter(team_id=OuterRef('real_team_id'), season=league.season)
-    return Coach.objects.annotate(
+    memberships = ConferenceMembership.objects.filter(team_id=OuterRef('real_team_id'), season=league.season, sport=league.sport)
+    return Coach.objects.filter(real_team__sport=league.sport).annotate(
         _has_membership=Exists(memberships),
         _selected_membership=Exists(memberships.filter(conference__in=league.conferences.all())),
     ).filter(Q(_selected_membership=True) | Q(_has_membership=False, real_team__conference__in=league.conferences.all())).select_related('real_team')
@@ -88,10 +89,10 @@ def _activity(league, actor, kind, description, team=None):
 
 
 @transaction.atomic
-def create_league(*, actor, name, season, conference_ids, team_name, roster_size=18):
+def create_league(*, actor, name, season, conference_ids, team_name, roster_size=18, sport='baseball'):
     _authenticated(actor)
     selected = _conference_ids(conference_ids)
-    league = League(name=_text(name, 'League name'), season=season, commissioner=actor, roster_size=roster_size)
+    league = League(name=_text(name, 'League name'), season=season, commissioner=actor, roster_size=roster_size, sport=sport)
     league.full_clean()
     league.save()
     league.conferences.set(selected)
@@ -104,8 +105,8 @@ def create_league(*, actor, name, season, conference_ids, team_name, roster_size
 def create_invitation(league, *, actor, max_uses=1, days=7):
     _commissioner(league, actor)
     league = _lock(league)
-    if league.status != 'setup':
-        raise ValidationError('Invitations are available before the draft starts.')
+    if league.status != 'setup' or league.weeks.exists():
+        raise ValidationError('Invite teams before starting the draft or creating the schedule.')
     if type(max_uses) is not int or not 1 <= max_uses <= 100 or type(days) is not int or not 1 <= days <= 30:
         raise ValidationError('Use 1–100 invitations and an expiry of 1–30 days.')
     return Invitation.objects.create(league=league, created_by=actor, max_uses=max_uses, expires_at=timezone.now() + datetime.timedelta(days=days))
@@ -120,7 +121,7 @@ def join_league(token, *, actor, team_name):
         raise ValidationError('This invitation is invalid.')
     league = _lock(invitation.league)
     invitation.refresh_from_db()
-    if league.status != 'setup' or not invitation.is_valid:
+    if league.status != 'setup' or league.weeks.exists() or not invitation.is_valid:
         raise ValidationError('This invitation has expired or is no longer available.')
     if Team.objects.filter(league=league, owner=actor).exists():
         raise ValidationError('You already have a team in this league.')
@@ -253,6 +254,62 @@ def _acquire(team, player, slot_type=None, slot_number=None):
     return RosterEntry.objects.create(league=team.league, team=team, player=player, slot_type=kind, slot_number=number)
 
 
+def _draft_can_finish(league, rounds, team_ids):
+    """Max-flow over four positions and each team's remaining legal slots.
+
+    A pick may fit its own roster while consuming the only remaining catcher
+    another team needs. Checking total player count cannot detect that case.
+    """
+    roster = RosterEntry.objects.filter(league=league, released_at__isnull=True)
+    counts = {(row['team_id'], row['slot_type']): row['count'] for row in roster.values('team_id', 'slot_type').annotate(count=Count('pk'))}
+    available = eligible_players(league).exclude(pk__in=roster.values('player_id')).values('position').annotate(count=Count('pk'))
+    capacities = defaultdict(dict)
+
+    def edge(source, target, capacity):
+        capacities[source][target] = capacity
+        capacities[target].setdefault(source, 0)
+
+    for row in available:
+        edge('source', ('position', row['position']), row['count'])
+    demand = 0
+    for team_id in team_ids:
+        owned = sum(count for (tid, kind), count in counts.items() if tid == team_id)
+        needed = max(0, rounds - owned)
+        demand += needed
+        edge(('team', team_id), 'sink', needed)
+        for kind, limit in SLOT_LIMITS.items():
+            remaining = limit - counts.get((team_id, kind), 0)
+            edge(('slot', team_id, kind), ('team', team_id), remaining)
+            for position in SLOT_ELIGIBLE[kind]:
+                edge(('position', position), ('slot', team_id, kind), remaining)
+    flow = 0
+    while flow < demand:
+        parents = {'source': None}
+        queue = deque(['source'])
+        while queue and 'sink' not in parents:
+            node = queue.popleft()
+            for target, capacity in capacities[node].items():
+                if capacity > 0 and target not in parents:
+                    parents[target] = node
+                    queue.append(target)
+        if 'sink' not in parents:
+            return False
+        amount = demand - flow
+        node = 'sink'
+        while parents[node] is not None:
+            previous = parents[node]
+            amount = min(amount, capacities[previous][node])
+            node = previous
+        node = 'sink'
+        while parents[node] is not None:
+            previous = parents[node]
+            capacities[previous][node] -= amount
+            capacities[node][previous] += amount
+            node = previous
+        flow += amount
+    return True
+
+
 @transaction.atomic
 def add_player(team, player, *, actor, slot_type=None):
     _team_actor(team, actor)
@@ -330,6 +387,8 @@ def start_draft(league, *, actor, rounds=None, order=None):
         raise ValidationError('Draft order must contain each league team exactly once.')
     if eligible_players(league).count() < rounds * len(team_ids):
         raise ValidationError('There are not enough players in the selected conferences for this draft.')
+    if not _draft_can_finish(league, rounds, team_ids):
+        raise ValidationError('The player pool does not have enough players at each position to fill these rosters. Add conferences or reduce the draft rounds.')
     draft = Draft.objects.create(league=league, status='live', rounds=rounds, order=order, started_at=timezone.now())
     league.status = 'drafting'
     league.save(update_fields=['status'])
@@ -355,6 +414,8 @@ def make_pick(league, player, *, actor, slot_type=None, expected_pick=None):
     if draft.picks.filter(player=player).exists():
         raise ValidationError('This player has already been drafted.')
     entry = _acquire(team, player, slot_type)
+    if not _draft_can_finish(league, draft.rounds, draft.order):
+        raise ValidationError('This pick would leave too few eligible players to finish the draft. Select another position.')
     pick = DraftPick.objects.create(draft=draft, number=draft.current_pick, round_number=draft.round_number, team=team, player=player)
     draft.current_pick += 1
     if draft.current_pick > draft.rounds * len(draft.order):

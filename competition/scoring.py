@@ -40,22 +40,28 @@ def _period(league, start_date, end_date):
 
 def player_points(player, league, start_date=None, end_date=None, excluded_dates=()):
     """Sum both hitting and pitching; no position gate or shared point cache."""
+    return player_point_totals([player], league, start_date, end_date, excluded_dates)[player.pk]
+
+
+def player_point_totals(players, league, start_date=None, end_date=None, excluded_dates=()):
+    """Score a player page in three queries, including league-local overrides."""
+    players = list(players)
+    totals = {player.pk: Decimal('0') for player in players}
+    player_ids = [player.pk for player in players if player.season == league.season]
     start, end = _period(league, start_date, end_date)
-    if start > end or player.season != league.season:
-        return Decimal('0')
+    if start > end or not player_ids:
+        return totals
     weights = _weights(league)
-    total = Decimal('0')
+    overrides = {(item.player_id, item.game_id, item.stat_type): item.data for item in StatOverride.objects.filter(league=league, player_id__in=player_ids, game__date__range=(start, end)).exclude(game__date__in=excluded_dates)}
     for kind, model, calc in (('hitting', HittingGameLog, hitting_points), ('pitching', PitchingGameLog, pitching_points)):
-        overrides = {item.game_id: item.data for item in StatOverride.objects.filter(league=league, player=player, stat_type=kind, game__date__range=(start, end)).exclude(game__date__in=excluded_dates)}
-        logs = model.objects.filter(player=player, game__date__range=(start, end)).exclude(game__date__in=excluded_dates)
-        seen = set()
+        logs = model.objects.filter(player_id__in=player_ids, game__date__range=(start, end)).exclude(game__date__in=excluded_dates)
         for log in logs:
-            seen.add(log.game_id)
-            data = overrides.get(log.game_id)
-            total += calc(SimpleNamespace(**data) if data is not None else log, weights)
-        for game_id in overrides.keys() - seen:
-            total += calc(SimpleNamespace(**overrides[game_id]), weights)
-    return total
+            data = overrides.pop((log.player_id, log.game_id, kind), None)
+            totals[log.player_id] += calc(SimpleNamespace(**data) if data is not None else log, weights)
+    for (player_id, game_id, kind), data in overrides.items():
+        calc = hitting_points if kind == 'hitting' else pitching_points
+        totals[player_id] += calc(SimpleNamespace(**data), weights)
+    return totals
 
 
 def coach_points(coach, league, start_date=None, end_date=None, excluded_dates=()):
@@ -79,9 +85,11 @@ def team_week_breakdown(team, week):
     else:
         entries = team.roster.filter(released_at__isnull=True).exclude(slot_type='BN').select_related('player', 'player__real_team')
         coach_entry = team.coach_roster.filter(released_at__isnull=True).select_related('coach').first()
+    entries = list(entries)
+    totals = player_point_totals([entry.player for entry in entries], team.league, week.start_date, week.end_date, excluded_dates=week.excluded_dates)
     result = []
     for entry in entries:
-        points = player_points(entry.player, team.league, week.start_date, week.end_date, excluded_dates=week.excluded_dates)
+        points = totals[entry.player_id]
         result.append({'player': entry.player, 'coach': None, 'slot_type': entry.slot_type, 'slot_number': entry.slot_number, 'points': points})
     if coach_entry is not None and coach_entry.coach_id is not None:
         result.append({'player': None, 'coach': coach_entry.coach, 'slot_type': 'HC', 'slot_number': 1,
@@ -101,11 +109,15 @@ def standings(league):
         for matchup in week.matchups.all():
             home = records.get(matchup.home_id)
             away = records.get(matchup.away_id)
-            # Byes are not a played game and do not lower win percentage.
-            if home is None or away is None:
+            if home is None:
                 continue
-            hp, ap = team_week_points(matchup.home, week), team_week_points(matchup.away, week)
+            hp = team_week_points(matchup.home, week)
             home['points_for'] += hp
+            # Count the week's points for tiebreakers, while a bye contributes
+            # no played game, win, loss, tie, or points against.
+            if away is None:
+                continue
+            ap = team_week_points(matchup.away, week)
             home['points_against'] += ap
             away['points_for'] += ap
             away['points_against'] += hp

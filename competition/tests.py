@@ -13,15 +13,15 @@ from django.db import IntegrityError, connection, connections, transaction
 from django.test import TestCase, TransactionTestCase
 from django.utils import timezone
 
-from league.models import Coach, Conference, HittingGameLog, PitchingGameLog, Player, RealGame, RealTeam
+from league.models import Coach, Conference, ConferenceMembership, HittingGameLog, PitchingGameLog, Player, RealGame, RealTeam
 from .models import (CoachLineup, CoachRosterEntry, Draft, Invitation, League, Lineup,
                      Matchup, RosterEntry, StatOverride, Team, Week, default_scoring)
-from .scoring import coach_points, player_points, standings, team_week_points
+from .scoring import coach_points, player_point_totals, player_points, standings, team_week_points
 from .services import (add_coach, add_player, cancel_dispute, create_invitation, create_league,
                        drop_coach, drop_player, freeze_week, generate_schedule, join_league,
                        make_pick, move_player, pause_draft, propose_trade, respond_trade,
                        resume_draft, review_dispute, start_draft, submit_dispute,
-                       update_conferences, update_excluded_dates, update_scoring)
+                       eligible_coaches, eligible_players, update_conferences, update_excluded_dates, update_scoring, update_team_name)
 
 
 class CompetitionTests(TestCase):
@@ -101,6 +101,14 @@ class CompetitionTests(TestCase):
         with self.assertRaises(ValidationError):
             update_conferences(self.league, [self.other_conference.pk], actor=self.owner)
 
+    def test_joining_after_schedule_cannot_create_an_unscheduled_team(self):
+        invitation = create_invitation(self.league, actor=self.owner)
+        generate_schedule(self.league, datetime.date(2026, 3, 2), 2, actor=self.owner)
+        with self.assertRaises(ValidationError):
+            join_league(invitation.token, actor=self.outsider, team_name='Unscheduled')
+        with self.assertRaises(ValidationError):
+            create_invitation(self.league, actor=self.owner)
+
     def test_same_player_available_in_two_leagues(self):
         other = create_league(actor=self.friend, name='Second', season=2026, conference_ids=[self.conference.pk], team_name='Second team')
         add_player(self.home, self.players[0], actor=self.owner)
@@ -126,6 +134,35 @@ class CompetitionTests(TestCase):
         for player in (outside, previous):
             with self.assertRaises(ValidationError):
                 add_player(self.home, player, actor=self.owner)
+
+    def test_annual_membership_overrides_current_conference(self):
+        ConferenceMembership.objects.create(team=self.real, conference=self.other_conference, season=2026)
+        self.assertFalse(eligible_players(self.league).filter(real_team=self.real).exists())
+        self.real.conference = self.other_conference
+        self.real.save()
+        ConferenceMembership.objects.filter(team=self.real).update(conference=self.conference)
+        self.assertTrue(eligible_players(self.league).filter(real_team=self.real).exists())
+
+    def test_sport_separates_programs_and_draft_pools(self):
+        softball_program = RealTeam.objects.create(name='College', abbreviation='COL', conference=self.conference, sport='softball')
+        softball_player = Player.objects.create(first_name='Softball', last_name='Player', position='IF', real_team=softball_program, season=2026)
+        softball_coach = Coach.objects.create(first_name='Softball', last_name='Coach', real_team=softball_program)
+        softball_league = create_league(actor=self.owner, name='Softball Friends', season=2026, conference_ids=[self.conference.pk], team_name='Softball Team', sport='softball')
+        self.assertFalse(eligible_players(self.league).filter(pk=softball_player.pk).exists())
+        self.assertFalse(eligible_coaches(self.league).filter(pk=softball_coach.pk).exists())
+        self.assertFalse(eligible_players(softball_league).filter(pk=self.players[0].pk).exists())
+        with self.assertRaises(ValidationError):
+            add_player(self.home, softball_player, actor=self.owner)
+        add_player(softball_league.teams.get(), softball_player, actor=self.owner)
+
+    def test_team_rename_authorizes_and_rejects_duplicate_names(self):
+        with self.assertRaises(PermissionDenied):
+            update_team_name(self.home, 'Forged', actor=self.friend)
+        with self.assertRaises(ValidationError):
+            update_team_name(self.home, self.away.name, actor=self.owner)
+        update_team_name(self.home, 'Renamed', actor=self.owner)
+        self.home.refresh_from_db()
+        self.assertEqual(self.home.name, 'Renamed')
 
     def test_invalid_slot_change_preserves_complete_roster(self):
         entry = self.entry()
@@ -238,6 +275,33 @@ class CompetitionTests(TestCase):
         with self.assertRaises(ValidationError):
             drop_player(self.home, self.players[0], actor=self.owner)
 
+    def balanced_pool(self):
+        Player.objects.all().delete()
+        pool = []
+        for position, count in (('C', 2), ('IF', 12), ('OF', 8), ('P', 14)):
+            pool.extend(Player.objects.create(first_name=f'{position}{index}', last_name='Pool', position=position, season=2026, real_team=self.real) for index in range(count))
+        return pool
+
+    def test_draft_rejects_pool_with_enough_players_but_wrong_positions(self):
+        Player.objects.all().delete()
+        Player.objects.bulk_create([Player(first_name=f'IF{i}', last_name='Pool', position='IF', season=2026, real_team=self.real) for i in range(36)])
+        with self.assertRaisesMessage(ValidationError, 'each position'):
+            start_draft(self.league, actor=self.owner, rounds=18)
+        self.assertFalse(Draft.objects.exists())
+
+    def test_draft_pick_cannot_consume_another_teams_last_required_position(self):
+        pool = self.balanced_pool()
+        draft = start_draft(self.league, actor=self.owner, rounds=18)
+        make_pick(self.league, pool[0], actor=self.owner, expected_pick=1)
+        make_pick(self.league, pool[2], actor=self.friend, expected_pick=2)
+        make_pick(self.league, pool[3], actor=self.friend, expected_pick=3)
+        with self.assertRaisesMessage(ValidationError, 'too few eligible'):
+            make_pick(self.league, pool[1], actor=self.owner, expected_pick=4)
+        draft.refresh_from_db()
+        self.assertEqual(draft.current_pick, 4)
+        self.assertEqual(draft.picks.count(), 3)
+        self.assertFalse(RosterEntry.objects.filter(player=pool[1], released_at__isnull=True).exists())
+
     def test_dual_role_player_scores_both_stat_types(self):
         game = self.game()
         HittingGameLog.objects.create(player=self.players[10], game=game, ab=3, hits=1, hr=1)
@@ -256,6 +320,13 @@ class CompetitionTests(TestCase):
         self.assertEqual(player_points(self.players[0], self.league), Decimal('8'))
         other = create_league(actor=self.owner, name='Different', season=2026, conference_ids=[self.conference.pk], team_name='Other')
         self.assertEqual(player_points(self.players[0], other), Decimal('1'))
+
+    def test_player_page_scoring_has_constant_query_count(self):
+        game = self.game()
+        HittingGameLog.objects.bulk_create([HittingGameLog(player=player, game=game, ab=3, hits=1) for player in self.players])
+        with self.assertNumQueries(3):
+            totals = player_point_totals(self.players, self.league)
+        self.assertEqual(totals, {player.pk: Decimal('1') for player in self.players})
 
     def test_empty_snapshot_does_not_fall_back_to_later_roster(self):
         week = self.week()
