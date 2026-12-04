@@ -49,6 +49,26 @@ uv run python manage.py backtest_season --season 2026 --sport baseball --confere
 ```
 
 - `scrape_stats --force` replaces existing logs after validation; use it only for the requested source correction scope. `--url` selects a box score already discovered in the selected calendar window. `--limit` is useful for a smoke check and does not prove full coverage. Full season cumulative audits require the full season to be imported; a date-window update alone cannot satisfy that audit on an empty database.
+
+- Preview official played-athlete supplements after the normal roster sync. Check source IDs and biography-season mappings; unresolved rows remain explicit. Unknown positions are ineligible for fantasy drafting:
+
+```powershell
+uv run python manage.py sync_roster_supplements --season 2026 --sport all --conference all --capture-dir .local/catalog-run/captures --allow-unknown-positions --dry-run --report .local/catalog-run/supplements-preview.json
+uv run python manage.py sync_roster_supplements --season 2026 --sport all --conference all --capture-dir .local/catalog-run/captures --allow-unknown-positions --report .local/catalog-run/supplements-applied.json
+```
+
+- Run complete captured-source and schedule comparisons in an isolated catalog. For an offline replay set `FANTASY_SOURCE_OFFLINE=True`; missing captures remain failures:
+
+```powershell
+uv run python manage.py audit_game_sources --season 2026 --sport all --conference all --capture-dir .local/catalog-run/captures --report .local/catalog-run/full-game-audit.json
+uv run python manage.py audit_schedules --season 2026 --sport all --conference all --capture-dir .local/catalog-run/captures --report .local/catalog-run/schedule-audit.json
+```
+
+- Recheck a corrected parser against the failed events from a previous matching scope. The full calendar still establishes event identity and removals; the retry report records its input checksum:
+
+```powershell
+uv run python manage.py scrape_stats --season 2026 --sport baseball --conference liberty --start-date 2026-01-01 --end-date 2026-12-31 --capture-dir .local/catalog-run/captures --retry-report .local/catalog-run/stats-applied.json --report .local/catalog-run/stats-retry.json
+```
 - Run authorization and backup regressions after editing operator code, and source regressions after adapter changes:
 
 ```powershell
