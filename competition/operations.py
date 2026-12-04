@@ -43,8 +43,7 @@ def _reason(reason):
 
 
 def _admin(league, actor):
-    if actor is None or not actor.is_authenticated or not actor.is_active:
-        raise PermissionDenied
+    services._authenticated(actor)
     fresh = League.objects.get(pk=league.pk)
     if fresh.commissioner_id != actor.pk:
         raise PermissionDenied('Only the commissioner can do this.')
@@ -52,7 +51,7 @@ def _admin(league, actor):
 
 
 def _site_admin(actor):
-    if actor is None or not actor.is_authenticated or not actor.is_active or not actor.is_superuser:
+    if actor is None or not actor.is_authenticated or not get_user_model().objects.filter(pk=actor.pk, is_active=True, is_superuser=True).exists():
         raise PermissionDenied('Only the site administrator can do this.')
 
 
@@ -191,6 +190,7 @@ def correct_lineup(team, week, assignments, *, actor, reason):
     check_writable(league, actor)
     if week.league_id != league.pk or not isinstance(assignments, list):
         raise ValidationError('Choose a team and week in this league.')
+    services._freeze(week)
     players, slots, values = set(), set(), []
     for item in assignments:
         kind, number, player_id = item.get('slot_type'), item.get('slot_number'), item.get('player_id')
@@ -207,11 +207,23 @@ def correct_lineup(team, week, assignments, *, actor, reason):
         values.append(Lineup(team=team, week=week, slot_type=kind, slot_number=number, player=player, frozen=True))
     if len(players) > league.roster_size:
         raise ValidationError('This lineup exceeds the roster limit.')
-    services._freeze(week)
     before = list(Lineup.objects.filter(team=team, week=week).values('slot_type', 'slot_number', 'player_id'))
     Lineup.objects.filter(team=team, week=week).delete()
     Lineup.objects.bulk_create(values)
     _audit(league, actor, 'lineup_corrected', reason, {'team_id': team.pk, 'week_id': week.pk, 'slots': before}, {'slots': assignments})
+
+
+@transaction.atomic
+def archive_league(league, archived, *, actor, reason):
+    league = services._lock(league)
+    _admin(league, actor)
+    policy, _ = LeaguePolicy.objects.get_or_create(league=league)
+    if policy.is_demo or policy.suspended_at:
+        raise PermissionDenied('This league cannot be changed.')
+    before = {'archived': bool(policy.archived_at)}
+    policy.archived_at = timezone.now() if archived else None
+    policy.save(update_fields=['archived_at'])
+    _audit(league, actor, 'league_archived' if archived else 'league_unarchived', reason, before, {'archived': archived})
 
 
 @transaction.atomic

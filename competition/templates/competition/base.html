@@ -5,12 +5,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="same-origin">
-  <title>{% block title %}Fantasy D3 Baseball{% endblock %}</title>
+  <title>{% block title %}Fantasy D3 Baseball/Softball{% endblock %}</title>
   <link rel="stylesheet" href="{% static 'competition/app.css' %}">
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
-{% if user.is_authenticated %}
+{% if user.is_authenticated or demo_mode %}
 <button class="nav-toggle" type="button" aria-controls="navigation" aria-expanded="false">Menu</button>
 <nav class="sidebar" id="navigation" aria-label="Main navigation">
   <a class="brand" href="{% url 'competition:leagues' %}">Fantasy D3</a>
@@ -19,8 +19,9 @@
   <a href="{% url 'competition:overview' league.id %}">Overview</a>
   {% if my_team %}<a href="{% url 'competition:roster' league.id my_team.id %}">My roster</a>{% endif %}
   <a href="{% url 'competition:players' league.id %}">Players</a>
-  <a href="{% url 'competition:coaches' league.id %}">Coaches</a>
+  {% if features.coaches %}<a href="{% url 'competition:coaches' league.id %}">Coaches</a>{% endif %}
   <a href="{% url 'competition:draft' league.id %}">Draft</a>
+  {% if not demo_mode %}{% if features.watchlist or features.draft_queue %}<a href="{% url 'competition:preparation' league.id %}">Watchlist &amp; draft queue</a>{% endif %}{% endif %}
   <a href="{% url 'competition:schedule' league.id %}">Fantasy schedule</a>
   <a href="{% url 'competition:standings' league.id %}">Standings</a>
   <a href="{% url 'competition:games' league.id %}">College games</a>
@@ -29,13 +30,16 @@
   <a href="{% url 'competition:activity' league.id %}">Activity</a>
   {% if is_commissioner %}<a class="commissioner" href="{% url 'competition:settings' league.id %}">Commissioner</a>{% endif %}
   {% endif %}
-  <div class="nav-bottom"><a href="{% url 'competition:leagues' %}">My leagues</a><span>{{ user.username }}</span>
+  <div class="nav-bottom">{% if not demo_mode %}<a href="{% url 'competition:leagues' %}">My leagues</a><span>{{ user.username }}</span>
+  {% if user.is_superuser %}<a href="{% url 'competition:site_console' %}">Site administration</a>{% endif %}
   {% if league and my_team %}<a href="{% url 'competition:team_settings' league.id %}">Team settings</a>{% endif %}
   <a href="{% url 'competition:password' %}">Change password</a>
-  <form action="{% url 'competition:logout' %}" method="post">{% csrf_token %}<button class="nav-logout">Log out</button></form></div>
+  <form action="{% url 'competition:logout' %}" method="post">{% csrf_token %}<button class="nav-logout">Log out</button></form>{% else %}<a href="{% url 'demo:landing' %}">Demo leagues</a>{% endif %}</div>
 </nav>
 {% endif %}
-<main id="content" class="{% if not user.is_authenticated %}anonymous{% endif %}">
+<main id="content" class="{% if not user.is_authenticated and not demo_mode %}anonymous{% endif %}">
+  {% if demo_mode and league %}{% include 'competition/demo/banner.html' %}{% endif %}
+  {% if inspection_mode %}<aside class="message">Site administrator inspection. <a href="{% url 'competition:site_league' league.id %}">League controls</a></aside>{% endif %}
   {% for message in messages %}<div class="message {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
   {% block content %}{% endblock %}
 </main>

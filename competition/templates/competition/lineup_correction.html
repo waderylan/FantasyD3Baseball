@@ -1,0 +1,2 @@
+{% extends 'competition/base.html' %}
+{% block content %}<h1>Correct weekly lineup</h1><p>{{ team.name }} · Week {{ week.number }} · {{ week.start_date|date:'M j' }}–{{ week.end_date|date:'M j' }}</p><p>This replaces the scoring lineup for this week. The change is recorded in the league audit.</p><div class="panel form-panel"><form method="post">{% csrf_token %}{{ form.as_p }}<button>Save lineup correction</button></form></div>{% endblock %}

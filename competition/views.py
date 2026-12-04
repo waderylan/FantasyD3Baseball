@@ -5,6 +5,7 @@ from functools import wraps
 from django.contrib import messages
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth.views import redirect_to_login
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.paginator import Paginator
 from django.db.models import Q
@@ -21,22 +22,37 @@ from .models import League, Team, Invitation, Draft, Week, Matchup, RosterEntry,
 
 
 def member(view):
-    @login_required
     @wraps(view)
     def wrapped(request, league_id, *args, **kwargs):
         league = get_object_or_404(League, pk=league_id)
+        from .demo import is_demo_league, resolve_demo_team, SAFE_METHODS
+        if is_demo_league(league):
+            if request.method not in SAFE_METHODS:
+                raise PermissionDenied('Demo leagues are read-only.')
+            request.league, request.team = league, resolve_demo_team(request, league)
+            return view(request, league, *args, **kwargs)
+        if not request.user.is_authenticated:
+            return redirect_to_login(request.get_full_path())
         team = league.teams.filter(owner=request.user).first()
-        if team is None and league.commissioner_id != request.user.pk:
+        if team is None and league.commissioner_id != request.user.pk and not request.user.is_superuser:
             raise Http404('League not found.')
+        request.inspection_mode = team is None and request.user.is_superuser
         request.league, request.team = league, team
         return view(request, league, *args, **kwargs)
     return wrapped
 
 
 def context(request, **kwargs):
+    from .operations import policy_for
+    from .operations_models import default_features
+    policy = policy_for(request.league)
     return {'league': request.league, 'my_team': request.team,
-            'is_commissioner': request.league.commissioner_id == request.user.pk,
-            'position_choices': ['C', 'IF', 'OF', 'P'], 'slot_types': SLOT_CHOICES, **kwargs}
+            'is_commissioner': request.league.commissioner_id == request.user.pk and not getattr(request, 'demo_mode', False),
+            'position_choices': ['C', 'IF', 'OF', 'P'], 'slot_types': SLOT_CHOICES,
+            'features': policy.features if policy else default_features(), 'policy': policy,
+            'demo_mode': getattr(request, 'demo_mode', False),
+            'demo_teams': request.league.teams.all() if getattr(request, 'demo_mode', False) else [],
+            'inspection_mode': getattr(request, 'inspection_mode', False), **kwargs}
 
 
 def render_league(request, template, **kwargs):
@@ -148,7 +164,8 @@ def players(request, league):
     qs = filtered_players(request, qs)
     page = Paginator(qs.order_by('last_name', 'first_name', 'pk'), 40).get_page(request.GET.get('page'))
     ownership = {r.player_id: r.team for r in RosterEntry.objects.filter(league=league, released_at__isnull=True, player_id__in=[p.pk for p in page]).select_related('team')}
-    rows = [{'player': p, 'team': ownership.get(p.pk), 'points': scoring.player_points(p, league)} for p in page]
+    totals = scoring.player_point_totals(list(page), league)
+    rows = [{'player': p, 'team': ownership.get(p.pk), 'points': totals[p.pk]} for p in page]
     query = request.GET.copy()
     query.pop('page', None)
     return render_league(request, 'players', rows=rows, page=page, query=query.urlencode(),
@@ -169,27 +186,32 @@ def player_detail(request, league, player_id):
 @require_POST
 def player_action(request, league, player_id, action):
     player = get_object_or_404(services.eligible_players(league), pk=player_id)
-    if request.team is None:
+    target_team = request.team
+    if request.POST.get('team_id'):
+        if league.commissioner_id != request.user.pk:
+            raise PermissionDenied
+        target_team = get_object_or_404(league.teams, pk=posted_id(request, 'team_id'))
+    if target_team is None:
         raise PermissionDenied
     try:
         if action == 'add':
-            services.add_player(request.team, player, actor=request.user)
+            services.add_player(target_team, player, actor=request.user)
             messages.success(request, f'{player.first_name} {player.last_name} added.')
         elif action == 'drop':
-            services.drop_player(request.team, player, actor=request.user)
+            services.drop_player(target_team, player, actor=request.user)
             messages.success(request, f'{player.first_name} {player.last_name} dropped.')
         elif action == 'move':
             try:
                 slot_number = int(request.POST.get('slot_number', ''))
             except ValueError:
                 raise ValidationError('Select a lineup slot.')
-            services.move_player(request.team, player, request.POST.get('slot_type', ''), slot_number, actor=request.user)
+            services.move_player(target_team, player, request.POST.get('slot_type', ''), slot_number, actor=request.user)
             messages.success(request, 'Lineup saved.')
         else:
             raise Http404
     except ValidationError as exc:
         error_message(request, exc)
-    return redirect('competition:roster', league_id=league.pk, team_id=request.team.pk)
+    return redirect('competition:roster', league_id=league.pk, team_id=target_team.pk)
 
 
 @member
@@ -198,9 +220,11 @@ def roster(request, league, team_id):
     entries = list(team.roster.filter(released_at__isnull=True).select_related('player__real_team'))
     slot_order = {key: n for n, (key, _) in enumerate(SLOT_CHOICES)}
     entries.sort(key=lambda r: (slot_order.get(r.slot_type, 99), r.slot_number))
-    rows = [{'entry': r, 'points': scoring.player_points(r.player, league)} for r in entries]
+    totals = scoring.player_point_totals([r.player for r in entries], league)
+    rows = [{'entry': r, 'points': totals[r.player_id]} for r in entries]
     slots = [{'type': key, 'number': n, 'label': f'{key}{n}'} for key, count in SLOT_LIMITS.items() for n in range(1, count + 1)]
-    return render_league(request, 'roster', team=team, rows=rows, slots=slots)
+    return render_league(request, 'roster', team=team, rows=rows, slots=slots,
+                         can_manage_roster=(team.owner_id == request.user.pk or league.commissioner_id == request.user.pk) and not getattr(request, 'demo_mode', False))
 
 
 @member
@@ -324,6 +348,8 @@ def revoke_invitation(request, league, invitation_id):
 
 @member
 def trades(request, league):
+    if getattr(request, 'demo_mode', False):
+        return render_league(request, 'trades', trades=Trade.objects.filter(league=league).select_related('sender', 'receiver').prefetch_related('items__player'))
     if request.team is None:
         raise PermissionDenied
     form = forms.TradeForm(request.POST or None, team=request.team)
@@ -352,6 +378,8 @@ def trade_action(request, league, trade_id, action):
 
 @member
 def disputes(request, league):
+    if getattr(request, 'demo_mode', False):
+        return render_league(request, 'disputes', disputes=StatDispute.objects.filter(league=league).select_related('player', 'game__home_team', 'game__away_team', 'team'))
     if request.team is None:
         raise PermissionDenied
     kind = request.GET.get('kind', 'hitting')
@@ -383,6 +411,8 @@ def disputes(request, league):
 
 @member
 def team_settings(request, league):
+    if getattr(request, 'demo_mode', False):
+        return render_league(request, 'team_settings', readonly=True)
     if request.team is None:
         raise PermissionDenied
     form = forms.TeamSettingsForm(request.POST or None, initial={'name': request.team.name})

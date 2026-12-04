@@ -3,6 +3,7 @@ from django.urls import path
 
 from . import views
 from .auth import AccountLoginView
+from . import management_views as management
 
 app_name = 'competition'
 urlpatterns = [
@@ -26,6 +27,13 @@ urlpatterns = [
     path('leagues/<int:league_id>/games/', views.games, name='games'),
     path('leagues/<int:league_id>/activity/', views.activity, name='activity'),
     path('leagues/<int:league_id>/settings/', views.settings_view, name='settings'),
+    path('leagues/<int:league_id>/controls/', management.controls, name='controls'),
+    path('leagues/<int:league_id>/manage-teams/', management.manage_teams, name='manage_teams'),
+    path('leagues/<int:league_id>/lineup/<int:team_id>/<int:week_id>/', management.correct_lineup, name='correct_lineup'),
+    path('leagues/<int:league_id>/draft-undo/', management.undo_pick, name='undo_pick'),
+    path('leagues/<int:league_id>/export/', management.export_league, name='export'),
+    path('site-admin/', management.site_console, name='site_console'),
+    path('site-admin/leagues/<int:league_id>/', management.site_league, name='site_league'),
     path('leagues/<int:league_id>/team-settings/', views.team_settings, name='team_settings'),
     path('leagues/<int:league_id>/coaches/', views.coaches, name='coaches'),
     path('leagues/<int:league_id>/coaches/<int:coach_id>/<str:action>/', views.coach_action, name='coach_action'),
@@ -34,3 +42,6 @@ urlpatterns = [
     path('leagues/<int:league_id>/trades/<int:trade_id>/<str:action>/', views.trade_action, name='trade_action'),
     path('leagues/<int:league_id>/disputes/', views.disputes, name='disputes'),
 ]
+
+from .preparation_urls import urlpatterns as preparation_patterns
+urlpatterns += preparation_patterns

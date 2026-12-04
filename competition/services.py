@@ -29,12 +29,16 @@ def _authenticated(actor):
 
 def _member(league, actor):
     _authenticated(actor)
+    from .operations import check_writable
+    check_writable(league, actor)
     if not Team.objects.filter(league=league, owner=actor).exists():
         raise PermissionDenied('You are not a member of this league.')
 
 
 def _commissioner(league, actor):
     _authenticated(actor)
+    from .operations import check_writable
+    check_writable(league, actor)
     if league.commissioner_id != actor.pk:
         raise PermissionDenied('Only the commissioner can do this.')
 
@@ -122,6 +126,8 @@ def join_league(token, *, actor, team_name):
         raise ValidationError('This invitation is invalid.')
     league = _lock(invitation.league)
     _authenticated(actor)
+    from .operations import check_writable
+    check_writable(league, actor)
     invitation.refresh_from_db()
     if league.status != 'setup' or league.weeks.exists() or not invitation.is_valid:
         raise ValidationError('This invitation has expired or is no longer available.')
@@ -150,7 +156,7 @@ def revoke_invitation(invitation, *, actor):
 def update_conferences(league, conference_ids, *, actor):
     league = _lock(league)
     _commissioner(league, actor)
-    if league.status != 'setup' or league.roster_entries.exists() or league.coach_roster_entries.exists():
+    if league.status != 'setup' or league.roster_entries.filter(released_at__isnull=True).exists() or league.coach_roster_entries.filter(released_at__isnull=True).exists():
         raise ValidationError('Choose conferences before adding players or starting the draft.')
     league.conferences.set(_conference_ids(conference_ids))
     _activity(league, actor, 'conferences_updated', 'The commissioner updated the player conferences.')
@@ -321,6 +327,8 @@ def add_player(team, player, *, actor, slot_type=None):
     team.refresh_from_db()
     team.league = league
     _team_actor(team, actor)
+    from .operations import check_writable
+    check_writable(league, actor, roster=True)
     if league.status == 'drafting':
         raise ValidationError('Use the draft room while the draft is in progress.')
     _freeze_started(league)
@@ -335,6 +343,8 @@ def drop_player(team, player, *, actor):
     team.refresh_from_db()
     team.league = league
     _team_actor(team, actor)
+    from .operations import check_writable
+    check_writable(league, actor, roster=True)
     if league.status == 'drafting':
         raise ValidationError('Roster changes are unavailable during the draft.')
     _freeze_started(league)
@@ -353,6 +363,8 @@ def move_player(team, player, slot_type, slot_number, *, actor):
     team.refresh_from_db()
     team.league = league
     _team_actor(team, actor)
+    from .operations import check_writable
+    check_writable(league, actor, roster=True)
     _freeze_started(league)
     try:
         entry = team.roster.get(player=player, released_at__isnull=True)
@@ -518,6 +530,8 @@ def add_coach(team, coach, *, actor):
     team.refresh_from_db()
     team.league = league
     _team_actor(team, actor)
+    from .operations import check_writable
+    check_writable(league, actor, feature='coaches', roster=True)
     _freeze_started(league)
     if not eligible_coaches(league).filter(pk=coach.pk).exists():
         raise ValidationError('This coach is outside the selected conferences.')
@@ -536,6 +550,8 @@ def drop_coach(team, coach, *, actor):
     team.refresh_from_db()
     team.league = league
     _team_actor(team, actor)
+    from .operations import check_writable
+    check_writable(league, actor, feature='coaches', roster=True)
     _freeze_started(league)
     entry = team.coach_roster.filter(coach=coach, released_at__isnull=True).first()
     if not entry:
@@ -551,6 +567,8 @@ def propose_trade(sender, receiver, give_player_ids, receive_player_ids, *, acto
     sender.refresh_from_db()
     sender.league = league
     _team_actor(sender, actor)
+    from .operations import check_writable
+    check_writable(league, actor, feature='trades', roster=True)
     receiver.refresh_from_db()
     if receiver.league_id != league.pk or sender.pk == receiver.pk:
         raise ValidationError('Select another team in this league.')
@@ -574,6 +592,9 @@ def propose_trade(sender, receiver, give_player_ids, receive_player_ids, *, acto
 @transaction.atomic
 def respond_trade(trade, action, *, actor):
     league = _lock(trade.league)
+    if action == 'accept':
+        from .operations import check_writable
+        check_writable(league, actor, feature='trades', roster=True)
     _member(league, actor)
     trade.refresh_from_db()
     if trade.status != 'pending':
