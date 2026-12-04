@@ -395,6 +395,8 @@ def add_player(team, player, *, actor, slot_type=None):
     _team_actor(team, actor)
     from .operations import check_writable
     check_writable(league, actor, roster=True)
+    from .waivers import require_free_add
+    require_free_add(league)
     if league.status == 'drafting':
         raise ValidationError('Use the draft room while the draft is in progress.')
     _freeze_started(league)
