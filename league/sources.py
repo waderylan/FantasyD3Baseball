@@ -438,7 +438,7 @@ def match_name(first, last, candidates):
         return found[0]
     if len(found) > 1:
         raise SourceError(f'Ambiguous player: {first} {last}.')
-    if len(first_key) == 1:
+    if len(first_key) == 1 or (first.endswith('.') and len(first_key) >= 2):
         found = [row for row in candidates if normalize_name(_strip_suffix(row['last_name'])) == last_key
                  and normalize_name(row['first_name']).startswith(first_key)]
         if len(found) == 1:
@@ -448,7 +448,7 @@ def match_name(first, last, candidates):
     # Statcrew's fixed-width player field truncates the entire name at 12
     # characters. Restrict prefix matching to that known format and a long
     # surname prefix; ambiguous siblings remain errors.
-    if len(f'{first} {last}') == 12 and len(last_key) >= 4:
+    if len(f'{first} {last}') == 12 and (len(last_key) >= 4 or (len(first_key) >= 5 and len(last_key) >= 2)):
         found = [row for row in candidates if normalize_name(_strip_suffix(row['last_name'])).startswith(last_key)
                  and (normalize_name(row['first_name']).startswith(first_key) if len(first_key) == 1 or first.endswith('.')
                       else normalize_name(row['first_name']) == first_key)]
@@ -479,6 +479,8 @@ def _team_label(label, teams):
             words = re.findall(r'[a-z]+', name.lower())
             initialism = ''.join(word[0] for word in words if word not in {'of', 'and'})
             if len(initialism) >= 3 and key == initialism:
+                matches.append(name)
+            elif name.lower().startswith('the ') and key == initialism[1:]:
                 matches.append(name)
     if not matches:
         # Publisher display conventions differ between conference feeds and

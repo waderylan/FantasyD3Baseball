@@ -15,6 +15,18 @@ SOURCE_HOST_ALIASES = {
     'athletics.pittbradford.org': ['Pittsburgh-Bradford', 'Pitt.-Bradford'],
     'msmcknights.com': ["Mount Saint Mary's (N.Y.)", 'Mount Saint Mary', 'Mt. St. Mary (N.Y.)'],
     'sagegators.com': ['Sage', 'Russell Sage'],
+    'ncwcsports.com': ['N.C. Wesleyan', 'North Carolina Wesleyan'],
+    'corsairathletics.com': ['Mass.-Dartmouth', 'UMass Dartmouth'],
+    'cnusports.com': ['Chris. Newport', 'Christopher Newport'],
+    'gomonks.com': ["Saint Joseph's (Me.)", "Saint Joseph's College of Maine"],
+    'stoutbluedevils.com': ['Wis.-Stout', 'UW-Stout'],
+    'uwrfsports.com': ['Wis.-River Falls', 'UW-River Falls'],
+    'letsgopioneers.com': ['Wis.-Platteville', 'UW-Platteville'],
+    'gogusties.com': ['Gust. Adolphus', 'Gustavus Adolphus (MN)'],
+    'iwusports.com': ['Ill. Wesleyan', 'Illinois Wesleyan'],
+    'athletics.uwsp.edu': ['UW-Stevens Point', 'Wis.-Stevens Point'],
+    'johnjayathletics.com': ['John Jay', 'John Jay College'],
+    'charlotte.jwuathletics.com': ['Johnson & Wales (Charlotte)', 'Johnson & Wales (N.C.)'],
 }
 
 # Official roster typo: the Pos. cell contains B/T. The linked 2026 biography
@@ -28,6 +40,9 @@ ROSTER_POSITION_CORRECTIONS = {
 # Box-score display names differ from official roster names. Targets use the
 # school's own player ID; each alias is limited to one team, sport, and season.
 PLAYER_NAME_ALIASES = {
+    ('JHU', 'baseball', 2026): {
+        'mikebaturin': {'source_id': '21448', 'source_url': 'https://hopkinssports.com/sports/baseball/roster/michael-baturin/21448'},
+    },
     ('UNI', 'baseball', 2026): {
         'benjaminraphael': {'source_id': '18738', 'source_url': 'https://unionathletics.com/sports/baseball/roster/ben-raphael/18738'},
     },

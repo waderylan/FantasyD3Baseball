@@ -19,7 +19,7 @@ def read_game(game, options):
         name = game[side + '_team_name']
         values = list((game.get(side + '_source') or {}).get('aliases', []))
         try:
-            team = resolve_team(name, sport=options['sport'])
+            team = resolve_team(name, sport=options['sport'], athletics_url=(game.get(side + '_source') or {}).get('athletics_url'))
             values.extend([team.abbreviation, *team.aliases])
         except SourceError:
             pass
@@ -102,7 +102,8 @@ class Command(BaseCommand):
                                     recovery=recovery['provenance'], url=recovery['box_score_url'])
                         game = {**game, 'box_score_url': recovery['box_score_url']}
                         parsed = read_game(game, options)
-                    prepared = prepare_game_logs(parsed, game_date=game['date'], sport=options['sport'], imported_teams=imported_teams)
+                    prepared = prepare_game_logs(parsed, game_date=game['date'], sport=options['sport'], imported_teams=imported_teams,
+                                                 team_sources={game[side + '_team_name']: game.get(side + '_source') or {} for side in ('away', 'home')})
                     result = store_game(game, prepared, force=options['force'], dry_run=options['dry_run'])
                     item.update(status='ok', omitted_teams=prepared['omitted_teams'], **result)
                     self.stdout.write(f'{game["date"]} {game["away_team_name"]} at {game["home_team_name"]}: {result["lines"]} lines validated.')

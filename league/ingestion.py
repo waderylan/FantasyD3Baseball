@@ -1,6 +1,7 @@
 """Validated shared-catalog imports. Fantasy scoring never runs during ingestion."""
 import datetime as dt
 import hashlib
+from urllib.parse import urlsplit
 
 from django.db import transaction
 
@@ -8,7 +9,17 @@ from league.models import Conference, HittingGameLog, PitchingGameLog, Player, R
 from league.sources import SourceError, calendar_api_url, canonical_url, fetch_source, match_name, normalize_name, parse_calendar_json
 
 
-def resolve_team(name, *, sport, create_opponent=False):
+def resolve_team(name, *, sport, create_opponent=False, athletics_url=None):
+    # Display names vary by publisher. An official athletics origin identifies
+    # the configured program before a previously imported opponent alias can.
+    if athletics_url:
+        host = (urlsplit(athletics_url).hostname or '').lower().removeprefix('www.')
+        matches = [team for team in RealTeam.objects.filter(sport=sport).exclude(roster_url='')
+                   if (urlsplit(team.roster_url).hostname or '').lower().removeprefix('www.') == host]
+        if len(matches) == 1:
+            return matches[0]
+        if len(matches) > 1:
+            raise SourceError(f'Multiple {sport} programs use official athletics host {host!r}. Reconcile the catalog.')
     direct = RealTeam.objects.filter(sport=sport, name__iexact=name).first()
     if direct is not None:
         return direct
@@ -96,7 +107,12 @@ def store_schedule(conference, games):
             if side in game.get('unresolved_sides', []):
                 continue
             metadata = game.get(side + '_source') or {}
-            team = resolve_team(game[side + '_team_name'], sport=game['sport'], create_opponent=True)
+            try:
+                team = resolve_team(game[side + '_team_name'], sport=game['sport'], athletics_url=metadata.get('athletics_url'))
+            except SourceError:
+                # Schedules retain publisher names. An unvalidated opponent
+                # must not create or contaminate the shared program catalog.
+                continue
             team.aliases = list(dict.fromkeys([*team.aliases, *metadata.get('aliases', [])]))
             if metadata.get('logo_url'):
                 team.logo_url = metadata['logo_url']
@@ -106,14 +122,14 @@ def store_schedule(conference, games):
     return {'created': created, 'updated': updated}
 
 
-def prepare_game_logs(parsed, *, game_date, sport, imported_teams=None):
+def prepare_game_logs(parsed, *, game_date, sport, imported_teams=None, team_sources=None):
     """Resolve all rows before writing. Opponents outside the imported universe are explicit coverage omissions."""
     prepared = {'hitting': [], 'pitching': [], 'unmatched': [], 'omitted_teams': []}
     from league.catalog_sources import PLAYER_NAME_ALIASES
     for kind in ('hitting', 'pitching'):
         for team_name, records in parsed[kind].items():
             try:
-                team = resolve_team(team_name, sport=sport)
+                team = resolve_team(team_name, sport=sport, athletics_url=(team_sources or {}).get(team_name, {}).get('athletics_url'))
             except SourceError:
                 if imported_teams is None:
                     raise
@@ -157,8 +173,10 @@ def prepare_game_logs(parsed, *, game_date, sport, imported_teams=None):
 def store_game(game_data, prepared, *, force=False, dry_run=False):
     if dry_run:
         return {'skipped': 0, 'lines': len(prepared['hitting']) + len(prepared['pitching'])}
-    away = resolve_team(game_data['away_team_name'], sport=game_data['sport'])
-    home = resolve_team(game_data['home_team_name'], sport=game_data['sport'])
+    away = resolve_team(game_data['away_team_name'], sport=game_data['sport'], create_opponent=True,
+                        athletics_url=(game_data.get('away_source') or {}).get('athletics_url'))
+    home = resolve_team(game_data['home_team_name'], sport=game_data['sport'], create_opponent=True,
+                        athletics_url=(game_data.get('home_source') or {}).get('athletics_url'))
     url = canonical_url(game_data['box_score_url'])
     game = RealGame.objects.select_for_update().filter(source_url=url).first()
     if game is None:

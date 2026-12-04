@@ -9,7 +9,7 @@ from django.core.management import call_command
 from unittest.mock import patch
 import os
 
-from league.ingestion import prepare_game_logs, store_game, store_schedule
+from league.ingestion import prepare_game_logs, resolve_team, store_game, store_schedule
 from league.catalog_discovery import discover_roster_source, parse_standings, standings_for_season
 from league.management.commands.backtest_sources import replay_manifest
 from league.management.commands.sync_rosters import store_roster, roster_difference
@@ -22,6 +22,21 @@ FIXTURE_ROOT = Path(__file__).parent / 'source_fixtures' / '2026'
 
 
 class CapturedSourceTests(SimpleTestCase):
+    def test_statcrew_truncation_with_long_given_name_is_unique(self):
+        player = {'first_name': 'Christian', 'last_name': 'Clark'}
+        self.assertEqual(match_name('Christian', 'Cl', [player]), player)
+        with self.assertRaisesMessage(SourceError, 'Ambiguous truncated'):
+            match_name('Christian', 'Cl', [player, {'first_name': 'Christian', 'last_name': 'Cline'}])
+        self.assertIsNone(match_name('Christian', 'C', [player]))
+
+    def test_explicit_two_letter_initials_distinguish_same_surname(self):
+        players = [{'first_name': 'Gricelda', 'last_name': 'Castro'}, {'first_name': 'Gwen', 'last_name': 'Castro'}]
+        self.assertEqual(match_name('Gr.', 'Castro', players), players[0])
+        self.assertEqual(match_name('Gw.', 'Castro', players), players[1])
+        with self.assertRaisesMessage(SourceError, 'Ambiguous player initial'):
+            match_name('G.', 'Castro', players)
+        self.assertIsNone(match_name('Gr', 'Castro', players))
+
     def calendar_event(self, *, event_id, complete=True, opponent='Away College'):
         return {'id': event_id, 'date': '2026-03-01T12:00:00', 'location_indicator': 'H',
                 'school': {'title': 'Home College'}, 'opponent': {'title': opponent},
@@ -176,6 +191,29 @@ class CapturedSourceTests(SimpleTestCase):
 
 
 class CatalogImportTests(TestCase):
+    def test_official_host_precedes_legacy_opponent_alias(self):
+        self.away.roster_url = 'https://real-school.example/sports/baseball/roster/2026'
+        self.away.save(update_fields=['roster_url'])
+        old = RealTeam.objects.create(name='Old display', abbreviation='OLD', aliases=['Publisher display'])
+        self.assertEqual(resolve_team('Old display', sport='baseball', athletics_url='https://www.real-school.example'), self.away)
+        self.assertEqual(resolve_team('Publisher display', sport='baseball'), old)
+        softball = RealTeam.objects.create(name='Same school softball', abbreviation='SOFT', sport='softball', roster_url=self.away.roster_url)
+        self.assertEqual(resolve_team('Old display', sport='softball', athletics_url='https://real-school.example'), softball)
+
+    def test_schedule_does_not_create_unknown_or_merge_ambiguous_opponents(self):
+        first = RealTeam.objects.create(name='One external', abbreviation='EXT1', aliases=['Shared display'])
+        second = RealTeam.objects.create(name='Other external', abbreviation='EXT2', aliases=['Shared display'])
+        count = RealTeam.objects.count()
+        base = {**self.game, 'source_event_id': 'test:baseball:7', 'game_time': '', 'status': 'FINAL'}
+        store_schedule(self.conference, [{**base, 'away_team_name': 'Shared display'},
+                                         {**base, 'source_event_id': 'test:baseball:8', 'away_team_name': 'Unverified external'}])
+        self.assertEqual(RealTeam.objects.count(), count)
+        self.assertEqual(ScheduledGame.objects.count(), 2)
+        first.refresh_from_db()
+        second.refresh_from_db()
+        self.assertEqual(first.aliases, ['Shared display'])
+        self.assertEqual(second.aliases, ['Shared display'])
+
     def setUp(self):
         self.conference = Conference.objects.create(name='Test Conference', slug='test', website_url='https://example.org')
         self.away = RealTeam.objects.create(name='Away College', abbreviation='AWAY', conference=self.conference)
