@@ -1,5 +1,6 @@
 """Import complete validated games from official conference sources."""
 import datetime as dt
+import hashlib
 import json
 from pathlib import Path
 
@@ -55,6 +56,7 @@ class Command(BaseCommand):
         parser.add_argument('--refresh', action='store_true', help='Refresh captured source responses.')
         parser.add_argument('--limit', type=int, help='Process at most this many finished games per conference.')
         parser.add_argument('--url', help='Process only this exact box score URL found in the selected calendar window.')
+        parser.add_argument('--retry-report', help='Retry only failed game events from a previous statistics report; calendar snapshots remain complete.')
 
     def handle(self, *args, **options):
         try:
@@ -67,10 +69,45 @@ class Command(BaseCommand):
             if options['limit'] is not None and options['limit'] < 1:
                 raise SourceError('Limit must be positive.')
             conferences = selected_conferences(options['conference'])
-        except (SourceError, ValueError) as exc:
+            retry_events = None
+            retry_hash = None
+            if options['retry_report']:
+                if options['url'] or options['limit']:
+                    raise SourceError('Use --retry-report without --url or --limit.')
+                payload = Path(options['retry_report']).read_bytes()
+                previous = json.loads(payload)
+                if not isinstance(previous, dict) or previous.get('season') != season or previous.get('sport') != options['sport'] or not isinstance(previous.get('games'), list):
+                    raise SourceError('Retry report must match the selected season and sport and contain game outcomes.')
+                retry_events = {}
+                selected = {conference.slug for conference in conferences}
+                seen_selected = False
+                for item in previous['games']:
+                    if not isinstance(item, dict) or item.get('status') not in {'ok', 'error'}:
+                        raise SourceError('Retry report contains an invalid game outcome.')
+                    conference = item.get('conference')
+                    if conference not in selected:
+                        continue
+                    seen_selected = True
+                    event = item.get('event')
+                    prefix = f'{conference}:{options["sport"]}:'
+                    if not isinstance(event, str) or not event.startswith(prefix) or len(event) == len(prefix):
+                        raise SourceError('Retry game event is outside its conference and sport namespace.')
+                    date = date_argument(item.get('date', ''))
+                    if date.year != season:
+                        raise SourceError('Retry game date is outside the selected season.')
+                    if item['status'] == 'error' and start <= date <= end:
+                        if event in retry_events:
+                            raise SourceError('Retry report contains a duplicate failed game event.')
+                        retry_events[event] = item
+                if not seen_selected:
+                    raise SourceError('Retry report has no game outcomes for the selected conferences; rerun the full scope.')
+                retry_hash = hashlib.sha256(payload).hexdigest()
+        except (SourceError, ValueError, OSError, TypeError) as exc:
             raise CommandError(str(exc)) from exc
         report = {'season': season, 'sport': options['sport'], 'dry_run': options['dry_run'],
                   'games': [], 'discovery': [], 'failures': 0}
+        if retry_events is not None:
+            report['retry'] = {'report_sha256': retry_hash, 'selected_events': sorted(retry_events)}
         for conference in conferences:
             try:
                 source_errors = []
@@ -97,6 +134,14 @@ class Command(BaseCommand):
                     self.stderr.write('Requested URL was not found among finished games in the calendar window.')
             if options['limit']:
                 finished = sorted(finished, key=lambda game: (game['date'], game['source_event_id']))[:options['limit']]
+            if retry_events is not None:
+                selected_events = {event for event, item in retry_events.items() if item['conference'] == conference.slug}
+                missing = selected_events - {game['source_event_id'] for game in finished}
+                for event in sorted(missing):
+                    report['games'].append({**retry_events[event], 'status': 'error', 'phase': 'retry_selection',
+                        'error': 'Previously failed event is absent from the current finished calendar window.'})
+                    report['failures'] += 1
+                finished = [game for game in finished if game['source_event_id'] in selected_events]
             imported_teams = set(ConferenceMembership.objects.filter(conference=conference, season=season,
                                                                      sport=options['sport']).values_list('team_id', flat=True))
             for game in finished:
