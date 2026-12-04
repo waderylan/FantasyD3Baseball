@@ -268,3 +268,27 @@ class CommunityTests(TestCase):
         self.assertNotIn('draft_queue', data)
         self.assertIn('private', response['Cache-Control'])
         self.assertIn('no-store', response['Cache-Control'])
+
+    def test_close_custom_scores_remain_distinct_on_matchup_and_standings(self):
+        from league.models import HittingGameLog, RealGame, RealTeam
+        from .models import Matchup, default_scoring
+        values = default_scoring()
+        values.update(single='1.25', bb='0.09')
+        services.update_scoring(self.league, values, actor=self.owner)
+        acquired = timezone.make_aware(datetime.datetime(2026, 2, 1))
+        for team, player in ((self.home, self.players[0]), (self.away, self.players[1])):
+            RosterEntry.objects.create(league=self.league, team=team, player=player,
+                slot_type='IF', acquired_at=acquired)
+        week = Week.objects.create(league=self.league, number=1, start_date=datetime.date(2026, 3, 2), end_date=datetime.date(2026, 3, 8))
+        matchup = Matchup.objects.create(week=week, home=self.home, away=self.away)
+        opponent = RealTeam.objects.create(name='Precision opponent', abbreviation='PREC')
+        game = RealGame.objects.create(date=datetime.date(2026, 3, 3), home_team=self.school, away_team=opponent)
+        HittingGameLog.objects.create(game=game, player=self.players[0], ab=1, hits=1)
+        HittingGameLog.objects.create(game=game, player=self.players[1], ab=1, hits=1, bb=1)
+        self.client.force_login(self.owner)
+        response = self.client.get(reverse('competition:matchup', args=[self.league.pk, matchup.pk]))
+        self.assertContains(response, '<div class="score">1.25</div>', html=True)
+        self.assertContains(response, '<div class="score">1.34</div>', html=True)
+        response = self.client.get(reverse('competition:standings', args=[self.league.pk]))
+        self.assertContains(response, '1.25')
+        self.assertContains(response, '1.34')
