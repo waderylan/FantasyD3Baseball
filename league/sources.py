@@ -652,9 +652,19 @@ def _attribute_pitching_home_runs(soup, output, teams, explicit_hr):
             change = re.match(r'^(.+?)\s+to\s+p(?:\s+for\b|\.)', description, re.I)
             if change:
                 candidate = change.group(1).strip()
+                if not normalize_name(candidate):
+                    # Sidearm can publish "/ to p for NAME." after a pitcher
+                    # leaves. Preserve that uncertainty until another named
+                    # substitution, rather than crediting a later HR to NAME.
+                    outgoing = re.search(r'\bfor\s+(.+?)\.?$', description, re.I)
+                    staff = [(team, pitcher_for_name(outgoing[1], team)) for team in teams] if outgoing else []
+                    staff = [(team, pitcher) for team, pitcher in staff if pitcher is not None]
+                    affected = {staff[0][0]} if len(staff) == 1 else needed
+                    for changed_team in affected & needed:
+                        current[changed_team] = None
                 # A batted-ball description ending "out to p." is not a
                 # substitution. Actual "to p for" changes must resolve.
-                if not re.search(r'\b(?:grounded|flied|lined|popped|out)\b', candidate, re.I):
+                elif not re.search(r'\b(?:grounded|flied|lined|popped|out)\b', candidate, re.I):
                     changes = [(team, pitcher_for_name(candidate, team)) for team in teams]
                     changes = [(team, pitcher) for team, pitcher in changes if pitcher is not None]
                     if len(changes) != 1:
@@ -665,6 +675,8 @@ def _attribute_pitching_home_runs(soup, output, teams, explicit_hr):
             if defense in needed and re.search(r'\bhomered\b', description, re.I):
                 if re.search(r'\bno play\b', description, re.I):
                     continue
+                if current[defense] is None:
+                    raise SourceError(f'{defense}: home run follows an unidentified pitching change.')
                 current[defense]['hr'] += 1
                 attributed[defense] += 1
     for defense in needed:

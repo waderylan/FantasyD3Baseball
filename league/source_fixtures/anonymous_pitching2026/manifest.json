@@ -1,0 +1,165 @@
+{
+  "schema": 1,
+  "cases": [
+    {
+      "event": "nescac:baseball:120605",
+      "date": "2026-04-03",
+      "sport": "baseball",
+      "url": "https://nescac.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPU2iqzJuGrvibprNxltHfhl83wZ1x7aKfvUXRlj4IUk5BgRhgDTaTi6HBkvgptHT59ma9vdTN%2Bt6f8ccm5PbvDtBzBscM%2Bxr%2FMeGRfNUOJ4%2F9g6T6VHRUZC1eTahrDpoV&path=baseball",
+      "capture": "e69ef102c27f5d71e84f416d0ddcee48071d481b23db952f60f22d687bf83714-32fa0e66a4e81a71.source.json",
+      "teams": {
+        "Wesleyan": [
+          "Wesleyan",
+          "wesleyan"
+        ],
+        "Hamilton": [
+          "Hamilton",
+          "hamilton"
+        ]
+      },
+      "expected_pitcher_hr": {
+        "Wesleyan": [
+          {
+            "first_name": "Cole",
+            "last_name": "Perkin",
+            "hr": 1
+          },
+          {
+            "first_name": "Ned",
+            "last_name": "Shapiro",
+            "hr": 0
+          }
+        ],
+        "Hamilton": [
+          {
+            "first_name": "A.",
+            "last_name": "Soroca",
+            "hr": 1
+          },
+          {
+            "first_name": "M.",
+            "last_name": "Kempinas",
+            "hr": 0
+          },
+          {
+            "first_name": "E.",
+            "last_name": "Righter",
+            "hr": 0
+          }
+        ]
+      }
+    },
+    {
+      "event": "newmac:baseball:76012",
+      "date": "2026-03-03",
+      "sport": "baseball",
+      "url": "https://newmacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPdl5QUgStYlPMHiIAcZvArdUbxKZWPBZLa7ZvLGUFaCsXBDCtQYp%2BOLlaEywod1SKI5%2Bgm4NXXsyhYDOTCBdiFiDXeuKDiehwzICW4Xn61xekzFI%2BdYxX45UG8mu5PrVo&path=baseball",
+      "capture": "16b198662b939e84f423a4cb40494b705c712661331218241f9ca4efb4ae58e0-164b23dc7f7f9001.source.json",
+      "teams": {
+        "Allegheny College": [],
+        "Clark University": [
+          "Clark",
+          "Clark University",
+          "clark"
+        ]
+      },
+      "expected_pitcher_hr": {
+        "Clark University": [
+          {
+            "first_name": "Theodore",
+            "last_name": "Allan",
+            "hr": 0
+          },
+          {
+            "first_name": "Taejun",
+            "last_name": "Tow",
+            "hr": 0
+          },
+          {
+            "first_name": "Andrew",
+            "last_name": "Mello",
+            "hr": 0
+          },
+          {
+            "first_name": "Luke",
+            "last_name": "Costello",
+            "hr": 0
+          },
+          {
+            "first_name": "Chas",
+            "last_name": "Caron",
+            "hr": 0
+          }
+        ],
+        "Allegheny College": [
+          {
+            "first_name": "Noah",
+            "last_name": "Philson",
+            "hr": 0
+          },
+          {
+            "first_name": "Jackson",
+            "last_name": "Mariano",
+            "hr": 1
+          },
+          {
+            "first_name": "Matt",
+            "last_name": "Gunning",
+            "hr": 0
+          },
+          {
+            "first_name": "Cole",
+            "last_name": "Litman",
+            "hr": 0
+          },
+          {
+            "first_name": "Luke",
+            "last_name": "Duckworth",
+            "hr": 0
+          },
+          {
+            "first_name": "Brett",
+            "last_name": "McSparran",
+            "hr": 0
+          }
+        ]
+      }
+    },
+    {
+      "event": "newmac:softball:76205",
+      "date": "2026-03-03",
+      "sport": "softball",
+      "url": "https://newmacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPdl5QUgStYlPMHiIAcZvArdUbxKZWPBZLa7ZvLGUFaCujngMOekitavkeNjxnDwM1%2FGqYRqcXvg0dl6YlwHySmZjoxDaxLaJFk0f1EpUXZ2d0xZ1bu5bnLqWt0XaxuqHB&path=softball",
+      "capture": "b1a272dd2d163dcbab24ab8ffe54daf3065514b991117920497cb236f20c6f59-17a51659c74f309f.source.json",
+      "teams": {
+        "Susquehanna University": [],
+        "Clark University": [
+          "Clark",
+          "Clark University",
+          "clark"
+        ]
+      },
+      "expected_pitcher_hr": {
+        "Clark University": [
+          {
+            "first_name": "Megan",
+            "last_name": "Dube",
+            "hr": 1
+          }
+        ],
+        "Susquehanna University": [
+          {
+            "first_name": "Riley",
+            "last_name": "Mullen",
+            "hr": 0
+          },
+          {
+            "first_name": "Piper",
+            "last_name": "Wright",
+            "hr": 0
+          }
+        ]
+      }
+    }
+  ]
+}
