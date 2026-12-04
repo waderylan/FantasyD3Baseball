@@ -324,6 +324,20 @@
         ]
       },
       "capture": "6d64ccdf98315c4e7227cc89d7b11724286efa91172b3f0b8d159ef241017c55-8e40d3111dbf12c5.source.json"
+    },
+    {
+      "event": "cciw:baseball:89629",
+      "date": "2026-03-29",
+      "sport": "baseball",
+      "teams": {
+        "Carroll University": [
+          "Carroll (WI)"
+        ],
+        "North Park University": [
+          "North Park"
+        ]
+      },
+      "capture": "5096b9227b20c4441f893c54d9808b94089a4b499141004e7e9d0a98deca878a-38393bbe2e3e4f89.source.json"
     }
   ]
 }

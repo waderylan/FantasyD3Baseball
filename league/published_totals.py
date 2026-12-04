@@ -48,13 +48,21 @@ def published_totals(content):
         if len(cells) != len(headers):
             labeled = totals_rows[0].find_all(['td', 'th'], attrs={'data-label': True})
             by_label = {cell['data-label'].upper(): cell for cell in labeled}
+            expected_labels = set(headers[1:])
+            blank_ip_wrapper = (len(cells) == 2 and len(headers) > 2 and headers[1] == 'IP'
+                                and not ''.join(str(item) for item in cells[1].find_all(string=True, recursive=False)).strip()
+                                and set(by_label) == set(headers[2:]))
+            if blank_ip_wrapper:
+                expected_labels.discard('IP')
             if (kind != 'pitching' or len(cells) != 2 or len(by_label) != len(labeled)
-                    or set(headers[1:]) != set(by_label)):
+                    or expected_labels != set(by_label)):
                 raise TotalsAuditError('Independent totals cells do not align with headers.')
             # Independently read known publisher data labels when an unclosed
             # empty IP cell wraps its following stat cells.
             values = {label: ''.join(str(item) for item in cell.find_all(string=True, recursive=False)).strip()
                       for label, cell in by_label.items()}
+            if blank_ip_wrapper:
+                values['IP'] = ''
         else:
             values = {column: cells[index].get_text(' ', strip=True) for index, column in enumerate(headers)}
         totals = {}
