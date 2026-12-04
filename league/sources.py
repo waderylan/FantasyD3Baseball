@@ -615,7 +615,8 @@ def match_name(first, last, candidates):
 
 
 def _team_label(label, teams):
-    cleaned = re.sub(r'\b(?:batting|hitting|pitching|stats|statistics)\b|\d+', ' ', label, flags=re.I)
+    decorated = re.sub(r'^\s*(?:no\.?|#)\s*\d+\s+', '', label, flags=re.I)
+    cleaned = re.sub(r'\b(?:baseball|softball|batting|hitting|pitching|stats|statistics)\b|\d+', ' ', decorated, flags=re.I)
     cleaned = re.sub(r'[-\u2013\u2014:]|\s+', ' ', cleaned).strip()
     key = normalize_name(cleaned)
     matches = []
@@ -649,7 +650,8 @@ def _team_label(label, teams):
                             'mass': 'massachusetts', 'me': 'maine', 'ny': 'newyork',
                             'nc': 'northcarolina', 'ri': 'rhodeisland', 'tx': 'texas',
                             'pa': 'pennsylvania', 'mn': 'minnesota', 'minn': 'minnesota', 'il': 'illinois', 'ill': 'illinois',
-                            'mo': 'missouri', 'va': 'virginia', 'tex': 'texas'}
+                            'mo': 'missouri', 'va': 'virginia', 'tex': 'texas', 'wi': 'wisconsin', 'wis': 'wisconsin',
+                            'ia': 'iowa', 'tn': 'tennessee', 'tenn': 'tennessee', 'in': 'indiana', 'ind': 'indiana'}
                 return {variants.get(normalize_name(part), normalize_name(part))
                         for part in re.findall(r'\(([^)]*)\)', value)}
             source_qualifiers = qualifiers(cleaned)

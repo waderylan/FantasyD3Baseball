@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "url": "https://littleeast.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPO4BxCr0XsczqA9v1AsepLbdgBuhta5jRAqBnSl0Pb7PSKFj7%2BPOIeDIGCOOSXhMnLxBoST2%2FWH16gqe2prnCmmEbJsP7jaqk2J0INHbLV%2Fo%3D&path=softball",
+  "fetched_at": "2026-12-04T20:36:31.273139+00:00",
+  "sha256": "62b3944930b7a25b40c8a34b65376333b211817c3b13d778b53efae831bc874b",
+  "file": "62b3944930b7a25b40c8a34b65376333b211817c3b13d778b53efae831bc874b.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "requested_url": "https://littleeast.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPO4BxCr0XsczqA9v1AsepLbdgBuhta5jRAqBnSl0Pb7PSKFj7%2BPOIeDIGCOOSXhMnLxBoST2%2FWH16gqe2prnCmmEbJsP7jaqk2J0INHbLV%2Fo%3D&path=softball",
+  "transport": "http",
+  "merge_origin": {
+    "directory": "C:\\Users\\Rylan Wade\\Desktop\\fantasy_d3_source_audit\\.local\\full-2026-captures-a",
+    "index": "url-f06887f0e105bc65263195a5520e1b7920accc37cea38d10bb5ebcfdb91707b3.index.json",
+    "requested_url": "https://littleeast.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPO4BxCr0XsczqA9v1AsepLbdgBuhta5jRAqBnSl0Pb7PSKFj7%2BPOIeDIGCOOSXhMnLxBoST2%2FWH16gqe2prnCmmEbJsP7jaqk2J0INHbLV%2Fo%3D&path=softball",
+    "final_url": "https://littleeast.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPO4BxCr0XsczqA9v1AsepLbdgBuhta5jRAqBnSl0Pb7PSKFj7%2BPOIeDIGCOOSXhMnLxBoST2%2FWH16gqe2prnCmmEbJsP7jaqk2J0INHbLV%2Fo%3D&path=softball",
+    "sha256": "62b3944930b7a25b40c8a34b65376333b211817c3b13d778b53efae831bc874b",
+    "fetched_at": "2026-12-04T20:36:31.273139+00:00",
+    "transport": "http"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "url": "https://empire8.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPxSVPlhcF7lBb2QyBsuA8UCG6z%2F%2F6bYdBDHiCZJwvNgzwkwMVMYn9E9yDcvMtLBt5RCiK1%2Fq6uA%2FpU2sbboUwrq8rWUdh%2FNnyO7T3EdnCWip5n58bIM%2BKJvOPPSejTYWZ13WRCK2f%2Bq0mbX3DYcWrcw%3D%3D&path=baseball",
+  "fetched_at": "2026-12-04T20:05:38.790653+00:00",
+  "sha256": "a62d5977cd5e9ab892ebff7afa222cc510eb3c246795367b080deb9060631a82",
+  "file": "a62d5977cd5e9ab892ebff7afa222cc510eb3c246795367b080deb9060631a82.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "requested_url": "https://empire8.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPxSVPlhcF7lBb2QyBsuA8UCG6z%2F%2F6bYdBDHiCZJwvNgzwkwMVMYn9E9yDcvMtLBt5RCiK1%2Fq6uA%2FpU2sbboUwrq8rWUdh%2FNnyO7T3EdnCWip5n58bIM%2BKJvOPPSejTYWZ13WRCK2f%2Bq0mbX3DYcWrcw%3D%3D&path=baseball",
+  "transport": "http",
+  "merge_origin": {
+    "directory": "C:\\Users\\Rylan Wade\\Desktop\\fantasy_d3_source_audit\\.local\\full-2026-captures-a",
+    "index": "url-2ce0e4c483cfa28e7b47f630d71de45e3ee0ee15f594adca8f3185b559201c57.index.json",
+    "requested_url": "https://empire8.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPxSVPlhcF7lBb2QyBsuA8UCG6z%2F%2F6bYdBDHiCZJwvNgzwkwMVMYn9E9yDcvMtLBt5RCiK1%2Fq6uA%2FpU2sbboUwrq8rWUdh%2FNnyO7T3EdnCWip5n58bIM%2BKJvOPPSejTYWZ13WRCK2f%2Bq0mbX3DYcWrcw%3D%3D&path=baseball",
+    "final_url": "https://empire8.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPxSVPlhcF7lBb2QyBsuA8UCG6z%2F%2F6bYdBDHiCZJwvNgzwkwMVMYn9E9yDcvMtLBt5RCiK1%2Fq6uA%2FpU2sbboUwrq8rWUdh%2FNnyO7T3EdnCWip5n58bIM%2BKJvOPPSejTYWZ13WRCK2f%2Bq0mbX3DYcWrcw%3D%3D&path=baseball",
+    "sha256": "a62d5977cd5e9ab892ebff7afa222cc510eb3c246795367b080deb9060631a82",
+    "fetched_at": "2026-12-04T20:05:38.790653+00:00",
+    "transport": "http"
+  }
+}

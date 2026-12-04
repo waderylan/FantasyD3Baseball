@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "url": "https://wiacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPfGHQZletpKWw%2FA3lTMldQi9pekKXlVGzp6OVoN41M72%2BWgSINvs%2F2yfuGqJIaIWuG57gBsyVnWJ2Bhssy2Of9hfA1eLvCxf2dfqAC4rQJUs%3D&path=baseball",
+  "fetched_at": "2026-12-04T20:37:53.423770+00:00",
+  "sha256": "8a74ae08bd360c47abc5e6163464a2446599c132d7018b466dd3f5ba76d39d88",
+  "file": "8a74ae08bd360c47abc5e6163464a2446599c132d7018b466dd3f5ba76d39d88.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "requested_url": "https://wiacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPfGHQZletpKWw%2FA3lTMldQi9pekKXlVGzp6OVoN41M72%2BWgSINvs%2F2yfuGqJIaIWuG57gBsyVnWJ2Bhssy2Of9hfA1eLvCxf2dfqAC4rQJUs%3D&path=baseball",
+  "transport": "http",
+  "merge_origin": {
+    "directory": "C:\\Users\\Rylan Wade\\Desktop\\fantasy_D3_baseball\\.local\\full-2026-captures-b",
+    "index": "url-6ae57eaa1818d7d5074b6194ec6f783e68c5727755643ae097db70acec27806d.index.json",
+    "requested_url": "https://wiacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPfGHQZletpKWw%2FA3lTMldQi9pekKXlVGzp6OVoN41M72%2BWgSINvs%2F2yfuGqJIaIWuG57gBsyVnWJ2Bhssy2Of9hfA1eLvCxf2dfqAC4rQJUs%3D&path=baseball",
+    "final_url": "https://wiacsports.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPfGHQZletpKWw%2FA3lTMldQi9pekKXlVGzp6OVoN41M72%2BWgSINvs%2F2yfuGqJIaIWuG57gBsyVnWJ2Bhssy2Of9hfA1eLvCxf2dfqAC4rQJUs%3D&path=baseball",
+    "sha256": "8a74ae08bd360c47abc5e6163464a2446599c132d7018b466dd3f5ba76d39d88",
+    "fetched_at": "2026-12-04T20:37:53.423770+00:00",
+    "transport": "http"
+  }
+}

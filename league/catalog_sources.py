@@ -20,6 +20,12 @@ from .catalog_expansion import EXPANDED_CONFERENCES, EXPANSION_TEAM_ALIASES
 # Exact school display variants, scoped to the athletics host supplied by the
 # official conference feed. They cannot match an unrelated matchup opponent.
 SOURCE_HOST_ALIASES = {
+    'beaconsathletics.com': ['UMass Boston', 'Mass.-Boston'],
+    'blugolds.com': ['UW-Eau Claire', 'Wis.-Eau Claire'],
+    'uwlathletics.com': ['UW-La Crosse', 'Wis.-La Crosse'],
+    'wnegoldenbears.com': ['Western New England', 'Western New Eng.'],
+    'jwuathletics.com': ['Johnson & Wales (Providence)', 'JWU (Providence)'],
+    'njcugothicknights.com': ['NJCU', 'New Jersey City'],
     'castletonsports.com': ['Castleton', 'Vermont State Castleton', 'VTSU Castleton'],
     'athletics.pittbradford.org': ['Pittsburgh-Bradford', 'Pitt.-Bradford'],
     'msmcknights.com': ["Mount Saint Mary's (N.Y.)", 'Mount Saint Mary', 'Mt. St. Mary (N.Y.)'],
