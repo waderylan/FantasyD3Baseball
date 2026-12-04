@@ -40,18 +40,27 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
-      - run: uv sync --frozen
+      - run: uv sync --frozen --group dev
       - run: uv run playwright install chromium --with-deps
-      - name: Capture rosters and game logs
+      - name: Configure and discover the requested season
         run: |
           uv run python manage.py migrate --noinput
-          uv run python manage.py setup_catalog --season "$SEASON" --conference "$CONFERENCE" --sport "$SPORT"
-          uv run python manage.py sync_rosters --season "$SEASON" --conference "$CONFERENCE" --sport "$SPORT" --capture-dir captures
-          uv run python manage.py scrape_stats --season "$SEASON" --conference "$CONFERENCE" --sport "$SPORT" --start-date "$START_DATE" --end-date "$END_DATE" --capture-dir captures
-          uv run python manage.py export_stats --conference "$CONFERENCE" --sport "$SPORT" --start-date "$START_DATE" --end-date "$END_DATE" > stats.json
+          uv run python manage.py setup_catalog --season "$SEASON" --conference "$CONFERENCE" --sport "$SPORT" --sources-only
+          uv run python manage.py discover_catalog --season "$SEASON" --conference "$CONFERENCE" --sport "$SPORT" --capture-dir captures --output membership-report.json --apply
+      - name: Capture rosters
+        if: ${{ !cancelled() }}
+        run: uv run python manage.py sync_rosters --season "$SEASON" --conference "$CONFERENCE" --sport "$SPORT" --capture-dir captures --report roster-report.json
+      - name: Capture game logs
+        if: ${{ !cancelled() }}
+        run: uv run python manage.py scrape_stats --season "$SEASON" --conference "$CONFERENCE" --sport "$SPORT" --start-date "$START_DATE" --end-date "$END_DATE" --capture-dir captures --report stats-report.json
+      - name: Export validated games
+        if: ${{ !cancelled() }}
+        run: uv run python manage.py export_stats --conference "$CONFERENCE" --sport "$SPORT" --start-date "$START_DATE" --end-date "$END_DATE" > stats.json
       - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
         with:
           name: conference-stats
           path: |
             stats.json
+            *-report.json
             captures/

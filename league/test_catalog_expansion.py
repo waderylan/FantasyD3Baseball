@@ -78,13 +78,21 @@ class ExpandedConferenceEvidenceTests(SimpleTestCase):
 
     def test_twelve_complete_calendars_replay_and_expose_official_school_hosts(self):
         start, end = dt.date(2026, 1, 1), dt.date(2026, 12, 31)
+        rejected_events = {
+            ('odac', 'softball'): {'161303', '161304', '161323', '164339', '164344'},
+            ('littleeast', 'softball'): {'61615'},
+        }
         for case in self.manifest['cases']:
             with self.subTest(conference=case['conference'], sport=case['sport']):
                 api = calendar_api_url(self.content(case['calendar_capture']), calendar_url=case['calendar_url'], start=start, end=end)
                 self.assertEqual(canonical_url(api), canonical_url(case['api_url']))
+                errors = []
                 games = parse_calendar_json(self.content(case['api_capture']), conference_slug=case['conference'],
-                                            source_url=case['calendar_url'], sport=case['sport'], start=start, end=end)
-                self.assertEqual(len(games), case['expected_games'])
+                                            source_url=case['calendar_url'], sport=case['sport'], start=start, end=end,
+                                            errors=errors)
+                expected_rejections = rejected_events.get((case['conference'], case['sport']), set())
+                self.assertEqual({str(error['source_id']) for error in errors}, expected_rejections)
+                self.assertEqual(len(games) + len(errors), case['expected_games'])
                 self.assertTrue(all(game['sport'] == case['sport'] for game in games))
                 hosts = {urlsplit(game[side + '_source']['athletics_url']).netloc.lower().removeprefix('www.')
                          for game in games for side in ('away', 'home')}

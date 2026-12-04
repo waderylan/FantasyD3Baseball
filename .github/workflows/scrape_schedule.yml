@@ -36,12 +36,16 @@ jobs:
       - name: Capture season schedule
         run: |
           uv run python manage.py migrate --noinput
-          uv run python manage.py setup_catalog --season "$SEASON" --conference "$CONFERENCE" --sport "$SPORT"
-          uv run python manage.py scrape_schedule --season "$SEASON" --conference "$CONFERENCE" --sport "$SPORT" --capture-dir captures
-          uv run python manage.py export_schedule --season "$SEASON" --conference "$CONFERENCE" --sport "$SPORT" > schedule.json
+          uv run python manage.py setup_catalog --season "$SEASON" --conference "$CONFERENCE" --sport "$SPORT" --sources-only
+          uv run python manage.py scrape_schedule --season "$SEASON" --conference "$CONFERENCE" --sport "$SPORT" --capture-dir captures --report schedule-report.json
+      - name: Export validated schedule
+        if: ${{ !cancelled() }}
+        run: uv run python manage.py export_schedule --season "$SEASON" --conference "$CONFERENCE" --sport "$SPORT" > schedule.json
       - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
         with:
           name: conference-schedule
           path: |
             schedule.json
+            schedule-report.json
             captures/
