@@ -4,7 +4,7 @@
 <h1>Waivers</h1>
 <p><a href="{% url 'competition:players' league.id %}">Find a player</a></p>
 {% if waiver_round %}
-<p>{{ waiver_round.get_mode_display }}. Deadline: <strong>{{ local_deadline }}</strong> ({% timezone 'UTC' %}{{ waiver_round.closes_at|date:'Y-m-d H:i' }} UTC{% endtimezone %}). {% if not deadline_open %}Waiting for the commissioner to process claims.{% endif %}</p>
+<p>{{ waiver_round.get_mode_display }}. Deadline: <strong>{{ local_deadline }}</strong> ({% timezone 'UTC' %}{{ waiver_round.closes_at|date:'Y-m-d H:i' }} UTC{% endtimezone %}). {% if not deadline_open %}Claims are waiting to be processed.{% endif %}</p>
 {% else %}<p>No waiver deadline is open. Free agents can be added from Players.</p>{% endif %}
 {% if waiver_account %}<p>Your priority: {{ waiver_account.priority }}. Credits remaining: {{ waiver_account.remaining }}.</p>{% endif %}
 {% if waiver_config.mode == 'faab' %}<p>Highest bid wins. Equal bids use rolling priority, then your claim order. Multiple successful bids spend from the same season budget.</p>{% else %}<p>Claims follow rolling priority and your claim order. Each successful claim moves your team to the back.</p>{% endif %}

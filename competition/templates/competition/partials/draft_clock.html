@@ -4,7 +4,7 @@
   <h2>Pick timer</h2>
   {% if draft.status == 'live' and pick_clock.deadline %}
     <p><strong data-draft-deadline="{{ pick_clock.deadline|date:'c' }}">Deadline {{ pick_clock.deadline|date:'g:i:s A T' }}</strong></p>
-    <p class="helptext">An expired timer is picked when the draft processor next runs. Refresh to see the next pick.</p>
+    <p class="helptext">After time expires, an automatic pick is pending. Refresh to see the next pick.</p>
   {% elif draft.status == 'paused' %}<p>Paused. {{ pick_clock.remaining_seconds }} seconds remain.</p>
   {% elif draft.status == 'complete' %}<p>Draft complete.</p>
   {% else %}<p>{{ pick_clock.timeout_seconds }} seconds per pick. The timer begins when the draft starts.</p>{% endif %}

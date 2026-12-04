@@ -55,6 +55,15 @@ uv run python manage.py send_lineup_reminders --hours 24
 
 Repeated runs deduplicate each team's reminder for a week's actual midnight lock. Notifications created during a failed draft, trade, or announcement transaction roll back with the source operation.
 
+One command can process draft clocks, due waivers, and reminders together:
+
+```text
+uv run python manage.py run_league_jobs
+uv run python manage.py run_league_jobs --iterations 3600 --interval 1
+```
+
+Use repeated `--league ID` to limit a run. Every iteration rechecks league state and the observed deadline under a write lock. A run is bounded; no background service starts from a page request. Configure a persistent host process when deployment resumes. Playoff finalization remains a separate commissioner decision after reviewing source completeness.
+
 Open **Trade block** to advertise current roster players and positions wanted. Only a team's current manager can edit its listings. Listings disappear when a player leaves that team. **Propose trade** opens the trade form with that player and manager selected; completing the trade still validates both current rosters.
 
 ## Meta commissioner

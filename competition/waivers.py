@@ -183,7 +183,9 @@ def process_due_round(round_id, *, now=None):
     now = now or timezone.now()
     if not hasattr(now, 'utcoffset') or timezone.is_naive(now):
         raise ValidationError('The processing time must include a timezone.')
-    candidate = WaiverRound.objects.select_related('league').get(pk=round_id)
+    candidate = WaiverRound.objects.select_related('league').filter(pk=round_id).first()
+    if candidate is None:
+        return {'succeeded': 0, 'failed': 0, 'already_processed': True}
     league = services._lock(candidate.league)
     round = WaiverRound.objects.get(pk=round_id, league=league)
     if round.processed_at:
