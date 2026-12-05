@@ -44,4 +44,4 @@ New simulator instances obtain roster details during fresh official roster disco
 
 Completed simulator checkpoints keep their recorded discovery policy. Use a new instance to test changed discovery against live sources. Simulator retrieval evidence uses wall time; deadlines and displayed game statistics use the simulator's application date. See the [simulator guide](SIMULATOR.md).
 
-The [2026 validation report](validation/PLAYER_PROFILES_2026.md) records loaded field counts, unavailable programs, source audits, browser checks, and a fresh simulator run on a played date.
+The [2026 college browsing validation report](validation/COLLEGE_CONNECTIONS_2026.md) records loaded field counts, unavailable programs, source audits, browser checks, and a fresh simulator run on a played date.
