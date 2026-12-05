@@ -67,6 +67,7 @@ def merge_extra_statistics(soup, output, teams):
     from .sources import (HITTING_COLUMNS, PITCHING_COLUMNS, SourceError, _number,
                           _player_name, _team_label, match_name, parse_outs)
     warnings = []
+    quarantined_tracking_teams = set()
 
     def assign(record, field, value):
         if field == 'pitches' and record.get(field) == 0 and value and (record['outs'] or record.get('batters_faced')):
@@ -195,6 +196,10 @@ def merge_extra_statistics(soup, output, teams):
                     if field in ('pitches', 'strikes'):
                         warnings.append({'kind': kind, 'team': team, 'field': field, 'published_total': total,
                                          'reason': 'Published pitch tracking total is incomplete.'})
+                        for record in records:
+                            record['pitches'] = record['strikes'] = None
+                        if total > 0:
+                            quarantined_tracking_teams.add(team)
                     else:
                         raise SourceError(f'Optional {kind} {field} rows disagree with their source total.')
         note_fields = ({'SF': 'sac_flies', 'SAC FLY': 'sac_flies', 'SH': 'sac_bunts', 'SAC': 'sac_bunts', 'E': 'errors'}
@@ -235,6 +240,8 @@ def merge_extra_statistics(soup, output, teams):
     for kind in ('hitting', 'pitching'):
         for team, records in output[kind].items():
             for record in records:
+                if kind == 'pitching' and team in quarantined_tracking_teams:
+                    record['pitches'] = record['strikes'] = None
                 if kind == 'pitching' and record.get('pitches') is not None:
                     pitches = record['pitches']
                     if pitches < 3 * record['so'] or (pitches == 0 and (record['outs'] or record.get('batters_faced'))):

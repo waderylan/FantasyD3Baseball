@@ -10,6 +10,7 @@ from django.test import RequestFactory, SimpleTestCase, TestCase, override_setti
 from . import api_views
 from .extra_statistics import validate_optional_statistics
 from .management.commands.export_stats import game_payload
+from .ingestion import store_game
 from .models import HittingGameLog, PitchingGameLog, RealGame
 from .sources import SourceError, parse_boxscore, read_capture
 from . import test_ingest as ingest_helpers
@@ -91,6 +92,24 @@ class ExtraPublishedStatsTests(SimpleTestCase):
             with self.assertRaises(ValueError):
                 validate_optional_statistics({'sac_flies': value})
 
+    def test_nonplaceholder_pitch_total_conflict_quarantines_optional_tracking(self):
+        case, raw = fixture('presto_box2026', 1)
+        soup = BeautifulSoup(raw, 'html.parser')
+        for table in soup.select('table'):
+            headers = [cell.get_text(' ', strip=True).upper() for cell in table.select('thead tr:last-child th')]
+            if 'NP' in headers and 'IP' in headers:
+                total = next((row for row in table.select('tbody tr, tfoot tr')
+                    if row.get_text(' ', strip=True).lower().startswith('totals')), None)
+                if total:
+                    cells = total.find_all(['td', 'th'], recursive=False)
+                    cells[headers.index('NP')].string = '1'
+                    break
+        result = parse(case, str(soup))
+        warnings = [item for item in result['extra_stat_warnings'] if item.get('published_total') == 1]
+        self.assertTrue(warnings)
+        self.assertTrue(all(row.get('pitches') is None and row.get('strikes') is None
+            for row in result['pitching'][warnings[0]['team']]))
+
 
 @override_settings(INGEST_SECRET='integration-secret')
 class ExtraStatsIngestTests(TestCase):
@@ -128,3 +147,18 @@ class ExtraStatsIngestTests(TestCase):
         self.assertFalse(RealGame.objects.exists())
         self.assertFalse(HittingGameLog.objects.exists())
         self.assertFalse(PitchingGameLog.objects.exists())
+
+    def test_parser_refresh_enriches_null_extras_without_force_and_preserves_known_values(self):
+        self.assertEqual(self.post(self.payload()).status_code, 200)
+        batting = dict.fromkeys(api_views.HITTING_FIELDS, 0)
+        pitching = {**dict.fromkeys(api_views.PITCHING_FIELDS, 0), **dict.fromkeys(api_views.DECISION_FIELDS, False)}
+        prepared = {'hitting': [(self.player, {**batting, 'sac_flies': 1})], 'pitching': [(self.pitcher, pitching)]}
+        game = {'date': dt.date(2026, 3, 20), 'sport': 'baseball', 'game_number': 1,
+            'away_team_name': 'Away', 'home_team_name': 'Home', 'away_score': 0, 'home_score': 0,
+            'box_score_url': self.payload()['games'][0]['source_url']}
+        self.assertEqual(store_game(game, prepared)['skipped'], 0)
+        self.assertEqual(HittingGameLog.objects.get().sac_flies, 1)
+        self.assertEqual(store_game(game, prepared)['skipped'], 1)
+        prepared['hitting'] = [(self.player, batting)]
+        self.assertEqual(store_game(game, prepared)['skipped'], 1)
+        self.assertEqual(HittingGameLog.objects.get().sac_flies, 1)

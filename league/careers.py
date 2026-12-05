@@ -4,22 +4,31 @@ Published annual totals have no historical as-of date. Only completed business
 years are visible; current-season screens always use dated imported game logs.
 """
 import re
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
-from django.db.models import Q
+from django.db.models import Exists, OuterRef, Q
 
 from fantasy_baseball import clock
-from .models import Player, PlayerCareerLink, PlayerCareerSeason
+from .models import ConferenceMembership, Player, PlayerCareerLink, PlayerCareerSeason
 from .player_statistics import player_totals, totals_from_raw
 from .sources import SourceError, canonical_url, require_source_host, school_source_hosts
 
 
+def _real_players():
+    samples = ConferenceMembership.objects.filter(team_id=OuterRef('real_team_id'),
+        season=OuterRef('season'), conference__is_sample=True)
+    return Player.objects.exclude(real_team__conference__is_sample=True).exclude(Exists(samples))
+
+
 def _related_ids(player_ids):
-    found, frontier = set(player_ids), set(player_ids)
+    real = _real_players().values('pk')
+    found = set(_real_players().filter(pk__in=player_ids).values_list('pk', flat=True))
+    frontier = set(found)
     while frontier:
-        links = PlayerCareerLink.objects.filter(Q(player_id__in=frontier) | Q(other_player_id__in=frontier))
+        links = PlayerCareerLink.objects.filter(Q(player_id__in=frontier) | Q(other_player_id__in=frontier),
+            player_id__in=real, other_player_id__in=real)
         related = {pk for pair in links.values_list('player_id', 'other_player_id') for pk in pair}
         frontier = related - found
         found.update(frontier)
@@ -35,15 +44,25 @@ def _empty(player):
 
 def _snapshot_row(snapshot):
     sport = snapshot.player.real_team.sport
-    hitting = totals_from_raw(snapshot.hitting, 'hitting', sport=sport) if snapshot.hitting else {}
+    raw_hitting = {**snapshot.hitting, **{key: value for key, value in snapshot.fielding.items()
+        if key in ('putouts', 'assists', 'errors')}}
+    hitting = totals_from_raw(raw_hitting, 'hitting', sport=sport) if snapshot.hitting else {}
     pitching = totals_from_raw(snapshot.pitching, 'pitching', sport=sport) if snapshot.pitching else {}
     for kind, totals in (('hitting', hitting), ('pitching', pitching)):
         raw = snapshot.hitting if kind == 'hitting' else snapshot.pitching
         for metric, value in raw.get('published_rates', {}).items():
-            if metric in totals and totals[metric] is None and value is not None:
-                totals[metric] = Decimal(str(value))
+            maximum = {'average': 1, 'avg': 1, 'obp': 1, 'slugging': 4, 'slg': 4,
+                       'ops': 5, 'era': 10000, 'whip': 10000}.get(metric)
+            try:
+                rate = Decimal(str(value))
+            except (InvalidOperation, TypeError, ValueError):
+                continue
+            denominator = raw.get('ab') if kind == 'hitting' else raw.get('outs')
+            if (maximum is not None and rate.is_finite() and 0 <= rate <= maximum and denominator
+                    and metric in totals and totals[metric] is None):
+                totals[metric] = rate
     return {'season': snapshot.season, 'player': None, 'hitting': hitting, 'pitching': pitching,
-            'school': snapshot.player.real_team if snapshot.school_name else None,
+            'school': snapshot.player.real_team if snapshot.school_name.strip().casefold() == snapshot.player.real_team.name.strip().casefold() else None,
             'school_name': snapshot.school_name, 'source_url': snapshot.source_url,
             'summary_only': True, 'retrieved_at': snapshot.retrieved_at}
 
@@ -62,9 +81,29 @@ def career_statistics(player):
         rows[person.season] = {'season': person.season, 'player': person,
             'hitting': line['hitting'], 'pitching': line['pitching'], 'school': person.real_team,
             'school_name': person.real_team.name, 'source_url': person.source_url, 'summary_only': False}
+    snapshots_by_year = {}
     for snapshot in PlayerCareerSeason.objects.filter(player_id__in=ids,
             player__real_team__sport=player.real_team.sport, season__lt=clock.current_year()).select_related(
                 'player__real_team').order_by('retrieved_at', 'pk'):
+        snapshots_by_year.setdefault(snapshot.season, []).append(snapshot)
+    for season, snapshots in snapshots_by_year.items():
+        conflict = False
+        known = {'hitting': {}, 'pitching': {}, 'fielding': {}}
+        schools = {item.school_name.strip().casefold() for item in snapshots if item.school_name.strip()}
+        for snapshot in snapshots:
+            for kind in known:
+                for key, value in getattr(snapshot, kind).items():
+                    if value is None or key == 'published_rates':
+                        continue
+                    if key in known[kind] and known[kind][key] != value:
+                        conflict = True
+                    known[kind][key] = value
+        snapshot = snapshots[-1]
+        if conflict or len(schools) > 1:
+            rows[season] = {'season': season, 'player': None, 'hitting': {}, 'pitching': {},
+                'school': None, 'school_name': '', 'source_url': '', 'summary_only': True,
+                'source_conflict': True, 'coverage_note': 'Official annual summaries disagree; source review is pending.'}
+            continue
         row = _snapshot_row(snapshot)
         row['player'] = next((person for person in people if person.season == snapshot.season and
             person.real_team_id == snapshot.player.real_team_id and person.source_id == snapshot.source_player_id), None)
@@ -78,7 +117,8 @@ def previous_season_statistics(players):
     output = {player.pk: _empty(player) for player in players}
     # Batch snapshot reads for a draft page; most players need no identity graph
     # traversal because their current biography publishes the historical table.
-    eligible = {player.pk: player for player in players if player.season - 1 < clock.current_year()}
+    real = set(_real_players().filter(pk__in=output).values_list('pk', flat=True))
+    eligible = {player.pk: player for player in players if player.pk in real and player.season - 1 < clock.current_year()}
     snapshots = PlayerCareerSeason.objects.filter(player_id__in=eligible,
         season__lt=clock.current_year()).select_related('player__real_team').order_by('retrieved_at', 'pk')
     for snapshot in snapshots:
@@ -88,7 +128,7 @@ def previous_season_statistics(players):
         .values_list('player_id', flat=True)) | set(PlayerCareerLink.objects.filter(
             Q(player_id__in=eligible) | Q(other_player_id__in=eligible)).values_list('other_player_id', flat=True))
     for player in players:
-        if player.pk in eligible and player.pk in linked and not output[player.pk]['source_url']:
+        if player.pk in eligible and player.pk in linked:
             for row in career_statistics(player):
                 if row['season'] == player.season - 1:
                     output[player.pk] = row
@@ -114,6 +154,8 @@ def link_career_players(player, other_player, *, source_url, source_sha256, evid
         .select_related('real_team').order_by('pk'))
     if len(locked) != 2 or locked[0].real_team.sport != locked[1].real_team.sport:
         raise ValidationError('Source identities are unavailable or have different sports.')
+    if _real_players().filter(pk__in=[item.pk for item in locked]).count() != 2:
+        raise ValidationError('Sample athletes cannot be linked to the shared career catalog.')
     group = Player.objects.filter(pk__in=_related_ids([item.pk for item in locked])).values_list('season', flat=True)
     years = list(group)
     if len(years) != len(set(years)):

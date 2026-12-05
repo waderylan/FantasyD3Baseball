@@ -9,7 +9,7 @@ from django.utils import timezone
 
 from fantasy_baseball import clock
 from .careers import career_statistics, link_career_players, previous_season_statistics
-from .models import Player, PlayerCareerSeason, RealTeam
+from .models import Conference, Player, PlayerCareerSeason, RealTeam
 
 
 class CareerSummaryTests(TestCase):
@@ -67,3 +67,34 @@ class CareerSummaryTests(TestCase):
         with self.assertRaises(ValidationError):
             link_career_players(self.player, duplicate_year, source_url=self.player.source_url,
                 source_sha256='d' * 64, evidence='A second identity in the same season must be rejected.')
+
+    def test_source_school_label_does_not_invent_a_school_link_or_accept_nonfinite_rates(self):
+        snapshot = self.snapshot()
+        snapshot.school_name = 'Another institution published in the source'
+        snapshot.hitting['sac_flies'] = None
+        snapshot.hitting['published_rates'] = {'obp': 'NaN'}
+        snapshot.save()
+        row = career_statistics(self.player)[0]
+        self.assertIsNone(row['school'])
+        self.assertIsNone(row['hitting']['obp'])
+
+    def test_sample_players_cannot_join_real_identity_groups(self):
+        sample = Conference.objects.create(name='Fictional sample', slug='sample', is_sample=True)
+        school = RealTeam.objects.create(name='Fictional', abbreviation='FAKE', sport='baseball', conference=sample)
+        other = Player.objects.create(first_name='Caleb', last_name='Miller', real_team=school, season=2025, position='C')
+        with self.assertRaises(ValidationError):
+            link_career_players(self.player, other, source_url=self.player.source_url,
+                source_sha256='c' * 64, evidence='A shared name cannot allow sample athletes into real careers.')
+
+    def test_conflicting_linked_anchor_summaries_remain_visible_without_a_chosen_score(self):
+        self.snapshot()
+        prior = Player.objects.create(first_name='Caleb', last_name='Miller', real_team=self.school,
+            season=2024, source_id='17208', position='C')
+        link_career_players(self.player, prior, source_url=self.player.source_url,
+            source_sha256='c' * 64, evidence='Official historical roster controls explicitly link these source identities.')
+        PlayerCareerSeason.objects.create(player=prior, season=2025, publisher='sidearm', school_name=self.school.name,
+            hitting={'games': 40, 'ab': 149, 'hits': 44}, source_url='https://school.example/other-source',
+            bio_source_url=self.player.source_url, source_sha256='e' * 64, bio_sha256='f' * 64, retrieved_at=timezone.now())
+        row = previous_season_statistics([self.player])[self.player.pk]
+        self.assertTrue(row['source_conflict'])
+        self.assertEqual(row['hitting'], {})
