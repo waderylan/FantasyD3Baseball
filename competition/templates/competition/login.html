@@ -1,6 +1,17 @@
 {% extends 'competition/base.html' %}
+{% block title %}Sign in | Fantasy D3{% endblock %}
 {% block content %}
-<h1>Fantasy D3</h1><p>Baseball and softball leagues with your friends.</p>
-<div class="panel"><form method="post">{% csrf_token %}{{ form.as_p }}<input type="hidden" name="next" value="{{ next }}"><button>Log in</button></form></div>
-<p><a href="{% url 'competition:register' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Create account</a></p>
+<section class="account-page" aria-labelledby="sign-in-title">
+  <div class="page-heading"><div><h1 id="sign-in-title">Sign in</h1><p class="page-subtitle">Your leagues and players are here.</p></div></div>
+  <div class="panel form-panel">
+    <form method="post" class="account-form">
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div role="alert">{{ form.non_field_errors }}</div>{% endif %}
+      {% for field in form %}<div class="form-field">{{ field.label_tag }}{{ field }}{{ field.errors }}{% if field.help_text %}<div class="helptext" id="{{ field.auto_id }}_helptext">{{ field.help_text|safe }}</div>{% endif %}</div>{% endfor %}
+      <input type="hidden" name="next" value="{{ next }}">
+      <button type="submit">Sign in</button>
+    </form>
+  </div>
+  <p class="account-footer">New here? <a href="{% url 'competition:register' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Create account</a></p>
+</section>
 {% endblock %}

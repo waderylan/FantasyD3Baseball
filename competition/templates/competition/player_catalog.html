@@ -1,19 +1,30 @@
 {% extends 'competition/public_base.html' %}{% load static %}
 {% block title %}Players | Fantasy D3{% endblock %}
-{% block head %}<link rel="stylesheet" href="{% static 'competition/media.css' %}"><link rel="stylesheet" href="{% static 'competition/catalog.css' %}"><script src="{% static 'competition/media.js' %}" defer></script>{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'competition/catalog.css' %}">{% endblock %}
 {% block content %}
-<section class="wrap player-catalog">
-  <h1>Players</h1>
-  <p class="public-intro">Search college rosters by name, sport, conference, or school.</p>
-  <form method="get" class="coverage-filters catalog-filters">
-    {% for field in form %}<div{% if field.name == 'q' %} class="catalog-search"{% endif %}>{{ field.label_tag }}{{ field }}{{ field.errors }}</div>{% endfor %}
-    <button class="button">Search players</button><a class="filter-reset" href="{% url 'competition:player_catalog' %}">Clear filters</a>
+<section class="wrap player-catalog" aria-labelledby="player-catalog-title">
+  <div class="page-heading"><div><h1 id="player-catalog-title">Players</h1><p class="page-subtitle">College rosters for your next draft.</p></div></div>
+  <form method="get" class="catalog-filters" aria-label="Find college players">
+    <div class="catalog-search-row">
+      <div class="catalog-search">{{ form.q.label_tag }}{{ form.q }}{{ form.q.errors }}</div>
+      <div class="catalog-sport">{{ form.sport.label_tag }}{{ form.sport }}{{ form.sport.errors }}</div>
+      <div class="catalog-season-field">{{ form.season.label_tag }}{{ form.season }}{{ form.season.errors }}</div>
+      <div class="catalog-search-actions"><button type="submit">Search players</button><a class="filter-reset" href="{% url 'competition:player_catalog' %}">Clear filters</a></div>
+    </div>
+    <details class="catalog-advanced"{% if form.conference.value or form.school.value or form.position.value or form.errors %} open{% endif %}>
+      <summary>Filters{% if form.conference.value or form.school.value or form.position.value %} applied{% endif %}</summary>
+      <div class="catalog-advanced-fields">
+        <div>{{ form.conference.label_tag }}{{ form.conference }}{{ form.conference.errors }}</div>
+        <div>{{ form.school.label_tag }}{{ form.school }}{{ form.school.errors }}</div>
+        <div>{{ form.position.label_tag }}{{ form.position }}{{ form.position.errors }}</div>
+      </div>
+    </details>
   </form>
-  <p class="catalog-result-count" role="status">{{ page.paginator.count }} player{{ page.paginator.count|pluralize }}</p>
+  <div class="catalog-results-heading"><p class="catalog-result-count" role="status">{{ page.paginator.count|floatformat:'0g' }} player{{ page.paginator.count|pluralize }}</p><p class="muted">{{ form.season.value }} rosters</p></div>
   <div class="coverage-table-wrap"><table class="coverage-table catalog-table">
-    <caption>College player rosters</caption><thead><tr><th>Player</th><th>Position</th><th>School</th><th>Sport</th><th>Conference</th><th>Year</th></tr></thead>
-    <tbody>{% for player in page %}<tr><td>{% include 'competition/partials/player_identity.html' with player=player player_url='' %}</td><td>{{ player.get_position_display }}</td><td>{% include 'competition/partials/team_identity.html' with team=player.real_team team_url='' %}</td><td>{{ player.real_team.get_sport_display }}</td><td>{{ player.catalog_conference }}</td><td>{{ player.season }}</td></tr>
-    {% empty %}<tr><td colspan="6">No players match these filters.</td></tr>{% endfor %}</tbody>
+    <caption class="sr-only">College player rosters</caption><thead><tr><th scope="col">Player</th><th scope="col">Position</th><th scope="col">School</th><th scope="col">Sport</th><th scope="col">Conference</th><th scope="col" class="number">Year</th></tr></thead>
+    <tbody>{% for player in page %}<tr><th scope="row">{% include 'competition/partials/player_identity.html' with player=player player_url='' %}</th><td>{{ player.get_position_display }}</td><td>{% include 'competition/partials/team_identity.html' with team=player.real_team team_url='' %}</td><td>{{ player.real_team.get_sport_display }}</td><td>{{ player.catalog_conference }}</td><td class="number">{{ player.season }}</td></tr>
+    {% empty %}<tr><td colspan="6"><div class="catalog-empty"><strong>No players match these filters.</strong><p>Try another name or clear the filters.</p><a href="{% url 'competition:player_catalog' %}">Clear filters</a></div></td></tr>{% endfor %}</tbody>
   </table></div>
   {% if page.has_other_pages %}<nav class="public-pagination" aria-label="Player pages"><span>{% if page.has_previous %}<a href="?{{ query }}&amp;page={{ page.previous_page_number }}">Previous</a>{% endif %}</span><span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span><span>{% if page.has_next %}<a href="?{{ query }}&amp;page={{ page.next_page_number }}">Next</a>{% endif %}</span></nav>{% endif %}
   <p class="catalog-note">Position pending means the school has not published a verified position. Those players are unavailable for drafting. Fantasy availability and scoring appear inside each league.</p>

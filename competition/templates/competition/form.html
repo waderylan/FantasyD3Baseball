@@ -1,6 +1,21 @@
 {% extends 'competition/base.html' %}
+{% block title %}{{ title }} | Fantasy D3{% endblock %}
 {% block content %}
-<h1>{{ title }}</h1>
-<div class="panel form-panel"><form method="post">{% csrf_token %}{% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}{{ form.as_p }}<button>{{ button }}</button></form></div>
-{% if not user.is_authenticated %}<p><a href="{% url 'competition:login' %}">Log in</a></p>{% endif %}
+<section class="account-page" aria-labelledby="form-title">
+  <div class="page-heading"><h1 id="form-title">{{ title }}</h1></div>
+  <div class="panel form-panel">
+    <form method="post" class="account-form">
+      {% csrf_token %}
+      {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+      {% if form.non_field_errors %}<div role="alert">{{ form.non_field_errors }}</div>{% endif %}
+      {% for field in form %}
+        {% if field.is_hidden %}{{ field }}{% elif field.name == 'conferences' %}
+          <fieldset class="form-field choice-field"><legend>{{ field.label }}</legend>{{ field }}{{ field.errors }}{% if field.help_text %}<div class="helptext" id="{{ field.auto_id }}_helptext">{{ field.help_text|safe }}</div>{% endif %}</fieldset>
+        {% else %}<div class="form-field">{{ field.label_tag }}{{ field }}{{ field.errors }}{% if field.help_text %}<div class="helptext" id="{{ field.auto_id }}_helptext">{{ field.help_text|safe }}</div>{% endif %}</div>{% endif %}
+      {% endfor %}
+      <button type="submit">{{ button }}</button>
+    </form>
+  </div>
+  {% if not user.is_authenticated %}<p class="account-footer">Have an account? <a href="{% url 'competition:login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Sign in</a></p>{% endif %}
+</section>
 {% endblock %}

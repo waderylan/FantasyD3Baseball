@@ -1,14 +1,13 @@
 {% extends 'competition/public_base.html' %}
 {% block title %}Public leagues | Fantasy D3{% endblock %}
 {% block content %}
-<section class="wrap public-leagues-page">
-  <h1>Public leagues</h1>
-  <p class="public-intro">Find an open baseball or softball league. Pick your team name and join before the draft.</p>
-  <form method="get" class="coverage-filters">
-    <div><label for="league-search">League name</label><input id="league-search" name="q" value="{{ search }}" maxlength="100"></div>
+<section class="wrap public-leagues-page" aria-labelledby="public-leagues-title">
+  <div class="page-heading"><div><h1 id="public-leagues-title">Public leagues</h1><p class="page-subtitle">Find an open league and join before the draft.</p></div></div>
+  <form method="get" class="coverage-filters league-directory-filters" aria-label="Find an open league">
+    <div class="league-search"><label for="league-search">League name</label><input id="league-search" name="q" value="{{ search }}" maxlength="100"></div>
     <div><label for="league-sport">Sport</label><select id="league-sport" name="sport"><option value="">Both sports</option><option value="baseball" {% if sport == 'baseball' %}selected{% endif %}>Baseball</option><option value="softball" {% if sport == 'softball' %}selected{% endif %}>Softball</option></select></div>
     <div><label for="league-season">Season</label><input id="league-season" name="season" type="number" min="2000" max="2100" value="{{ season_filter }}" placeholder="Any season"></div>
-    <button class="button">Filter leagues</button>
+    <button type="submit">Filter leagues</button>
   </form>
   {% include 'competition/public_league_cards.html' with public_leagues=page %}
   {% if page.has_other_pages %}<nav class="public-pagination" aria-label="League pages"><span>{% if page.has_previous %}<a href="?{{ query }}&amp;page={{ page.previous_page_number }}">Previous</a>{% endif %}</span><span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span><span>{% if page.has_next %}<a href="?{{ query }}&amp;page={{ page.next_page_number }}">Next</a>{% endif %}</span></nav>{% endif %}
