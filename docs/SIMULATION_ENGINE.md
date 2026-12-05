@@ -31,11 +31,20 @@
 ```text
 uv run python manage.py create_simulation --name season-2026 --season 2026
 uv run python manage.py create_simulation --name liberty-check --conference liberty --sport baseball --teams-per-league 2 --roster-size 4 --start 2026-01-01 --end 2026-01-03
+uv run python manage.py serve_simulation --name liberty-check --port 8775
 ```
 
+- Run these commands from the project root. Open `http://127.0.0.1:8775/simulation/` after the launcher prints the address. The launcher starts the local server and its worker together; it does not queue source work by itself.
+- Review Setup before starting. Setup locks when roster discovery is queued. Select **Discover rosters and prepare leagues**; after preparation completes, choose the next date or **Run dates**. **View as** opens the normal site as one of this instance's synthetic managers.
+- **Pause** stops after the current phase. **Resume** continues the unfinished phase or remaining queued dates. A completed target waits for another date selection. A completed season remains complete.
+- A source review stops in `partial`; inspect its day report and the source errors. Fix the source and resume, or explicitly choose **Continue with available sources** to retain the gaps. That approval cannot bypass a failed application check.
+- A saved application failure keeps the control page available and waits for operator action. Inspect the error before resuming. After changing code, stop and restart the same launcher to load the fix, then resume from the page. Completed actions and days remain committed.
+- Ctrl+C stops the server and worker. Restart `serve_simulation` with the same name and port to recover the existing workspace. A pending pause is acknowledged after confirming no old worker holds its process lock. Creating that name again is refused.
+- The launcher and worker have bounded lifetimes: `serve_simulation --iterations 3600 --interval 1` is the default polling limit. If either child exits, the launcher stops the other. Restart the launcher when that limit ends. An invalid marker, inaccessible database, or other failure that could not be saved to the run still stops the worker.
+- Inspect `.local/simulations/<name>/worker.log`, `server.log`, and `artifacts/run-<id>/engine.jsonl` for process errors and phase history. Individual day pages provide a JSON report; source summaries reference immutable command reports and request journals.
 - Existing names are refused, including empty directories. Failed setup preserves its workspace and `creation.log` for inspection.
 - Creation makes no source requests. The control page queues preparation separately; the local launcher starts the server and worker with `instance_environment(workspace)` and dedicated settings.
-- Direct worker options are `--bootstrap`, `--until YYYY-MM-DD`, `--iterations`, `--interval`, and `--max-days`. Run them only with the marked instance environment. Batches contain at most 31 days; worker polling is also bounded.
+- Direct worker options are `--bootstrap`, `--until YYYY-MM-DD`, `--iterations`, `--interval`, and `--max-days`. Run them only in a child process with the marked environment returned by `instance_environment(workspace)`. The launcher scopes these environment settings to its children; ordinary management commands retain their configured database. Batches contain at most 31 days; worker polling is also bounded.
 - The first fantasy week defaults to the first Monday after the simulation starts. Explicit first weeks must also be later Mondays; regular weeks must end within the season.
 - `--allow-partial-sources` retains explicit coverage gaps. `--allow-unknown-positions` permits sourced `UNK` athletes, who remain ineligible for drafting and roster acquisition.
 
