@@ -18,8 +18,30 @@ def calendar_url(configured_url, season):
 
 
 def _heading(soup, *, season, sport, kind):
-    if not any(re.search(rf'(?<!\d){season}(?!\d).*\b{sport}\b.*\b{kind}\b', tag.get_text(' ', strip=True), re.I)
-               for tag in soup.select('title, h1, h2')):
+    declared = set()
+    for tag in soup.select('title, h1, h2'):
+        text = tag.get_text(' ', strip=True)
+        sports = set(re.findall(r'\b(?:baseball|softball)\b', text.lower()))
+        if not sports or not re.search(rf'\b{kind}\b', text, re.I):
+            continue
+        if sports != {sport}:
+            raise SourceError('Presto source headings disagree about the requested sport.')
+        years = list(re.finditer(r'(?<!\d)(\d{4})(?:\s*[-\u2013\u2014/]\s*(\d{4}|\d{2}))?(?!\d)', text))
+        if not years:
+            continue
+        if len(years) != 1:
+            raise SourceError('Presto source has ambiguous season headings.')
+        first, last = years[0].groups()
+        year = int(first)
+        if last:
+            ending = int(last) if len(last) == 4 else year // 100 * 100 + int(last)
+            if len(last) == 2 and ending <= year:
+                ending += 100
+            if ending != year + 1:
+                raise SourceError('Presto academic-season heading is not one consecutive year.')
+            year = ending
+        declared.add(year)
+    if declared != {season}:
         raise SourceError(f'Presto source does not establish {season} {sport} {kind}.')
 
 
@@ -114,7 +136,7 @@ def parse_presto_calendar(content, *, conference_slug, source_url, sport, start,
         key = f'{conference_slug}:{sport}:presto:{row.get("data-event-id", "")}'
         try:
             game = _event(row, season=start.year, sport=sport, conference_slug=conference_slug, source_url=source_url)
-            if not start <= game['date'] <= end or key in quarantined:
+            if key in quarantined:
                 continue
             if key in games and games[key] != game:
                 games.pop(key)
@@ -134,7 +156,9 @@ def parse_presto_calendar(content, *, conference_slug, source_url, sport, start,
         group = (game['date'], *sorted([normalize_name(game['away_team_name']), normalize_name(game['home_team_name'])]))
         groups[group] += 1
         game['game_number'] = groups[group]
-    return list(games.values())
+    # The source is a complete season page. Validate identities before slicing
+    # dates, so a moved/conflicting copy cannot survive a daily refresh.
+    return [game for game in games.values() if start <= game['date'] <= end]
 
 
 def sunyac_members(content, *, season, sport):
