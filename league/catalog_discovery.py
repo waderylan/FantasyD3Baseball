@@ -235,6 +235,8 @@ def discover_conference(conference, *, season, sport, capture_dir=None, refresh=
                     raise SourceError(f'Existing player records absent from the official roster: {roster["unverified_database_players"]}')
             item.update(status='ready', team_id=existing.pk if existing else None, name=name,
                         abbreviation=existing.abbreviation if existing else abbreviation,
+                        logo_url=canonical_url(member['logo_url'] or roster.get('logo_url') or metadata.get('logo_url'))
+                            if member['logo_url'] or roster.get('logo_url') or metadata.get('logo_url') else '',
                         aliases=list(dict.fromkeys([member['label'], *metadata.get('aliases', []), *(existing.aliases if existing else [])])),
                         roster=roster, position_corrections=corrections)
         except SourceError as exc:
@@ -260,7 +262,8 @@ def apply_discovery(conference, report, *, capture_dir=None, allow_removals=Fals
         team.roster_url = re.sub(rf'(?<=/){report["season"]}(?=/|$)', '{season}', url)
         team.roster_url = team.roster_url.replace(f'season={report["season"]}', 'season={season}')
         team.aliases = list(dict.fromkeys([*team.aliases, team.name, team.abbreviation, *member['aliases']]))
-        team.logo_url = member['logo_url'] or member['roster'].get('logo_url') or team.logo_url
+        logo_url = member['logo_url'] or member['roster'].get('logo_url') or team.logo_url
+        team.logo_url = canonical_url(logo_url) if logo_url else ''
         team.conference = conference
         team.full_clean()
         team.save()

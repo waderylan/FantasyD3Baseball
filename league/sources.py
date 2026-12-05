@@ -35,7 +35,8 @@ def canonical_url(url):
         raise SourceError('Source URL must be a public HTTP or HTTPS URL.')
     query = [(key, value) for key, value in urllib.parse.parse_qsl(parsed.query, keep_blank_values=True)
              if not key.lower().startswith('utm_') and key.lower() not in ('fbclid', 'gclid')]
-    return urllib.parse.urlunsplit((parsed.scheme.lower(), parsed.netloc.lower(), parsed.path or '/',
+    path = urllib.parse.quote(parsed.path or '/', safe="/%:@!$&'()*+,;=-._~")
+    return urllib.parse.urlunsplit((parsed.scheme.lower(), parsed.netloc.lower(), path,
                                    urllib.parse.urlencode(sorted(query)), ''))
 
 
