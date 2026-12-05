@@ -1,6 +1,6 @@
 """Catalog research built from shared player statistics, without fantasy state."""
 import datetime as dt
-from decimal import Decimal
+from decimal import Decimal, ROUND_HALF_UP
 
 from django import forms
 from django.db.models import OuterRef, Subquery
@@ -46,9 +46,9 @@ def formatted(value, metric):
     if value is None:
         return '—'
     if metric in THREE_PLACES:
-        return f'{value:.3f}'
+        return format(Decimal(value).quantize(Decimal('0.001'), rounding=ROUND_HALF_UP), 'f')
     if metric in RATE_METRICS:
-        return f'{value:.2f}'
+        return format(Decimal(value).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP), 'f')
     return str(value)
 
 
@@ -269,7 +269,11 @@ def profile_research(player, params=None, *, lines=None):
     totals = {key: summarize(rows, key, sport=player.real_team.sport) for key, rows in lines.items()}
     career_rows = career_research(player)
     career_series = [{'label': str(row['season']), 'value': row[kind].get(metric),
+        'display_value': formatted(row[kind].get(metric), metric),
         'player_id': row['player'].pk if row['player'] else None} for row in reversed(career_rows)]
+    series = rolling_series(player, kind=kind, metric=metric, window=window, lines=lines[kind])
+    for point in series:
+        point['display_value'] = formatted(point['value'], metric)
     return {'kind': kind, 'metric': metric, 'metric_label': dict(options)[metric],
         'metric_options': options, 'window': window, 'window_options': [1, 3, 5, 10], 'totals': totals,
         'cells': metric_cells(totals[kind], kind), 'lines': lines,
@@ -280,7 +284,7 @@ def profile_research(player, params=None, *, lines=None):
             'known': totals['hitting']['known_games'].get(key, totals['hitting']['games'])} for key, label in HITTING_EXTRA_COLUMNS],
         'extra_pitching': [{'key': key, 'label': label, 'value': formatted(totals['pitching'].get(key), key),
             'known': totals['pitching']['known_games'].get(key, totals['pitching']['games'])} for key, label in PITCHING_EXTRA_COLUMNS],
-        'series': rolling_series(player, kind=kind, metric=metric, window=window, lines=lines[kind])}
+        'series': series}
 
 
 def career_research(player):

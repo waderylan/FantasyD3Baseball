@@ -183,3 +183,10 @@ class ResearchTests(TestCase):
         unfiltered = self.client.get('/stats/compare/', self.params(players=str(self.players[0].pk)))
         slugging = next(row for row in unfiltered.context['comparisons'] if row['label'] == 'SLG')
         self.assertEqual(slugging['cells'][0]['percentile'], 75)
+
+    def test_rate_display_rounds_half_up_without_changing_calculations(self):
+        average = Decimal(81) / 400
+        self.assertEqual(research.formatted(average, 'average'), '0.203')
+        self.assertEqual(research.formatted(Decimal('1.225'), 'era'), '1.23')
+        self.assertEqual(research.formatted(Decimal('-1.225'), 'k_bb_pct'), '-1.23')
+        self.assertEqual(average, Decimal('0.2025'))

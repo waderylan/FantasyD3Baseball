@@ -50,7 +50,8 @@
       svg.append(node('path', {d: path, class: 'stat-line'}));
       rows.forEach((row, index) => {
         if (row.value === null || !Number.isFinite(Number(row.value))) return;
-        const label = row.date ? `${row.date}, game ${row.game_number}: ${Number(row.value).toFixed(3)} (${row.games} appearances)` : `${row.label}: ${Number(row.value).toFixed(3)}`;
+        const display = row.display_value ?? Number(row.value).toFixed(3);
+        const label = row.date ? `${row.date}, game ${row.game_number}: ${display} (${row.games} appearances)` : `${row.label}: ${display}`;
         const href = row.game_id ? `/college-games/${Number(row.game_id)}/` : row.player_id ? `/players/${Number(row.player_id)}/` : null;
         const link = href ? node('a', {href, 'aria-label': label}) : node('g', {tabindex: '0', 'aria-label': label});
         link.append(node('circle', {cx: x(index), cy: y(row.value), r: 4, class: 'stat-point'}));
