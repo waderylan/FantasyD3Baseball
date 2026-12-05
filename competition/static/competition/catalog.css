@@ -1,33 +1,59 @@
 .player-catalog { min-width: 0; padding-block: var(--space-8) var(--space-12); }
-.college-season > div { flex: 0 1 8rem; }
-.catalog-filters { margin-block: var(--space-6); }
-.catalog-search-row { display: grid; grid-template-columns: minmax(14rem, 1fr) minmax(9rem, .35fr) minmax(6rem, .2fr) auto; align-items: end; gap: var(--space-3); }
+.explore-navigation { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: var(--space-3) var(--space-6); margin-bottom: var(--space-5); }
+.explore-navigation .section-nav { margin-block: 0; }
+.explore-sections { flex: 1 1 auto; }
+.explore-sports { margin-left: auto; }
+.explore-sports a { font-size: var(--text-sm); font-weight: 500; }
+.college-record .profile-back { margin-bottom: var(--space-5); font-size: var(--text-sm); }
+.college-record .profile-back a { display: inline-flex; align-items: center; min-height: var(--control-height); }
+.college-record-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-5); margin-bottom: var(--space-5); }
+.college-record-header .page-heading { flex: 1 1 24rem; margin: 0; }
+.college-record-header h1 { font-size: var(--text-title); }
+.college-record-header .identity__copy { font-size: inherit; }
+.college-season { display: flex; align-items: end; flex-wrap: wrap; gap: var(--space-3); margin: 0; }
+.college-season > div { width: 7rem; }
+.college-section { margin-block: var(--space-8); scroll-margin-top: var(--space-5); }
+.college-section > h2, .college-section > section > h2 { margin-top: 0; }
+.college-section > p, .college-section > section > p { color: var(--muted); }
+.college-section h3 { margin-top: var(--space-6); }
+.catalog-filters { margin-block: var(--space-5) var(--space-6); }
+.catalog-search-row { display: grid; grid-template-columns: minmax(14rem, 44rem) minmax(6rem, 8rem) auto; align-items: end; gap: var(--space-3); }
 .catalog-search-row > div, .catalog-advanced-fields > div { min-width: 0; }
 .catalog-search-row input, .catalog-search-row select, .catalog-advanced-fields select { width: 100%; max-width: none; }
 .catalog-search-actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-3); }
+.filter-reset { display: inline-flex; align-items: center; min-height: var(--control-height); padding-inline: var(--space-1); }
 .catalog-advanced { margin-top: var(--space-3); }
 .catalog-advanced > summary { width: fit-content; min-height: var(--control-height); list-style-position: inside; }
-.catalog-advanced-fields { display: grid; grid-template-columns: 1fr 1fr minmax(8rem, .5fr); gap: var(--space-3); padding-block: var(--space-3); }
-.catalog-advanced-fields .catalog-range { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+.catalog-advanced-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); padding-block: var(--space-3) var(--space-1); }
+.catalog-advanced-fields .catalog-range { margin: 0; padding: 0; border: 0; border-radius: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+.catalog-range legend { padding: 0; margin-bottom: var(--space-2); font-size: var(--text-sm); }
 .catalog-range input { max-width: none; }
 .catalog-results-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-3); }
 .catalog-results-heading p { margin: 0; }
 .catalog-result-count { font-weight: 650; font-variant-numeric: tabular-nums; }
 .catalog-table th, .catalog-table td { vertical-align: middle; }
-.catalog-table tbody th { background: var(--surface); color: var(--text); font-weight: 500; }
+.catalog-table tbody th { color: var(--text); font-weight: 500; }
 .catalog-table .identity__copy { min-width: 9rem; }
 .catalog-table .identity--school .identity__copy { min-width: 11rem; }
 .catalog-table td:nth-child(2), .catalog-table td:nth-child(4) { white-space: nowrap; }
+.college-record .catalog-table td { white-space: nowrap; }
 .catalog-note { margin-top: var(--space-4); max-width: 78ch; color: var(--muted); font-size: var(--text-sm); }
 .catalog-empty { padding-block: var(--space-6); }
 .catalog-empty p { margin-block: var(--space-2) var(--space-3); color: var(--muted); }
-@media (max-width: 1000px) {
-  .catalog-search-row { grid-template-columns: minmax(0, 1fr) minmax(8rem, .45fr) minmax(6rem, .3fr); }
+@media (max-width: 900px) {
+  .catalog-search-row { grid-template-columns: minmax(0, 1fr) 7rem; }
   .catalog-search-actions { grid-column: 1 / -1; }
+  .catalog-advanced-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
-  .catalog-search-row { grid-template-columns: minmax(0, 1fr) minmax(6rem, .5fr); }
-  .catalog-search { grid-column: 1 / -1; }
-  .catalog-search-actions button { flex: 1; }
+  .explore-navigation { gap: 0; }
+  .explore-navigation .section-nav { width: 100%; }
+  .college-record-header { align-items: start; }
+  .college-record-header .page-heading { flex-basis: 100%; }
+  .college-record-header h1 { font-size: var(--text-xl); }
+  .college-section { margin-block: var(--space-6); }
+  .catalog-search-row { grid-template-columns: minmax(0, 1fr) 6rem; }
+  .catalog-search-actions { gap: var(--space-4); }
+  .catalog-search-actions button { flex: 1 1 auto; }
   .catalog-advanced-fields { grid-template-columns: 1fr; }
 }

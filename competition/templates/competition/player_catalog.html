@@ -1,13 +1,14 @@
-{% extends 'competition/public_base.html' %}{% load static %}
-{% block title %}Players | Fantasy D3{% endblock %}
+{% extends 'competition/public_base.html' %}{% load static explore_navigation %}
+{% block title %}Explore | Fantasy D3{% endblock %}
 {% block head %}<link rel="stylesheet" href="{% static 'competition/catalog.css' %}">{% endblock %}
 {% block content %}
 <section class="wrap player-catalog" aria-labelledby="player-catalog-title">
-  <div class="page-heading"><h1 id="player-catalog-title">Players</h1></div>
+  <div class="page-heading"><h1 id="player-catalog-title">Explore</h1></div>
+  {% explore_controls %}
   <form method="get" class="catalog-filters" aria-label="Find college players">
+    {{ form.sport.as_hidden }}{{ form.sport.errors }}
     <div class="catalog-search-row">
       <div class="catalog-search">{{ form.q.label_tag }}{{ form.q }}{{ form.q.errors }}</div>
-      <div class="catalog-sport">{{ form.sport.label_tag }}{{ form.sport }}{{ form.sport.errors }}</div>
       <div class="catalog-season-field">{{ form.season.label_tag }}{{ form.season }}{{ form.season.errors }}</div>
       <div class="catalog-search-actions"><button type="submit">Search players</button><a class="filter-reset" href="{% url 'competition:player_catalog' %}">Clear filters</a></div>
     </div>

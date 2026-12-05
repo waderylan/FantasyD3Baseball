@@ -3,14 +3,13 @@
 {% block head %}<link rel="stylesheet" href="{% static 'competition/player-profile.css' %}">{% endblock %}
 {% block content %}
 <article class="wrap college-profile" aria-labelledby="game-title">
-  <p><a href="{% url 'competition:player_catalog' %}?season={{ season }}&amp;sport={{ sport }}">Back to players</a></p>
-  <header class="page-heading"><div><h1 id="game-title">College box score</h1><p class="page-subtitle">{{ game.date|date:'F j, Y' }} · {{ game.home_team.get_sport_display }} · Game {{ game.game_number }}</p></div></header>
-  <div class="actions" aria-label="Game participants">{% include 'competition/partials/team_identity.html' with team=game.away_team roster_season=season %}<span>at</span>{% include 'competition/partials/team_identity.html' with team=game.home_team roster_season=season %}</div>
-  <p class="profile-source">{% with source=game.source_url|safe_image_url %}{% if source %}<a href="{{ source }}" class="btn secondary" target="_blank" rel="noopener noreferrer">School box score<span class="sr-only"> (opens in a new tab)</span></a>{% endif %}{% endwith %}</p>
+  <p class="profile-back"><a href="{% url 'competition:player_catalog' %}?season={{ season }}&amp;sport={{ sport }}">Back to players</a></p>
+  <header class="page-heading game-heading"><div aria-label="Game participants"><h1 id="game-title" class="game-matchup">{% include 'competition/partials/team_identity.html' with team=game.away_team roster_season=season large=True %}<span class="game-matchup-at">at</span>{% include 'competition/partials/team_identity.html' with team=game.home_team roster_season=season large=True %}</h1></div><p class="page-subtitle">College box score for {{ game.date|date:'F j, Y' }}. {{ game.home_team.get_sport_display }}, Game {{ game.game_number }}.</p></header>
+  {% with source=game.source_url|safe_image_url %}{% if source %}<p class="profile-source"><a href="{{ source }}" target="_blank" rel="noopener noreferrer">School box score<span class="sr-only"> (opens in a new tab)</span></a></p>{% endif %}{% endwith %}
   <p class="muted">Imported player rows only. Totals may cover part of the published box score.</p>
-  <nav class="actions" aria-label="Box score sections">{% for side in sides %}<a href="#school-{{ side.team.pk }}">{{ side.team.name }}</a>{% endfor %}</nav>
+  <nav class="section-nav" aria-label="Box score sections">{% for side in sides %}<a href="#school-{{ side.team.pk }}">{{ side.team.name }}</a>{% endfor %}</nav>
   {% for side in sides %}
-  <section class="profile-stats" id="school-{{ side.team.pk }}" aria-labelledby="school-heading-{{ side.team.pk }}">
+  <section class="profile-stats game-box-section" id="school-{{ side.team.pk }}" aria-labelledby="school-heading-{{ side.team.pk }}">
     <h2 id="school-heading-{{ side.team.pk }}">{% include 'competition/partials/team_identity.html' with team=side.team roster_season=season %}</h2>
     <h3>Hitting</h3>
     {% if side.hitting %}<div class="table-wrap" role="region" aria-label="{{ side.team.name }} hitting" tabindex="0"><table><caption class="sr-only">{{ side.team.name }} imported hitting rows</caption><thead><tr><th scope="col">Player</th><th scope="col">AB</th><th scope="col">R</th><th scope="col">H</th><th scope="col">2B</th><th scope="col">3B</th><th scope="col">HR</th><th scope="col">RBI</th><th scope="col">BB</th><th scope="col">SO</th><th scope="col">SB</th><th scope="col">CS</th><th scope="col">HBP</th></tr></thead><tbody>
