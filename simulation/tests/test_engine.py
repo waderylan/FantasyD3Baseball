@@ -65,7 +65,7 @@ class EngineTests(TransactionTestCase):
         result = engine.advance_batch(self.run.pk)
         self.assertEqual(result, {'completed_days': 1, 'status': 'ready'})
         self.assertEqual([name for name, _ in self.calls], ['jobs', 'before', 'sources', 'jobs', 'after', 'checks'])
-        self.assertTrue(all(timezone.localtime(instant).hour == 0 for _, instant in self.calls[:2]))
+        self.assertEqual([timezone.localtime(instant).hour for _, instant in self.calls[:2]], [0, 9])
         self.assertTrue(all(timezone.localtime(instant).time() == dt.time(23, 59, 59) for _, instant in self.calls[2:]))
         self.assertEqual(Day.objects.get().status, 'complete')
         self.run.refresh_from_db()

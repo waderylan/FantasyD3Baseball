@@ -228,6 +228,13 @@ def _phase(run_id, token, day, phase):
     from simulation.managers import before_day, after_day
     from simulation.checks import check_run
     run = Run.objects.get(pk=run_id)
+    if phase == 'before_actions':
+        # Boundary snapshots precede manager changes by a real interval. Giving
+        # both the same instant would make a later drop appear released exactly
+        # at the snapshot's ownership cutoff during historical reconstruction.
+        morning = timezone.make_aware(dt.datetime.combine(day.date, dt.time(9)))
+        with transaction.atomic():
+            run = _save(_owned(run_id, token), current_at=max(run.current_at, morning))
     if phase == 'close_day':
         instant = timezone.make_aware(dt.datetime.combine(day.date, dt.time(23, 59, 59)))
         with transaction.atomic():
