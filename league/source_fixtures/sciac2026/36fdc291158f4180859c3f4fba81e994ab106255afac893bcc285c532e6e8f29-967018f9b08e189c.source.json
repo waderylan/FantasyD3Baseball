@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://thesciac.org/standings.aspx?path=baseball",
+  "fetched_at": "2026-12-05T00:39:09.172141+00:00",
+  "sha256": "36fdc291158f4180859c3f4fba81e994ab106255afac893bcc285c532e6e8f29",
+  "file": "36fdc291158f4180859c3f4fba81e994ab106255afac893bcc285c532e6e8f29.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "metadata_file": "36fdc291158f4180859c3f4fba81e994ab106255afac893bcc285c532e6e8f29-967018f9b08e189c.source.json"
+}

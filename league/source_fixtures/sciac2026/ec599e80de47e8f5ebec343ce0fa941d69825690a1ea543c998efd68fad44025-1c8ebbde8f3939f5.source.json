@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://thesciac.org/calendar.aspx?path=baseball",
+  "fetched_at": "2026-12-05T00:39:08.363635+00:00",
+  "sha256": "ec599e80de47e8f5ebec343ce0fa941d69825690a1ea543c998efd68fad44025",
+  "file": "ec599e80de47e8f5ebec343ce0fa941d69825690a1ea543c998efd68fad44025.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "metadata_file": "ec599e80de47e8f5ebec343ce0fa941d69825690a1ea543c998efd68fad44025-1c8ebbde8f3939f5.source.json"
+}

@@ -1,0 +1,3033 @@
+{
+  "schema": 1,
+  "conference": "sciac",
+  "season": 2026,
+  "window": [
+    "2026-01-01",
+    "2026-12-31"
+  ],
+  "captures": {
+    "https://thesciac.org/calendar.aspx?path=baseball": {
+      "metadata": "ec599e80de47e8f5ebec343ce0fa941d69825690a1ea543c998efd68fad44025-1c8ebbde8f3939f5.source.json",
+      "final_url": "https://thesciac.org/calendar.aspx?path=baseball"
+    },
+    "https://thesciac.org/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01": {
+      "metadata": "5b0f050b45c0a838046c025843d82c2893e23c811f014daec29a420a5d11b71f-ab603bf0a490cb36.source.json",
+      "final_url": "https://thesciac.org/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01"
+    },
+    "https://thesciac.org/standings.aspx?path=baseball": {
+      "metadata": "36fdc291158f4180859c3f4fba81e994ab106255afac893bcc285c532e6e8f29-967018f9b08e189c.source.json",
+      "final_url": "https://thesciac.org/standings.aspx?path=baseball"
+    },
+    "https://thesciac.org/stats.aspx?path=baseball&year=2026": {
+      "metadata": "05b45ca1ba72de90097e2864979faaf5d0584f327465e555b814081451a4bbb8-f57c5b900eae3913.source.json",
+      "final_url": "https://thesciac.org/stats.aspx?path=baseball&year=2026"
+    },
+    "https://thesciac.org/calendar.aspx?path=softball": {
+      "metadata": "27132a5dc1064d19f7b1923d8b478ba166606d2fd80ea6088ce1344f06d965b3-ad59ad0b5722baf6.source.json",
+      "final_url": "https://thesciac.org/calendar.aspx?path=softball"
+    },
+    "https://thesciac.org/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=12&start=2026-01-01": {
+      "metadata": "e2071a4d306ea660a967248de2cf4ce7f0fabe5ae4c66ec84e1d0e3a483e186c-4f97b766d47a1557.source.json",
+      "final_url": "https://thesciac.org/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=12&start=2026-01-01"
+    },
+    "https://thesciac.org/standings.aspx?path=softball": {
+      "metadata": "06f742645772dae30f8cc7a6882d94f5518dfdc12b1384d4d1c7aaefef64d927-38c2cb2f8cf17493.source.json",
+      "final_url": "https://thesciac.org/standings.aspx?path=softball"
+    },
+    "https://thesciac.org/stats.aspx?path=softball&year=2026": {
+      "metadata": "2c8104662ba4122dfde0b29227e8d82fe303c285f1826913b9ded6c341aacde2-c4f52af876c268e7.source.json",
+      "final_url": "https://thesciac.org/stats.aspx?path=softball&year=2026"
+    },
+    "https://thesciac.org/boxscore.aspx?id=MKhNQoMquKAN%2Fqa5uOn0JdXFv2UmBeeee9XeSrQ1yHEjZV%2FQME0YERf4QCRV%2FapYLWqcEZxjgvXPjgDbm9TvenyKTi%2B2cyvsdmrKfZVN6cz4dm62MuAHj6SqynGYydvH&path=baseball": {
+      "metadata": "ed250d67e40f7e502993cbbe66820d277e30b716c5be10612876bff40d7a0341-331fbed5b5c923ce.source.json",
+      "final_url": "https://thesciac.org/boxscore.aspx?id=MKhNQoMquKAN%2Fqa5uOn0JdXFv2UmBeeee9XeSrQ1yHEjZV%2FQME0YERf4QCRV%2FapYLWqcEZxjgvXPjgDbm9TvenyKTi%2B2cyvsdmrKfZVN6cz4dm62MuAHj6SqynGYydvH&path=baseball"
+    },
+    "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPJCIHgotldcxFb6mC63MfoXNkL6nYzm6oxQVizT4es4egfyU5qyrlk4QzYn1kMjNmvmxBT5Q3PbgP2EumroQ7jxN81bwfL5tBH183o2D%2B7DsibEeHztPp1eOZA%2Br9Fi47&path=baseball": {
+      "metadata": "c78f5baa2e6c26475c1f2fcd817deb774e817e92d931d975e608b115a4d51f2b-9cae6ded09082cd8.source.json",
+      "final_url": "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPJCIHgotldcxFb6mC63MfoXNkL6nYzm6oxQVizT4es4egfyU5qyrlk4QzYn1kMjNmvmxBT5Q3PbgP2EumroQ7jxN81bwfL5tBH183o2D%2B7DsibEeHztPp1eOZA%2Br9Fi47&path=baseball"
+    },
+    "https://thesciac.org/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRSaKxVu7FUJ%2BAT3OaqgXcVg9IXSI9n0D4Akz7%2Fraq%2FuYRmoHsg6GkmNgdCw3qUTuZHR75ls7Gqu%2BY5COIxCT9IKMe5oF0xPSBi4RK6%2BFxgc6ArR%2BjCvXdePmla4sYR7iG&path=baseball": {
+      "metadata": "f41e8b39a9d8a4ff068a618b9ce4e1e70cdeb60df849da9c6ec94f843e4c5ad6-3b32522d9757c4e7.source.json",
+      "final_url": "https://thesciac.org/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRSaKxVu7FUJ%2BAT3OaqgXcVg9IXSI9n0D4Akz7%2Fraq%2FuYRmoHsg6GkmNgdCw3qUTuZHR75ls7Gqu%2BY5COIxCT9IKMe5oF0xPSBi4RK6%2BFxgc6ArR%2BjCvXdePmla4sYR7iG&path=baseball"
+    },
+    "https://thesciac.org/boxscore.aspx?id=MKhNQoMquKAN%2Fqa5uOn0JdXFv2UmBeeee9XeSrQ1yHEjZV%2FQME0YERf4QCRV%2FapYLWqcEZxjgvXPjgDbm9Tvek5zZn1djkPbylhJcGcZ5LrW8ReDQROgNaD%2BCfOHWDPU3fazk5KNdEqwunHc4uj7mA%3D%3D&path=baseball": {
+      "metadata": "fa0bc6bc9f9bd25ba82f541bb66db8d8643c4b9b17083e165ea7d8c49b4a8466-917467032f494f2d.source.json",
+      "final_url": "https://thesciac.org/boxscore.aspx?id=MKhNQoMquKAN%2Fqa5uOn0JdXFv2UmBeeee9XeSrQ1yHEjZV%2FQME0YERf4QCRV%2FapYLWqcEZxjgvXPjgDbm9Tvek5zZn1djkPbylhJcGcZ5LrW8ReDQROgNaD%2BCfOHWDPU3fazk5KNdEqwunHc4uj7mA%3D%3D&path=baseball"
+    },
+    "https://thesciac.org/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRt2KeI033HUmfHevOWxx0cOVqj9ROXDLfIj4Uz14nZVgsd1Gx9a%2Bf7FPjXlCWVff9dQRE53O1rgxa0bgzsPVrTCRlVUL5TbxP1yue2Wqn7npRXzsYxWupxV%2F%2Bvvi1PbTn&path=baseball": {
+      "metadata": "8bd283c8f55a7cf742454e2b40b3e1fb87a5750a71f789c697cadb57968a35c4-db9a89b431cbee46.source.json",
+      "final_url": "https://thesciac.org/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRt2KeI033HUmfHevOWxx0cOVqj9ROXDLfIj4Uz14nZVgsd1Gx9a%2Bf7FPjXlCWVff9dQRE53O1rgxa0bgzsPVrTCRlVUL5TbxP1yue2Wqn7npRXzsYxWupxV%2F%2Bvvi1PbTn&path=baseball"
+    },
+    "https://thesciac.org/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRYAmsQZwMDDbcxm5DImXwqnzGuq0wusgS7lT9GeZ0L7EgDcWWZmVCeHALICU%2FGJ59kgivx3i3rEacxenC%2BdZONRTwjARM%2ByP9zRNWDfAiE0PRHkHWLWd5X2nJgKmWMb0R&path=baseball": {
+      "metadata": "3fab793aa50d58bf06759c3bed8db1fbc099f03fd852f9551a19d1e0a766ed3d-277874c031ad9003.source.json",
+      "final_url": "https://thesciac.org/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRYAmsQZwMDDbcxm5DImXwqnzGuq0wusgS7lT9GeZ0L7EgDcWWZmVCeHALICU%2FGJ59kgivx3i3rEacxenC%2BdZONRTwjARM%2ByP9zRNWDfAiE0PRHkHWLWd5X2nJgKmWMb0R&path=baseball"
+    },
+    "https://thesciac.org/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRYAmsQZwMDDbcxm5DImXwqnzGuq0wusgS7lT9GeZ0L7EgDcWWZmVCeHALICU%2FGJ59reAZ2bTssLzrxV67kFs8KEwl1qgZC1TSR9Jzq8oWlYnay%2BZOf70rwgo7i2st6KnO&path=baseball": {
+      "metadata": "b0c014825654863de8aca9da156c78053b9dfa5f7796b01b43f75bf5bb953b3b-190bb60a0fa5a064.source.json",
+      "final_url": "https://thesciac.org/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRYAmsQZwMDDbcxm5DImXwqnzGuq0wusgS7lT9GeZ0L7EgDcWWZmVCeHALICU%2FGJ59reAZ2bTssLzrxV67kFs8KEwl1qgZC1TSR9Jzq8oWlYnay%2BZOf70rwgo7i2st6KnO&path=baseball"
+    },
+    "https://thesciac.org/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRt2KeI033HUmfHevOWxx0cOVqj9ROXDLfIj4Uz14nZVgsd1Gx9a%2Bf7FPjXlCWVff9dQRE53O1rgxa0bgzsPVrTFepnQAadqy2jbgZQLqxWuHpgiOOkYHoNPIgp4QixqVe&path=baseball": {
+      "metadata": "7aab3d37b68bcf031c5ce593d891551669dbb396609096d9592d86bffb59bdfa-bca5f92eca3ee569.source.json",
+      "final_url": "https://thesciac.org/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRt2KeI033HUmfHevOWxx0cOVqj9ROXDLfIj4Uz14nZVgsd1Gx9a%2Bf7FPjXlCWVff9dQRE53O1rgxa0bgzsPVrTFepnQAadqy2jbgZQLqxWuHpgiOOkYHoNPIgp4QixqVe&path=baseball"
+    },
+    "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPVwxDtrL5b2acp3LlVFNoWZNpnlTx1iECy5MYO%2Bf1gX9PHo5iaHcw%2FNMX0dtUnNinP2pcpyOVitb5D%2FXD1uMJ03%2BOqjdj9sZ6dg29KC5iB9y7SKGq7h8YoCvHZEQJwOVt&path=baseball": {
+      "metadata": "c6934c458a2eb612015f93020824443ac9f685dfab0df90615df6b5ae6722a57-3515e3af77614d00.source.json",
+      "final_url": "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPVwxDtrL5b2acp3LlVFNoWZNpnlTx1iECy5MYO%2Bf1gX9PHo5iaHcw%2FNMX0dtUnNinP2pcpyOVitb5D%2FXD1uMJ03%2BOqjdj9sZ6dg29KC5iB9y7SKGq7h8YoCvHZEQJwOVt&path=baseball"
+    },
+    "https://thesciac.org/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRt2KeI033HUmfHevOWxx0cOVqj9ROXDLfIj4Uz14nZVgsd1Gx9a%2Bf7FPjXlCWVff9dQRE53O1rgxa0bgzsPVrTKCwPbRZaxXR%2FJC7pfzpxrDBV7aCmPt54DaJVosGJ2Xk&path=baseball": {
+      "metadata": "274c3e4cd3791d87d77331930645ec1c92241b3b630c19b114063aa53a338bf5-0c733fb278bf9d39.source.json",
+      "final_url": "https://thesciac.org/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRt2KeI033HUmfHevOWxx0cOVqj9ROXDLfIj4Uz14nZVgsd1Gx9a%2Bf7FPjXlCWVff9dQRE53O1rgxa0bgzsPVrTKCwPbRZaxXR%2FJC7pfzpxrDBV7aCmPt54DaJVosGJ2Xk&path=baseball"
+    },
+    "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUP2zx08hjqqDiNJlSj8fjdTldnte303SyvNygHL9%2BoMSlZlAHC%2F92BOncQpaakrzZIIL0dJoEZ8PfKvGQar4f7dyCScvnzwzY%2Fr3egdbBpC%2FY%3D&path=baseball": {
+      "metadata": "be3fbb883d320c06f1263dae28955cedfc4072d4adf55a78c86a0bed208b5162-3c0a2c88178c07dd.source.json",
+      "final_url": "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUP2zx08hjqqDiNJlSj8fjdTldnte303SyvNygHL9%2BoMSlZlAHC%2F92BOncQpaakrzZIIL0dJoEZ8PfKvGQar4f7dyCScvnzwzY%2Fr3egdbBpC%2FY%3D&path=baseball"
+    },
+    "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPeUSIH1syQ3nz7JvsGdftEC%2BdyYL9wCI9%2BH3n%2FcDfD7mC25PpxZO6Xzn8n6AzFYLJQqPOtuGtL7RZm7qwfABlE0RjwNkSy7Dt5tkC%2BCdLwfNvKJMP5l%2BH%2FBGv9foKJ1B%2BCjOd9I18czw2K4vSLaTTNg%3D%3D&path=baseball": {
+      "metadata": "ce3b5d20923e380ac1de106ed6d7e2764862977bc9b77492ca5633ef3329e45c-915b46d2c3130cff.source.json",
+      "final_url": "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPeUSIH1syQ3nz7JvsGdftEC%2BdyYL9wCI9%2BH3n%2FcDfD7mC25PpxZO6Xzn8n6AzFYLJQqPOtuGtL7RZm7qwfABlE0RjwNkSy7Dt5tkC%2BCdLwfNvKJMP5l%2BH%2FBGv9foKJ1B%2BCjOd9I18czw2K4vSLaTTNg%3D%3D&path=baseball"
+    },
+    "https://thesciac.org/boxscore.aspx?id=MKhNQoMquKAN%2Fqa5uOn0JdXFv2UmBeeee9XeSrQ1yHEjZV%2FQME0YERf4QCRV%2FapYLWqcEZxjgvXPjgDbm9TvesQlp%2B0nmurRGSNSS%2BUsyt71DvVKdm177VdDCNZRhpzyXCcn0gfNaCJ8fzwcKFEJDg%3D%3D&path=baseball": {
+      "metadata": "3775a4b68499e05f4be9cac22c9ba41e93836f847413ccb75094c4854560c9b1-21fdc8d00947d3e5.source.json",
+      "final_url": "https://thesciac.org/boxscore.aspx?id=MKhNQoMquKAN%2Fqa5uOn0JdXFv2UmBeeee9XeSrQ1yHEjZV%2FQME0YERf4QCRV%2FapYLWqcEZxjgvXPjgDbm9TvesQlp%2B0nmurRGSNSS%2BUsyt71DvVKdm177VdDCNZRhpzyXCcn0gfNaCJ8fzwcKFEJDg%3D%3D&path=baseball"
+    },
+    "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPJCIHgotldcxFb6mC63MfoXNkL6nYzm6oxQVizT4es4dQIAJvYmqdGQv3qHpgKbBMs4KL%2FGnu64eZUtmaZjDiVgcWCGul3F4roYDpLZH1%2FEOptwgHsaUm1woEdCecjXCn&path=softball": {
+      "metadata": "6b1c711115e3d6d59261330be4ba66774632cb1e0b1c40681603244bc752f6e5-468776428224cff1.source.json",
+      "final_url": "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPJCIHgotldcxFb6mC63MfoXNkL6nYzm6oxQVizT4es4dQIAJvYmqdGQv3qHpgKbBMs4KL%2FGnu64eZUtmaZjDiVgcWCGul3F4roYDpLZH1%2FEOptwgHsaUm1woEdCecjXCn&path=softball"
+    },
+    "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPJCIHgotldcxFb6mC63MfoXNkL6nYzm6oxQVizT4es4dQIAJvYmqdGQv3qHpgKbBMWTlopAvjLUj6AejDlv4pOgCwDFZObUTvZFXoXAQQeuOUwqP%2BzNw5%2FuKpo%2B8n8k8U&path=softball": {
+      "metadata": "b5a6943abaaeea23ae464fa62a40b5fbf7e2c8764c3d7c5f3c1c7e78bf1dfcb2-602c1a89977d1a42.source.json",
+      "final_url": "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPJCIHgotldcxFb6mC63MfoXNkL6nYzm6oxQVizT4es4dQIAJvYmqdGQv3qHpgKbBMWTlopAvjLUj6AejDlv4pOgCwDFZObUTvZFXoXAQQeuOUwqP%2BzNw5%2FuKpo%2B8n8k8U&path=softball"
+    },
+    "https://thesciac.org/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRIvho2SS%2Fr91NjgXmWy%2FIRkQC1sK7UhSwbsNGVe2WDAR3ZQtz4JpDyUF4Q34zb3YFxSTkjDFo1TcJNEoRPjvmXJ8IvFtcwPlWePdhj8kSXa3Ul4YB2OIoApLdmS4%2F8rYjfvIax%2FKbKH8f6kqYL%2FT6hg%3D%3D&path=softball": {
+      "metadata": "e9742fe257c925713b22b6179ddc9c44bb09580307e4960a7d5925bc302dffa0-9b71a86a8f3b9045.source.json",
+      "final_url": "https://thesciac.org/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRIvho2SS%2Fr91NjgXmWy%2FIRkQC1sK7UhSwbsNGVe2WDAR3ZQtz4JpDyUF4Q34zb3YFxSTkjDFo1TcJNEoRPjvmXJ8IvFtcwPlWePdhj8kSXa3Ul4YB2OIoApLdmS4%2F8rYjfvIax%2FKbKH8f6kqYL%2FT6hg%3D%3D&path=softball"
+    },
+    "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUP2zx08hjqqDiNJlSj8fjdTm0HjkNt2Wop%2BzZz%2B3f%2FSWy4lOJ7USiKLWEvDm8H6iaW%2BHb%2BhQLZVN8rqz4bMszq5lRHEj8nGYzS%2FIHietbA8wU%3D&path=softball": {
+      "metadata": "c43df82bd79e6f39206bd8cfb51dd6df06c3c94cdee23ccc4ee29b774bb6f150-24f0d193f652b40b.source.json",
+      "final_url": "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUP2zx08hjqqDiNJlSj8fjdTm0HjkNt2Wop%2BzZz%2B3f%2FSWy4lOJ7USiKLWEvDm8H6iaW%2BHb%2BhQLZVN8rqz4bMszq5lRHEj8nGYzS%2FIHietbA8wU%3D&path=softball"
+    },
+    "https://thesciac.org/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRIvho2SS%2Fr91NjgXmWy%2FIRkQC1sK7UhSwbsNGVe2WDAR3ZQtz4JpDyUF4Q34zb3YFhZLva2dgmCtSZhq06TnQD75JWhx%2FrUcsenBh1BkoI0yAX8PbQ2Mp9OuYCVRP5iLoxEsSNkS8gVUvkhdrYHchTZiD9Ac%2F6ka18Kae4lu%2BZn4%3D&path=softball": {
+      "metadata": "b19de89fec1b92b6fe26ac78a4bd970f659b2b94c9ed8b40b97669157e2ed2f5-4c3fa3a67186c3fd.source.json",
+      "final_url": "https://thesciac.org/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRIvho2SS%2Fr91NjgXmWy%2FIRkQC1sK7UhSwbsNGVe2WDAR3ZQtz4JpDyUF4Q34zb3YFhZLva2dgmCtSZhq06TnQD75JWhx%2FrUcsenBh1BkoI0yAX8PbQ2Mp9OuYCVRP5iLoxEsSNkS8gVUvkhdrYHchTZiD9Ac%2F6ka18Kae4lu%2BZn4%3D&path=softball"
+    },
+    "https://thesciac.org/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRIvho2SS%2Fr91NjgXmWy%2FIRkQC1sK7UhSwbsNGVe2WDAR3ZQtz4JpDyUF4Q34zb3YFegT7fij28OPRvVLIE8kQwNscNXYVuF2AVRFmp%2BKzpsTD09zDnQGBT5d6FSK4X1jXvzHoFrEIVv65Ccad1tSOTA%3D%3D&path=softball": {
+      "metadata": "958053fd7b7f041b32556c14d1a04ee68bc35338d3c965ef6a70121203f290c2-a5453ef09bc7fb41.source.json",
+      "final_url": "https://thesciac.org/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRIvho2SS%2Fr91NjgXmWy%2FIRkQC1sK7UhSwbsNGVe2WDAR3ZQtz4JpDyUF4Q34zb3YFegT7fij28OPRvVLIE8kQwNscNXYVuF2AVRFmp%2BKzpsTD09zDnQGBT5d6FSK4X1jXvzHoFrEIVv65Ccad1tSOTA%3D%3D&path=softball"
+    },
+    "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPVwxDtrL5b2acp3LlVFNoWZNpnlTx1iECy5MYO%2Bf1gX%2FGQN6W4QJQntuUSDtOUQpBfDk6it8R3o3N83buFarmmNrNhG2IuRNT5jOlNGhjIl0rQNiZNzHWjPx0xqyr31BS&path=softball": {
+      "metadata": "fd61b875a713732cb552843f64c4c109967c529e9a09fd6661a370ac19b76c87-81954c56976159e5.source.json",
+      "final_url": "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPVwxDtrL5b2acp3LlVFNoWZNpnlTx1iECy5MYO%2Bf1gX%2FGQN6W4QJQntuUSDtOUQpBfDk6it8R3o3N83buFarmmNrNhG2IuRNT5jOlNGhjIl0rQNiZNzHWjPx0xqyr31BS&path=softball"
+    },
+    "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPJCIHgotldcxFb6mC63MfoXNkL6nYzm6oxQVizT4es4dQIAJvYmqdGQv3qHpgKbBMJ1yyaYfnJwqduowG3kH%2BAqEHemzuiND4V7Tgn3hUXdy1Lzt5oo6%2Bi3VHkxRgxjK8&path=softball": {
+      "metadata": "1cb170182af0619f8f07d3f6a586da1c3d66dab43be96e381e4b74b082e366c5-782512f0030cbbca.source.json",
+      "final_url": "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPJCIHgotldcxFb6mC63MfoXNkL6nYzm6oxQVizT4es4dQIAJvYmqdGQv3qHpgKbBMJ1yyaYfnJwqduowG3kH%2BAqEHemzuiND4V7Tgn3hUXdy1Lzt5oo6%2Bi3VHkxRgxjK8&path=softball"
+    },
+    "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPeUSIH1syQ3nz7JvsGdftEC%2BdyYL9wCI9%2BH3n%2FcDfD7kpqdyLlBNv0xNfPWKYaoBjHn79w%2FKeAI8dycHgowQXcAedS7%2BMAvNLYzVoyqKqvGS%2B%2B7lVqQReTRvbHeq32iRBMKrkWhZCERdoABZNczmrhQ%3D%3D&path=softball": {
+      "metadata": "feee83d346767468c2b21b33e8aee0b66d6deb3c25f4404dc171a62938a000cf-1838cec5f4d23742.source.json",
+      "final_url": "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPeUSIH1syQ3nz7JvsGdftEC%2BdyYL9wCI9%2BH3n%2FcDfD7kpqdyLlBNv0xNfPWKYaoBjHn79w%2FKeAI8dycHgowQXcAedS7%2BMAvNLYzVoyqKqvGS%2B%2B7lVqQReTRvbHeq32iRBMKrkWhZCERdoABZNczmrhQ%3D%3D&path=softball"
+    },
+    "https://thesciac.org/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRt2KeI033HUmfHevOWxx0cOVqj9ROXDLfIj4Uz14nZVjj7IIkWLX%2F19i7zAeK6nNkD9b%2FCROjUbqpJjU3sviTCPuQ9lhCLCMANHhC2Uo8KhOgLh1%2FNeZL8%2BqmyYnyFfRM&path=softball": {
+      "metadata": "7e4a4ef6dea62c6ba837bb7171f2aa74b50c0b13f745050f941895bd030681b3-755ebf3427ace05d.source.json",
+      "final_url": "https://thesciac.org/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRt2KeI033HUmfHevOWxx0cOVqj9ROXDLfIj4Uz14nZVjj7IIkWLX%2F19i7zAeK6nNkD9b%2FCROjUbqpJjU3sviTCPuQ9lhCLCMANHhC2Uo8KhOgLh1%2FNeZL8%2BqmyYnyFfRM&path=softball"
+    },
+    "https://thesciac.org/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRYAmsQZwMDDbcxm5DImXwqnzGuq0wusgS7lT9GeZ0L7E%2F0Jfbnj5PltMSRcCgk%2BC%2FVry4sapzlXTrJBoSEy9DKlAvS8u5yAejzqrcvcNxykVEQdolWPbZn9O45IjckB87&path=softball": {
+      "metadata": "2f891c55deadeee303e2c3a793ebb8c47a50bb9bcd3aa14b42eff3ce79015081-23fb569b54ea150a.source.json",
+      "final_url": "https://thesciac.org/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRYAmsQZwMDDbcxm5DImXwqnzGuq0wusgS7lT9GeZ0L7E%2F0Jfbnj5PltMSRcCgk%2BC%2FVry4sapzlXTrJBoSEy9DKlAvS8u5yAejzqrcvcNxykVEQdolWPbZn9O45IjckB87&path=softball"
+    },
+    "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUP2zx08hjqqDiNJlSj8fjdTm0HjkNt2Wop%2BzZz%2B3f%2FSWy4lOJ7USiKLWEvDm8H6iaWQ2aBetKMA8nFjeEc1es9i7m6kAdDtuCjEgFc0kFZ0%2B4fRXEy6cQ3wn%2B%2FiP3MPAm1&path=softball": {
+      "metadata": "72c9fc307511803d7c34869f5d6da4c02dd96166b5ccd5b0765603d541fda78d-96bf935f999492ba.source.json",
+      "final_url": "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUP2zx08hjqqDiNJlSj8fjdTm0HjkNt2Wop%2BzZz%2B3f%2FSWy4lOJ7USiKLWEvDm8H6iaWQ2aBetKMA8nFjeEc1es9i7m6kAdDtuCjEgFc0kFZ0%2B4fRXEy6cQ3wn%2B%2FiP3MPAm1&path=softball"
+    }
+  },
+  "feeds": [
+    {
+      "sport": "baseball",
+      "calendar_url": "https://thesciac.org/calendar.aspx?path=baseball",
+      "calendar_capture": "ec599e80de47e8f5ebec343ce0fa941d69825690a1ea543c998efd68fad44025-1c8ebbde8f3939f5.source.json",
+      "api_url": "https://thesciac.org/services/responsive-calendar.ashx?start=2026-01-01&end=2026-12-31+23%3A59%3A59&sport_id=1&school_id=0",
+      "api_capture": "5b0f050b45c0a838046c025843d82c2893e23c811f014daec29a420a5d11b71f-ab603bf0a490cb36.source.json",
+      "standings_url": "https://thesciac.org/standings.aspx?path=baseball",
+      "standings_capture": "36fdc291158f4180859c3f4fba81e994ab106255afac893bcc285c532e6e8f29-967018f9b08e189c.source.json",
+      "members": [
+        "Claremont-Mudd-Scripps",
+        "Pomona-Pitzer",
+        "Redlands",
+        "Chapman",
+        "La Verne",
+        "California Lutheran",
+        "Whittier",
+        "Occidental",
+        "Caltech"
+      ],
+      "stats_url": "https://thesciac.org/stats.aspx?path=baseball&year=2026",
+      "stats_capture": "05b45ca1ba72de90097e2864979faaf5d0584f327465e555b814081451a4bbb8-f57c5b900eae3913.source.json",
+      "season_totals": {
+        "hitting": {
+          "Claremont-Mudd-Scripps": {
+            "games": 50,
+            "ab": 1763,
+            "runs": 495,
+            "hits": 602,
+            "doubles": 106,
+            "triples": 11,
+            "hr": 107,
+            "rbi": 465,
+            "bb": 239,
+            "so": 316,
+            "hbp": 62,
+            "sb": 58,
+            "cs": 12
+          },
+          "Pomona-Pitzer": {
+            "games": 47,
+            "ab": 1551,
+            "runs": 515,
+            "hits": 514,
+            "doubles": 104,
+            "triples": 12,
+            "hr": 89,
+            "rbi": 491,
+            "bb": 292,
+            "so": 277,
+            "hbp": 144,
+            "sb": 41,
+            "cs": 11
+          },
+          "Occidental": {
+            "games": 40,
+            "ab": 1333,
+            "runs": 336,
+            "hits": 428,
+            "doubles": 76,
+            "triples": 4,
+            "hr": 26,
+            "rbi": 301,
+            "bb": 205,
+            "so": 208,
+            "hbp": 66,
+            "sb": 56,
+            "cs": 13
+          },
+          "La Verne": {
+            "games": 44,
+            "ab": 1462,
+            "runs": 362,
+            "hits": 438,
+            "doubles": 72,
+            "triples": 11,
+            "hr": 14,
+            "rbi": 314,
+            "bb": 206,
+            "so": 240,
+            "hbp": 113,
+            "sb": 50,
+            "cs": 6
+          },
+          "California Lutheran": {
+            "games": 40,
+            "ab": 1354,
+            "runs": 300,
+            "hits": 404,
+            "doubles": 88,
+            "triples": 8,
+            "hr": 16,
+            "rbi": 266,
+            "bb": 174,
+            "so": 213,
+            "hbp": 105,
+            "sb": 73,
+            "cs": 11
+          },
+          "Redlands": {
+            "games": 41,
+            "ab": 1390,
+            "runs": 301,
+            "hits": 412,
+            "doubles": 83,
+            "triples": 11,
+            "hr": 45,
+            "rbi": 272,
+            "bb": 218,
+            "so": 284,
+            "hbp": 43,
+            "sb": 28,
+            "cs": 15
+          },
+          "Chapman": {
+            "games": 41,
+            "ab": 1412,
+            "runs": 289,
+            "hits": 416,
+            "doubles": 72,
+            "triples": 13,
+            "hr": 46,
+            "rbi": 265,
+            "bb": 157,
+            "so": 266,
+            "hbp": 38,
+            "sb": 87,
+            "cs": 13
+          },
+          "Whittier": {
+            "games": 40,
+            "ab": 1351,
+            "runs": 275,
+            "hits": 389,
+            "doubles": 70,
+            "triples": 9,
+            "hr": 38,
+            "rbi": 253,
+            "bb": 157,
+            "so": 284,
+            "hbp": 83,
+            "sb": 38,
+            "cs": 11
+          },
+          "Caltech": {
+            "games": 40,
+            "ab": 1120,
+            "runs": 111,
+            "hits": 230,
+            "doubles": 54,
+            "triples": 4,
+            "hr": 10,
+            "rbi": 96,
+            "bb": 100,
+            "so": 274,
+            "hbp": 59,
+            "sb": 29,
+            "cs": 16
+          }
+        },
+        "pitching": {
+          "Chapman": {
+            "games": 41,
+            "outs": 1082,
+            "hits": 373,
+            "runs": 235,
+            "er": 187,
+            "bb": 173,
+            "so": 331,
+            "hr": 24
+          },
+          "Whittier": {
+            "games": 40,
+            "outs": 1016,
+            "hits": 401,
+            "runs": 268,
+            "er": 200,
+            "bb": 149,
+            "so": 249,
+            "hr": 29
+          },
+          "California Lutheran": {
+            "games": 40,
+            "outs": 1044,
+            "hits": 378,
+            "runs": 250,
+            "er": 208,
+            "bb": 179,
+            "so": 291,
+            "hr": 27
+          },
+          "Claremont-Mudd-Scripps": {
+            "games": 50,
+            "outs": 1235,
+            "hits": 419,
+            "runs": 298,
+            "er": 253,
+            "bb": 211,
+            "so": 388,
+            "hr": 35
+          },
+          "Pomona-Pitzer": {
+            "games": 47,
+            "outs": 1133,
+            "hits": 401,
+            "runs": 287,
+            "er": 248,
+            "bb": 258,
+            "so": 332,
+            "hr": 49
+          },
+          "La Verne": {
+            "games": 44,
+            "outs": 1088,
+            "hits": 416,
+            "runs": 294,
+            "er": 262,
+            "bb": 156,
+            "so": 297,
+            "hr": 47
+          },
+          "Redlands": {
+            "games": 41,
+            "outs": 1035,
+            "hits": 447,
+            "runs": 335,
+            "er": 291,
+            "bb": 209,
+            "so": 290,
+            "hr": 55
+          },
+          "Occidental": {
+            "games": 40,
+            "outs": 984,
+            "hits": 435,
+            "runs": 349,
+            "er": 302,
+            "bb": 214,
+            "so": 199,
+            "hr": 59
+          },
+          "Caltech": {
+            "games": 40,
+            "outs": 906,
+            "hits": 479,
+            "runs": 457,
+            "er": 398,
+            "bb": 195,
+            "so": 173,
+            "hr": 44
+          }
+        }
+      },
+      "raw_events": 286,
+      "parsed_events": 281,
+      "status_counts": {
+        "UPCOMING": 11,
+        "FINAL": 269,
+        "CANCELLED": 1
+      },
+      "final_with_boxscore": 262,
+      "doubleheader_later_games": 71,
+      "neutral_games": 16,
+      "source_errors": [
+        {
+          "source_id": 60066,
+          "date": "2026-01-24T13:00:00",
+          "record_index": 5,
+          "source_url": "https://thesciac.org/calendar.aspx?path=baseball",
+          "error": "Calendar game has identical opponents."
+        },
+        {
+          "source_id": 60245,
+          "date": "2026-01-31T11:00:00",
+          "record_index": 9,
+          "source_url": "https://thesciac.org/calendar.aspx?path=baseball",
+          "error": "Calendar game has identical opponents."
+        },
+        {
+          "source_id": 60278,
+          "date": "2026-01-31T11:00:00",
+          "record_index": 10,
+          "source_url": "https://thesciac.org/calendar.aspx?path=baseball",
+          "error": "Calendar game has identical opponents."
+        },
+        {
+          "source_id": 60210,
+          "date": "2026-01-31T12:00:00",
+          "record_index": 11,
+          "source_url": "https://thesciac.org/calendar.aspx?path=baseball",
+          "error": "Calendar game has identical opponents."
+        },
+        {
+          "source_id": 60331,
+          "date": "2026-02-01T12:00:00",
+          "record_index": 14,
+          "source_url": "https://thesciac.org/calendar.aspx?path=baseball",
+          "error": "Calendar game has identical opponents."
+        }
+      ]
+    },
+    {
+      "sport": "softball",
+      "calendar_url": "https://thesciac.org/calendar.aspx?path=softball",
+      "calendar_capture": "27132a5dc1064d19f7b1923d8b478ba166606d2fd80ea6088ce1344f06d965b3-ad59ad0b5722baf6.source.json",
+      "api_url": "https://thesciac.org/services/responsive-calendar.ashx?start=2026-01-01&end=2026-12-31+23%3A59%3A59&sport_id=12&school_id=0",
+      "api_capture": "e2071a4d306ea660a967248de2cf4ce7f0fabe5ae4c66ec84e1d0e3a483e186c-4f97b766d47a1557.source.json",
+      "standings_url": "https://thesciac.org/standings.aspx?path=softball",
+      "standings_capture": "06f742645772dae30f8cc7a6882d94f5518dfdc12b1384d4d1c7aaefef64d927-38c2cb2f8cf17493.source.json",
+      "members": [
+        "Redlands",
+        "Chapman",
+        "La Verne",
+        "Whittier",
+        "Claremont-Mudd-Scripps",
+        "Pomona-Pitzer",
+        "California Lutheran",
+        "Occidental"
+      ],
+      "stats_url": "https://thesciac.org/stats.aspx?path=softball&year=2026",
+      "stats_capture": "2c8104662ba4122dfde0b29227e8d82fe303c285f1826913b9ded6c341aacde2-c4f52af876c268e7.source.json",
+      "season_totals": {
+        "hitting": {
+          "Redlands": {
+            "games": 50,
+            "ab": 1356,
+            "runs": 368,
+            "hits": 517,
+            "doubles": 101,
+            "triples": 20,
+            "hr": 15,
+            "rbi": 325,
+            "bb": 136,
+            "so": 107,
+            "hbp": 29,
+            "sb": 122,
+            "cs": 21
+          },
+          "Whittier": {
+            "games": 44,
+            "ab": 1177,
+            "runs": 273,
+            "hits": 392,
+            "doubles": 81,
+            "triples": 16,
+            "hr": 28,
+            "rbi": 246,
+            "bb": 146,
+            "so": 143,
+            "hbp": 32,
+            "sb": 26,
+            "cs": 6
+          },
+          "Chapman": {
+            "games": 43,
+            "ab": 1130,
+            "runs": 208,
+            "hits": 352,
+            "doubles": 38,
+            "triples": 13,
+            "hr": 3,
+            "rbi": 173,
+            "bb": 111,
+            "so": 135,
+            "hbp": 17,
+            "sb": 38,
+            "cs": 11
+          },
+          "Pomona-Pitzer": {
+            "games": 41,
+            "ab": 1097,
+            "runs": 187,
+            "hits": 329,
+            "doubles": 57,
+            "triples": 10,
+            "hr": 14,
+            "rbi": 171,
+            "bb": 88,
+            "so": 132,
+            "hbp": 15,
+            "sb": 38,
+            "cs": 7
+          },
+          "California Lutheran": {
+            "games": 37,
+            "ab": 1002,
+            "runs": 166,
+            "hits": 293,
+            "doubles": 42,
+            "triples": 6,
+            "hr": 14,
+            "rbi": 144,
+            "bb": 81,
+            "so": 115,
+            "hbp": 12,
+            "sb": 37,
+            "cs": 9
+          },
+          "Claremont-Mudd-Scripps": {
+            "games": 37,
+            "ab": 974,
+            "runs": 151,
+            "hits": 279,
+            "doubles": 28,
+            "triples": 16,
+            "hr": 7,
+            "rbi": 133,
+            "bb": 71,
+            "so": 112,
+            "hbp": 20,
+            "sb": 45,
+            "cs": 8
+          },
+          "Occidental": {
+            "games": 36,
+            "ab": 976,
+            "runs": 116,
+            "hits": 262,
+            "doubles": 31,
+            "triples": 4,
+            "hr": 0,
+            "rbi": 101,
+            "bb": 64,
+            "so": 121,
+            "hbp": 15,
+            "sb": 42,
+            "cs": 5
+          },
+          "La Verne": {
+            "games": 42,
+            "ab": 1089,
+            "runs": 162,
+            "hits": 290,
+            "doubles": 51,
+            "triples": 11,
+            "hr": 5,
+            "rbi": 139,
+            "bb": 69,
+            "so": 130,
+            "hbp": 38,
+            "sb": 42,
+            "cs": 13
+          }
+        },
+        "pitching": {
+          "Redlands": {
+            "games": 50,
+            "outs": 957,
+            "hits": 321,
+            "runs": 136,
+            "er": 115,
+            "bb": 60,
+            "so": 161,
+            "hr": 25
+          },
+          "Chapman": {
+            "games": 43,
+            "outs": 832,
+            "hits": 277,
+            "runs": 146,
+            "er": 110,
+            "bb": 63,
+            "so": 193,
+            "hr": 8
+          },
+          "Claremont-Mudd-Scripps": {
+            "games": 37,
+            "outs": 733,
+            "hits": 255,
+            "runs": 138,
+            "er": 101,
+            "bb": 85,
+            "so": 114,
+            "hr": 6
+          },
+          "La Verne": {
+            "games": 42,
+            "outs": 836,
+            "hits": 338,
+            "runs": 208,
+            "er": 166,
+            "bb": 130,
+            "so": 115,
+            "hr": 18
+          },
+          "Pomona-Pitzer": {
+            "games": 41,
+            "outs": 798,
+            "hits": 346,
+            "runs": 206,
+            "er": 168,
+            "bb": 96,
+            "so": 95,
+            "hr": 11
+          },
+          "Occidental": {
+            "games": 36,
+            "outs": 713,
+            "hits": 293,
+            "runs": 196,
+            "er": 160,
+            "bb": 115,
+            "so": 97,
+            "hr": 8
+          },
+          "California Lutheran": {
+            "games": 37,
+            "outs": 718,
+            "hits": 384,
+            "runs": 211,
+            "er": 170,
+            "bb": 85,
+            "so": 84,
+            "hr": 4
+          },
+          "Whittier": {
+            "games": 44,
+            "outs": 837,
+            "hits": 413,
+            "runs": 262,
+            "er": 215,
+            "bb": 82,
+            "so": 96,
+            "hr": 16
+          }
+        }
+      },
+      "raw_events": 259,
+      "parsed_events": 257,
+      "status_counts": {
+        "UPCOMING": 12,
+        "FINAL": 241,
+        "CANCELLED": 4
+      },
+      "final_with_boxscore": 240,
+      "doubleheader_later_games": 92,
+      "neutral_games": 34,
+      "source_errors": [
+        {
+          "source_id": 60588,
+          "date": "2026-01-31T11:00:00",
+          "record_index": 5,
+          "source_url": "https://thesciac.org/calendar.aspx?path=softball",
+          "error": "Calendar game has identical opponents."
+        },
+        {
+          "source_id": 60661,
+          "date": "2026-01-31T13:00:00",
+          "record_index": 9,
+          "source_url": "https://thesciac.org/calendar.aspx?path=softball",
+          "error": "Calendar game has identical opponents."
+        }
+      ]
+    }
+  ],
+  "boxscores": [
+    {
+      "sport": "baseball",
+      "game": {
+        "source_event_id": "sciac:baseball:60022",
+        "date": "2026-01-30",
+        "away_team_name": "Bethesda University of California",
+        "home_team_name": "California Institute of Technology",
+        "game_time": "2:00 P.M.",
+        "away_score": 14,
+        "home_score": 3,
+        "status": "FINAL",
+        "box_score_url": "https://thesciac.org/boxscore.aspx?id=MKhNQoMquKAN%2Fqa5uOn0JdXFv2UmBeeee9XeSrQ1yHEjZV%2FQME0YERf4QCRV%2FapYLWqcEZxjgvXPjgDbm9TvenyKTi%2B2cyvsdmrKfZVN6cz4dm62MuAHj6SqynGYydvH&path=baseball",
+        "game_number": 1,
+        "sport": "baseball",
+        "source_url": "https://thesciac.org/calendar.aspx?path=baseball",
+        "source_timezone": "PT",
+        "start_time_utc": "2026-01-30 22:00:00+00:00",
+        "source_details": {
+          "event_id": "60022",
+          "event_status": "O",
+          "result_status": "L",
+          "result_text": "L 3-14",
+          "local_datetime": "2026-01-30T14:00:00",
+          "utc_datetime": "2026-01-30T22:00:00",
+          "location_indicator": "H",
+          "neutral_hometeam": null,
+          "tba": false,
+          "all_day": false,
+          "display_fixture_key": "v1:4e8a6e22f72006e80c2c4bfb35ab8cc2a0be62944c2f235943816ca2d2a34e71"
+        },
+        "away_source": {
+          "aliases": [
+            "Bethesda University",
+            "Bethesda University of California"
+          ],
+          "logo_url": "",
+          "athletics_url": "https://bethesdaathletics.com/landing/index"
+        },
+        "home_source": {
+          "aliases": [
+            "Caltech"
+          ],
+          "logo_url": "https://thesciac.org/images/logos/Caltech.png",
+          "athletics_url": "http://gocaltech.com"
+        }
+      },
+      "teams": {
+        "California Institute of Technology": [
+          "Caltech"
+        ],
+        "Bethesda University of California": [
+          "Bethesda University",
+          "Bethesda University of California"
+        ]
+      },
+      "url": "https://thesciac.org/boxscore.aspx?id=MKhNQoMquKAN%2Fqa5uOn0JdXFv2UmBeeee9XeSrQ1yHEjZV%2FQME0YERf4QCRV%2FapYLWqcEZxjgvXPjgDbm9TvenyKTi%2B2cyvsdmrKfZVN6cz4dm62MuAHj6SqynGYydvH&path=baseball",
+      "status": "passed",
+      "hitting": 28,
+      "pitching": 7,
+      "published": {
+        "hitting": [
+          {
+            "ab": 38,
+            "runs": 14,
+            "hits": 13,
+            "rbi": 13,
+            "bb": 2,
+            "so": 4
+          },
+          {
+            "ab": 34,
+            "runs": 3,
+            "hits": 7,
+            "rbi": 3,
+            "bb": 1,
+            "so": 7
+          }
+        ],
+        "pitching": [
+          {
+            "hits": 7,
+            "runs": 3,
+            "er": 3,
+            "bb": 1,
+            "so": 7
+          },
+          {
+            "hits": 13,
+            "runs": 14,
+            "er": 14,
+            "bb": 2,
+            "so": 4
+          }
+        ]
+      },
+      "capture": "ed250d67e40f7e502993cbbe66820d277e30b716c5be10612876bff40d7a0341-331fbed5b5c923ce.source.json"
+    },
+    {
+      "sport": "baseball",
+      "game": {
+        "source_event_id": "sciac:baseball:60284",
+        "date": "2026-02-22",
+        "away_team_name": "Linfield University",
+        "home_team_name": "University of La Verne",
+        "game_time": "11:00 A.M.",
+        "away_score": 9,
+        "home_score": 5,
+        "status": "FINAL",
+        "box_score_url": "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPJCIHgotldcxFb6mC63MfoXNkL6nYzm6oxQVizT4es4egfyU5qyrlk4QzYn1kMjNmvmxBT5Q3PbgP2EumroQ7jxN81bwfL5tBH183o2D%2B7DsibEeHztPp1eOZA%2Br9Fi47&path=baseball",
+        "game_number": 1,
+        "sport": "baseball",
+        "source_url": "https://thesciac.org/calendar.aspx?path=baseball",
+        "source_timezone": "PT",
+        "start_time_utc": "2026-02-22 19:00:00+00:00",
+        "source_details": {
+          "event_id": "60284",
+          "event_status": "O",
+          "result_status": "L",
+          "result_text": "L 5-9",
+          "local_datetime": "2026-02-22T11:00:00",
+          "utc_datetime": "2026-02-22T19:00:00",
+          "location_indicator": "H",
+          "neutral_hometeam": null,
+          "tba": false,
+          "all_day": false,
+          "display_fixture_key": "v1:af8d2d2f443ae9e81e0d3d605cfc86127b557b690a21029985be3c88c30d7fc5"
+        },
+        "away_source": {
+          "aliases": [],
+          "logo_url": "",
+          "athletics_url": "https://golinfieldwildcats.com/"
+        },
+        "home_source": {
+          "aliases": [
+            "La Verne"
+          ],
+          "logo_url": "https://thesciac.org/images/logos/LaVerne_logo.png",
+          "athletics_url": "http://www.leopardathletics.com"
+        }
+      },
+      "teams": {
+        "University of La Verne": [
+          "La Verne"
+        ],
+        "Linfield University": []
+      },
+      "url": "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPJCIHgotldcxFb6mC63MfoXNkL6nYzm6oxQVizT4es4egfyU5qyrlk4QzYn1kMjNmvmxBT5Q3PbgP2EumroQ7jxN81bwfL5tBH183o2D%2B7DsibEeHztPp1eOZA%2Br9Fi47&path=baseball",
+      "status": "passed",
+      "hitting": 35,
+      "pitching": 13,
+      "published": {
+        "hitting": [
+          {
+            "ab": 44,
+            "runs": 9,
+            "hits": 12,
+            "rbi": 7,
+            "bb": 6,
+            "so": 5
+          },
+          {
+            "ab": 45,
+            "runs": 5,
+            "hits": 13,
+            "rbi": 4,
+            "bb": 10,
+            "so": 6
+          }
+        ],
+        "pitching": [
+          {
+            "hits": 13,
+            "runs": 5,
+            "er": 4,
+            "bb": 10,
+            "so": 6
+          },
+          {
+            "hits": 12,
+            "runs": 9,
+            "er": 8,
+            "bb": 6,
+            "so": 5
+          }
+        ]
+      },
+      "capture": "c78f5baa2e6c26475c1f2fcd817deb774e817e92d931d975e608b115a4d51f2b-9cae6ded09082cd8.source.json"
+    },
+    {
+      "sport": "baseball",
+      "game": {
+        "source_event_id": "sciac:baseball:60103",
+        "date": "2026-03-14",
+        "away_team_name": "Willamette University",
+        "home_team_name": "California Lutheran University",
+        "game_time": "2:00 P.M.",
+        "away_score": 6,
+        "home_score": 13,
+        "status": "FINAL",
+        "box_score_url": "https://thesciac.org/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRSaKxVu7FUJ%2BAT3OaqgXcVg9IXSI9n0D4Akz7%2Fraq%2FuYRmoHsg6GkmNgdCw3qUTuZHR75ls7Gqu%2BY5COIxCT9IKMe5oF0xPSBi4RK6%2BFxgc6ArR%2BjCvXdePmla4sYR7iG&path=baseball",
+        "game_number": 2,
+        "sport": "baseball",
+        "source_url": "https://thesciac.org/calendar.aspx?path=baseball",
+        "source_timezone": "PT",
+        "start_time_utc": "2026-03-14 21:00:00+00:00",
+        "source_details": {
+          "event_id": "60103",
+          "event_status": "O",
+          "result_status": "W",
+          "result_text": "W 13-6",
+          "local_datetime": "2026-03-14T14:00:00",
+          "utc_datetime": "2026-03-14T21:00:00",
+          "location_indicator": "H",
+          "neutral_hometeam": null,
+          "tba": false,
+          "all_day": false,
+          "display_fixture_key": "v1:be15021d4223a542e373a6ab041937d2a649b28acd377bd30de34e6e08291964"
+        },
+        "away_source": {
+          "aliases": [],
+          "logo_url": "",
+          "athletics_url": "http://wubearcats.com/"
+        },
+        "home_source": {
+          "aliases": [
+            "California Lutheran",
+            "Cal Lutheran"
+          ],
+          "logo_url": "https://thesciac.org/images/logos/CLU_ShieldOnly.png",
+          "athletics_url": "http://www.clusports.com/"
+        }
+      },
+      "teams": {
+        "California Lutheran University": [
+          "California Lutheran",
+          "Cal Lutheran"
+        ],
+        "Willamette University": []
+      },
+      "url": "https://thesciac.org/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRSaKxVu7FUJ%2BAT3OaqgXcVg9IXSI9n0D4Akz7%2Fraq%2FuYRmoHsg6GkmNgdCw3qUTuZHR75ls7Gqu%2BY5COIxCT9IKMe5oF0xPSBi4RK6%2BFxgc6ArR%2BjCvXdePmla4sYR7iG&path=baseball",
+      "status": "passed",
+      "hitting": 26,
+      "pitching": 8,
+      "published": {
+        "hitting": [
+          {
+            "ab": 37,
+            "runs": 6,
+            "hits": 11,
+            "rbi": 5,
+            "bb": 3,
+            "so": 5
+          },
+          {
+            "ab": 38,
+            "runs": 13,
+            "hits": 13,
+            "rbi": 12,
+            "bb": 1,
+            "so": 3
+          }
+        ],
+        "pitching": [
+          {
+            "hits": 13,
+            "runs": 13,
+            "er": 7,
+            "bb": 1,
+            "so": 3
+          },
+          {
+            "hits": 11,
+            "runs": 6,
+            "er": 5,
+            "bb": 3,
+            "so": 5
+          }
+        ]
+      },
+      "capture": "f41e8b39a9d8a4ff068a618b9ce4e1e70cdeb60df849da9c6ec94f843e4c5ad6-3b32522d9757c4e7.source.json"
+    },
+    {
+      "sport": "baseball",
+      "game": {
+        "source_event_id": "sciac:baseball:60052",
+        "date": "2026-04-11",
+        "away_team_name": "Whittier College",
+        "home_team_name": "California Institute of Technology",
+        "game_time": "2:00 P.M.",
+        "away_score": 0,
+        "home_score": 2,
+        "status": "FINAL",
+        "box_score_url": "https://thesciac.org/boxscore.aspx?id=MKhNQoMquKAN%2Fqa5uOn0JdXFv2UmBeeee9XeSrQ1yHEjZV%2FQME0YERf4QCRV%2FapYLWqcEZxjgvXPjgDbm9Tvek5zZn1djkPbylhJcGcZ5LrW8ReDQROgNaD%2BCfOHWDPU3fazk5KNdEqwunHc4uj7mA%3D%3D&path=baseball",
+        "game_number": 2,
+        "sport": "baseball",
+        "source_url": "https://thesciac.org/calendar.aspx?path=baseball",
+        "source_timezone": "PT",
+        "start_time_utc": "2026-04-11 21:00:00+00:00",
+        "source_details": {
+          "event_id": "60052",
+          "event_status": "O",
+          "result_status": "W",
+          "result_text": "W 2-0",
+          "local_datetime": "2026-04-11T14:00:00",
+          "utc_datetime": "2026-04-11T21:00:00",
+          "location_indicator": "H",
+          "neutral_hometeam": null,
+          "tba": false,
+          "all_day": false,
+          "display_fixture_key": "v1:379971d153270220645bd3e5aee38934e5edc56d78f647d10695d4f890a00bb9"
+        },
+        "away_source": {
+          "aliases": [
+            "Whittier"
+          ],
+          "logo_url": "https://thesciac.org/images/logos/Whittier.png",
+          "athletics_url": "http://www.wcpoets.com/"
+        },
+        "home_source": {
+          "aliases": [
+            "Caltech"
+          ],
+          "logo_url": "https://thesciac.org/images/logos/Caltech.png",
+          "athletics_url": "http://gocaltech.com"
+        }
+      },
+      "teams": {
+        "California Institute of Technology": [
+          "Caltech"
+        ],
+        "Whittier College": [
+          "Whittier"
+        ]
+      },
+      "url": "https://thesciac.org/boxscore.aspx?id=MKhNQoMquKAN%2Fqa5uOn0JdXFv2UmBeeee9XeSrQ1yHEjZV%2FQME0YERf4QCRV%2FapYLWqcEZxjgvXPjgDbm9Tvek5zZn1djkPbylhJcGcZ5LrW8ReDQROgNaD%2BCfOHWDPU3fazk5KNdEqwunHc4uj7mA%3D%3D&path=baseball",
+      "status": "passed",
+      "hitting": 23,
+      "pitching": 4,
+      "published": {
+        "hitting": [
+          {
+            "ab": 32,
+            "runs": 0,
+            "hits": 7,
+            "rbi": 0,
+            "bb": 4,
+            "so": 5
+          },
+          {
+            "ab": 25,
+            "runs": 2,
+            "hits": 7,
+            "rbi": 2,
+            "bb": 2,
+            "so": 3
+          }
+        ],
+        "pitching": [
+          {
+            "hits": 7,
+            "runs": 2,
+            "er": 2,
+            "bb": 2,
+            "so": 3
+          },
+          {
+            "hits": 7,
+            "runs": 0,
+            "er": 0,
+            "bb": 4,
+            "so": 5
+          }
+        ]
+      },
+      "capture": "fa0bc6bc9f9bd25ba82f541bb66db8d8643c4b9b17083e165ea7d8c49b4a8466-917467032f494f2d.source.json"
+    },
+    {
+      "sport": "baseball",
+      "game": {
+        "source_event_id": "sciac:baseball:61960",
+        "date": "2026-05-23",
+        "away_team_name": "Claremont-Mudd-Scripps Colleges",
+        "home_team_name": "Johns Hopkins University",
+        "game_time": "1:00 P.M.",
+        "away_score": 7,
+        "home_score": 11,
+        "status": "FINAL",
+        "box_score_url": "https://thesciac.org/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRt2KeI033HUmfHevOWxx0cOVqj9ROXDLfIj4Uz14nZVgsd1Gx9a%2Bf7FPjXlCWVff9dQRE53O1rgxa0bgzsPVrTCRlVUL5TbxP1yue2Wqn7npRXzsYxWupxV%2F%2Bvvi1PbTn&path=baseball",
+        "game_number": 1,
+        "sport": "baseball",
+        "source_url": "https://thesciac.org/calendar.aspx?path=baseball",
+        "source_timezone": "PT",
+        "start_time_utc": "2026-05-23 20:00:00+00:00",
+        "source_details": {
+          "event_id": "61960",
+          "event_status": "O",
+          "result_status": "L",
+          "result_text": "L 7-11",
+          "local_datetime": "2026-05-23T13:00:00",
+          "utc_datetime": "2026-05-23T20:00:00",
+          "location_indicator": "A",
+          "neutral_hometeam": null,
+          "tba": false,
+          "all_day": false,
+          "display_fixture_key": "v1:28b6a03987f7b46b79cd51ff0a52aed8c6c22e3e13ba119ded583a07e24e3d7d"
+        },
+        "away_source": {
+          "aliases": [
+            "Claremont-Mudd-Scripps",
+            "CMS",
+            "Claremont-M-S"
+          ],
+          "logo_url": "https://thesciac.org/images/logos/CMS.png",
+          "athletics_url": "http://www.cmsathletics.org/"
+        },
+        "home_source": {
+          "aliases": [],
+          "logo_url": "",
+          "athletics_url": "http://www.hopkinssports.com/"
+        }
+      },
+      "teams": {
+        "Johns Hopkins University": [],
+        "Claremont-Mudd-Scripps Colleges": [
+          "Claremont-Mudd-Scripps",
+          "CMS",
+          "Claremont-M-S"
+        ]
+      },
+      "url": "https://thesciac.org/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRt2KeI033HUmfHevOWxx0cOVqj9ROXDLfIj4Uz14nZVgsd1Gx9a%2Bf7FPjXlCWVff9dQRE53O1rgxa0bgzsPVrTCRlVUL5TbxP1yue2Wqn7npRXzsYxWupxV%2F%2Bvvi1PbTn&path=baseball",
+      "status": "passed",
+      "hitting": 34,
+      "pitching": 14,
+      "published": {
+        "hitting": [
+          {
+            "ab": 37,
+            "runs": 7,
+            "hits": 9,
+            "rbi": 7,
+            "bb": 7,
+            "so": 7
+          },
+          {
+            "ab": 31,
+            "runs": 11,
+            "hits": 9,
+            "rbi": 11,
+            "bb": 7,
+            "so": 7
+          }
+        ],
+        "pitching": [
+          {
+            "hits": 9,
+            "runs": 11,
+            "er": 11,
+            "bb": 7,
+            "so": 7
+          },
+          {
+            "hits": 9,
+            "runs": 7,
+            "er": 7,
+            "bb": 7,
+            "so": 7
+          }
+        ]
+      },
+      "capture": "8bd283c8f55a7cf742454e2b40b3e1fb87a5750a71f789c697cadb57968a35c4-db9a89b431cbee46.source.json"
+    },
+    {
+      "sport": "baseball",
+      "game": {
+        "source_event_id": "sciac:baseball:60172",
+        "date": "2026-04-10",
+        "away_team_name": "Claremont-Mudd-Scripps Colleges",
+        "home_team_name": "Pomona-Pitzer",
+        "game_time": "3:00 P.M.",
+        "away_score": 17,
+        "home_score": 4,
+        "status": "FINAL",
+        "box_score_url": "https://thesciac.org/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRYAmsQZwMDDbcxm5DImXwqnzGuq0wusgS7lT9GeZ0L7EgDcWWZmVCeHALICU%2FGJ59kgivx3i3rEacxenC%2BdZONRTwjARM%2ByP9zRNWDfAiE0PRHkHWLWd5X2nJgKmWMb0R&path=baseball",
+        "game_number": 1,
+        "sport": "baseball",
+        "source_url": "https://thesciac.org/calendar.aspx?path=baseball",
+        "source_timezone": "PT",
+        "start_time_utc": "2026-04-10 22:00:00+00:00",
+        "source_details": {
+          "event_id": "60257",
+          "event_status": "O",
+          "result_status": "L",
+          "result_text": "L 4-17 (7)",
+          "local_datetime": "2026-04-10T15:00:00",
+          "utc_datetime": "2026-04-10T22:00:00",
+          "location_indicator": "H",
+          "neutral_hometeam": null,
+          "tba": false,
+          "all_day": false,
+          "display_fixture_key": "v1:1e9fcc57344c00c3d8fc5ce3001aeaa73381ea9100c46807cc757e545098592b"
+        },
+        "away_source": {
+          "aliases": [
+            "Claremont-Mudd-Scripps",
+            "CMS",
+            "Claremont-M-S"
+          ],
+          "logo_url": "https://thesciac.org/images/logos/CMS.png",
+          "athletics_url": "http://www.cmsathletics.org/"
+        },
+        "home_source": {
+          "aliases": [
+            "Pomona-Pitzer"
+          ],
+          "logo_url": "https://thesciac.org/images/2025/8/29/PP_Outline_FulClr_AllBG_1_.png",
+          "athletics_url": "https://sagehens.com/"
+        }
+      },
+      "teams": {
+        "Pomona-Pitzer": [
+          "Pomona-Pitzer"
+        ],
+        "Claremont-Mudd-Scripps Colleges": [
+          "Claremont-Mudd-Scripps",
+          "CMS",
+          "Claremont-M-S"
+        ]
+      },
+      "url": "https://thesciac.org/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRYAmsQZwMDDbcxm5DImXwqnzGuq0wusgS7lT9GeZ0L7EgDcWWZmVCeHALICU%2FGJ59kgivx3i3rEacxenC%2BdZONRTwjARM%2ByP9zRNWDfAiE0PRHkHWLWd5X2nJgKmWMb0R&path=baseball",
+      "status": "passed",
+      "hitting": 25,
+      "pitching": 6,
+      "published": {
+        "hitting": [
+          {
+            "ab": 38,
+            "runs": 17,
+            "hits": 18,
+            "rbi": 16,
+            "bb": 10,
+            "so": 4
+          },
+          {
+            "ab": 28,
+            "runs": 4,
+            "hits": 9,
+            "rbi": 3,
+            "bb": 4,
+            "so": 3
+          }
+        ],
+        "pitching": [
+          {
+            "hits": 9,
+            "runs": 4,
+            "er": 3,
+            "bb": 4,
+            "so": 3
+          },
+          {
+            "hits": 18,
+            "runs": 17,
+            "er": 17,
+            "bb": 10,
+            "so": 4
+          }
+        ]
+      },
+      "capture": "3fab793aa50d58bf06759c3bed8db1fbc099f03fd852f9551a19d1e0a766ed3d-277874c031ad9003.source.json"
+    },
+    {
+      "sport": "baseball",
+      "game": {
+        "source_event_id": "sciac:baseball:60252",
+        "date": "2026-03-28",
+        "away_team_name": "Whittier College",
+        "home_team_name": "Pomona-Pitzer",
+        "game_time": "2:30 P.M.",
+        "away_score": 7,
+        "home_score": 16,
+        "status": "FINAL",
+        "box_score_url": "https://thesciac.org/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRYAmsQZwMDDbcxm5DImXwqnzGuq0wusgS7lT9GeZ0L7EgDcWWZmVCeHALICU%2FGJ59reAZ2bTssLzrxV67kFs8KEwl1qgZC1TSR9Jzq8oWlYnay%2BZOf70rwgo7i2st6KnO&path=baseball",
+        "game_number": 2,
+        "sport": "baseball",
+        "source_url": "https://thesciac.org/calendar.aspx?path=baseball",
+        "source_timezone": "PT",
+        "start_time_utc": "2026-03-28 21:30:00+00:00",
+        "source_details": {
+          "event_id": "60252",
+          "event_status": "O",
+          "result_status": "W",
+          "result_text": "W 16-7",
+          "local_datetime": "2026-03-28T14:30:00",
+          "utc_datetime": "2026-03-28T21:30:00",
+          "location_indicator": "H",
+          "neutral_hometeam": null,
+          "tba": false,
+          "all_day": false,
+          "display_fixture_key": "v1:7700221fe1713e46cb7e742f4b28fbf9e361251c9055bdbb677dd7b35b114609"
+        },
+        "away_source": {
+          "aliases": [
+            "Whittier"
+          ],
+          "logo_url": "https://thesciac.org/images/logos/Whittier.png",
+          "athletics_url": "http://www.wcpoets.com/"
+        },
+        "home_source": {
+          "aliases": [
+            "Pomona-Pitzer"
+          ],
+          "logo_url": "https://thesciac.org/images/2025/8/29/PP_Outline_FulClr_AllBG_1_.png",
+          "athletics_url": "https://sagehens.com/"
+        }
+      },
+      "teams": {
+        "Pomona-Pitzer": [
+          "Pomona-Pitzer"
+        ],
+        "Whittier College": [
+          "Whittier"
+        ]
+      },
+      "url": "https://thesciac.org/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRYAmsQZwMDDbcxm5DImXwqnzGuq0wusgS7lT9GeZ0L7EgDcWWZmVCeHALICU%2FGJ59reAZ2bTssLzrxV67kFs8KEwl1qgZC1TSR9Jzq8oWlYnay%2BZOf70rwgo7i2st6KnO&path=baseball",
+      "status": "passed",
+      "hitting": 34,
+      "pitching": 9,
+      "published": {
+        "hitting": [
+          {
+            "ab": 39,
+            "runs": 7,
+            "hits": 9,
+            "rbi": 3,
+            "bb": 6,
+            "so": 10
+          },
+          {
+            "ab": 39,
+            "runs": 16,
+            "hits": 14,
+            "rbi": 15,
+            "bb": 5,
+            "so": 2
+          }
+        ],
+        "pitching": [
+          {
+            "hits": 14,
+            "runs": 16,
+            "er": 12,
+            "bb": 5,
+            "so": 2
+          },
+          {
+            "hits": 9,
+            "runs": 7,
+            "er": 3,
+            "bb": 6,
+            "so": 10
+          }
+        ]
+      },
+      "capture": "b0c014825654863de8aca9da156c78053b9dfa5f7796b01b43f75bf5bb953b3b-190bb60a0fa5a064.source.json"
+    },
+    {
+      "sport": "baseball",
+      "game": {
+        "source_event_id": "sciac:baseball:60157",
+        "date": "2026-03-20",
+        "away_team_name": "University of Redlands",
+        "home_team_name": "Claremont-Mudd-Scripps Colleges",
+        "game_time": "3:00 P.M.",
+        "away_score": 4,
+        "home_score": 12,
+        "status": "FINAL",
+        "box_score_url": "https://thesciac.org/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRt2KeI033HUmfHevOWxx0cOVqj9ROXDLfIj4Uz14nZVgsd1Gx9a%2Bf7FPjXlCWVff9dQRE53O1rgxa0bgzsPVrTFepnQAadqy2jbgZQLqxWuHpgiOOkYHoNPIgp4QixqVe&path=baseball",
+        "game_number": 1,
+        "sport": "baseball",
+        "source_url": "https://thesciac.org/calendar.aspx?path=baseball",
+        "source_timezone": "PT",
+        "start_time_utc": "2026-03-20 22:00:00+00:00",
+        "source_details": {
+          "event_id": "60157",
+          "event_status": "O",
+          "result_status": "W",
+          "result_text": "W 12-4",
+          "local_datetime": "2026-03-20T15:00:00",
+          "utc_datetime": "2026-03-20T22:00:00",
+          "location_indicator": "H",
+          "neutral_hometeam": null,
+          "tba": false,
+          "all_day": false,
+          "display_fixture_key": "v1:44b51cafb464a60bd00592e9be5142921c6b4fe9f6f76312e0d4a898041f4673"
+        },
+        "away_source": {
+          "aliases": [
+            "Redlands"
+          ],
+          "logo_url": "https://thesciac.org/images/logos/Redlands.png",
+          "athletics_url": "https://goredlands.com/"
+        },
+        "home_source": {
+          "aliases": [
+            "Claremont-Mudd-Scripps",
+            "CMS",
+            "Claremont-M-S"
+          ],
+          "logo_url": "https://thesciac.org/images/logos/CMS.png",
+          "athletics_url": "http://www.cmsathletics.org/"
+        }
+      },
+      "teams": {
+        "Claremont-Mudd-Scripps Colleges": [
+          "Claremont-Mudd-Scripps",
+          "CMS",
+          "Claremont-M-S"
+        ],
+        "University of Redlands": [
+          "Redlands"
+        ]
+      },
+      "url": "https://thesciac.org/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRt2KeI033HUmfHevOWxx0cOVqj9ROXDLfIj4Uz14nZVgsd1Gx9a%2Bf7FPjXlCWVff9dQRE53O1rgxa0bgzsPVrTFepnQAadqy2jbgZQLqxWuHpgiOOkYHoNPIgp4QixqVe&path=baseball",
+      "status": "passed",
+      "hitting": 24,
+      "pitching": 5,
+      "published": {
+        "hitting": [
+          {
+            "ab": 34,
+            "runs": 4,
+            "hits": 7,
+            "rbi": 4,
+            "bb": 5,
+            "so": 4
+          },
+          {
+            "ab": 38,
+            "runs": 12,
+            "hits": 14,
+            "rbi": 11,
+            "bb": 3,
+            "so": 8
+          }
+        ],
+        "pitching": [
+          {
+            "hits": 14,
+            "runs": 12,
+            "er": 10,
+            "bb": 3,
+            "so": 8
+          },
+          {
+            "hits": 7,
+            "runs": 4,
+            "er": 4,
+            "bb": 5,
+            "so": 4
+          }
+        ]
+      },
+      "capture": "7aab3d37b68bcf031c5ce593d891551669dbb396609096d9592d86bffb59bdfa-bca5f92eca3ee569.source.json"
+    },
+    {
+      "sport": "baseball",
+      "game": {
+        "source_event_id": "sciac:baseball:60137",
+        "date": "2026-03-22",
+        "away_team_name": "Willamette University",
+        "home_team_name": "Chapman University",
+        "game_time": "11:00 A.M.",
+        "away_score": 3,
+        "home_score": 9,
+        "status": "FINAL",
+        "box_score_url": "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPVwxDtrL5b2acp3LlVFNoWZNpnlTx1iECy5MYO%2Bf1gX9PHo5iaHcw%2FNMX0dtUnNinP2pcpyOVitb5D%2FXD1uMJ03%2BOqjdj9sZ6dg29KC5iB9y7SKGq7h8YoCvHZEQJwOVt&path=baseball",
+        "game_number": 1,
+        "sport": "baseball",
+        "source_url": "https://thesciac.org/calendar.aspx?path=baseball",
+        "source_timezone": "PT",
+        "start_time_utc": "2026-03-22 18:00:00+00:00",
+        "source_details": {
+          "event_id": "60137",
+          "event_status": "O",
+          "result_status": "W",
+          "result_text": "W 9-3",
+          "local_datetime": "2026-03-22T11:00:00",
+          "utc_datetime": "2026-03-22T18:00:00",
+          "location_indicator": "H",
+          "neutral_hometeam": null,
+          "tba": false,
+          "all_day": false,
+          "display_fixture_key": "v1:8bc756adf0edcc0c2ad9e9171240d471c32d419781c067cadb6eba14a363ce12"
+        },
+        "away_source": {
+          "aliases": [],
+          "logo_url": "",
+          "athletics_url": "http://wubearcats.com/"
+        },
+        "home_source": {
+          "aliases": [
+            "Chapman"
+          ],
+          "logo_url": "https://thesciac.org/images/logos/Chapman_2021.png",
+          "athletics_url": "https://athletics.chapman.edu/"
+        }
+      },
+      "teams": {
+        "Chapman University": [
+          "Chapman"
+        ],
+        "Willamette University": []
+      },
+      "url": "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPVwxDtrL5b2acp3LlVFNoWZNpnlTx1iECy5MYO%2Bf1gX9PHo5iaHcw%2FNMX0dtUnNinP2pcpyOVitb5D%2FXD1uMJ03%2BOqjdj9sZ6dg29KC5iB9y7SKGq7h8YoCvHZEQJwOVt&path=baseball",
+      "status": "passed",
+      "hitting": 30,
+      "pitching": 6,
+      "published": {
+        "hitting": [
+          {
+            "ab": 33,
+            "runs": 3,
+            "hits": 5,
+            "rbi": 2,
+            "bb": 0,
+            "so": 8
+          },
+          {
+            "ab": 31,
+            "runs": 9,
+            "hits": 11,
+            "rbi": 9,
+            "bb": 4,
+            "so": 4
+          }
+        ],
+        "pitching": [
+          {
+            "hits": 11,
+            "runs": 9,
+            "er": 9,
+            "bb": 4,
+            "so": 4
+          },
+          {
+            "hits": 5,
+            "runs": 3,
+            "er": 1,
+            "bb": 0,
+            "so": 8
+          }
+        ]
+      },
+      "capture": "c6934c458a2eb612015f93020824443ac9f685dfab0df90615df6b5ae6722a57-3515e3af77614d00.source.json"
+    },
+    {
+      "sport": "baseball",
+      "game": {
+        "source_event_id": "sciac:baseball:60184",
+        "date": "2026-03-28",
+        "away_team_name": "University of La Verne",
+        "home_team_name": "Claremont-Mudd-Scripps Colleges",
+        "game_time": "2:00 P.M.",
+        "away_score": 6,
+        "home_score": 9,
+        "status": "FINAL",
+        "box_score_url": "https://thesciac.org/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRt2KeI033HUmfHevOWxx0cOVqj9ROXDLfIj4Uz14nZVgsd1Gx9a%2Bf7FPjXlCWVff9dQRE53O1rgxa0bgzsPVrTKCwPbRZaxXR%2FJC7pfzpxrDBV7aCmPt54DaJVosGJ2Xk&path=baseball",
+        "game_number": 2,
+        "sport": "baseball",
+        "source_url": "https://thesciac.org/calendar.aspx?path=baseball",
+        "source_timezone": "PT",
+        "start_time_utc": "2026-03-28 21:00:00+00:00",
+        "source_details": {
+          "event_id": "60184",
+          "event_status": "O",
+          "result_status": "W",
+          "result_text": "W 9-6 10 Inn.",
+          "local_datetime": "2026-03-28T14:00:00",
+          "utc_datetime": "2026-03-28T21:00:00",
+          "location_indicator": "H",
+          "neutral_hometeam": null,
+          "tba": false,
+          "all_day": false,
+          "display_fixture_key": "v1:4d92fbfe4b61691f26a528bc781475531563a26d0ce3a6413da39aa3b46fb83a"
+        },
+        "away_source": {
+          "aliases": [
+            "La Verne"
+          ],
+          "logo_url": "https://thesciac.org/images/logos/LaVerne_logo.png",
+          "athletics_url": "http://www.leopardathletics.com"
+        },
+        "home_source": {
+          "aliases": [
+            "Claremont-Mudd-Scripps",
+            "CMS",
+            "Claremont-M-S"
+          ],
+          "logo_url": "https://thesciac.org/images/logos/CMS.png",
+          "athletics_url": "http://www.cmsathletics.org/"
+        }
+      },
+      "teams": {
+        "Claremont-Mudd-Scripps Colleges": [
+          "Claremont-Mudd-Scripps",
+          "CMS",
+          "Claremont-M-S"
+        ],
+        "University of La Verne": [
+          "La Verne"
+        ]
+      },
+      "url": "https://thesciac.org/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRt2KeI033HUmfHevOWxx0cOVqj9ROXDLfIj4Uz14nZVgsd1Gx9a%2Bf7FPjXlCWVff9dQRE53O1rgxa0bgzsPVrTKCwPbRZaxXR%2FJC7pfzpxrDBV7aCmPt54DaJVosGJ2Xk&path=baseball",
+      "status": "error",
+      "error": "SourceError: University of La Verne: home run follows an unidentified pitching change.",
+      "capture": "274c3e4cd3791d87d77331930645ec1c92241b3b630c19b114063aa53a338bf5-0c733fb278bf9d39.source.json"
+    },
+    {
+      "sport": "baseball",
+      "game": {
+        "source_event_id": "sciac:baseball:60085",
+        "date": "2026-03-21",
+        "away_team_name": "California Lutheran University",
+        "home_team_name": "Occidental College",
+        "game_time": "11:00 A.M.",
+        "away_score": 17,
+        "home_score": 3,
+        "status": "FINAL",
+        "box_score_url": "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUP2zx08hjqqDiNJlSj8fjdTldnte303SyvNygHL9%2BoMSlZlAHC%2F92BOncQpaakrzZIIL0dJoEZ8PfKvGQar4f7dyCScvnzwzY%2Fr3egdbBpC%2FY%3D&path=baseball",
+        "game_number": 1,
+        "sport": "baseball",
+        "source_url": "https://thesciac.org/calendar.aspx?path=baseball",
+        "source_timezone": "PT",
+        "start_time_utc": "2026-03-21 18:00:00+00:00",
+        "source_details": {
+          "event_id": "60225",
+          "event_status": "O",
+          "result_status": "L",
+          "result_text": "L 3-17 (8 Inn.)",
+          "local_datetime": "2026-03-21T11:00:00",
+          "utc_datetime": "2026-03-21T18:00:00",
+          "location_indicator": "H",
+          "neutral_hometeam": null,
+          "tba": false,
+          "all_day": false,
+          "display_fixture_key": "v1:99876cb67bc9f0892b36c19bd8116090010483b335f2f77248ddda2080315cd0"
+        },
+        "away_source": {
+          "aliases": [
+            "California Lutheran",
+            "Cal Lutheran"
+          ],
+          "logo_url": "https://thesciac.org/images/logos/CLU_ShieldOnly.png",
+          "athletics_url": "http://www.clusports.com/"
+        },
+        "home_source": {
+          "aliases": [
+            "Occidental",
+            "Oxy"
+          ],
+          "logo_url": "https://thesciac.org/images/logos/Occidental_College.png",
+          "athletics_url": "https://oxyathletics.com/"
+        }
+      },
+      "teams": {
+        "Occidental College": [
+          "Occidental",
+          "Oxy"
+        ],
+        "California Lutheran University": [
+          "California Lutheran",
+          "Cal Lutheran"
+        ]
+      },
+      "url": "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUP2zx08hjqqDiNJlSj8fjdTldnte303SyvNygHL9%2BoMSlZlAHC%2F92BOncQpaakrzZIIL0dJoEZ8PfKvGQar4f7dyCScvnzwzY%2Fr3egdbBpC%2FY%3D&path=baseball",
+      "status": "passed",
+      "hitting": 30,
+      "pitching": 9,
+      "published": {
+        "hitting": [
+          {
+            "ab": 34,
+            "runs": 17,
+            "hits": 14,
+            "rbi": 16,
+            "bb": 12,
+            "so": 5
+          },
+          {
+            "ab": 25,
+            "runs": 3,
+            "hits": 5,
+            "rbi": 3,
+            "bb": 3,
+            "so": 6
+          }
+        ],
+        "pitching": [
+          {
+            "hits": 5,
+            "runs": 3,
+            "er": 3,
+            "bb": 3,
+            "so": 6
+          },
+          {
+            "hits": 14,
+            "runs": 17,
+            "er": 12,
+            "bb": 12,
+            "so": 5
+          }
+        ]
+      },
+      "capture": "be3fbb883d320c06f1263dae28955cedfc4072d4adf55a78c86a0bed208b5162-3c0a2c88178c07dd.source.json"
+    },
+    {
+      "sport": "baseball",
+      "game": {
+        "source_event_id": "sciac:baseball:60388",
+        "date": "2026-03-18",
+        "away_team_name": "Illinois Institute of Technology",
+        "home_team_name": "Whittier College",
+        "game_time": "3:00 P.M.",
+        "away_score": 7,
+        "home_score": 16,
+        "status": "FINAL",
+        "box_score_url": "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPeUSIH1syQ3nz7JvsGdftEC%2BdyYL9wCI9%2BH3n%2FcDfD7mC25PpxZO6Xzn8n6AzFYLJQqPOtuGtL7RZm7qwfABlE0RjwNkSy7Dt5tkC%2BCdLwfNvKJMP5l%2BH%2FBGv9foKJ1B%2BCjOd9I18czw2K4vSLaTTNg%3D%3D&path=baseball",
+        "game_number": 1,
+        "sport": "baseball",
+        "source_url": "https://thesciac.org/calendar.aspx?path=baseball",
+        "source_timezone": "PT",
+        "start_time_utc": "2026-03-18 22:00:00+00:00",
+        "source_details": {
+          "event_id": "60388",
+          "event_status": "O",
+          "result_status": "W",
+          "result_text": "W 16-7",
+          "local_datetime": "2026-03-18T15:00:00",
+          "utc_datetime": "2026-03-18T22:00:00",
+          "location_indicator": "H",
+          "neutral_hometeam": null,
+          "tba": false,
+          "all_day": false,
+          "display_fixture_key": "v1:ebfeb718c5f1442274381c39d78964ebd3ccd854fc07094521b0abecb3cb7cb8"
+        },
+        "away_source": {
+          "aliases": [
+            "Illinois Tech",
+            "Illinois Institute of Technology"
+          ],
+          "logo_url": "",
+          "athletics_url": "http://www.illinoistechathletics.com/"
+        },
+        "home_source": {
+          "aliases": [
+            "Whittier"
+          ],
+          "logo_url": "https://thesciac.org/images/logos/Whittier.png",
+          "athletics_url": "http://www.wcpoets.com/"
+        }
+      },
+      "teams": {
+        "Whittier College": [
+          "Whittier"
+        ],
+        "Illinois Institute of Technology": [
+          "Illinois Tech",
+          "Illinois Institute of Technology"
+        ]
+      },
+      "url": "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPeUSIH1syQ3nz7JvsGdftEC%2BdyYL9wCI9%2BH3n%2FcDfD7mC25PpxZO6Xzn8n6AzFYLJQqPOtuGtL7RZm7qwfABlE0RjwNkSy7Dt5tkC%2BCdLwfNvKJMP5l%2BH%2FBGv9foKJ1B%2BCjOd9I18czw2K4vSLaTTNg%3D%3D&path=baseball",
+      "status": "passed",
+      "hitting": 33,
+      "pitching": 9,
+      "published": {
+        "hitting": [
+          {
+            "ab": 35,
+            "runs": 7,
+            "hits": 10,
+            "rbi": 7,
+            "bb": 2,
+            "so": 6
+          },
+          {
+            "ab": 39,
+            "runs": 16,
+            "hits": 14,
+            "rbi": 13,
+            "bb": 6,
+            "so": 10
+          }
+        ],
+        "pitching": [
+          {
+            "hits": 14,
+            "runs": 16,
+            "er": 11,
+            "bb": 6,
+            "so": 10
+          },
+          {
+            "hits": 10,
+            "runs": 7,
+            "er": 7,
+            "bb": 2,
+            "so": 6
+          }
+        ]
+      },
+      "capture": "ce3b5d20923e380ac1de106ed6d7e2764862977bc9b77492ca5633ef3329e45c-915b46d2c3130cff.source.json"
+    },
+    {
+      "sport": "baseball",
+      "game": {
+        "source_event_id": "sciac:baseball:60042",
+        "date": "2026-03-21",
+        "away_team_name": "California Institute of Technology",
+        "home_team_name": "Simpson College",
+        "game_time": "11:00 A.M.",
+        "away_score": 5,
+        "home_score": 15,
+        "status": "FINAL",
+        "box_score_url": "https://thesciac.org/boxscore.aspx?id=MKhNQoMquKAN%2Fqa5uOn0JdXFv2UmBeeee9XeSrQ1yHEjZV%2FQME0YERf4QCRV%2FapYLWqcEZxjgvXPjgDbm9TvesQlp%2B0nmurRGSNSS%2BUsyt71DvVKdm177VdDCNZRhpzyXCcn0gfNaCJ8fzwcKFEJDg%3D%3D&path=baseball",
+        "game_number": 1,
+        "sport": "baseball",
+        "source_url": "https://thesciac.org/calendar.aspx?path=baseball",
+        "source_timezone": "PT",
+        "start_time_utc": "2026-03-21 18:00:00+00:00",
+        "source_details": {
+          "event_id": "60042",
+          "event_status": "O",
+          "result_status": "L",
+          "result_text": "L 5-15 (7 innings)",
+          "local_datetime": "2026-03-21T11:00:00",
+          "utc_datetime": "2026-03-21T18:00:00",
+          "location_indicator": "A",
+          "neutral_hometeam": null,
+          "tba": false,
+          "all_day": false,
+          "display_fixture_key": "v1:c5b7d8384b9c97b40fa54d06be4c3a3cc7ff16804a312a4daaa0dc7e06f198ba"
+        },
+        "away_source": {
+          "aliases": [
+            "Caltech"
+          ],
+          "logo_url": "https://thesciac.org/images/logos/Caltech.png",
+          "athletics_url": "http://gocaltech.com"
+        },
+        "home_source": {
+          "aliases": [],
+          "logo_url": "",
+          "athletics_url": "http://simpsonathletics.com"
+        }
+      },
+      "teams": {
+        "Simpson College": [],
+        "California Institute of Technology": [
+          "Caltech"
+        ]
+      },
+      "url": "https://thesciac.org/boxscore.aspx?id=MKhNQoMquKAN%2Fqa5uOn0JdXFv2UmBeeee9XeSrQ1yHEjZV%2FQME0YERf4QCRV%2FapYLWqcEZxjgvXPjgDbm9TvesQlp%2B0nmurRGSNSS%2BUsyt71DvVKdm177VdDCNZRhpzyXCcn0gfNaCJ8fzwcKFEJDg%3D%3D&path=baseball",
+      "status": "passed",
+      "hitting": 26,
+      "pitching": 6,
+      "published": {
+        "hitting": [
+          {
+            "ab": 28,
+            "runs": 5,
+            "hits": 9,
+            "rbi": 5,
+            "bb": 1,
+            "so": 5
+          },
+          {
+            "ab": 32,
+            "runs": 15,
+            "hits": 13,
+            "rbi": 14,
+            "bb": 7,
+            "so": 1
+          }
+        ],
+        "pitching": [
+          {
+            "hits": 13,
+            "runs": 15,
+            "er": 13,
+            "bb": 7,
+            "so": 1
+          },
+          {
+            "hits": 9,
+            "runs": 5,
+            "er": 5,
+            "bb": 1,
+            "so": 5
+          }
+        ]
+      },
+      "capture": "3775a4b68499e05f4be9cac22c9ba41e93836f847413ccb75094c4854560c9b1-21fdc8d00947d3e5.source.json"
+    },
+    {
+      "sport": "softball",
+      "game": {
+        "source_event_id": "sciac:softball:60614",
+        "date": "2026-01-31",
+        "away_team_name": "University of La Verne",
+        "home_team_name": "Hope International University (Calif.)",
+        "game_time": "11:00 A.M.",
+        "away_score": 0,
+        "home_score": 4,
+        "status": "FINAL",
+        "box_score_url": "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPJCIHgotldcxFb6mC63MfoXNkL6nYzm6oxQVizT4es4dQIAJvYmqdGQv3qHpgKbBMs4KL%2FGnu64eZUtmaZjDiVgcWCGul3F4roYDpLZH1%2FEOptwgHsaUm1woEdCecjXCn&path=softball",
+        "game_number": 1,
+        "sport": "softball",
+        "source_url": "https://thesciac.org/calendar.aspx?path=softball",
+        "source_timezone": "PT",
+        "start_time_utc": "2026-01-31 19:00:00+00:00",
+        "source_details": {
+          "event_id": "60614",
+          "event_status": "O",
+          "result_status": "L",
+          "result_text": "L 0-4",
+          "local_datetime": "2026-01-31T11:00:00",
+          "utc_datetime": "2026-01-31T19:00:00",
+          "location_indicator": "A",
+          "neutral_hometeam": null,
+          "tba": false,
+          "all_day": false,
+          "display_fixture_key": "v1:abc4fa9ba09281aeb29a1f7da2e180104d0dac6873fe3cf529b0faf82a56a7de"
+        },
+        "away_source": {
+          "aliases": [
+            "La Verne"
+          ],
+          "logo_url": "https://thesciac.org/images/logos/LaVerne_logo.png",
+          "athletics_url": "http://www.leopardathletics.com"
+        },
+        "home_source": {
+          "aliases": [],
+          "logo_url": "",
+          "athletics_url": "https://hiuroyals.com/"
+        }
+      },
+      "teams": {
+        "Hope International University (Calif.)": [],
+        "University of La Verne": [
+          "La Verne"
+        ]
+      },
+      "url": "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPJCIHgotldcxFb6mC63MfoXNkL6nYzm6oxQVizT4es4dQIAJvYmqdGQv3qHpgKbBMs4KL%2FGnu64eZUtmaZjDiVgcWCGul3F4roYDpLZH1%2FEOptwgHsaUm1woEdCecjXCn&path=softball",
+      "status": "passed",
+      "hitting": 20,
+      "pitching": 2,
+      "published": {
+        "hitting": [
+          {
+            "ab": 21,
+            "runs": 0,
+            "hits": 0,
+            "rbi": 0,
+            "bb": 1,
+            "so": 4
+          },
+          {
+            "ab": 26,
+            "runs": 4,
+            "hits": 8,
+            "rbi": 4,
+            "bb": 1,
+            "so": 0
+          }
+        ],
+        "pitching": [
+          {
+            "hits": 8,
+            "runs": 4,
+            "er": 1,
+            "bb": 1,
+            "so": 0
+          },
+          {
+            "hits": 0,
+            "runs": 0,
+            "er": 0,
+            "bb": 1,
+            "so": 4
+          }
+        ]
+      },
+      "capture": "6b1c711115e3d6d59261330be4ba66774632cb1e0b1c40681603244bc752f6e5-468776428224cff1.source.json"
+    },
+    {
+      "sport": "softball",
+      "game": {
+        "source_event_id": "sciac:softball:60621",
+        "date": "2026-03-02",
+        "away_team_name": "Gustavus Adolphus College",
+        "home_team_name": "University of La Verne",
+        "game_time": "1:00 P.M.",
+        "away_score": 4,
+        "home_score": 0,
+        "status": "FINAL",
+        "box_score_url": "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPJCIHgotldcxFb6mC63MfoXNkL6nYzm6oxQVizT4es4dQIAJvYmqdGQv3qHpgKbBMWTlopAvjLUj6AejDlv4pOgCwDFZObUTvZFXoXAQQeuOUwqP%2BzNw5%2FuKpo%2B8n8k8U&path=softball",
+        "game_number": 1,
+        "sport": "softball",
+        "source_url": "https://thesciac.org/calendar.aspx?path=softball",
+        "source_timezone": "PT",
+        "start_time_utc": "2026-03-02 21:00:00+00:00",
+        "source_details": {
+          "event_id": "60621",
+          "event_status": "O",
+          "result_status": "L",
+          "result_text": "L 0-4",
+          "local_datetime": "2026-03-02T13:00:00",
+          "utc_datetime": "2026-03-02T21:00:00",
+          "location_indicator": "N",
+          "neutral_hometeam": null,
+          "tba": false,
+          "all_day": false,
+          "display_fixture_key": "v1:12ad2a39b79eb92e85d8fdb5a445717bdca37a547bb9995a3cd3165987f97546"
+        },
+        "away_source": {
+          "aliases": [
+            "Gustavus Adolphus",
+            "Gust. Adolphus"
+          ],
+          "logo_url": "",
+          "athletics_url": "http://gustavus.edu/athletics/ "
+        },
+        "home_source": {
+          "aliases": [
+            "La Verne"
+          ],
+          "logo_url": "https://thesciac.org/images/logos/LaVerne_logo.png",
+          "athletics_url": "http://www.leopardathletics.com"
+        }
+      },
+      "teams": {
+        "University of La Verne": [
+          "La Verne"
+        ],
+        "Gustavus Adolphus College": [
+          "Gustavus Adolphus",
+          "Gust. Adolphus"
+        ]
+      },
+      "url": "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPJCIHgotldcxFb6mC63MfoXNkL6nYzm6oxQVizT4es4dQIAJvYmqdGQv3qHpgKbBMWTlopAvjLUj6AejDlv4pOgCwDFZObUTvZFXoXAQQeuOUwqP%2BzNw5%2FuKpo%2B8n8k8U&path=softball",
+      "status": "passed",
+      "hitting": 26,
+      "pitching": 3,
+      "published": {
+        "hitting": [
+          {
+            "ab": 25,
+            "runs": 4,
+            "hits": 8,
+            "rbi": 4,
+            "bb": 1,
+            "so": 4
+          },
+          {
+            "ab": 23,
+            "runs": 0,
+            "hits": 2,
+            "rbi": 0,
+            "bb": 3,
+            "so": 3
+          }
+        ],
+        "pitching": [
+          {
+            "hits": 2,
+            "runs": 0,
+            "er": 0,
+            "bb": 3,
+            "so": 3
+          },
+          {
+            "hits": 8,
+            "runs": 4,
+            "er": 4,
+            "bb": 1,
+            "so": 4
+          }
+        ]
+      },
+      "capture": "b5a6943abaaeea23ae464fa62a40b5fbf7e2c8764c3d7c5f3c1c7e78bf1dfcb2-602c1a89977d1a42.source.json"
+    },
+    {
+      "sport": "softball",
+      "game": {
+        "source_event_id": "sciac:softball:60561",
+        "date": "2026-03-20",
+        "away_team_name": "Occidental College",
+        "home_team_name": "University of Redlands",
+        "game_time": "3:00 P.M.",
+        "away_score": 2,
+        "home_score": 7,
+        "status": "FINAL",
+        "box_score_url": "https://thesciac.org/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRIvho2SS%2Fr91NjgXmWy%2FIRkQC1sK7UhSwbsNGVe2WDAR3ZQtz4JpDyUF4Q34zb3YFxSTkjDFo1TcJNEoRPjvmXJ8IvFtcwPlWePdhj8kSXa3Ul4YB2OIoApLdmS4%2F8rYjfvIax%2FKbKH8f6kqYL%2FT6hg%3D%3D&path=softball",
+        "game_number": 1,
+        "sport": "softball",
+        "source_url": "https://thesciac.org/calendar.aspx?path=softball",
+        "source_timezone": "PT",
+        "start_time_utc": "2026-03-20 22:00:00+00:00",
+        "source_details": {
+          "event_id": "60685",
+          "event_status": "O",
+          "result_status": "W",
+          "result_text": "W 7-2",
+          "local_datetime": "2026-03-20T15:00:00",
+          "utc_datetime": "2026-03-20T22:00:00",
+          "location_indicator": "H",
+          "neutral_hometeam": null,
+          "tba": false,
+          "all_day": false,
+          "display_fixture_key": "v1:d40ed916739966b8d6f0e6329c7717d238ae721183c2d64c1a7d447c3afaeb7d"
+        },
+        "away_source": {
+          "aliases": [
+            "Occidental",
+            "Oxy"
+          ],
+          "logo_url": "https://thesciac.org/images/logos/Occidental_College.png",
+          "athletics_url": "https://oxyathletics.com/"
+        },
+        "home_source": {
+          "aliases": [
+            "Redlands"
+          ],
+          "logo_url": "https://thesciac.org/images/logos/Redlands.png",
+          "athletics_url": "https://goredlands.com/"
+        }
+      },
+      "teams": {
+        "University of Redlands": [
+          "Redlands"
+        ],
+        "Occidental College": [
+          "Occidental",
+          "Oxy"
+        ]
+      },
+      "url": "https://thesciac.org/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRIvho2SS%2Fr91NjgXmWy%2FIRkQC1sK7UhSwbsNGVe2WDAR3ZQtz4JpDyUF4Q34zb3YFxSTkjDFo1TcJNEoRPjvmXJ8IvFtcwPlWePdhj8kSXa3Ul4YB2OIoApLdmS4%2F8rYjfvIax%2FKbKH8f6kqYL%2FT6hg%3D%3D&path=softball",
+      "status": "passed",
+      "hitting": 25,
+      "pitching": 4,
+      "published": {
+        "hitting": [
+          {
+            "ab": 26,
+            "runs": 2,
+            "hits": 6,
+            "rbi": 2,
+            "bb": 0,
+            "so": 4
+          },
+          {
+            "ab": 29,
+            "runs": 7,
+            "hits": 12,
+            "rbi": 7,
+            "bb": 3,
+            "so": 2
+          }
+        ],
+        "pitching": [
+          {
+            "hits": 12,
+            "runs": 7,
+            "er": 3,
+            "bb": 3,
+            "so": 2
+          },
+          {
+            "hits": 6,
+            "runs": 2,
+            "er": 2,
+            "bb": 0,
+            "so": 4
+          }
+        ]
+      },
+      "capture": "e9742fe257c925713b22b6179ddc9c44bb09580307e4960a7d5925bc302dffa0-9b71a86a8f3b9045.source.json"
+    },
+    {
+      "sport": "softball",
+      "game": {
+        "source_event_id": "sciac:softball:60477",
+        "date": "2026-04-10",
+        "away_team_name": "Chapman University",
+        "home_team_name": "Occidental College",
+        "game_time": "3:00 P.M.",
+        "away_score": 2,
+        "home_score": 1,
+        "status": "FINAL",
+        "box_score_url": "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUP2zx08hjqqDiNJlSj8fjdTm0HjkNt2Wop%2BzZz%2B3f%2FSWy4lOJ7USiKLWEvDm8H6iaW%2BHb%2BhQLZVN8rqz4bMszq5lRHEj8nGYzS%2FIHietbA8wU%3D&path=softball",
+        "game_number": 1,
+        "sport": "softball",
+        "source_url": "https://thesciac.org/calendar.aspx?path=softball",
+        "source_timezone": "PT",
+        "start_time_utc": "2026-04-10 22:00:00+00:00",
+        "source_details": {
+          "event_id": "60553",
+          "event_status": "O",
+          "result_status": "L",
+          "result_text": "L 1-2",
+          "local_datetime": "2026-04-10T15:00:00",
+          "utc_datetime": "2026-04-10T22:00:00",
+          "location_indicator": "H",
+          "neutral_hometeam": null,
+          "tba": false,
+          "all_day": false,
+          "display_fixture_key": "v1:20186285e768cc7733a2815ec8310627f62c8ce731f8f689104ededf35a40688"
+        },
+        "away_source": {
+          "aliases": [
+            "Chapman"
+          ],
+          "logo_url": "https://thesciac.org/images/logos/Chapman_2021.png",
+          "athletics_url": "https://athletics.chapman.edu/"
+        },
+        "home_source": {
+          "aliases": [
+            "Occidental",
+            "Oxy"
+          ],
+          "logo_url": "https://thesciac.org/images/logos/Occidental_College.png",
+          "athletics_url": "https://oxyathletics.com/"
+        }
+      },
+      "teams": {
+        "Occidental College": [
+          "Occidental",
+          "Oxy"
+        ],
+        "Chapman University": [
+          "Chapman"
+        ]
+      },
+      "url": "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUP2zx08hjqqDiNJlSj8fjdTm0HjkNt2Wop%2BzZz%2B3f%2FSWy4lOJ7USiKLWEvDm8H6iaW%2BHb%2BhQLZVN8rqz4bMszq5lRHEj8nGYzS%2FIHietbA8wU%3D&path=softball",
+      "status": "passed",
+      "hitting": 24,
+      "pitching": 2,
+      "published": {
+        "hitting": [
+          {
+            "ab": 23,
+            "runs": 2,
+            "hits": 3,
+            "rbi": 1,
+            "bb": 4,
+            "so": 4
+          },
+          {
+            "ab": 25,
+            "runs": 1,
+            "hits": 5,
+            "rbi": 1,
+            "bb": 0,
+            "so": 6
+          }
+        ],
+        "pitching": [
+          {
+            "hits": 5,
+            "runs": 1,
+            "er": 1,
+            "bb": 0,
+            "so": 6
+          },
+          {
+            "hits": 3,
+            "runs": 2,
+            "er": 1,
+            "bb": 4,
+            "so": 4
+          }
+        ]
+      },
+      "capture": "c43df82bd79e6f39206bd8cfb51dd6df06c3c94cdee23ccc4ee29b774bb6f150-24f0d193f652b40b.source.json"
+    },
+    {
+      "sport": "softball",
+      "game": {
+        "source_event_id": "sciac:softball:61967",
+        "date": "2026-06-03",
+        "away_team_name": "University of Redlands",
+        "home_team_name": "Trine University",
+        "game_time": "8:00 A.M.",
+        "away_score": 7,
+        "home_score": 6,
+        "status": "FINAL",
+        "box_score_url": "https://thesciac.org/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRIvho2SS%2Fr91NjgXmWy%2FIRkQC1sK7UhSwbsNGVe2WDAR3ZQtz4JpDyUF4Q34zb3YFhZLva2dgmCtSZhq06TnQD75JWhx%2FrUcsenBh1BkoI0yAX8PbQ2Mp9OuYCVRP5iLoxEsSNkS8gVUvkhdrYHchTZiD9Ac%2F6ka18Kae4lu%2BZn4%3D&path=softball",
+        "game_number": 1,
+        "sport": "softball",
+        "source_url": "https://thesciac.org/calendar.aspx?path=softball",
+        "source_timezone": "PT",
+        "start_time_utc": "2026-06-03 15:00:00+00:00",
+        "source_details": {
+          "event_id": "61967",
+          "event_status": "O",
+          "result_status": "W",
+          "result_text": "W 7-6",
+          "local_datetime": "2026-06-03T08:00:00",
+          "utc_datetime": "2026-06-03T15:00:00",
+          "location_indicator": "N",
+          "neutral_hometeam": false,
+          "tba": false,
+          "all_day": false,
+          "display_fixture_key": "v1:3e2dbe75c7ec430fb1fd032c62df5a9086c742775e559f5b7c824fef28884387"
+        },
+        "away_source": {
+          "aliases": [
+            "Redlands"
+          ],
+          "logo_url": "https://thesciac.org/images/logos/Redlands.png",
+          "athletics_url": "https://goredlands.com/"
+        },
+        "home_source": {
+          "aliases": [],
+          "logo_url": "",
+          "athletics_url": "http://www.trine.edu/athletics/"
+        }
+      },
+      "teams": {
+        "Trine University": [],
+        "University of Redlands": [
+          "Redlands"
+        ]
+      },
+      "url": "https://thesciac.org/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRIvho2SS%2Fr91NjgXmWy%2FIRkQC1sK7UhSwbsNGVe2WDAR3ZQtz4JpDyUF4Q34zb3YFhZLva2dgmCtSZhq06TnQD75JWhx%2FrUcsenBh1BkoI0yAX8PbQ2Mp9OuYCVRP5iLoxEsSNkS8gVUvkhdrYHchTZiD9Ac%2F6ka18Kae4lu%2BZn4%3D&path=softball",
+      "status": "passed",
+      "hitting": 26,
+      "pitching": 4,
+      "published": {
+        "hitting": [
+          {
+            "ab": 33,
+            "runs": 7,
+            "hits": 11,
+            "rbi": 7,
+            "bb": 4,
+            "so": 6
+          },
+          {
+            "ab": 30,
+            "runs": 6,
+            "hits": 7,
+            "rbi": 5,
+            "bb": 3,
+            "so": 5
+          }
+        ],
+        "pitching": [
+          {
+            "hits": 7,
+            "runs": 6,
+            "er": 6,
+            "bb": 3,
+            "so": 5
+          },
+          {
+            "hits": 11,
+            "runs": 7,
+            "er": 6,
+            "bb": 4,
+            "so": 6
+          }
+        ]
+      },
+      "capture": "b19de89fec1b92b6fe26ac78a4bd970f659b2b94c9ed8b40b97669157e2ed2f5-4c3fa3a67186c3fd.source.json"
+    },
+    {
+      "sport": "softball",
+      "game": {
+        "source_event_id": "sciac:softball:60629",
+        "date": "2026-04-03",
+        "away_team_name": "University of La Verne",
+        "home_team_name": "University of Redlands",
+        "game_time": "3:00 P.M.",
+        "away_score": 4,
+        "home_score": 7,
+        "status": "FINAL",
+        "box_score_url": "https://thesciac.org/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRIvho2SS%2Fr91NjgXmWy%2FIRkQC1sK7UhSwbsNGVe2WDAR3ZQtz4JpDyUF4Q34zb3YFegT7fij28OPRvVLIE8kQwNscNXYVuF2AVRFmp%2BKzpsTD09zDnQGBT5d6FSK4X1jXvzHoFrEIVv65Ccad1tSOTA%3D%3D&path=softball",
+        "game_number": 1,
+        "sport": "softball",
+        "source_url": "https://thesciac.org/calendar.aspx?path=softball",
+        "source_timezone": "PT",
+        "start_time_utc": "2026-04-03 22:00:00+00:00",
+        "source_details": {
+          "event_id": "60678",
+          "event_status": "O",
+          "result_status": "W",
+          "result_text": "W 7-4",
+          "local_datetime": "2026-04-03T15:00:00",
+          "utc_datetime": "2026-04-03T22:00:00",
+          "location_indicator": "H",
+          "neutral_hometeam": null,
+          "tba": false,
+          "all_day": false,
+          "display_fixture_key": "v1:96b77c448858742c76825ca9a880a2f0942bb033359dc20f1892c97e7279cefe"
+        },
+        "away_source": {
+          "aliases": [
+            "La Verne"
+          ],
+          "logo_url": "https://thesciac.org/images/logos/LaVerne_logo.png",
+          "athletics_url": "http://www.leopardathletics.com"
+        },
+        "home_source": {
+          "aliases": [
+            "Redlands"
+          ],
+          "logo_url": "https://thesciac.org/images/logos/Redlands.png",
+          "athletics_url": "https://goredlands.com/"
+        }
+      },
+      "teams": {
+        "University of Redlands": [
+          "Redlands"
+        ],
+        "University of La Verne": [
+          "La Verne"
+        ]
+      },
+      "url": "https://thesciac.org/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRIvho2SS%2Fr91NjgXmWy%2FIRkQC1sK7UhSwbsNGVe2WDAR3ZQtz4JpDyUF4Q34zb3YFegT7fij28OPRvVLIE8kQwNscNXYVuF2AVRFmp%2BKzpsTD09zDnQGBT5d6FSK4X1jXvzHoFrEIVv65Ccad1tSOTA%3D%3D&path=softball",
+      "status": "passed",
+      "hitting": 26,
+      "pitching": 2,
+      "published": {
+        "hitting": [
+          {
+            "ab": 33,
+            "runs": 4,
+            "hits": 13,
+            "rbi": 3,
+            "bb": 0,
+            "so": 2
+          },
+          {
+            "ab": 25,
+            "runs": 7,
+            "hits": 8,
+            "rbi": 6,
+            "bb": 5,
+            "so": 2
+          }
+        ],
+        "pitching": [
+          {
+            "hits": 8,
+            "runs": 7,
+            "er": 7,
+            "bb": 5,
+            "so": 2
+          },
+          {
+            "hits": 13,
+            "runs": 4,
+            "er": 3,
+            "bb": 0,
+            "so": 2
+          }
+        ]
+      },
+      "capture": "958053fd7b7f041b32556c14d1a04ee68bc35338d3c965ef6a70121203f290c2-a5453ef09bc7fb41.source.json"
+    },
+    {
+      "sport": "softball",
+      "game": {
+        "source_event_id": "sciac:softball:60470",
+        "date": "2026-03-20",
+        "away_team_name": "Oneonta",
+        "home_team_name": "Chapman University",
+        "game_time": "3:00 P.M.",
+        "away_score": 0,
+        "home_score": 8,
+        "status": "FINAL",
+        "box_score_url": "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPVwxDtrL5b2acp3LlVFNoWZNpnlTx1iECy5MYO%2Bf1gX%2FGQN6W4QJQntuUSDtOUQpBfDk6it8R3o3N83buFarmmNrNhG2IuRNT5jOlNGhjIl0rQNiZNzHWjPx0xqyr31BS&path=softball",
+        "game_number": 1,
+        "sport": "softball",
+        "source_url": "https://thesciac.org/calendar.aspx?path=softball",
+        "source_timezone": "PT",
+        "start_time_utc": "2026-03-20 22:00:00+00:00",
+        "source_details": {
+          "event_id": "60470",
+          "event_status": "O",
+          "result_status": "W",
+          "result_text": "W 8-0 5 inns",
+          "local_datetime": "2026-03-20T15:00:00",
+          "utc_datetime": "2026-03-20T22:00:00",
+          "location_indicator": "H",
+          "neutral_hometeam": null,
+          "tba": false,
+          "all_day": false
+        },
+        "away_source": {
+          "aliases": [],
+          "logo_url": "",
+          "athletics_url": ""
+        },
+        "home_source": {
+          "aliases": [
+            "Chapman"
+          ],
+          "logo_url": "https://thesciac.org/images/logos/Chapman_2021.png",
+          "athletics_url": "https://athletics.chapman.edu/"
+        }
+      },
+      "teams": {
+        "Chapman University": [
+          "Chapman"
+        ],
+        "Oneonta": []
+      },
+      "url": "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPVwxDtrL5b2acp3LlVFNoWZNpnlTx1iECy5MYO%2Bf1gX%2FGQN6W4QJQntuUSDtOUQpBfDk6it8R3o3N83buFarmmNrNhG2IuRNT5jOlNGhjIl0rQNiZNzHWjPx0xqyr31BS&path=softball",
+      "status": "passed",
+      "hitting": 24,
+      "pitching": 3,
+      "published": {
+        "hitting": [
+          {
+            "ab": 15,
+            "runs": 0,
+            "hits": 0,
+            "rbi": 0,
+            "bb": 1,
+            "so": 6
+          },
+          {
+            "ab": 21,
+            "runs": 8,
+            "hits": 12,
+            "rbi": 8,
+            "bb": 4,
+            "so": 0
+          }
+        ],
+        "pitching": [
+          {
+            "hits": 12,
+            "runs": 8,
+            "er": 8,
+            "bb": 4,
+            "so": 0
+          },
+          {
+            "hits": 0,
+            "runs": 0,
+            "er": 0,
+            "bb": 1,
+            "so": 6
+          }
+        ]
+      },
+      "capture": "fd61b875a713732cb552843f64c4c109967c529e9a09fd6661a370ac19b76c87-81954c56976159e5.source.json"
+    },
+    {
+      "sport": "softball",
+      "game": {
+        "source_event_id": "sciac:softball:60627",
+        "date": "2026-03-28",
+        "away_team_name": "Elmhurst University",
+        "home_team_name": "University of La Verne",
+        "game_time": "12:00 P.M.",
+        "away_score": 0,
+        "home_score": 1,
+        "status": "FINAL",
+        "box_score_url": "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPJCIHgotldcxFb6mC63MfoXNkL6nYzm6oxQVizT4es4dQIAJvYmqdGQv3qHpgKbBMJ1yyaYfnJwqduowG3kH%2BAqEHemzuiND4V7Tgn3hUXdy1Lzt5oo6%2Bi3VHkxRgxjK8&path=softball",
+        "game_number": 1,
+        "sport": "softball",
+        "source_url": "https://thesciac.org/calendar.aspx?path=softball",
+        "source_timezone": "PT",
+        "start_time_utc": "2026-03-28 19:00:00+00:00",
+        "source_details": {
+          "event_id": "60627",
+          "event_status": "O",
+          "result_status": "W",
+          "result_text": "W 1-0",
+          "local_datetime": "2026-03-28T12:00:00",
+          "utc_datetime": "2026-03-28T19:00:00",
+          "location_indicator": "H",
+          "neutral_hometeam": null,
+          "tba": false,
+          "all_day": false,
+          "display_fixture_key": "v1:631889a64271b59810c35e364fe6dc7c359d8eaba427f6bd9377a354ac0a79b2"
+        },
+        "away_source": {
+          "aliases": [],
+          "logo_url": "",
+          "athletics_url": "http://www.elmhurstbluejays.com"
+        },
+        "home_source": {
+          "aliases": [
+            "La Verne"
+          ],
+          "logo_url": "https://thesciac.org/images/logos/LaVerne_logo.png",
+          "athletics_url": "http://www.leopardathletics.com"
+        }
+      },
+      "teams": {
+        "University of La Verne": [
+          "La Verne"
+        ],
+        "Elmhurst University": []
+      },
+      "url": "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPJCIHgotldcxFb6mC63MfoXNkL6nYzm6oxQVizT4es4dQIAJvYmqdGQv3qHpgKbBMJ1yyaYfnJwqduowG3kH%2BAqEHemzuiND4V7Tgn3hUXdy1Lzt5oo6%2Bi3VHkxRgxjK8&path=softball",
+      "status": "passed",
+      "hitting": 24,
+      "pitching": 2,
+      "published": {
+        "hitting": [
+          {
+            "ab": 26,
+            "runs": 0,
+            "hits": 6,
+            "rbi": 0,
+            "bb": 0,
+            "so": 3
+          },
+          {
+            "ab": 19,
+            "runs": 1,
+            "hits": 6,
+            "rbi": 1,
+            "bb": 3,
+            "so": 0
+          }
+        ],
+        "pitching": [
+          {
+            "hits": 6,
+            "runs": 1,
+            "er": 1,
+            "bb": 3,
+            "so": 0
+          },
+          {
+            "hits": 6,
+            "runs": 0,
+            "er": 0,
+            "bb": 0,
+            "so": 3
+          }
+        ]
+      },
+      "capture": "1cb170182af0619f8f07d3f6a586da1c3d66dab43be96e381e4b74b082e366c5-782512f0030cbbca.source.json"
+    },
+    {
+      "sport": "softball",
+      "game": {
+        "source_event_id": "sciac:softball:60693",
+        "date": "2026-03-27",
+        "away_team_name": "University of Redlands",
+        "home_team_name": "Whittier College",
+        "game_time": "3:00 P.M.",
+        "away_score": 10,
+        "home_score": 1,
+        "status": "FINAL",
+        "box_score_url": "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPeUSIH1syQ3nz7JvsGdftEC%2BdyYL9wCI9%2BH3n%2FcDfD7kpqdyLlBNv0xNfPWKYaoBjHn79w%2FKeAI8dycHgowQXcAedS7%2BMAvNLYzVoyqKqvGS%2B%2B7lVqQReTRvbHeq32iRBMKrkWhZCERdoABZNczmrhQ%3D%3D&path=softball",
+        "game_number": 1,
+        "sport": "softball",
+        "source_url": "https://thesciac.org/calendar.aspx?path=softball",
+        "source_timezone": "PT",
+        "start_time_utc": "2026-03-27 22:00:00+00:00",
+        "source_details": {
+          "event_id": "60727",
+          "event_status": "O",
+          "result_status": "L",
+          "result_text": "L 1-10",
+          "local_datetime": "2026-03-27T15:00:00",
+          "utc_datetime": "2026-03-27T22:00:00",
+          "location_indicator": "H",
+          "neutral_hometeam": null,
+          "tba": false,
+          "all_day": false,
+          "display_fixture_key": "v1:9f9dfe09430563760e30565ecc6e119d76b18b1f927e53fc0d4cb0afe494ce55"
+        },
+        "away_source": {
+          "aliases": [
+            "Redlands"
+          ],
+          "logo_url": "https://thesciac.org/images/logos/Redlands.png",
+          "athletics_url": "https://goredlands.com/"
+        },
+        "home_source": {
+          "aliases": [
+            "Whittier"
+          ],
+          "logo_url": "https://thesciac.org/images/logos/Whittier.png",
+          "athletics_url": "http://www.wcpoets.com/"
+        }
+      },
+      "teams": {
+        "Whittier College": [
+          "Whittier"
+        ],
+        "University of Redlands": [
+          "Redlands"
+        ]
+      },
+      "url": "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPeUSIH1syQ3nz7JvsGdftEC%2BdyYL9wCI9%2BH3n%2FcDfD7kpqdyLlBNv0xNfPWKYaoBjHn79w%2FKeAI8dycHgowQXcAedS7%2BMAvNLYzVoyqKqvGS%2B%2B7lVqQReTRvbHeq32iRBMKrkWhZCERdoABZNczmrhQ%3D%3D&path=softball",
+      "status": "passed",
+      "hitting": 23,
+      "pitching": 3,
+      "published": {
+        "hitting": [
+          {
+            "ab": 24,
+            "runs": 10,
+            "hits": 13,
+            "rbi": 9,
+            "bb": 2,
+            "so": 0
+          },
+          {
+            "ab": 19,
+            "runs": 1,
+            "hits": 4,
+            "rbi": 1,
+            "bb": 0,
+            "so": 1
+          }
+        ],
+        "pitching": [
+          {
+            "hits": 4,
+            "runs": 1,
+            "er": 0,
+            "bb": 0,
+            "so": 1
+          },
+          {
+            "hits": 13,
+            "runs": 10,
+            "er": 10,
+            "bb": 2,
+            "so": 0
+          }
+        ]
+      },
+      "capture": "feee83d346767468c2b21b33e8aee0b66d6deb3c25f4404dc171a62938a000cf-1838cec5f4d23742.source.json"
+    },
+    {
+      "sport": "softball",
+      "game": {
+        "source_event_id": "sciac:softball:60520",
+        "date": "2026-03-21",
+        "away_team_name": "Oneonta",
+        "home_team_name": "Claremont-Mudd-Scripps Colleges",
+        "game_time": "2:00 P.M.",
+        "away_score": 3,
+        "home_score": 5,
+        "status": "FINAL",
+        "box_score_url": "https://thesciac.org/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRt2KeI033HUmfHevOWxx0cOVqj9ROXDLfIj4Uz14nZVjj7IIkWLX%2F19i7zAeK6nNkD9b%2FCROjUbqpJjU3sviTCPuQ9lhCLCMANHhC2Uo8KhOgLh1%2FNeZL8%2BqmyYnyFfRM&path=softball",
+        "game_number": 2,
+        "sport": "softball",
+        "source_url": "https://thesciac.org/calendar.aspx?path=softball",
+        "source_timezone": "PT",
+        "start_time_utc": "2026-03-21 21:00:00+00:00",
+        "source_details": {
+          "event_id": "60520",
+          "event_status": "O",
+          "result_status": "W",
+          "result_text": "W 5-3",
+          "local_datetime": "2026-03-21T14:00:00",
+          "utc_datetime": "2026-03-21T21:00:00",
+          "location_indicator": "H",
+          "neutral_hometeam": null,
+          "tba": false,
+          "all_day": false,
+          "display_fixture_key": "v1:0c288c1f78c4a9b8bd6e9c882c948f28559009c3b26c2e73c58515665fdb8deb"
+        },
+        "away_source": {
+          "aliases": [],
+          "logo_url": "",
+          "athletics_url": "http://www.oneontaathletics.com"
+        },
+        "home_source": {
+          "aliases": [
+            "Claremont-Mudd-Scripps",
+            "CMS",
+            "Claremont-M-S"
+          ],
+          "logo_url": "https://thesciac.org/images/logos/CMS.png",
+          "athletics_url": "http://www.cmsathletics.org/"
+        }
+      },
+      "teams": {
+        "Claremont-Mudd-Scripps Colleges": [
+          "Claremont-Mudd-Scripps",
+          "CMS",
+          "Claremont-M-S"
+        ],
+        "Oneonta": []
+      },
+      "url": "https://thesciac.org/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRt2KeI033HUmfHevOWxx0cOVqj9ROXDLfIj4Uz14nZVjj7IIkWLX%2F19i7zAeK6nNkD9b%2FCROjUbqpJjU3sviTCPuQ9lhCLCMANHhC2Uo8KhOgLh1%2FNeZL8%2BqmyYnyFfRM&path=softball",
+      "status": "passed",
+      "hitting": 27,
+      "pitching": 3,
+      "published": {
+        "hitting": [
+          {
+            "ab": 27,
+            "runs": 3,
+            "hits": 8,
+            "rbi": 3,
+            "bb": 3,
+            "so": 6
+          },
+          {
+            "ab": 27,
+            "runs": 5,
+            "hits": 9,
+            "rbi": 3,
+            "bb": 1,
+            "so": 0
+          }
+        ],
+        "pitching": [
+          {
+            "hits": 9,
+            "runs": 5,
+            "er": 3,
+            "bb": 1,
+            "so": 0
+          },
+          {
+            "hits": 8,
+            "runs": 3,
+            "er": 2,
+            "bb": 3,
+            "so": 6
+          }
+        ]
+      },
+      "capture": "7e4a4ef6dea62c6ba837bb7171f2aa74b50c0b13f745050f941895bd030681b3-755ebf3427ace05d.source.json"
+    },
+    {
+      "sport": "softball",
+      "game": {
+        "source_event_id": "sciac:softball:60430",
+        "date": "2026-03-20",
+        "away_team_name": "California Lutheran University",
+        "home_team_name": "Pomona-Pitzer",
+        "game_time": "3:00 P.M.",
+        "away_score": 4,
+        "home_score": 2,
+        "status": "FINAL",
+        "box_score_url": "https://thesciac.org/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRYAmsQZwMDDbcxm5DImXwqnzGuq0wusgS7lT9GeZ0L7E%2F0Jfbnj5PltMSRcCgk%2BC%2FVry4sapzlXTrJBoSEy9DKlAvS8u5yAejzqrcvcNxykVEQdolWPbZn9O45IjckB87&path=softball",
+        "game_number": 1,
+        "sport": "softball",
+        "source_url": "https://thesciac.org/calendar.aspx?path=softball",
+        "source_timezone": "PT",
+        "start_time_utc": "2026-03-20 22:00:00+00:00",
+        "source_details": {
+          "event_id": "60578",
+          "event_status": "O",
+          "result_status": "L",
+          "result_text": "L 2-4",
+          "local_datetime": "2026-03-20T15:00:00",
+          "utc_datetime": "2026-03-20T22:00:00",
+          "location_indicator": "H",
+          "neutral_hometeam": null,
+          "tba": false,
+          "all_day": false,
+          "display_fixture_key": "v1:b01272d73dcfae9d1d6c9cfb97a41affee75548622620248734c340a7ca04bc3"
+        },
+        "away_source": {
+          "aliases": [
+            "California Lutheran",
+            "Cal Lutheran"
+          ],
+          "logo_url": "https://thesciac.org/images/logos/CLU_ShieldOnly.png",
+          "athletics_url": "http://www.clusports.com/"
+        },
+        "home_source": {
+          "aliases": [
+            "Pomona-Pitzer"
+          ],
+          "logo_url": "https://thesciac.org/images/2025/8/29/PP_Outline_FulClr_AllBG_1_.png",
+          "athletics_url": "https://sagehens.com/"
+        }
+      },
+      "teams": {
+        "Pomona-Pitzer": [
+          "Pomona-Pitzer"
+        ],
+        "California Lutheran University": [
+          "California Lutheran",
+          "Cal Lutheran"
+        ]
+      },
+      "url": "https://thesciac.org/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRYAmsQZwMDDbcxm5DImXwqnzGuq0wusgS7lT9GeZ0L7E%2F0Jfbnj5PltMSRcCgk%2BC%2FVry4sapzlXTrJBoSEy9DKlAvS8u5yAejzqrcvcNxykVEQdolWPbZn9O45IjckB87&path=softball",
+      "status": "passed",
+      "hitting": 26,
+      "pitching": 3,
+      "published": {
+        "hitting": [
+          {
+            "ab": 30,
+            "runs": 4,
+            "hits": 9,
+            "rbi": 4,
+            "bb": 2,
+            "so": 3
+          },
+          {
+            "ab": 27,
+            "runs": 2,
+            "hits": 8,
+            "rbi": 2,
+            "bb": 0,
+            "so": 0
+          }
+        ],
+        "pitching": [
+          {
+            "hits": 8,
+            "runs": 2,
+            "er": 2,
+            "bb": 0,
+            "so": 0
+          },
+          {
+            "hits": 9,
+            "runs": 4,
+            "er": 3,
+            "bb": 2,
+            "so": 3
+          }
+        ]
+      },
+      "capture": "2f891c55deadeee303e2c3a793ebb8c47a50bb9bcd3aa14b42eff3ce79015081-23fb569b54ea150a.source.json"
+    },
+    {
+      "sport": "softball",
+      "game": {
+        "source_event_id": "sciac:softball:60552",
+        "date": "2026-03-26",
+        "away_team_name": "Elmhurst University",
+        "home_team_name": "Occidental College",
+        "game_time": "2:00 P.M.",
+        "away_score": 4,
+        "home_score": 3,
+        "status": "FINAL",
+        "box_score_url": "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUP2zx08hjqqDiNJlSj8fjdTm0HjkNt2Wop%2BzZz%2B3f%2FSWy4lOJ7USiKLWEvDm8H6iaWQ2aBetKMA8nFjeEc1es9i7m6kAdDtuCjEgFc0kFZ0%2B4fRXEy6cQ3wn%2B%2FiP3MPAm1&path=softball",
+        "game_number": 2,
+        "sport": "softball",
+        "source_url": "https://thesciac.org/calendar.aspx?path=softball",
+        "source_timezone": "PT",
+        "start_time_utc": "2026-03-26 21:00:00+00:00",
+        "source_details": {
+          "event_id": "60552",
+          "event_status": "O",
+          "result_status": "L",
+          "result_text": "L 3-4 (8 Innings)",
+          "local_datetime": "2026-03-26T14:00:00",
+          "utc_datetime": "2026-03-26T21:00:00",
+          "location_indicator": "H",
+          "neutral_hometeam": null,
+          "tba": false,
+          "all_day": false,
+          "display_fixture_key": "v1:260f56ea11ec3ba85ee8034906e961add96f00cc3b2dc94af37d649b4a48faf6"
+        },
+        "away_source": {
+          "aliases": [],
+          "logo_url": "",
+          "athletics_url": "http://www.elmhurstbluejays.com"
+        },
+        "home_source": {
+          "aliases": [
+            "Occidental",
+            "Oxy"
+          ],
+          "logo_url": "https://thesciac.org/images/logos/Occidental_College.png",
+          "athletics_url": "https://oxyathletics.com/"
+        }
+      },
+      "teams": {
+        "Occidental College": [
+          "Occidental",
+          "Oxy"
+        ],
+        "Elmhurst University": []
+      },
+      "url": "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUP2zx08hjqqDiNJlSj8fjdTm0HjkNt2Wop%2BzZz%2B3f%2FSWy4lOJ7USiKLWEvDm8H6iaWQ2aBetKMA8nFjeEc1es9i7m6kAdDtuCjEgFc0kFZ0%2B4fRXEy6cQ3wn%2B%2FiP3MPAm1&path=softball",
+      "status": "passed",
+      "hitting": 24,
+      "pitching": 3,
+      "published": {
+        "hitting": [
+          {
+            "ab": 29,
+            "runs": 4,
+            "hits": 7,
+            "rbi": 1,
+            "bb": 2,
+            "so": 2
+          },
+          {
+            "ab": 33,
+            "runs": 3,
+            "hits": 11,
+            "rbi": 3,
+            "bb": 5,
+            "so": 1
+          }
+        ],
+        "pitching": [
+          {
+            "hits": 11,
+            "runs": 3,
+            "er": 3,
+            "bb": 5,
+            "so": 1
+          },
+          {
+            "hits": 7,
+            "runs": 4,
+            "er": 0,
+            "bb": 2,
+            "so": 2
+          }
+        ]
+      },
+      "capture": "72c9fc307511803d7c34869f5d6da4c02dd96166b5ccd5b0765603d541fda78d-96bf935f999492ba.source.json"
+    }
+  ]
+}

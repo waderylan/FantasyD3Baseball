@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://thesciac.org/stats.aspx?path=baseball&year=2026",
+  "fetched_at": "2026-12-05T00:39:10.785558+00:00",
+  "sha256": "05b45ca1ba72de90097e2864979faaf5d0584f327465e555b814081451a4bbb8",
+  "file": "05b45ca1ba72de90097e2864979faaf5d0584f327465e555b814081451a4bbb8.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "metadata_file": "05b45ca1ba72de90097e2864979faaf5d0584f327465e555b814081451a4bbb8-f57c5b900eae3913.source.json"
+}

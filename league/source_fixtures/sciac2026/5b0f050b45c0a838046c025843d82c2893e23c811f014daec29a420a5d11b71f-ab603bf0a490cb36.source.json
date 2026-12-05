@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://thesciac.org/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01",
+  "fetched_at": "2026-12-05T00:39:42.995810+00:00",
+  "sha256": "5b0f050b45c0a838046c025843d82c2893e23c811f014daec29a420a5d11b71f",
+  "file": "5b0f050b45c0a838046c025843d82c2893e23c811f014daec29a420a5d11b71f.json.gz",
+  "content_type": "application/json; charset=utf-8",
+  "metadata_file": "5b0f050b45c0a838046c025843d82c2893e23c811f014daec29a420a5d11b71f-ab603bf0a490cb36.source.json"
+}

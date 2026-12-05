@@ -46,3 +46,10 @@ SCIAC_TEAM_ALIASES = {
     'SCIOXY': ['Occidental', 'Oxy'],
     'SCICALTECH': ['Caltech', 'Cal Tech'],
 }
+
+# Official SCIAC event school metadata and the linked box-score captions use
+# these spellings for the same host. They apply only to that supplied host.
+SCIAC_SOURCE_HOST_ALIASES = {
+    'bethesdaathletics.com': ['Bethesda University', 'Bethesda University of California'],
+    'gustavus.edu': ['Gustavus Adolphus', 'Gust. Adolphus'],
+}

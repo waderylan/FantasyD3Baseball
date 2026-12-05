@@ -16,7 +16,7 @@ SCHOOL_REDIRECT_HOSTS = [
 ]
 
 from .catalog_expansion import EXPANDED_CONFERENCES, EXPANSION_TEAM_ALIASES
-from .catalog_sciac import SCIAC_CONFERENCES, SCIAC_TEAM_ALIASES
+from .catalog_sciac import SCIAC_CONFERENCES, SCIAC_TEAM_ALIASES, SCIAC_SOURCE_HOST_ALIASES
 
 # Exact school display variants, scoped to the athletics host supplied by the
 # official conference feed. They cannot match an unrelated matchup opponent.
@@ -88,6 +88,8 @@ SOURCE_HOST_ALIASES = {
     'uwwsports.com': ['Wis.-Whitewater', 'UW-Whitewater'],
     'uwoshkoshtitans.com': ['Wis.-Oshkosh', 'UW-Oshkosh'],
 }
+
+SOURCE_HOST_ALIASES.update(SCIAC_SOURCE_HOST_ALIASES)
 
 # The official Charlotte schedule identifies the North Carolina campus.
 # https://charlotte.jwuathletics.com/sports/softball/schedule/2026
