@@ -13,6 +13,21 @@ from competition.notifications import lineup_reminders
 from competition.waiver_models import WaiverRound
 from competition.waivers import process_due_round
 
+REMINDER_BATCH_SIZE = 100
+
+
+def _league_batches(leagues):
+    # Fully close each read cursor before a reminder callback can roll back.
+    # A fixed upper bound keeps newly created leagues out of this pass.
+    upper = leagues.order_by('-pk').values_list('pk', flat=True).first()
+    last = 0
+    while upper is not None:
+        batch = list(leagues.filter(pk__gt=last, pk__lte=upper).order_by('pk')[:REMINDER_BATCH_SIZE])
+        if not batch:
+            break
+        last = batch[-1].pk
+        yield batch
+
 
 class Command(BaseCommand):
     help = 'Process draft timers, due waivers, and in-app lineup reminders for a bounded local run.'
@@ -67,12 +82,15 @@ class Command(BaseCommand):
                     Q(policy__is_demo=True) | Q(policy__archived_at__isnull=False) | Q(policy__suspended_at__isnull=False)).order_by('pk')
                 if selected:
                     leagues = leagues.filter(pk__in=selected)
-                for league in leagues.iterator():
-                    try:
-                        totals['reminders'] += lineup_reminders(league, now=now, hours=options['reminder_hours'])
-                    except (ValidationError, PermissionDenied) as exc:
-                        totals['errors'] += 1
-                        self.stderr.write(f'Reminder league {league.pk}: {exc}')
+                for batch in _league_batches(leagues):
+                    for league in batch:
+                        try:
+                            totals['reminders'] += lineup_reminders(league, now=now, hours=options['reminder_hours'])
+                        except League.DoesNotExist:
+                            continue  # Removed after the batch was read.
+                        except (ValidationError, PermissionDenied) as exc:
+                            totals['errors'] += 1
+                            self.stderr.write(f'Reminder league {league.pk}: {exc}')
                 next_reminders = time.monotonic() + 60
             if iteration + 1 < options['iterations']:
                 time.sleep(options['interval'])
