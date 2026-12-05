@@ -10,6 +10,7 @@ from django.db.models import F
 from league.ingestion import selected_conferences
 from league.models import Player, RealTeam
 from league.player_profiles import PROFILE_FIELDS, enrich_roster_profiles
+from league.profile_storage import validate_player_profile
 from league.sources import SourceError, fetch_source, school_source_hosts
 
 
@@ -88,6 +89,15 @@ class Command(BaseCommand):
                     include_bios=options['include_bios'], bio_limit=options['bio_limit'],
                     capture_dir=options['capture_dir'], refresh=options['refresh'])
                 prepared = [record for record in enriched['records'] if record.get('profile', {}).get('source_fields')]
+                # Preview and apply share evidence validation. A preview must not
+                # mark metadata ready that the storage boundary would reject.
+                selected_players = Player.objects.filter(
+                    pk__in=[record['pk'] for record in prepared], season=season,
+                    real_team=team).select_related('real_team').in_bulk()
+                if len(selected_players) != len(prepared):
+                    raise SourceError('Selected player identities changed during profile discovery.')
+                for record in prepared:
+                    validate_player_profile(selected_players[record['pk']], record['profile'], season=season)
                 item.update(status='partial' if enriched['warnings'] else 'ok', source_url=url,
                             selected_players=len(records), profiles_found=len(prepared), counts=enriched['counts'],
                             biography_requests=enriched['biography_requests'],
