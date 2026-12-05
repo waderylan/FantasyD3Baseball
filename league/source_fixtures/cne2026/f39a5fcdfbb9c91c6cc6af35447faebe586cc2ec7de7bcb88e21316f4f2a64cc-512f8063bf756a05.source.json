@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://cnesports.org/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01",
+  "fetched_at": "2026-12-05T17:29:02.587726+00:00",
+  "sha256": "f39a5fcdfbb9c91c6cc6af35447faebe586cc2ec7de7bcb88e21316f4f2a64cc",
+  "file": "f39a5fcdfbb9c91c6cc6af35447faebe586cc2ec7de7bcb88e21316f4f2a64cc.json.gz",
+  "content_type": "application/json; charset=utf-8",
+  "metadata_file": "f39a5fcdfbb9c91c6cc6af35447faebe586cc2ec7de7bcb88e21316f4f2a64cc-512f8063bf756a05.source.json"
+}

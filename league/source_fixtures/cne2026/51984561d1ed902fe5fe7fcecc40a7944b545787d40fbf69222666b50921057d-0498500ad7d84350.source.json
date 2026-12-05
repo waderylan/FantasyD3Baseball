@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://cnesports.org/standings.aspx?path=softball",
+  "fetched_at": "2026-12-05T17:29:03.429029+00:00",
+  "sha256": "51984561d1ed902fe5fe7fcecc40a7944b545787d40fbf69222666b50921057d",
+  "file": "51984561d1ed902fe5fe7fcecc40a7944b545787d40fbf69222666b50921057d.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "metadata_file": "51984561d1ed902fe5fe7fcecc40a7944b545787d40fbf69222666b50921057d-0498500ad7d84350.source.json"
+}

@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://cnesports.org/calendar.aspx?path=softball",
+  "fetched_at": "2026-12-05T17:29:06.855287+00:00",
+  "sha256": "e985af21b2aa3059167c20565ec40e149d8cf1e97c9981754e759037e9c731f6",
+  "file": "e985af21b2aa3059167c20565ec40e149d8cf1e97c9981754e759037e9c731f6.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "metadata_file": "e985af21b2aa3059167c20565ec40e149d8cf1e97c9981754e759037e9c731f6-b5d513116c8ff97d.source.json"
+}

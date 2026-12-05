@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://cnesports.org/standings.aspx?path=baseball&standings=308",
+  "fetched_at": "2026-12-05T17:29:00.086655+00:00",
+  "sha256": "88b0ad14c2ee0416ff5decce81b0ca55cad9b97e5d8ff2421ac8411bf9c9c361",
+  "file": "88b0ad14c2ee0416ff5decce81b0ca55cad9b97e5d8ff2421ac8411bf9c9c361.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "metadata_file": "88b0ad14c2ee0416ff5decce81b0ca55cad9b97e5d8ff2421ac8411bf9c9c361-dc8457903e77b360.source.json"
+}

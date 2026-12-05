@@ -1,0 +1,1533 @@
+{
+  "schema": 1,
+  "season": 2026,
+  "conference": "cne",
+  "feeds": [
+    {
+      "sport": "baseball",
+      "standings_url": "https://cnesports.org/standings.aspx?path=baseball&standings=308",
+      "calendar_url": "https://cnesports.org/calendar.aspx?path=baseball",
+      "api_url": "https://cnesports.org/services/responsive-calendar.ashx?start=2026-01-01&end=2026-12-31+23%3A59%3A59&sport_id=1&school_id=0",
+      "members": [
+        "Endicott College",
+        "University of Hartford",
+        "Western New England University",
+        "Nichols College",
+        "Roger Williams University",
+        "Wentworth Institute of Technology",
+        "Johnson & Wales University",
+        "Gordon College",
+        "Suffolk University",
+        "Curry College"
+      ],
+      "games": 330,
+      "final_games": 311,
+      "source_errors": [],
+      "program_metadata": {
+        "CNEENDI": {
+          "feed_label": "Endicott College",
+          "aliases": [
+            "Endicott College"
+          ],
+          "logo_url": "https://cnesports.org/images/logos/g8.png",
+          "athletics_url": "http://ecgulls.com"
+        },
+        "CNEHART": {
+          "feed_label": "University of Hartford",
+          "aliases": [
+            "University of Hartford"
+          ],
+          "logo_url": "https://cnesports.org/images/logos/Hartford.png",
+          "athletics_url": "http://www.hartfordhawks.com/"
+        },
+        "CNEWNE": {
+          "feed_label": "Western New England University",
+          "aliases": [
+            "Western New England University",
+            "Western New England",
+            "Western New Eng."
+          ],
+          "logo_url": "https://cnesports.org/images/2023/10/6/WNE_Bear_Head.png",
+          "athletics_url": "http://wnegoldenbears.com"
+        },
+        "CNENICH": {
+          "feed_label": "Nichols College",
+          "aliases": [
+            "Nichols College"
+          ],
+          "logo_url": "https://cnesports.org/images/logos/Nichols.png",
+          "athletics_url": "http://www.nicholsathletics.com/"
+        },
+        "CNERWU": {
+          "feed_label": "Roger Williams University",
+          "aliases": [
+            "Roger Williams University"
+          ],
+          "logo_url": "https://cnesports.org/images/logos/RWU_Athletics_SpiritMarks_38.png",
+          "athletics_url": "https://rwuhawks.com/"
+        },
+        "CNEWENT": {
+          "feed_label": "Wentworth Institute of Technology",
+          "aliases": [
+            "Wentworth Institute of Technology",
+            "Wentworth"
+          ],
+          "logo_url": "https://cnesports.org/images/logos/Westworth.png",
+          "athletics_url": "https://www.wentworthathletics.com/landing/index"
+        },
+        "CNEJWU": {
+          "feed_label": "Johnson & Wales University (RI)",
+          "aliases": [
+            "Johnson & Wales University",
+            "Johnson & Wales"
+          ],
+          "logo_url": "https://cnesports.org/images/logos/JWU WIldcat head cutout1.png",
+          "athletics_url": "https://providence.jwuathletics.com/"
+        },
+        "CNEGORD": {
+          "feed_label": "Gordon College",
+          "aliases": [
+            "Gordon College",
+            "GC"
+          ],
+          "logo_url": "https://cnesports.org/images/logos/Gordon_Scot_Logo_200x200.png",
+          "athletics_url": "http://athletics.gordon.edu"
+        },
+        "CNESUFF": {
+          "feed_label": "Suffolk University",
+          "aliases": [
+            "Suffolk University"
+          ],
+          "logo_url": "https://cnesports.org/images/logos/Suffolk-Rams.png",
+          "athletics_url": "https://www.gosuffolkrams.com/landing/index"
+        },
+        "CNECURR": {
+          "feed_label": "Curry College",
+          "aliases": [
+            "Curry College"
+          ],
+          "logo_url": "https://cnesports.org/images/logos/cc ahtletics_updated July_2020.png",
+          "athletics_url": "http://www.curryathletics.com"
+        }
+      }
+    },
+    {
+      "sport": "softball",
+      "standings_url": "https://cnesports.org/standings.aspx?path=softball&standings=309",
+      "calendar_url": "https://cnesports.org/calendar.aspx?path=softball",
+      "api_url": "https://cnesports.org/services/responsive-calendar.ashx?start=2026-01-01&end=2026-12-31+23%3A59%3A59&sport_id=13&school_id=0",
+      "members": [
+        "Endicott College",
+        "Roger Williams University",
+        "Johnson & Wales University",
+        "Western New England University",
+        "University of Hartford",
+        "Wentworth Institute of Technology",
+        "Suffolk University",
+        "Nichols College",
+        "University of New England",
+        "Curry College",
+        "Gordon College"
+      ],
+      "games": 345,
+      "final_games": 312,
+      "source_errors": [],
+      "program_metadata": {
+        "CNEENDI": {
+          "feed_label": "Endicott College",
+          "aliases": [
+            "Endicott College"
+          ],
+          "logo_url": "https://cnesports.org/images/logos/g8.png",
+          "athletics_url": "http://ecgulls.com"
+        },
+        "CNEHART": {
+          "feed_label": "University of Hartford",
+          "aliases": [
+            "University of Hartford"
+          ],
+          "logo_url": "https://cnesports.org/images/logos/Hartford.png",
+          "athletics_url": "http://www.hartfordhawks.com/"
+        },
+        "CNEWNE": {
+          "feed_label": "Western New England University",
+          "aliases": [
+            "Western New England University",
+            "Western New England",
+            "Western New Eng."
+          ],
+          "logo_url": "https://cnesports.org/images/2023/10/6/WNE_Bear_Head.png",
+          "athletics_url": "http://wnegoldenbears.com"
+        },
+        "CNENICH": {
+          "feed_label": "Nichols College",
+          "aliases": [
+            "Nichols College"
+          ],
+          "logo_url": "https://cnesports.org/images/logos/Nichols.png",
+          "athletics_url": "http://www.nicholsathletics.com/"
+        },
+        "CNERWU": {
+          "feed_label": "Roger Williams University",
+          "aliases": [
+            "Roger Williams University"
+          ],
+          "logo_url": "https://cnesports.org/images/logos/RWU_Athletics_SpiritMarks_38.png",
+          "athletics_url": "https://rwuhawks.com/"
+        },
+        "CNEWENT": {
+          "feed_label": "Wentworth Institute of Technology",
+          "aliases": [
+            "Wentworth Institute of Technology",
+            "Wentworth"
+          ],
+          "logo_url": "https://cnesports.org/images/logos/Westworth.png",
+          "athletics_url": "https://www.wentworthathletics.com/landing/index"
+        },
+        "CNEJWU": {
+          "feed_label": "Johnson & Wales University (RI)",
+          "aliases": [
+            "Johnson & Wales University",
+            "Johnson & Wales"
+          ],
+          "logo_url": "https://cnesports.org/images/logos/JWU WIldcat head cutout1.png",
+          "athletics_url": "https://providence.jwuathletics.com/"
+        },
+        "CNEGORD": {
+          "feed_label": "Gordon College",
+          "aliases": [
+            "Gordon College",
+            "GC"
+          ],
+          "logo_url": "https://cnesports.org/images/logos/Gordon_Scot_Logo_200x200.png",
+          "athletics_url": "http://athletics.gordon.edu"
+        },
+        "CNESUFF": {
+          "feed_label": "Suffolk University",
+          "aliases": [
+            "Suffolk University"
+          ],
+          "logo_url": "https://cnesports.org/images/logos/Suffolk-Rams.png",
+          "athletics_url": "https://www.gosuffolkrams.com/landing/index"
+        },
+        "CNECURR": {
+          "feed_label": "Curry College",
+          "aliases": [
+            "Curry College"
+          ],
+          "logo_url": "https://cnesports.org/images/logos/cc ahtletics_updated July_2020.png",
+          "athletics_url": "http://www.curryathletics.com"
+        },
+        "CNEUNE": {
+          "feed_label": "University of New England",
+          "aliases": [
+            "University of New England"
+          ],
+          "logo_url": "https://cnesports.org/images/logos/w4.png",
+          "athletics_url": "http://athletics.une.edu/"
+        }
+      }
+    }
+  ],
+  "rosters": [
+    {
+      "name": "Endicott College",
+      "abbreviation": "CNEENDI",
+      "host": "ecgulls.com",
+      "sport": "baseball",
+      "url": "https://ecgulls.com/sports/bsb/2025-26/roster",
+      "players": 51,
+      "photos": 50,
+      "logo_url": "",
+      "profile_counts": {
+        "height_inches": 51,
+        "weight_lbs": 51,
+        "hometown": 51,
+        "high_school": 51,
+        "roster_position": 51,
+        "bio": 0
+      }
+    },
+    {
+      "name": "University of Hartford",
+      "abbreviation": "CNEHART",
+      "host": "hartfordhawks.com",
+      "sport": "baseball",
+      "url": "https://hartfordhawks.com/sports/baseball/roster/2026",
+      "players": 48,
+      "photos": 48,
+      "logo_url": "",
+      "profile_counts": {
+        "height_inches": 48,
+        "weight_lbs": 0,
+        "hometown": 48,
+        "high_school": 48,
+        "roster_position": 48,
+        "bio": 0
+      }
+    },
+    {
+      "name": "Western New England University",
+      "abbreviation": "CNEWNE",
+      "host": "wnegoldenbears.com",
+      "sport": "baseball",
+      "url": "https://wnegoldenbears.com/sports/baseball/roster/2026",
+      "players": 54,
+      "photos": 50,
+      "logo_url": "https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/wneu.sidearmsports.com/images/responsive_2023/logo-main.png",
+      "profile_counts": {
+        "height_inches": 54,
+        "weight_lbs": 54,
+        "hometown": 54,
+        "high_school": 54,
+        "roster_position": 54,
+        "bio": 0
+      }
+    },
+    {
+      "name": "Nichols College",
+      "abbreviation": "CNENICH",
+      "host": "nicholsathletics.com",
+      "sport": "baseball",
+      "url": "https://nicholsathletics.com/sports/baseball/roster/2026",
+      "players": 51,
+      "photos": 51,
+      "logo_url": "",
+      "profile_counts": {
+        "height_inches": 51,
+        "weight_lbs": 0,
+        "hometown": 51,
+        "high_school": 51,
+        "roster_position": 51,
+        "bio": 0
+      }
+    },
+    {
+      "name": "Roger Williams University",
+      "abbreviation": "CNERWU",
+      "host": "rwuhawks.com",
+      "sport": "baseball",
+      "url": "https://rwuhawks.com/sports/baseball/roster/2026",
+      "players": 47,
+      "photos": 46,
+      "logo_url": "",
+      "profile_counts": {
+        "height_inches": 47,
+        "weight_lbs": 0,
+        "hometown": 47,
+        "high_school": 47,
+        "roster_position": 47,
+        "bio": 0
+      }
+    },
+    {
+      "name": "Wentworth Institute of Technology",
+      "abbreviation": "CNEWENT",
+      "host": "wentworthathletics.com",
+      "sport": "baseball",
+      "url": "https://wentworthathletics.com/sports/bsb/2025-26/roster",
+      "players": 40,
+      "photos": 40,
+      "logo_url": "",
+      "profile_counts": {
+        "height_inches": 40,
+        "weight_lbs": 40,
+        "hometown": 40,
+        "high_school": 40,
+        "roster_position": 40,
+        "bio": 0
+      }
+    },
+    {
+      "name": "Johnson & Wales University (Providence)",
+      "abbreviation": "CNEJWU",
+      "host": "providence.jwuathletics.com",
+      "sport": "baseball",
+      "url": "https://providence.jwuathletics.com/sports/baseball/roster/2026",
+      "players": 35,
+      "photos": 35,
+      "logo_url": "",
+      "profile_counts": {
+        "height_inches": 35,
+        "weight_lbs": 35,
+        "hometown": 35,
+        "high_school": 35,
+        "roster_position": 35,
+        "bio": 0
+      }
+    },
+    {
+      "name": "Gordon College",
+      "abbreviation": "CNEGORD",
+      "host": "athletics.gordon.edu",
+      "sport": "baseball",
+      "url": "https://athletics.gordon.edu/sports/baseball/roster/2026",
+      "players": 27,
+      "photos": 27,
+      "logo_url": "",
+      "profile_counts": {
+        "height_inches": 27,
+        "weight_lbs": 0,
+        "hometown": 27,
+        "high_school": 27,
+        "roster_position": 27,
+        "bio": 0
+      }
+    },
+    {
+      "name": "Suffolk University",
+      "abbreviation": "CNESUFF",
+      "host": "gosuffolkrams.com",
+      "sport": "baseball",
+      "url": "https://gosuffolkrams.com/sports/bsb/2025-26/roster",
+      "players": 34,
+      "photos": 34,
+      "logo_url": "",
+      "profile_counts": {
+        "height_inches": 34,
+        "weight_lbs": 34,
+        "hometown": 34,
+        "high_school": 34,
+        "roster_position": 34,
+        "bio": 0
+      }
+    },
+    {
+      "name": "Curry College",
+      "abbreviation": "CNECURR",
+      "host": "curryathletics.com",
+      "sport": "baseball",
+      "url": "https://curryathletics.com/sports/bsb/2025-26/roster",
+      "players": 36,
+      "photos": 34,
+      "logo_url": "",
+      "profile_counts": {
+        "height_inches": 36,
+        "weight_lbs": 35,
+        "hometown": 36,
+        "high_school": 36,
+        "roster_position": 36,
+        "bio": 0
+      }
+    },
+    {
+      "name": "Endicott College",
+      "abbreviation": "CNEENDI",
+      "host": "ecgulls.com",
+      "sport": "softball",
+      "url": "https://ecgulls.com/sports/sball/2025-26/roster",
+      "players": 19,
+      "photos": 19,
+      "logo_url": "",
+      "profile_counts": {
+        "height_inches": 19,
+        "weight_lbs": 0,
+        "hometown": 19,
+        "high_school": 19,
+        "roster_position": 19,
+        "bio": 0
+      }
+    },
+    {
+      "name": "University of Hartford",
+      "abbreviation": "CNEHART",
+      "host": "hartfordhawks.com",
+      "sport": "softball",
+      "url": "https://hartfordhawks.com/sports/softball/roster/2026",
+      "players": 22,
+      "photos": 22,
+      "logo_url": "",
+      "profile_counts": {
+        "height_inches": 22,
+        "weight_lbs": 0,
+        "hometown": 22,
+        "high_school": 22,
+        "roster_position": 22,
+        "bio": 0
+      }
+    },
+    {
+      "name": "Western New England University",
+      "abbreviation": "CNEWNE",
+      "host": "wnegoldenbears.com",
+      "sport": "softball",
+      "url": "https://wnegoldenbears.com/sports/softball/roster/2026",
+      "players": 24,
+      "photos": 24,
+      "logo_url": "https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/wneu.sidearmsports.com/images/responsive_2023/logo-main.png",
+      "profile_counts": {
+        "height_inches": 24,
+        "weight_lbs": 0,
+        "hometown": 24,
+        "high_school": 24,
+        "roster_position": 24,
+        "bio": 0
+      }
+    },
+    {
+      "name": "Nichols College",
+      "abbreviation": "CNENICH",
+      "host": "nicholsathletics.com",
+      "sport": "softball",
+      "url": "https://nicholsathletics.com/sports/softball/roster/2026",
+      "players": 22,
+      "photos": 22,
+      "logo_url": "",
+      "profile_counts": {
+        "height_inches": 22,
+        "weight_lbs": 0,
+        "hometown": 22,
+        "high_school": 22,
+        "roster_position": 22,
+        "bio": 0
+      }
+    },
+    {
+      "name": "Roger Williams University",
+      "abbreviation": "CNERWU",
+      "host": "rwuhawks.com",
+      "sport": "softball",
+      "url": "https://rwuhawks.com/sports/softball/roster/2026",
+      "players": 20,
+      "photos": 20,
+      "logo_url": "",
+      "profile_counts": {
+        "height_inches": 20,
+        "weight_lbs": 0,
+        "hometown": 20,
+        "high_school": 20,
+        "roster_position": 20,
+        "bio": 0
+      }
+    },
+    {
+      "name": "Wentworth Institute of Technology",
+      "abbreviation": "CNEWENT",
+      "host": "wentworthathletics.com",
+      "sport": "softball",
+      "url": "https://wentworthathletics.com/sports/sball/2025-26/roster",
+      "players": 20,
+      "photos": 20,
+      "logo_url": "",
+      "profile_counts": {
+        "height_inches": 20,
+        "weight_lbs": 0,
+        "hometown": 20,
+        "high_school": 20,
+        "roster_position": 20,
+        "bio": 0
+      }
+    },
+    {
+      "name": "Johnson & Wales University (Providence)",
+      "abbreviation": "CNEJWU",
+      "host": "providence.jwuathletics.com",
+      "sport": "softball",
+      "url": "https://providence.jwuathletics.com/sports/softball/roster/2026",
+      "players": 21,
+      "photos": 21,
+      "logo_url": "",
+      "profile_counts": {
+        "height_inches": 21,
+        "weight_lbs": 0,
+        "hometown": 21,
+        "high_school": 21,
+        "roster_position": 21,
+        "bio": 0
+      }
+    },
+    {
+      "name": "Gordon College",
+      "abbreviation": "CNEGORD",
+      "host": "athletics.gordon.edu",
+      "sport": "softball",
+      "url": "https://athletics.gordon.edu/sports/softball/roster/2026",
+      "players": 22,
+      "photos": 22,
+      "logo_url": "",
+      "profile_counts": {
+        "height_inches": 22,
+        "weight_lbs": 0,
+        "hometown": 22,
+        "high_school": 22,
+        "roster_position": 22,
+        "bio": 0
+      }
+    },
+    {
+      "name": "Suffolk University",
+      "abbreviation": "CNESUFF",
+      "host": "gosuffolkrams.com",
+      "sport": "softball",
+      "url": "https://gosuffolkrams.com/sports/sball/2025-26/roster",
+      "players": 15,
+      "photos": 15,
+      "logo_url": "",
+      "profile_counts": {
+        "height_inches": 15,
+        "weight_lbs": 0,
+        "hometown": 15,
+        "high_school": 15,
+        "roster_position": 15,
+        "bio": 0
+      }
+    },
+    {
+      "name": "Curry College",
+      "abbreviation": "CNECURR",
+      "host": "curryathletics.com",
+      "sport": "softball",
+      "url": "https://curryathletics.com/sports/sball/2025-26/roster",
+      "players": 21,
+      "photos": 21,
+      "logo_url": "",
+      "profile_counts": {
+        "height_inches": 21,
+        "weight_lbs": 0,
+        "hometown": 21,
+        "high_school": 21,
+        "roster_position": 21,
+        "bio": 0
+      }
+    },
+    {
+      "name": "University of New England",
+      "abbreviation": "CNEUNE",
+      "host": "athletics.une.edu",
+      "sport": "softball",
+      "url": "https://athletics.une.edu/sports/softball/roster/2026",
+      "players": 19,
+      "photos": 19,
+      "logo_url": "",
+      "profile_counts": {
+        "height_inches": 19,
+        "weight_lbs": 0,
+        "hometown": 19,
+        "high_school": 19,
+        "roster_position": 19,
+        "bio": 0
+      }
+    }
+  ],
+  "school_schedules": [
+    {
+      "school": "Babson",
+      "sport": "baseball",
+      "url": "https://babsonathletics.com/sports/baseball/schedule/2026?grid=true",
+      "status": "ok",
+      "completed_games": 44,
+      "cne_opponents": [
+        {
+          "date": "2026-03-25",
+          "time": "3:30 pm",
+          "at": "home",
+          "opponent": "Suffolk",
+          "school_score": 12,
+          "opponent_score": 1,
+          "box_score_url": "https://babsonathletics.com/sports/baseball/stats/2026/suffolk/boxscore/16015",
+          "conference_program": "Suffolk University",
+          "conference_events": [
+            "cne:baseball:70745"
+          ]
+        },
+        {
+          "date": "2026-03-26",
+          "time": "3:30 pm",
+          "at": "home",
+          "opponent": "Roger Williams",
+          "school_score": 12,
+          "opponent_score": 6,
+          "box_score_url": "https://babsonathletics.com/sports/baseball/stats/2026/roger-williams/boxscore/16016",
+          "conference_program": "Roger Williams University",
+          "conference_events": [
+            "cne:baseball:71576"
+          ]
+        },
+        {
+          "date": "2026-04-23",
+          "time": "3:30 pm",
+          "at": "home",
+          "opponent": "Johnson & Wales",
+          "school_score": 15,
+          "opponent_score": 4,
+          "box_score_url": "https://babsonathletics.com/sports/baseball/stats/2026/johnson-wales/boxscore/16035",
+          "conference_program": "Johnson & Wales University (Providence)",
+          "conference_events": [
+            "cne:baseball:71474"
+          ]
+        }
+      ]
+    },
+    {
+      "school": "Babson",
+      "sport": "softball",
+      "url": "https://babsonathletics.com/sports/softball/schedule/2026?grid=true",
+      "status": "ok",
+      "completed_games": 43,
+      "cne_opponents": [
+        {
+          "date": "2026-03-18",
+          "time": "12:30 pm",
+          "at": "neutral",
+          "opponent": "University of New England",
+          "school_score": 8,
+          "opponent_score": 0,
+          "box_score_url": "https://babsonathletics.com/sports/softball/stats/2026/university-of-new-england/boxscore/16084",
+          "conference_program": "University of New England",
+          "conference_events": [
+            "cne:softball:71889"
+          ]
+        },
+        {
+          "date": "2026-04-28",
+          "time": "4:00 PM",
+          "at": "home",
+          "opponent": "Endicott",
+          "school_score": 6,
+          "opponent_score": 11,
+          "box_score_url": "https://babsonathletics.com/sports/softball/stats/2026/endicott/boxscore/16068",
+          "conference_program": "Endicott College",
+          "conference_events": [
+            "cne:softball:71088"
+          ]
+        }
+      ]
+    },
+    {
+      "school": "Salve Regina",
+      "sport": "baseball",
+      "url": "https://salveathletics.com/sports/baseball/schedule/2026?grid=true",
+      "status": "ok",
+      "completed_games": 48,
+      "cne_opponents": [
+        {
+          "date": "2026-03-17",
+          "time": "1:00 PM",
+          "at": "neutral",
+          "opponent": "Hartford",
+          "school_score": 13,
+          "opponent_score": 3,
+          "box_score_url": "https://salveathletics.com/sports/baseball/stats/2026/hartford/boxscore/11713",
+          "conference_program": "University of Hartford",
+          "conference_events": [
+            "cne:baseball:71617"
+          ]
+        },
+        {
+          "date": "2026-04-03",
+          "time": "2:00 PM",
+          "at": "home",
+          "opponent": "Johnson & Wales University",
+          "school_score": 11,
+          "opponent_score": 3,
+          "box_score_url": "https://salveathletics.com/sports/baseball/stats/2026/johnson-wales-university/boxscore/11721",
+          "conference_program": "Johnson & Wales University (Providence)",
+          "conference_events": [
+            "cne:baseball:71493"
+          ]
+        },
+        {
+          "date": "2026-04-06",
+          "time": "3:30 PM",
+          "at": "away",
+          "opponent": "Western New England University",
+          "school_score": 6,
+          "opponent_score": 3,
+          "box_score_url": "https://salveathletics.com/sports/baseball/stats/2026/western-new-england-university/boxscore/11724",
+          "conference_program": "Western New England University",
+          "conference_events": [
+            "cne:baseball:72508"
+          ]
+        },
+        {
+          "date": "2026-04-12",
+          "time": "1:00 PM",
+          "at": "home",
+          "opponent": "Curry College",
+          "school_score": 15,
+          "opponent_score": 5,
+          "box_score_url": "https://salveathletics.com/sports/baseball/stats/2026/curry-college/boxscore/11729",
+          "conference_program": "Curry College",
+          "conference_events": [
+            "cne:baseball:72208"
+          ]
+        },
+        {
+          "date": "2026-05-22",
+          "time": "12:00 PM",
+          "at": "home",
+          "opponent": "Endicott College",
+          "school_score": 7,
+          "opponent_score": 9,
+          "box_score_url": "https://salveathletics.com/sports/baseball/stats/2026/endicott-college/boxscore/12112",
+          "conference_program": "Endicott College",
+          "conference_events": [
+            "cne:baseball:72703"
+          ]
+        },
+        {
+          "date": "2026-05-23",
+          "time": "11:00 AM",
+          "at": "home",
+          "opponent": "Endicott College",
+          "school_score": 6,
+          "opponent_score": 5,
+          "box_score_url": "https://salveathletics.com/sports/baseball/stats/2026/endicott-college/boxscore/12113",
+          "conference_program": "Endicott College",
+          "conference_events": [
+            "cne:baseball:72704"
+          ]
+        },
+        {
+          "date": "2026-05-23",
+          "time": "3:00 PM",
+          "at": "home",
+          "opponent": "Endicott College",
+          "school_score": 4,
+          "opponent_score": 12,
+          "box_score_url": "https://salveathletics.com/sports/baseball/stats/2026/endicott-college/boxscore/12114",
+          "conference_program": "Endicott College",
+          "conference_events": [
+            "cne:baseball:72705"
+          ]
+        }
+      ]
+    },
+    {
+      "school": "Salve Regina",
+      "sport": "softball",
+      "url": "https://salveathletics.com/sports/softball/schedule/2026?grid=true",
+      "status": "ok",
+      "completed_games": 38,
+      "cne_opponents": [
+        {
+          "date": "2026-04-28",
+          "time": "3:00 PM",
+          "at": "home",
+          "opponent": "Roger Williams University",
+          "school_score": 1,
+          "opponent_score": 8,
+          "box_score_url": "https://salveathletics.com/sports/softball/stats/2026/roger-williams-university/boxscore/12023",
+          "conference_program": "Roger Williams University",
+          "conference_events": [
+            "cne:softball:71818"
+          ]
+        },
+        {
+          "date": "2026-04-28",
+          "time": "5:30 PM",
+          "at": "home",
+          "opponent": "Roger Williams University",
+          "school_score": 5,
+          "opponent_score": 11,
+          "box_score_url": "https://salveathletics.com/sports/softball/stats/2026/roger-williams-university/boxscore/12024",
+          "conference_program": "Roger Williams University",
+          "conference_events": [
+            "cne:softball:71819"
+          ]
+        }
+      ]
+    },
+    {
+      "school": "WPI",
+      "sport": "baseball",
+      "url": "https://athletics.wpi.edu/sports/baseball/schedule/2026?grid=true",
+      "status": "ok",
+      "completed_games": 37,
+      "cne_opponents": [
+        {
+          "date": "2026-03-17",
+          "time": "3:30 PM",
+          "at": "home",
+          "opponent": "Roger Williams",
+          "school_score": 12,
+          "opponent_score": 15,
+          "box_score_url": "https://athletics.wpi.edu/sports/baseball/stats/2026/roger-williams/boxscore/16676",
+          "conference_program": "Roger Williams University",
+          "conference_events": [
+            "cne:baseball:71582"
+          ]
+        },
+        {
+          "date": "2026-03-19",
+          "time": "3:30 PM",
+          "at": "home",
+          "opponent": "Suffolk",
+          "school_score": 6,
+          "opponent_score": 8,
+          "box_score_url": "https://athletics.wpi.edu/sports/baseball/stats/2026/suffolk/boxscore/16677",
+          "conference_program": "Suffolk University",
+          "conference_events": [
+            "cne:baseball:70740"
+          ]
+        },
+        {
+          "date": "2026-03-21",
+          "time": "1:00 PM",
+          "at": "away",
+          "opponent": "Johnson & Wales",
+          "school_score": 2,
+          "opponent_score": 6,
+          "box_score_url": "https://athletics.wpi.edu/sports/baseball/stats/2026/johnson-wales/boxscore/16678",
+          "conference_program": "Johnson & Wales University (Providence)",
+          "conference_events": [
+            "cne:baseball:71479"
+          ]
+        },
+        {
+          "date": "2026-03-21",
+          "time": "4:00 PM",
+          "at": "away",
+          "opponent": "Johnson & Wales",
+          "school_score": 1,
+          "opponent_score": 3,
+          "box_score_url": "https://athletics.wpi.edu/sports/baseball/stats/2026/johnson-wales/boxscore/16679",
+          "conference_program": "Johnson & Wales University (Providence)",
+          "conference_events": [
+            "cne:baseball:71480"
+          ]
+        },
+        {
+          "date": "2026-03-26",
+          "time": "3:30 PM",
+          "at": "away",
+          "opponent": "Nichols",
+          "school_score": 3,
+          "opponent_score": 7,
+          "box_score_url": "https://athletics.wpi.edu/sports/baseball/stats/2026/nichols/boxscore/16681",
+          "conference_program": "Nichols College",
+          "conference_events": [
+            "cne:baseball:71540"
+          ]
+        },
+        {
+          "date": "2026-04-08",
+          "time": "3:30 PM",
+          "at": "home",
+          "opponent": "Roger Williams",
+          "school_score": 8,
+          "opponent_score": 13,
+          "box_score_url": "https://athletics.wpi.edu/sports/baseball/stats/2026/roger-williams/boxscore/16854",
+          "conference_program": "Roger Williams University",
+          "conference_events": [
+            "cne:baseball:72526"
+          ]
+        },
+        {
+          "date": "2026-04-16",
+          "time": "3:30 PM",
+          "at": "away",
+          "opponent": "Roger Williams",
+          "school_score": 18,
+          "opponent_score": 12,
+          "box_score_url": "https://athletics.wpi.edu/sports/baseball/stats/2026/roger-williams/boxscore/16695",
+          "conference_program": "Roger Williams University",
+          "conference_events": [
+            "cne:baseball:71581"
+          ]
+        }
+      ]
+    },
+    {
+      "school": "WPI",
+      "sport": "softball",
+      "url": "https://athletics.wpi.edu/sports/softball/schedule/2026?grid=true",
+      "status": "ok",
+      "completed_games": 49,
+      "cne_opponents": [
+        {
+          "date": "2026-03-13",
+          "time": "1:30 PM",
+          "at": "neutral",
+          "opponent": "Western New England",
+          "school_score": 6,
+          "opponent_score": 4,
+          "box_score_url": "https://athletics.wpi.edu/sports/softball/stats/2026/western-new-england/boxscore/16844",
+          "conference_program": "Western New England University",
+          "conference_events": [
+            "cne:softball:71926"
+          ]
+        },
+        {
+          "date": "2026-03-13",
+          "time": "4:00 PM",
+          "at": "neutral",
+          "opponent": "Nichols",
+          "school_score": 7,
+          "opponent_score": 3,
+          "box_score_url": "https://athletics.wpi.edu/sports/softball/stats/2026/nichols/boxscore/16845",
+          "conference_program": "Nichols College",
+          "conference_events": [
+            "cne:softball:71787"
+          ]
+        },
+        {
+          "date": "2026-04-14",
+          "time": "3:30 PM",
+          "at": "home",
+          "opponent": "Hartford",
+          "school_score": 11,
+          "opponent_score": 3,
+          "box_score_url": "https://athletics.wpi.edu/sports/softball/stats/2026/hartford/boxscore/16630",
+          "conference_program": "University of Hartford",
+          "conference_events": [
+            "cne:softball:71859"
+          ]
+        },
+        {
+          "date": "2026-04-14",
+          "time": "5:30 PM",
+          "at": "home",
+          "opponent": "Hartford",
+          "school_score": 7,
+          "opponent_score": 6,
+          "box_score_url": "https://athletics.wpi.edu/sports/softball/stats/2026/hartford/boxscore/16631",
+          "conference_program": "University of Hartford",
+          "conference_events": [
+            "cne:softball:71874"
+          ]
+        }
+      ]
+    }
+  ],
+  "captures": {
+    "https://cnesports.org/standings.aspx?path=baseball": {
+      "metadata": "5f02e9bfe9333479f731b8c2de24328cd57016353f8c1fa24a085b809a92746c-c3d4d244512897c8.source.json",
+      "sha256": "5f02e9bfe9333479f731b8c2de24328cd57016353f8c1fa24a085b809a92746c"
+    },
+    "https://cnesports.org/standings.aspx?path=baseball&standings=308": {
+      "metadata": "88b0ad14c2ee0416ff5decce81b0ca55cad9b97e5d8ff2421ac8411bf9c9c361-dc8457903e77b360.source.json",
+      "sha256": "88b0ad14c2ee0416ff5decce81b0ca55cad9b97e5d8ff2421ac8411bf9c9c361"
+    },
+    "https://cnesports.org/calendar.aspx?path=baseball": {
+      "metadata": "d9514bef69ce06c6fbcf9e905fcda1047989b684da586b0f0d85eb920d3c31f7-2ab6a4715e138e06.source.json",
+      "sha256": "d9514bef69ce06c6fbcf9e905fcda1047989b684da586b0f0d85eb920d3c31f7"
+    },
+    "https://cnesports.org/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01": {
+      "metadata": "f39a5fcdfbb9c91c6cc6af35447faebe586cc2ec7de7bcb88e21316f4f2a64cc-512f8063bf756a05.source.json",
+      "sha256": "f39a5fcdfbb9c91c6cc6af35447faebe586cc2ec7de7bcb88e21316f4f2a64cc"
+    },
+    "https://cnesports.org/standings.aspx?path=softball": {
+      "metadata": "51984561d1ed902fe5fe7fcecc40a7944b545787d40fbf69222666b50921057d-0498500ad7d84350.source.json",
+      "sha256": "51984561d1ed902fe5fe7fcecc40a7944b545787d40fbf69222666b50921057d"
+    },
+    "https://cnesports.org/standings.aspx?path=softball&standings=309": {
+      "metadata": "62dc6c2c6a179534569b37ce2dd88fe2b89ee513e698f6b1e6e48d806a79b58e-59222c5cf801d1d6.source.json",
+      "sha256": "62dc6c2c6a179534569b37ce2dd88fe2b89ee513e698f6b1e6e48d806a79b58e"
+    },
+    "https://cnesports.org/calendar.aspx?path=softball": {
+      "metadata": "e985af21b2aa3059167c20565ec40e149d8cf1e97c9981754e759037e9c731f6-b5d513116c8ff97d.source.json",
+      "sha256": "e985af21b2aa3059167c20565ec40e149d8cf1e97c9981754e759037e9c731f6"
+    },
+    "https://cnesports.org/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=13&start=2026-01-01": {
+      "metadata": "f8e2f655bc07d92a3be6f1bb18899dfa70fdae49d341c699a5d1668a0a8d048c-91ddafb9ad0395d9.source.json",
+      "sha256": "f8e2f655bc07d92a3be6f1bb18899dfa70fdae49d341c699a5d1668a0a8d048c"
+    },
+    "https://ecgulls.com/sports/bsb/2025-26/roster": {
+      "metadata": "883ba4916732a2d27e81874f6034a0428927422958cf16b66abf33fbb3089dc0-09f0f661b7767b59.source.json",
+      "sha256": "883ba4916732a2d27e81874f6034a0428927422958cf16b66abf33fbb3089dc0"
+    },
+    "https://hartfordhawks.com/sports/baseball/roster/2026": {
+      "metadata": "b8b10e3d8c8432298b78c45c60e16bb5d76d28e955848a56df7323515b722402-493ade1de753112c.source.json",
+      "sha256": "b8b10e3d8c8432298b78c45c60e16bb5d76d28e955848a56df7323515b722402"
+    },
+    "https://wnegoldenbears.com/sports/baseball/roster/2026": {
+      "metadata": "298c2f559a70231c31d034270113a715b51b0d8d20b4c2a44d445c306a8f2f4d-3ecf814184318723.source.json",
+      "sha256": "298c2f559a70231c31d034270113a715b51b0d8d20b4c2a44d445c306a8f2f4d"
+    },
+    "https://nicholsathletics.com/sports/baseball/roster/2026": {
+      "metadata": "9a89a6920c59b1659cbc00e6c6a1994c6a121ceac2c2001a633688427c42b8f3-d349875025f97686.source.json",
+      "sha256": "9a89a6920c59b1659cbc00e6c6a1994c6a121ceac2c2001a633688427c42b8f3"
+    },
+    "https://rwuhawks.com/sports/baseball/roster/2026": {
+      "metadata": "b6f399f3e6d2b9856b9de9018ffaf20e4381617b436ef83b508a7a76fbbff37f-e1d773c5486c11af.source.json",
+      "sha256": "b6f399f3e6d2b9856b9de9018ffaf20e4381617b436ef83b508a7a76fbbff37f"
+    },
+    "https://wentworthathletics.com/sports/bsb/2025-26/roster": {
+      "metadata": "414edc807b93c1a016f2ac9d7b53dad7ffc703bc7c49a3adc04fdb548b00190a-7250e450d077b801.source.json",
+      "sha256": "414edc807b93c1a016f2ac9d7b53dad7ffc703bc7c49a3adc04fdb548b00190a"
+    },
+    "https://providence.jwuathletics.com/sports/baseball/roster/2026": {
+      "metadata": "1c283f5450015a87c7457cc89b176df57c0d65e167fd6b2340f981386ce0c634-e2e85d860cd15bd1.source.json",
+      "sha256": "1c283f5450015a87c7457cc89b176df57c0d65e167fd6b2340f981386ce0c634"
+    },
+    "https://athletics.gordon.edu/sports/baseball/roster/2026": {
+      "metadata": "8b45161b72c0a7c43f59adfbe682ded1ba46c82a09a7e27a27bb624632d238b6-bd9a973fcc10c3b9.source.json",
+      "sha256": "8b45161b72c0a7c43f59adfbe682ded1ba46c82a09a7e27a27bb624632d238b6"
+    },
+    "https://gosuffolkrams.com/sports/bsb/2025-26/roster": {
+      "metadata": "6423fe064d14726f6188c58fc26ba6205b32e283251aa0db5016c35c32af0b23-4f973e2ab215fa92.source.json",
+      "sha256": "6423fe064d14726f6188c58fc26ba6205b32e283251aa0db5016c35c32af0b23"
+    },
+    "https://curryathletics.com/sports/bsb/2025-26/roster": {
+      "metadata": "6d0e0734dc4726d0de7312dd779564eabd207bfd94d9286109437814606aac27-3a39c5aaf5430a84.source.json",
+      "sha256": "6d0e0734dc4726d0de7312dd779564eabd207bfd94d9286109437814606aac27"
+    },
+    "https://ecgulls.com/sports/sball/2025-26/roster": {
+      "metadata": "6441ac47af659214ceaefda0785df579173274c4e07bd7c1a2c222dbd8222b9e-6fdb952de8910c56.source.json",
+      "sha256": "6441ac47af659214ceaefda0785df579173274c4e07bd7c1a2c222dbd8222b9e"
+    },
+    "https://hartfordhawks.com/sports/softball/roster/2026": {
+      "metadata": "b67950c62bd597df2917548e59dc874aec016819c2cb4517f70d47a8baefac75-35b11177f51b2ef6.source.json",
+      "sha256": "b67950c62bd597df2917548e59dc874aec016819c2cb4517f70d47a8baefac75"
+    },
+    "https://wnegoldenbears.com/sports/softball/roster/2026": {
+      "metadata": "93c07fb7874018e6e443280f25d29f695db773271e55c2f19f6f86c0712c050d-27725abe636e4561.source.json",
+      "sha256": "93c07fb7874018e6e443280f25d29f695db773271e55c2f19f6f86c0712c050d"
+    },
+    "https://nicholsathletics.com/sports/softball/roster/2026": {
+      "metadata": "7f11a1946bd2d1a807a39882d7e8e368e8414f52bcff736c69dc72b04db30b15-20d4dbc9257cf2a9.source.json",
+      "sha256": "7f11a1946bd2d1a807a39882d7e8e368e8414f52bcff736c69dc72b04db30b15"
+    },
+    "https://rwuhawks.com/sports/softball/roster/2026": {
+      "metadata": "3e41e6a15b322d607e7ba84f2636661442335129e184d2c5097acde33b14fdd6-baccdc0a1c7f8421.source.json",
+      "sha256": "3e41e6a15b322d607e7ba84f2636661442335129e184d2c5097acde33b14fdd6"
+    },
+    "https://wentworthathletics.com/sports/sball/2025-26/roster": {
+      "metadata": "a2034898b1abce0b3eed6e61c6358c33745e0f6d785690eab6980a8bed82712e-08b8a1f647e6f812.source.json",
+      "sha256": "a2034898b1abce0b3eed6e61c6358c33745e0f6d785690eab6980a8bed82712e"
+    },
+    "https://providence.jwuathletics.com/sports/softball/roster/2026": {
+      "metadata": "993977fddd7aaf77e136b28508dc85e82868bbe230ac581bf4ef6eaa5ff7341d-3cc67a377a12dcae.source.json",
+      "sha256": "993977fddd7aaf77e136b28508dc85e82868bbe230ac581bf4ef6eaa5ff7341d"
+    },
+    "https://athletics.gordon.edu/sports/softball/roster/2026": {
+      "metadata": "801379e7e1529f38339368f4e6d2b7354dd4701d157f454c68f569c572cf7309-da09dd3321e2eb61.source.json",
+      "sha256": "801379e7e1529f38339368f4e6d2b7354dd4701d157f454c68f569c572cf7309"
+    },
+    "https://gosuffolkrams.com/sports/sball/2025-26/roster": {
+      "metadata": "b0dfab5c3580f85ad0dfa779354286deea183bc14ae3f13bf4f574eeb4d84242-2661761fea896cc7.source.json",
+      "sha256": "b0dfab5c3580f85ad0dfa779354286deea183bc14ae3f13bf4f574eeb4d84242"
+    },
+    "https://curryathletics.com/sports/sball/2025-26/roster": {
+      "metadata": "bbe3dcfd2e45c4e9ada098c474bcb9d04fe51af2bdb79d50126288d4d12e17fa-9846b38ceb0595e6.source.json",
+      "sha256": "bbe3dcfd2e45c4e9ada098c474bcb9d04fe51af2bdb79d50126288d4d12e17fa"
+    },
+    "https://athletics.une.edu/sports/softball/roster/2026": {
+      "metadata": "31eda087282abe6125c74c8fe3de561b8f02d934394c8fa6e525a40de8af053a-612426e8bb2fdad8.source.json",
+      "sha256": "31eda087282abe6125c74c8fe3de561b8f02d934394c8fa6e525a40de8af053a"
+    },
+    "https://babsonathletics.com/sports/baseball/schedule/2026?grid=true": {
+      "metadata": "acfb0316079d74a77f79b541870c56a1caf36afe61d1f6d2aa618a01249372ed-01f82a0552a41bdb.source.json",
+      "sha256": "acfb0316079d74a77f79b541870c56a1caf36afe61d1f6d2aa618a01249372ed"
+    },
+    "https://babsonathletics.com/sports/softball/schedule/2026?grid=true": {
+      "metadata": "e8a943d60c14c3b8917b3da1b12ec0d72ca519667c791fd0e44e00a6c7b5b8e2-250276f3ab06f5f5.source.json",
+      "sha256": "e8a943d60c14c3b8917b3da1b12ec0d72ca519667c791fd0e44e00a6c7b5b8e2"
+    },
+    "https://salveathletics.com/sports/baseball/schedule/2026?grid=true": {
+      "metadata": "652fca37a6267b58d54a9c2268d572485719754c033d9fccb39aa011a16a4bf6-8a3bffa3225a3537.source.json",
+      "sha256": "652fca37a6267b58d54a9c2268d572485719754c033d9fccb39aa011a16a4bf6"
+    },
+    "https://salveathletics.com/sports/softball/schedule/2026?grid=true": {
+      "metadata": "73e12045681bea846a9d545dec81731c81cc220ed0503502ce8ea02049414e8f-ff33a991847b4cba.source.json",
+      "sha256": "73e12045681bea846a9d545dec81731c81cc220ed0503502ce8ea02049414e8f"
+    },
+    "https://athletics.wpi.edu/sports/baseball/schedule/2026?grid=true": {
+      "metadata": "8d5b251f0ef62a8927fa50e916602be2701b9266258eb097b53af94ae598041e-11a76f766705c3e0.source.json",
+      "sha256": "8d5b251f0ef62a8927fa50e916602be2701b9266258eb097b53af94ae598041e"
+    },
+    "https://athletics.wpi.edu/sports/softball/schedule/2026?grid=true": {
+      "metadata": "dcb81579cf8e3559198cf9a6af14a35a42fb566680930875e0457bbc36158501-7e54463004c50802.source.json",
+      "sha256": "dcb81579cf8e3559198cf9a6af14a35a42fb566680930875e0457bbc36158501"
+    },
+    "https://cnesports.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPeU646MFfe8CANAjjWeFmgqsekrNQwTGE0b1KI9Q60eoK4RdVQOMEmu3Trid05zOYhcXivWy%2ByS1tWbbDR1513WmIIU43d3Ogs9RahOwUJsc%3D&path=baseball": {
+      "metadata": "ea97c711073dab681c06276af82b8b3a784d674e1e00800d74e79a0833d2fe7c-8d6fac9a2cb7d8bb.source.json",
+      "sha256": "ea97c711073dab681c06276af82b8b3a784d674e1e00800d74e79a0833d2fe7c"
+    },
+    "https://cnesports.org/boxscore.aspx?id=JcLFfL9RUu0H5ystoOMbjSUNVivILU8h0OF5jclRyz0gOdmGkJchjj5KinseIg1AGO7jF8GesvfsCxeyD%2FhXL13RmUPmKDlbofKMqFwy7UmEwzyBmqV8fyuNvaBF4XfuGvkL6qsiY9FQEhYS3Wqa7xIGl3emcn98poyq4u9SW0w%3D&path=baseball": {
+      "metadata": "9fe5ee6b19e1c8ee78596e1e65f36adb9e6a3709b04ce9dff84d7ba615b6b941-144d7f493380cc5d.source.json",
+      "sha256": "9fe5ee6b19e1c8ee78596e1e65f36adb9e6a3709b04ce9dff84d7ba615b6b941"
+    },
+    "https://cnesports.org/boxscore.aspx?id=JcLFfL9RUu0H5ystoOMbjSUNVivILU8h0OF5jclRyz0gOdmGkJchjj5KinseIg1AGO7jF8GesvfsCxeyD%2FhXL6ndF%2F11V%2BziB2DysZ1mPcNsl1n%2FoMYIHfHi9hIsF4v%2Bt%2F5ujyBgF8PLqOLxgA3ZX%2FicnqPjJqFhFqzV82DmwjQ%3D&path=softball": {
+      "metadata": "51a03f7433ca0862493dbd841413b2ad452a7b877a784c9ec664596bca327426-372001e116ecada7.source.json",
+      "sha256": "51a03f7433ca0862493dbd841413b2ad452a7b877a784c9ec664596bca327426"
+    },
+    "https://cnesports.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPPaQ4mXfMK81EtXSKqiFYwc%2B%2Bbb1uqbNzcuNpCtFveRbDCOP9ejZQ9AENIGcVv0YnzcBiCMHSJPF23UmlE8L%2Fqhq59baW%2FdOKtRhkp3M7WQpfgDGKVvjV2rFAeB9LIEMo&path=softball": {
+      "metadata": "939d0f0c67504d5b22f7e7ee2d856ccca9a783bf9149bda77b19267aae3cbeb5-60dd40f47c004cbc.source.json",
+      "sha256": "939d0f0c67504d5b22f7e7ee2d856ccca9a783bf9149bda77b19267aae3cbeb5"
+    }
+  },
+  "boxscores": [
+    {
+      "sport": "baseball",
+      "game": {
+        "source_event_id": "cne:baseball:71622",
+        "date": "2026-03-24",
+        "away_team_name": "Western New England University",
+        "home_team_name": "University of Hartford",
+        "game_time": "3:00 P.M.",
+        "away_score": 5,
+        "home_score": 9,
+        "status": "FINAL",
+        "box_score_url": "https://cnesports.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPeU646MFfe8CANAjjWeFmgqsekrNQwTGE0b1KI9Q60eoK4RdVQOMEmu3Trid05zOYhcXivWy%2ByS1tWbbDR1513WmIIU43d3Ogs9RahOwUJsc%3D&path=baseball",
+        "game_number": 1,
+        "sport": "baseball",
+        "source_url": "https://cnesports.org/calendar.aspx?path=baseball",
+        "source_timezone": "ET",
+        "start_time_utc": "2026-03-24 19:00:00+00:00",
+        "source_details": {
+          "event_id": "71622",
+          "event_status": "O",
+          "result_status": "W",
+          "result_text": "W 9-5",
+          "local_datetime": "2026-03-24T15:00:00",
+          "utc_datetime": "2026-03-24T19:00:00",
+          "location_indicator": "H",
+          "neutral_hometeam": null,
+          "tba": false,
+          "all_day": false,
+          "display_fixture_key": "v1:0047a1e38239d1acc4e3be59400fd1c3eb5d7a65da95f8100dc43ee25e9ae6ad"
+        },
+        "away_source": {
+          "aliases": [
+            "Western New England University",
+            "Western New England",
+            "Western New Eng."
+          ],
+          "logo_url": "https://cnesports.org/images/2023/10/6/WNE_Bear_Head.png",
+          "athletics_url": "http://wnegoldenbears.com"
+        },
+        "home_source": {
+          "aliases": [
+            "University of Hartford"
+          ],
+          "logo_url": "https://cnesports.org/images/logos/Hartford.png",
+          "athletics_url": "http://www.hartfordhawks.com/"
+        }
+      },
+      "teams": {
+        "University of Hartford": [
+          "University of Hartford"
+        ],
+        "Western New England University": [
+          "Western New England University",
+          "Western New England",
+          "Western New Eng."
+        ]
+      },
+      "status": "passed",
+      "hitting": 30,
+      "pitching": 10,
+      "published": {
+        "hitting": [
+          {
+            "ab": 37,
+            "runs": 5,
+            "hits": 8,
+            "rbi": 5,
+            "bb": 1,
+            "so": 11
+          },
+          {
+            "ab": 37,
+            "runs": 9,
+            "hits": 14,
+            "rbi": 8,
+            "bb": 4,
+            "so": 10
+          }
+        ],
+        "pitching": [
+          {
+            "hits": 14,
+            "runs": 9,
+            "er": 7,
+            "bb": 4,
+            "so": 10
+          },
+          {
+            "hits": 8,
+            "runs": 5,
+            "er": 5,
+            "bb": 1,
+            "so": 11
+          }
+        ]
+      }
+    },
+    {
+      "sport": "baseball",
+      "game": {
+        "source_event_id": "cne:baseball:70743",
+        "date": "2026-03-24",
+        "away_team_name": "Suffolk University",
+        "home_team_name": "Endicott College",
+        "game_time": "3:30 P.M.",
+        "away_score": 0,
+        "home_score": 10,
+        "status": "FINAL",
+        "box_score_url": "https://cnesports.org/boxscore.aspx?id=JcLFfL9RUu0H5ystoOMbjSUNVivILU8h0OF5jclRyz0gOdmGkJchjj5KinseIg1AGO7jF8GesvfsCxeyD%2FhXL13RmUPmKDlbofKMqFwy7UmEwzyBmqV8fyuNvaBF4XfuGvkL6qsiY9FQEhYS3Wqa7xIGl3emcn98poyq4u9SW0w%3D&path=baseball",
+        "game_number": 1,
+        "sport": "baseball",
+        "source_url": "https://cnesports.org/calendar.aspx?path=baseball",
+        "source_timezone": "",
+        "start_time_utc": "2026-03-24 19:30:00+00:00",
+        "source_details": {
+          "event_id": "70744",
+          "event_status": "O",
+          "result_status": "W",
+          "result_text": "W 10-0",
+          "local_datetime": "2026-03-24T15:30:00",
+          "utc_datetime": "2026-03-24T19:30:00",
+          "location_indicator": "H",
+          "neutral_hometeam": null,
+          "tba": false,
+          "all_day": false,
+          "display_fixture_key": "v1:a700f721c13eee40a705219536a0a320ddf85234a670cde5390d89ef7d848ea7"
+        },
+        "away_source": {
+          "aliases": [
+            "Suffolk University"
+          ],
+          "logo_url": "https://cnesports.org/images/logos/Suffolk-Rams.png",
+          "athletics_url": "https://www.gosuffolkrams.com/landing/index"
+        },
+        "home_source": {
+          "aliases": [
+            "Endicott College"
+          ],
+          "logo_url": "https://cnesports.org/images/logos/g8.png",
+          "athletics_url": "http://ecgulls.com"
+        }
+      },
+      "teams": {
+        "Endicott College": [
+          "Endicott College"
+        ],
+        "Suffolk University": [
+          "Suffolk University"
+        ]
+      },
+      "status": "passed",
+      "hitting": 32,
+      "pitching": 6,
+      "published": {
+        "hitting": [
+          {
+            "ab": 26,
+            "runs": 0,
+            "hits": 2,
+            "rbi": 0,
+            "bb": 2,
+            "so": 3
+          },
+          {
+            "ab": 31,
+            "runs": 10,
+            "hits": 7,
+            "rbi": 9,
+            "bb": 10,
+            "so": 2
+          }
+        ],
+        "pitching": [
+          {
+            "hits": 7,
+            "runs": 10,
+            "er": 3,
+            "bb": 10,
+            "so": 2
+          },
+          {
+            "hits": 2,
+            "runs": 0,
+            "er": 0,
+            "bb": 2,
+            "so": 3
+          }
+        ]
+      }
+    },
+    {
+      "sport": "softball",
+      "game": {
+        "source_event_id": "cne:softball:70936",
+        "date": "2026-03-21",
+        "away_team_name": "Johnson & Wales University (RI)",
+        "home_team_name": "Wentworth Institute of Technology",
+        "game_time": "11:00 A.M.",
+        "away_score": 7,
+        "home_score": 1,
+        "status": "FINAL",
+        "box_score_url": "https://cnesports.org/boxscore.aspx?id=JcLFfL9RUu0H5ystoOMbjSUNVivILU8h0OF5jclRyz0gOdmGkJchjj5KinseIg1AGO7jF8GesvfsCxeyD%2FhXL6ndF%2F11V%2BziB2DysZ1mPcNsl1n%2FoMYIHfHi9hIsF4v%2Bt%2F5ujyBgF8PLqOLxgA3ZX%2FicnqPjJqFhFqzV82DmwjQ%3D&path=softball",
+        "game_number": 1,
+        "sport": "softball",
+        "source_url": "https://cnesports.org/calendar.aspx?path=softball",
+        "source_timezone": "",
+        "start_time_utc": "2026-03-21 15:00:00+00:00",
+        "source_details": {
+          "event_id": "70936",
+          "event_status": "O",
+          "result_status": "L",
+          "result_text": "L 1-7",
+          "local_datetime": "2026-03-21T11:00:00",
+          "utc_datetime": "2026-03-21T15:00:00",
+          "location_indicator": "H",
+          "neutral_hometeam": null,
+          "tba": false,
+          "all_day": false,
+          "display_fixture_key": "v1:03067f909a9083b03c51f43b54af06d713a0f2041c34caef3e27f90ba54d1a68"
+        },
+        "away_source": {
+          "aliases": [
+            "Johnson & Wales University",
+            "Johnson & Wales"
+          ],
+          "logo_url": "https://cnesports.org/images/logos/JWU WIldcat head cutout1.png",
+          "athletics_url": "https://providence.jwuathletics.com/"
+        },
+        "home_source": {
+          "aliases": [
+            "Wentworth Institute of Technology",
+            "Wentworth"
+          ],
+          "logo_url": "https://cnesports.org/images/logos/Westworth.png",
+          "athletics_url": "https://www.wentworthathletics.com/landing/index"
+        }
+      },
+      "teams": {
+        "Wentworth Institute of Technology": [
+          "Wentworth Institute of Technology",
+          "Wentworth"
+        ],
+        "Johnson & Wales University (RI)": [
+          "Johnson & Wales University",
+          "Johnson & Wales"
+        ]
+      },
+      "status": "passed",
+      "hitting": 25,
+      "pitching": 3,
+      "published": {
+        "hitting": [
+          {
+            "ab": 30,
+            "runs": 7,
+            "hits": 11,
+            "rbi": 7,
+            "bb": 7,
+            "so": 5
+          },
+          {
+            "ab": 26,
+            "runs": 1,
+            "hits": 4,
+            "rbi": 1,
+            "bb": 1,
+            "so": 3
+          }
+        ],
+        "pitching": [
+          {
+            "hits": 4,
+            "runs": 1,
+            "er": 0,
+            "bb": 1,
+            "so": 3
+          },
+          {
+            "hits": 11,
+            "runs": 7,
+            "er": 7,
+            "bb": 7,
+            "so": 5
+          }
+        ]
+      }
+    },
+    {
+      "sport": "softball",
+      "game": {
+        "source_event_id": "cne:softball:71128",
+        "date": "2026-03-21",
+        "away_team_name": "Suffolk University",
+        "home_team_name": "Nichols College",
+        "game_time": "12:00 P.M.",
+        "away_score": 0,
+        "home_score": 7,
+        "status": "FINAL",
+        "box_score_url": "https://cnesports.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPPaQ4mXfMK81EtXSKqiFYwc%2B%2Bbb1uqbNzcuNpCtFveRbDCOP9ejZQ9AENIGcVv0YnzcBiCMHSJPF23UmlE8L%2Fqhq59baW%2FdOKtRhkp3M7WQpfgDGKVvjV2rFAeB9LIEMo&path=softball",
+        "game_number": 1,
+        "sport": "softball",
+        "source_url": "https://cnesports.org/calendar.aspx?path=softball",
+        "source_timezone": "ET",
+        "start_time_utc": "2026-03-21 16:00:00+00:00",
+        "source_details": {
+          "event_id": "71129",
+          "event_status": "O",
+          "result_status": "W",
+          "result_text": "W 7-0",
+          "local_datetime": "2026-03-21T12:00:00",
+          "utc_datetime": "2026-03-21T16:00:00",
+          "location_indicator": "H",
+          "neutral_hometeam": null,
+          "tba": false,
+          "all_day": false,
+          "display_fixture_key": "v1:168cc4f75a0d88fa3db50e59d88eb04977a7282b99ee2cec971c75c0246096da"
+        },
+        "away_source": {
+          "aliases": [
+            "Suffolk University"
+          ],
+          "logo_url": "https://cnesports.org/images/logos/Suffolk-Rams.png",
+          "athletics_url": "https://www.gosuffolkrams.com/landing/index"
+        },
+        "home_source": {
+          "aliases": [
+            "Nichols College"
+          ],
+          "logo_url": "https://cnesports.org/images/logos/Nichols.png",
+          "athletics_url": "http://www.nicholsathletics.com/"
+        }
+      },
+      "teams": {
+        "Nichols College": [
+          "Nichols College"
+        ],
+        "Suffolk University": [
+          "Suffolk University"
+        ]
+      },
+      "status": "passed",
+      "hitting": 21,
+      "pitching": 2,
+      "published": {
+        "hitting": [
+          {
+            "ab": 26,
+            "runs": 0,
+            "hits": 5,
+            "rbi": 0,
+            "bb": 1,
+            "so": 1
+          },
+          {
+            "ab": 26,
+            "runs": 7,
+            "hits": 11,
+            "rbi": 6,
+            "bb": 5,
+            "so": 5
+          }
+        ],
+        "pitching": [
+          {
+            "hits": 11,
+            "runs": 7,
+            "er": 6,
+            "bb": 5,
+            "so": 5
+          },
+          {
+            "hits": 5,
+            "runs": 0,
+            "er": 0,
+            "bb": 1,
+            "so": 1
+          }
+        ]
+      }
+    }
+  ]
+}
