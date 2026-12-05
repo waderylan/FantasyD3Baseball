@@ -1,6 +1,7 @@
 """Local operator controls; source HTTP is performed only by the worker."""
 import datetime
 import ipaddress
+import json
 from functools import wraps
 
 from django.conf import settings
@@ -55,10 +56,37 @@ def setup_initial(run):
             'roster_size': run.config.get('roster_size', 18)}
 
 
+def display_actions(items):
+    rows = list(items)
+    for row in rows:
+        row.display_kind = row.kind.replace('_', ' ').replace(':', ' ').capitalize()
+    return rows
+
+
+def source_progress(run):
+    workspace = require_simulation_instance()
+    path = workspace / 'artifacts' / f'run-{run.pk}' / 'sources' / 'progress.json'
+    try:
+        if path.is_symlink() or workspace not in path.resolve().parents:
+            return {}
+        with path.open('rb') as stream:
+            content = stream.read(4097)
+        if len(content) > 4096:
+            return {}
+        data = json.loads(content)
+        if not isinstance(data, dict):
+            return {}
+        return {'stage': str(data.get('current_stage', ''))[:160],
+                'status': str(data.get('status', ''))[:24],
+                'requests': max(0, int(data.get('request_count', 0)))}
+    except (OSError, ValueError, TypeError):
+        return {}
+
+
 def context(run, *, setup_form=None):
     days = Paginator(run.days.order_by('-date'), 30)
     upcoming = next_date(run)
-    active = run.status in {'bootstrap', 'running'}
+    active = run.status in {'bootstrap', 'running'} or bool(run.lease_token)
     can_continue = run.status == 'ready' or (run.status == 'partial' and run.config.get('allow_partial_sources'))
     queued = bool(can_continue and run.requested_until and upcoming <= run.requested_until and not run.pause_requested)
     return {'run': run, 'setup_form': setup_form or SetupForm(initial=setup_initial(run), season=run.season),
@@ -74,7 +102,8 @@ def context(run, *, setup_form=None):
         'days_paginator': days,
         'leagues': League.objects.prefetch_related('teams').order_by('sport', 'pk'),
         'actors': get_user_model().objects.filter(is_active=True).order_by('username'),
-        'actions': run.actions.select_related('actor', 'league').order_by('-pk')[:30],
+        'actions': display_actions(run.actions.select_related('actor', 'league').order_by('-pk')[:30]),
+        'source_progress': source_progress(run),
         'wall_now': timezone.now()}
 
 
@@ -167,7 +196,7 @@ def view_as(request, run):
 @require_GET
 def day_detail(request, run, day_id):
     day = get_object_or_404(Day, run=run, pk=day_id)
-    actions = run.actions.filter(date=day.date).select_related('actor', 'league').order_by('pk')
+    actions = display_actions(run.actions.filter(date=day.date).select_related('actor', 'league').order_by('pk'))
     return render(request, 'simulation/day.html', {'run': run, 'day': day, 'actions': actions})
 
 
