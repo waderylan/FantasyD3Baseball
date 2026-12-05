@@ -1,4 +1,5 @@
 import tempfile
+import json
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -101,6 +102,26 @@ class ScheduleOpponentCommandTests(TestCase):
         self.conference = Conference.objects.create(name='One', slug='one')
         self.team = RealTeam.objects.create(name='Example University', abbreviation='EXAMPLE', sport='baseball', conference=self.conference, roster_url='https://example.edu/sports/baseball/roster/2026')
         ConferenceMembership.objects.create(team=self.team, conference=self.conference, season=2026, sport='baseball')
+
+    def test_native_presto_conference_uses_the_requested_academic_year_and_cached_parser(self):
+        from .sources import read_capture
+        root = Path(__file__).parent/'source_fixtures/sunyac2026'
+        manifest = json.loads((root/'manifest.json').read_text(encoding='utf-8'))
+        source = manifest['evidence']['baseball_calendar']
+        content, _ = read_capture(root/source['capture'])
+        self.conference.adapter = 'presto'
+        self.conference.calendar_url = 'https://sunyacsports.com/sports/bsb/{academic_season}/schedule'
+        self.conference.save()
+        def fetch(url, **kwargs):
+            return content if 'sunyacsports.com' in url else HTML
+        with tempfile.TemporaryDirectory() as directory, patch('league.opponent_discovery.cached_fetch', side_effect=fetch) as transport:
+            report = discover_schedule_opponents(season=2026, sport='baseball', capture_dir=directory, offline=True, workers=1)
+        conference = next(row for row in report['sources'] if row['kind'] == 'conference')
+        self.assertEqual(conference['status'], 'ok')
+        self.assertEqual(len(conference['opponents']), 456)
+        self.assertEqual(conference['source_url'], source['url'])
+        self.assertTrue(all(':presto:' in row['source_event_id'] for row in conference['opponents']))
+        self.assertTrue(all(call.kwargs['offline'] for call in transport.call_args_list))
 
     @patch('league.opponent_discovery.cached_fetch', return_value=HTML)
     def test_annual_scope_read_only_and_explicit_source_failure(self, fetch):

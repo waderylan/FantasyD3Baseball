@@ -248,15 +248,24 @@ def discover_schedule_opponents(*, season, sport='all', conferences=None, team_i
                         source.update(status='error', error='No calendar games found; coverage is unresolved.')
                     sources.append(source)
                     continue
-                if conference.adapter != 'sidearm' or not url:
+                if conference.adapter not in {'sidearm', 'presto'} or not url:
                     raise SourceError('No supported conference calendar source is configured.')
                 start, end = dt.date(season, 1, 1), dt.date(season, 12, 31)
-                page = cached_fetch(url, capture_dir=capture_dir, offline=offline, refresh=refresh)
-                api = calendar_api_url(page, calendar_url=url, start=start, end=end)
-                body = cached_fetch(api, capture_dir=capture_dir, offline=offline, refresh=refresh)
                 errors = []
-                games = parse_calendar_json(body, conference_slug=conference.slug, source_url=url,
-                                             sport=selected_sport, start=start, end=end, errors=errors)
+                if conference.adapter == 'presto':
+                    from .presto_calendar import calendar_url, parse_presto_calendar
+                    url = calendar_url(url, season)
+                    source['source_url'] = url
+                    api = url
+                    body = cached_fetch(url, capture_dir=capture_dir, offline=offline, refresh=refresh)
+                    games = parse_presto_calendar(body, conference_slug=conference.slug, source_url=url,
+                        sport=selected_sport, start=start, end=end, errors=errors)
+                else:
+                    page = cached_fetch(url, capture_dir=capture_dir, offline=offline, refresh=refresh)
+                    api = calendar_api_url(page, calendar_url=url, start=start, end=end)
+                    body = cached_fetch(api, capture_dir=capture_dir, offline=offline, refresh=refresh)
+                    games = parse_calendar_json(body, conference_slug=conference.slug, source_url=url,
+                                                 sport=selected_sport, start=start, end=end, errors=errors)
                 for game in games:
                     for side in ('away', 'home'):
                         if side in game.get('unresolved_sides', []):
