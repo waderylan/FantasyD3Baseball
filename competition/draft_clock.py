@@ -5,6 +5,7 @@ import math
 from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.utils import timezone
+from fantasy_baseball import clock as domain_clock
 
 from . import operations, services
 from .models import Activity, Draft, DraftClock, League, SiteAudit
@@ -19,7 +20,7 @@ def sync_turn(league, draft, *, action, now=None):
     clock = DraftClock.objects.filter(league=league).first()
     if clock is None:
         return
-    now = now or timezone.now()
+    now = now or domain_clock.now()
     seconds = clock.timeout_seconds
     if not enabled(league) or not seconds or draft.status == 'complete':
         clock.deadline = clock.remaining_seconds = None
@@ -68,7 +69,7 @@ def tick_draft(league_id, *, expected_pick, expected_deadline, now=None):
     if league is None:
         return None
     league = services._lock(league)
-    now = now or timezone.now()
+    now = now or domain_clock.now()
     if not enabled(league) or not league.commissioner.is_active:
         transaction.set_rollback(True)
         return None

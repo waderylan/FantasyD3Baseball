@@ -4,6 +4,7 @@ from django.core.exceptions import ValidationError
 from django.db import models
 from django.db.models import Q
 from django.utils import timezone
+from fantasy_baseball import clock as domain_clock
 
 
 class WaiverSettings(models.Model):
@@ -28,7 +29,7 @@ class WaiverRound(models.Model):
     league = models.ForeignKey('competition.League', on_delete=models.CASCADE, related_name='waiver_rounds')
     closes_at = models.DateTimeField()
     mode = models.CharField(max_length=7, choices=WaiverSettings._meta.get_field('mode').choices)
-    created_at = models.DateTimeField(default=timezone.now)
+    created_at = models.DateTimeField(default=domain_clock.now)
     processed_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
@@ -47,7 +48,7 @@ class WaiverClaim(models.Model):
     bid = models.PositiveIntegerField(default=0)
     status = models.CharField(max_length=10, default='pending', choices=[('pending', 'Pending'), ('succeeded', 'Added'), ('failed', 'Failed'), ('cancelled', 'Cancelled')])
     reason = models.CharField(max_length=300, blank=True)
-    created_at = models.DateTimeField(default=timezone.now)
+    created_at = models.DateTimeField(default=domain_clock.now)
     resolved_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:

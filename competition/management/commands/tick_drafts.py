@@ -4,6 +4,7 @@ import time
 from django.core.exceptions import ValidationError
 from django.core.management.base import BaseCommand, CommandError
 from django.utils import timezone
+from fantasy_baseball import clock as domain_clock
 
 from competition.draft_clock import tick_draft
 from competition.models import DraftClock
@@ -22,7 +23,7 @@ class Command(BaseCommand):
             raise CommandError('Use 1-3600 iterations and an interval of 0.1-30 seconds.')
         made, failures = 0, 0
         for iteration in range(options['iterations']):
-            clocks = DraftClock.objects.filter(timeout_seconds__gt=0, deadline__lte=timezone.now(), league__draft__status='live')
+            clocks = DraftClock.objects.filter(timeout_seconds__gt=0, deadline__lte=domain_clock.now(), league__draft__status='live')
             if options['league']:
                 clocks = clocks.filter(league_id__in=options['league'])
             # Finish the read before a timer transaction acquires a write lock.

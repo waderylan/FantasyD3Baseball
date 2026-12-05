@@ -10,6 +10,7 @@ from django.core.validators import URLValidator
 from django.db import models, transaction
 from django.db.models import Q
 from django.utils import timezone
+from fantasy_baseball import clock as domain_clock
 
 
 def validate_source_url(value):
@@ -49,7 +50,7 @@ class CatalogIssue(models.Model):
     reviewed_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True, related_name='reviewed_catalog_issues')
     resolution = models.TextField(max_length=2000, blank=True)
     reviewed_at = models.DateTimeField(null=True, blank=True)
-    created_at = models.DateTimeField(default=timezone.now)
+    created_at = models.DateTimeField(default=domain_clock.now)
     fingerprint = models.CharField(max_length=64, editable=False)
 
     class Meta:
@@ -110,7 +111,7 @@ def review_catalog_issue(issue, *, actor, status, note):
         raise ValidationError('This issue is no longer pending.')
     before = {'issue_id': issue.pk, 'status': issue.status}
     issue.status, issue.resolution = status, note
-    issue.reviewed_by, issue.reviewed_at = actor, timezone.now()
+    issue.reviewed_by, issue.reviewed_at = actor, domain_clock.now()
     issue.save(update_fields=['status', 'resolution', 'reviewed_by', 'reviewed_at'])
     # Keep the report and review private; do not copy either into league activity.
     from .models import SiteAudit

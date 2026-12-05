@@ -5,6 +5,7 @@ from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
 from django.urls import reverse
 from django.utils import timezone
+from fantasy_baseball import clock as domain_clock
 
 from . import operations, services
 from .community_models import Announcement, Notification, NotificationPreference
@@ -73,7 +74,7 @@ def mark_read(league, *, actor, notification_id=None):
             raise PermissionDenied('Notification not found.')
         items = items.filter(pk=notification_id)
     # No joined updates: ownership was checked above while holding the league lock.
-    return Notification.objects.filter(pk__in=items.values('pk'), read_at__isnull=True).update(read_at=timezone.now())
+    return Notification.objects.filter(pk__in=items.values('pk'), read_at__isnull=True).update(read_at=domain_clock.now())
 
 
 @transaction.atomic
@@ -110,7 +111,7 @@ def lineup_reminders(league, *, now=None, hours=24):
     league = services._lock(league)
     if type(hours) is not int or not 1 <= hours <= 168:
         raise ValidationError('Reminder window must be 1-168 hours.')
-    now = timezone.now() if now is None else now
+    now = domain_clock.now() if now is None else now
     if timezone.is_naive(now):
         raise ValidationError('Reminder time must include a timezone.')
     if league.status != 'active' or not league.commissioner.is_active or not _enabled(league):
@@ -118,8 +119,8 @@ def lineup_reminders(league, *, now=None, hours=24):
         return 0
     until = now + datetime.timedelta(hours=hours)
     count = 0
-    weeks = league.weeks.filter(locked_at__isnull=True, start_date__gte=timezone.localdate(now),
-                               start_date__lte=timezone.localdate(until))
+    weeks = league.weeks.filter(locked_at__isnull=True, start_date__gte=domain_clock.localdate(now),
+                               start_date__lte=domain_clock.localdate(until))
     for week in weeks:
         deadline = services._boundary(week)
         if not now < deadline <= until:

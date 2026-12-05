@@ -3,6 +3,7 @@ from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
 from django.db.models import Exists, OuterRef
 from django.utils import timezone
+from fantasy_baseball import clock as domain_clock
 
 from . import operations, services
 from .community_models import TradeListing, TradeNeed
@@ -39,7 +40,7 @@ def list_player(team, player, *, actor, note=''):
     if not isinstance(note, str) or len(note.strip()) > 280:
         raise ValidationError('Trade notes must be 280 characters or fewer.')
     listing, _ = TradeListing.objects.update_or_create(team=team, player=player,
-        defaults={'league': league, 'note': note.strip(), 'active': True, 'updated_at': timezone.now()})
+        defaults={'league': league, 'note': note.strip(), 'active': True, 'updated_at': domain_clock.now()})
     Activity.objects.create(league=league, team=team, actor=actor, kind='trade_listing',
         description=f'{team.name} listed {player.first_name} {player.last_name} on the trade block.')
     return listing
@@ -67,4 +68,4 @@ def update_needs(team, *, actor, positions, note=''):
     if not isinstance(note, str) or len(note.strip()) > 280:
         raise ValidationError('Trade notes must be 280 characters or fewer.')
     return TradeNeed.objects.update_or_create(team=team,
-        defaults={'positions': positions, 'note': note.strip(), 'updated_at': timezone.now()})[0]
+        defaults={'positions': positions, 'note': note.strip(), 'updated_at': domain_clock.now()})[0]

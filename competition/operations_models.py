@@ -3,6 +3,7 @@ from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils import timezone
+from fantasy_baseball import clock as domain_clock
 
 
 def default_features():
@@ -40,7 +41,7 @@ class SiteAudit(models.Model):
     reason = models.TextField()
     before = models.JSONField(default=dict)
     after = models.JSONField(default=dict)
-    created_at = models.DateTimeField(default=timezone.now)
+    created_at = models.DateTimeField(default=domain_clock.now)
 
     class Meta:
         ordering = ['-created_at', '-pk']

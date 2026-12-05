@@ -15,6 +15,7 @@ from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
+from fantasy_baseball import clock as domain_clock
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST, require_http_methods
 from django.views.decorators.cache import never_cache
@@ -173,7 +174,7 @@ def join(request, token):
 
 @member
 def overview(request, league):
-    today = timezone.localdate()
+    today = domain_clock.localdate()
     week = league.weeks.filter(start_date__lte=today, end_date__gte=today).first()
     upcoming = league.weeks.filter(end_date__gte=today).first()
     return render_league(request, 'overview', teams=league.teams.select_related('owner'), current_week=week,

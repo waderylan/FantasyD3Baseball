@@ -1,4 +1,5 @@
 import datetime
+from fantasy_baseball import clock as domain_clock
 
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
@@ -37,7 +38,7 @@ class LeagueForm(forms.Form):
     name = forms.CharField(max_length=100, label='League name')
     team_name = forms.CharField(max_length=100, label='Your team name')
     sport = forms.ChoiceField(choices=[('baseball', 'Baseball'), ('softball', 'Softball')])
-    season = forms.IntegerField(min_value=2020, max_value=2100, initial=datetime.date.today().year)
+    season = forms.IntegerField(min_value=2020, max_value=2100, initial=domain_clock.current_year)
     conferences = forms.ModelMultipleChoiceField(queryset=Conference.objects.filter(is_sample=False), widget=forms.CheckboxSelectMultiple)
     roster_size = forms.IntegerField(min_value=1, max_value=18, initial=18,
                                     help_text='Up to 18 players: C, 4 IF, 3 OF, DH, 5 P, 4 bench.')

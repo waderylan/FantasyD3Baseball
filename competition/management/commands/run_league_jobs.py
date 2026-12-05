@@ -5,6 +5,7 @@ from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.management.base import BaseCommand, CommandError
 from django.db.models import Q
 from django.utils import timezone
+from fantasy_baseball import clock as domain_clock
 
 from competition.draft_clock import tick_draft
 from competition.models import DraftClock, League
@@ -33,7 +34,7 @@ class Command(BaseCommand):
         totals = {'picks': 0, 'waiver_rounds': 0, 'reminders': 0, 'errors': 0}
         next_reminders = 0
         for iteration in range(options['iterations']):
-            now = timezone.now()
+            now = domain_clock.now()
             clocks = DraftClock.objects.filter(timeout_seconds__gt=0, deadline__lte=now,
                 league__status='drafting', league__draft__status='live',
                 league__policy__features__draft_clock=True, league__commissioner__is_active=True)

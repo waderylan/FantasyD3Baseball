@@ -3,6 +3,7 @@ from django.contrib.auth import get_user_model
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.management.base import BaseCommand, CommandError
 from django.utils import timezone
+from fantasy_baseball import clock as domain_clock
 
 from competition.models import League
 from competition.waivers import pending_round, process_round, process_due_round
@@ -22,7 +23,7 @@ class Command(BaseCommand):
         if options['due_all']:
             if options['league'] or options['actor'] or not 1 <= options['limit'] <= 1000:
                 raise CommandError('Use --due-all with an optional --limit from 1 to 1000.')
-            now = timezone.now()
+            now = domain_clock.now()
             ids = list(WaiverRound.objects.filter(processed_at__isnull=True, closes_at__lte=now).order_by('closes_at', 'pk').values_list('pk', flat=True)[:options['limit']])
             failures = 0
             for round_id in ids:

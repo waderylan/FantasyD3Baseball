@@ -7,6 +7,7 @@ from django.core.paginator import Paginator
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect
 from django.utils import timezone
+from fantasy_baseball import clock as domain_clock
 from django.views.decorators.http import require_POST, require_GET
 
 from . import services, waivers
@@ -39,7 +40,7 @@ def waiver_page(request, league):
         if len(request.GET['player']) > 18 or not request.GET['player'].isascii() or not request.GET['player'].isdigit():
             raise Http404
         selected = get_object_or_404(services.eligible_players(league), pk=request.GET['player'])
-        if request.team and round and round.closes_at > timezone.now():
+        if request.team and round and round.closes_at > domain_clock.now():
             existing = claims.filter(round=round, player=selected).first()
             form = WaiverClaimForm(team=request.team, round=round, initial={'player_id': selected.pk,
                 'bid': existing.bid if existing else 0, 'drop_player': existing.drop_player_id if existing else None})
@@ -49,7 +50,7 @@ def waiver_page(request, league):
         local_deadline=local_deadline, selected_player=selected, claim_form=form, deadline_form=deadline_form,
         page=Paginator(claims, 50).get_page(request.GET.get('page')),
         priorities=WaiverAccount.objects.filter(league=league).select_related('team'),
-        deadline_open=bool(round and round.closes_at > timezone.now()))
+        deadline_open=bool(round and round.closes_at > domain_clock.now()))
 
 
 @require_POST

@@ -7,6 +7,7 @@ from types import SimpleNamespace
 from django.core.exceptions import ValidationError
 from django.db.models import Count
 from django.utils import timezone
+from fantasy_baseball import clock as domain_clock
 
 from league.models import HittingGameLog, PitchingGameLog, RealGame
 from .models import CoachLineup, Lineup, StatOverride, default_scoring
@@ -98,7 +99,7 @@ def coach_point_totals(coaches, league, start_date=None, end_date=None, excluded
 def team_week_breakdown(team, week):
     if team.league_id != week.league_id:
         raise ValidationError('This team and week belong to different leagues.')
-    if week.start_date <= timezone.localdate() and week.locked_at is None:
+    if week.start_date <= domain_clock.localdate() and week.locked_at is None:
         from .services import freeze_week
         freeze_week(week)
         week.refresh_from_db()
@@ -172,7 +173,7 @@ def _frozen_week_totals(league, weeks, team_ids):
 def standings(league):
     records = {team.pk: {'team': team, 'wins': 0, 'losses': 0, 'ties': 0, 'points_for': Decimal('0'), 'points_against': Decimal('0'), 'pct': Decimal('0')}
                for team in league.teams.all()}
-    weeks = list(league.weeks.filter(end_date__lt=timezone.localdate(), playoff_round__isnull=True).prefetch_related('matchups'))
+    weeks = list(league.weeks.filter(end_date__lt=domain_clock.localdate(), playoff_round__isnull=True).prefetch_related('matchups'))
     weeks = [week for week in weeks if any(matchup.home_id in records for matchup in week.matchups.all())]
     for week in weeks:
         if week.locked_at is None:

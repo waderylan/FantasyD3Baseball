@@ -13,6 +13,7 @@ from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import IntegrityError, transaction
 from django.db.models import Count, Exists, F, OuterRef, Q
 from django.utils import timezone
+from fantasy_baseball import clock as domain_clock
 
 from league.models import Coach, Conference, ConferenceMembership, Player
 from .models import (
@@ -194,7 +195,7 @@ def create_invitation(league, *, actor, max_uses=1, days=7):
     _joining_state(league, actor)
     if (max_uses is not None and (type(max_uses) is not int or not 1 <= max_uses <= 100)) or type(days) is not int or not 1 <= days <= 30:
         raise ValidationError('Use a shared link or 1–100 uses, with an expiry of 1–30 days.')
-    return Invitation.objects.create(league=league, created_by=actor, max_uses=max_uses, expires_at=timezone.now() + datetime.timedelta(days=days))
+    return Invitation.objects.create(league=league, created_by=actor, max_uses=max_uses, expires_at=domain_clock.now() + datetime.timedelta(days=days))
 
 
 @transaction.atomic
@@ -222,7 +223,7 @@ def revoke_invitation(invitation, *, actor):
     league = _lock(invitation.league)
     _commissioner(league, actor)
     invitation.refresh_from_db()
-    invitation.expires_at = timezone.now()
+    invitation.expires_at = domain_clock.now()
     invitation.save(update_fields=['expires_at'])
 
 
@@ -294,7 +295,7 @@ def _boundary(week):
 def _freeze(week):
     if week.locked_at is not None:
         return week
-    now = timezone.now()
+    now = domain_clock.now()
     cutoff = min(_boundary(week), now)
     # Interval history prevents a later pickup, drop, or slot change from changing
     # a completed week's lineup. Every team gets explicit empty slots too.
@@ -316,7 +317,7 @@ def _freeze(week):
 
 
 def _freeze_started(league):
-    for week in league.weeks.filter(start_date__lte=timezone.localdate(), locked_at__isnull=True):
+    for week in league.weeks.filter(start_date__lte=domain_clock.localdate(), locked_at__isnull=True):
         _freeze(week)
 
 
@@ -326,7 +327,7 @@ def freeze_week(week, *, actor=None):
     if actor is not None:
         _commissioner(league, actor)
     week.refresh_from_db()
-    if actor is None and week.start_date > timezone.localdate():
+    if actor is None and week.start_date > domain_clock.localdate():
         raise ValidationError('This week has not started.')
     return _freeze(week)
 
@@ -428,7 +429,7 @@ def drop_player(team, player, *, actor):
         entry = team.roster.get(player=player, released_at__isnull=True)
     except RosterEntry.DoesNotExist:
         raise ValidationError('This player is not on this roster.')
-    entry.released_at = timezone.now()
+    entry.released_at = domain_clock.now()
     entry.save(update_fields=['released_at'])
     _activity(league, actor, 'drop', f'{team.name} dropped {player.first_name} {player.last_name}.', team)
 
@@ -455,7 +456,7 @@ def move_player(team, player, slot_type, slot_number, *, actor):
     occupant = team.roster.filter(slot_type=slot_type, slot_number=slot_number, released_at__isnull=True).select_related('player').first()
     if occupant and occupant.player.position not in SLOT_ELIGIBLE[entry.slot_type]:
         raise ValidationError('The player in that slot cannot move to the vacated slot.')
-    moment = timezone.now()
+    moment = domain_clock.now()
     entry.released_at = moment
     entry.save(update_fields=['released_at'])
     if occupant:
@@ -491,7 +492,7 @@ def start_draft(league, *, actor, rounds=None, order=None):
         raise ValidationError('There are not enough players in the selected conferences for this draft.')
     if not _draft_can_finish(league, rounds, team_ids):
         raise ValidationError('The player pool does not have enough players at each position to fill these rosters. Add conferences or reduce the draft rounds.')
-    draft = Draft.objects.create(league=league, status='live', rounds=rounds, order=order, started_at=timezone.now())
+    draft = Draft.objects.create(league=league, status='live', rounds=rounds, order=order, started_at=domain_clock.now())
     league.status = 'drafting'
     league.save(update_fields=['status'])
     from .draft_clock import sync_turn
@@ -646,7 +647,7 @@ def drop_coach(team, coach, *, actor):
     entry = team.coach_roster.filter(coach=coach, released_at__isnull=True).first()
     if not entry:
         raise ValidationError('This coach is not on this team.')
-    entry.released_at = timezone.now()
+    entry.released_at = domain_clock.now()
     entry.save(update_fields=['released_at'])
     _activity(league, actor, 'coach_drop', f'{team.name} dropped {coach}.', team)
 
@@ -709,7 +710,7 @@ def _respond_trade(trade, action, *, actor, commissioner_override=False):
             if entry is None:
                 raise ValidationError('A player is no longer on the expected roster. Cancel this trade.')
             movements.append((entry, new))
-        moment = timezone.now()
+        moment = domain_clock.now()
         # Release the whole exchange before allocation so equal-sized trades
         # between full rosters remain possible and failure rolls back everything.
         for entry, new in movements:
@@ -779,7 +780,7 @@ def review_dispute(dispute, approve, *, actor, note=''):
     dispute.status = 'approved' if approve else 'denied'
     dispute.commissioner_note = note[:4000]
     dispute.reviewed_by = actor
-    dispute.reviewed_at = timezone.now()
+    dispute.reviewed_at = domain_clock.now()
     dispute.save(update_fields=['status', 'commissioner_note', 'reviewed_by', 'reviewed_at'])
     _activity(league, actor, f'dispute_{dispute.status}', f'The commissioner {dispute.status} a statistics correction for {dispute.player.first_name} {dispute.player.last_name}.', dispute.team)
     return dispute

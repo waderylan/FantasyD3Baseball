@@ -2,6 +2,7 @@
 from django.conf import settings
 from django.db import models
 from django.utils import timezone
+from fantasy_baseball import clock as domain_clock
 
 
 class Notification(models.Model):
@@ -13,7 +14,7 @@ class Notification(models.Model):
     title = models.CharField(max_length=160)
     body = models.CharField(max_length=500, blank=True)
     target_path = models.CharField(max_length=255)
-    created_at = models.DateTimeField(default=timezone.now)
+    created_at = models.DateTimeField(default=domain_clock.now)
     read_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
@@ -39,7 +40,7 @@ class Announcement(models.Model):
     author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True)
     title = models.CharField(max_length=120)
     body = models.TextField(max_length=4000)
-    created_at = models.DateTimeField(default=timezone.now)
+    created_at = models.DateTimeField(default=domain_clock.now)
 
     class Meta:
         ordering = ['-created_at', '-pk']
@@ -51,7 +52,7 @@ class TradeListing(models.Model):
     player = models.ForeignKey('league.Player', on_delete=models.CASCADE, related_name='trade_listings')
     note = models.CharField(max_length=280, blank=True)
     active = models.BooleanField(default=True)
-    updated_at = models.DateTimeField(default=timezone.now)
+    updated_at = models.DateTimeField(default=domain_clock.now)
 
     class Meta:
         ordering = ['-updated_at', '-pk']
@@ -62,4 +63,4 @@ class TradeNeed(models.Model):
     team = models.OneToOneField('competition.Team', on_delete=models.CASCADE, related_name='trade_need')
     positions = models.JSONField(default=list)
     note = models.CharField(max_length=280, blank=True)
-    updated_at = models.DateTimeField(default=timezone.now)
+    updated_at = models.DateTimeField(default=domain_clock.now)

@@ -7,6 +7,7 @@ from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.db.models import Q
 from django.utils import timezone
+from fantasy_baseball import clock as domain_clock
 
 
 SLOT_LIMITS = {'C': 1, 'IF': 4, 'OF': 3, 'DH': 1, 'P': 5, 'BN': 4}
@@ -58,7 +59,7 @@ class League(models.Model):
     max_teams = models.PositiveSmallIntegerField(default=12, validators=[MinValueValidator(2), MaxValueValidator(32)])
     scoring = models.JSONField(default=default_scoring, validators=[validate_scoring])
     revision = models.PositiveIntegerField(default=0, editable=False)
-    created_at = models.DateTimeField(default=timezone.now)
+    created_at = models.DateTimeField(default=domain_clock.now)
 
     class Meta:
         ordering = ['name', 'pk']
@@ -74,7 +75,7 @@ class Team(models.Model):
     league = models.ForeignKey(League, on_delete=models.CASCADE, related_name='teams')
     owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name='fantasy_teams')
     name = models.CharField(max_length=100)
-    created_at = models.DateTimeField(default=timezone.now)
+    created_at = models.DateTimeField(default=domain_clock.now)
 
     class Meta:
         ordering = ['name', 'pk']
@@ -92,7 +93,7 @@ class Invitation(models.Model):
     max_uses = models.PositiveSmallIntegerField(default=1, null=True, blank=True)
     uses = models.PositiveSmallIntegerField(default=0)
     created_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
-    created_at = models.DateTimeField(default=timezone.now)
+    created_at = models.DateTimeField(default=domain_clock.now)
 
     class Meta:
         ordering = ['-created_at']
@@ -100,7 +101,7 @@ class Invitation(models.Model):
 
     @property
     def is_valid(self):
-        return self.expires_at > timezone.now() and (self.max_uses is None or self.uses < self.max_uses)
+        return self.expires_at > domain_clock.now() and (self.max_uses is None or self.uses < self.max_uses)
 
 
 class RosterEntry(models.Model):
@@ -109,7 +110,7 @@ class RosterEntry(models.Model):
     player = models.ForeignKey('league.Player', on_delete=models.PROTECT, related_name='competition_rosters')
     slot_type = models.CharField(max_length=3, choices=SLOT_CHOICES)
     slot_number = models.PositiveSmallIntegerField(default=1)
-    acquired_at = models.DateTimeField(default=timezone.now)
+    acquired_at = models.DateTimeField(default=domain_clock.now)
     released_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
@@ -160,7 +161,7 @@ class DraftPick(models.Model):
     round_number = models.PositiveSmallIntegerField()
     team = models.ForeignKey(Team, on_delete=models.PROTECT, related_name='draft_picks')
     player = models.ForeignKey('league.Player', on_delete=models.PROTECT, related_name='competition_draft_picks')
-    created_at = models.DateTimeField(default=timezone.now)
+    created_at = models.DateTimeField(default=domain_clock.now)
 
     class Meta:
         ordering = ['number']
@@ -217,7 +218,7 @@ class Activity(models.Model):
     actor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True)
     kind = models.CharField(max_length=30)
     description = models.TextField()
-    created_at = models.DateTimeField(default=timezone.now)
+    created_at = models.DateTimeField(default=domain_clock.now)
 
     class Meta:
         ordering = ['-created_at', '-pk']
@@ -229,7 +230,7 @@ class Trade(models.Model):
     sender = models.ForeignKey(Team, on_delete=models.CASCADE, related_name='sent_trades')
     receiver = models.ForeignKey(Team, on_delete=models.CASCADE, related_name='received_trades')
     status = models.CharField(max_length=10, choices=STATUS_CHOICES, default='pending')
-    created_at = models.DateTimeField(default=timezone.now)
+    created_at = models.DateTimeField(default=domain_clock.now)
 
     class Meta:
         ordering = ['-created_at']
@@ -257,7 +258,7 @@ class StatDispute(models.Model):
     commissioner_note = models.TextField(blank=True)
     reviewed_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True)
     reviewed_at = models.DateTimeField(null=True, blank=True)
-    created_at = models.DateTimeField(default=timezone.now)
+    created_at = models.DateTimeField(default=domain_clock.now)
 
     class Meta:
         ordering = ['-created_at']
@@ -279,7 +280,7 @@ class CoachRosterEntry(models.Model):
     league = models.ForeignKey(League, on_delete=models.CASCADE, related_name='coach_roster_entries')
     team = models.ForeignKey(Team, on_delete=models.CASCADE, related_name='coach_roster')
     coach = models.ForeignKey('league.Coach', on_delete=models.PROTECT, related_name='competition_rosters')
-    acquired_at = models.DateTimeField(default=timezone.now)
+    acquired_at = models.DateTimeField(default=domain_clock.now)
     released_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:

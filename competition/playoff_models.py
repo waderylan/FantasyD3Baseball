@@ -3,6 +3,7 @@ from django.core.exceptions import ValidationError
 from django.db import models
 from django.db.models import Q
 from django.utils import timezone
+from fantasy_baseball import clock as domain_clock
 
 
 TIEBREAKERS = [('points_for', 'Points scored'), ('head_to_head', 'Head-to-head percentage'),
@@ -49,7 +50,7 @@ class PlayoffTournament(models.Model):
     standings_snapshot = models.JSONField(default=list)
     rules = models.JSONField(default=dict)
     champion = models.ForeignKey('competition.Team', on_delete=models.PROTECT, null=True, blank=True, related_name='+')
-    created_at = models.DateTimeField(default=timezone.now)
+    created_at = models.DateTimeField(default=domain_clock.now)
     completed_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:

@@ -4,6 +4,7 @@ from collections import defaultdict
 from django.db.models import Count, Q
 from django.shortcuts import redirect, render
 from django.utils import timezone
+from fantasy_baseball import clock as domain_clock
 from django.views.decorators.http import require_safe
 
 from league.models import ConferenceMembership, Player, RealGame
@@ -20,7 +21,7 @@ def catalog_coverage(params):
     memberships = ConferenceMembership.objects.filter(sport=sport, team__sport=sport, conference__is_sample=False)
     seasons = sorted(set(memberships.values_list('season', flat=True)) |
                      set(Player.objects.filter(real_team__sport=sport, real_team__conference__is_sample=False).values_list('season', flat=True)), reverse=True)
-    default_season = seasons[0] if seasons else timezone.localdate().year
+    default_season = seasons[0] if seasons else domain_clock.localdate().year
     raw_season = params.get('season', '')
     season = int(raw_season) if (raw_season.isascii() and raw_season.isdigit() and
                                 len(raw_season) == 4 and 2000 <= int(raw_season) <= 2100) else default_season

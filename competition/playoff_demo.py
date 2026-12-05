@@ -4,6 +4,7 @@ import datetime as dt
 from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.utils import timezone
+from fantasy_baseball import clock as domain_clock
 
 from .demo import is_demo_league
 from .models import Week
@@ -23,7 +24,7 @@ def seed_sample_playoffs(league):
     if existing:
         return existing
     last = league.weeks.filter(matchups__isnull=False).distinct().order_by('-number').first()
-    if last is None or last.end_date >= timezone.localdate():
+    if last is None or last.end_date >= domain_clock.localdate():
         return None
     if league.teams.count() != 4 or league.weeks.filter(number__gt=last.number).exists():
         raise ValidationError('The sample bracket requires four teams and a completed regular schedule.')

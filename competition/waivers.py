@@ -6,6 +6,7 @@ from django.contrib.auth import get_user_model
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
 from django.utils import timezone
+from fantasy_baseball import clock as domain_clock
 
 from . import services
 from .models import RosterEntry, Team, SiteAudit
@@ -55,7 +56,7 @@ def open_round(league, *, actor, closes_at, mode='rolling', initial_budget=100, 
         ZoneInfo(timezone_name)
     except (ZoneInfoNotFoundError, ValueError, TypeError):
         raise ValidationError('Enter a valid IANA timezone, such as America/New_York.')
-    if not hasattr(closes_at, 'utcoffset') or timezone.is_naive(closes_at) or closes_at <= timezone.now():
+    if not hasattr(closes_at, 'utcoffset') or timezone.is_naive(closes_at) or closes_at <= domain_clock.now():
         raise ValidationError('Choose a future deadline with a timezone.')
     if pending_round(league):
         raise ValidationError('Process or cancel the current deadline before opening another.')
@@ -89,7 +90,7 @@ def submit_claim(team, player, *, actor, bid=0, drop_player=None):
     _owner(team, actor)
     _enabled(league, actor)
     round = pending_round(league)
-    if round is None or round.closes_at <= timezone.now():
+    if round is None or round.closes_at <= domain_clock.now():
         raise ValidationError('There is no open waiver deadline.')
     config = WaiverSettings.objects.get(league=league)
     account = _accounts(league, config)[team.pk]
@@ -102,7 +103,7 @@ def submit_claim(team, player, *, actor, bid=0, drop_player=None):
             raise ValidationError('This claim belongs to an earlier owner or has already been resolved.')
         existing.bid, existing.drop_player = bid, drop_player
         existing.status, existing.reason, existing.resolved_at = 'pending', '', None
-        existing.created_at = timezone.now()
+        existing.created_at = domain_clock.now()
         existing.full_clean()
         existing.save(update_fields=['bid', 'drop_player', 'status', 'reason', 'resolved_at', 'created_at'])
         return existing
@@ -122,10 +123,10 @@ def change_claim(claim, *, actor, action):
     claim = WaiverClaim.objects.select_related('round', 'team__league').get(pk=claim.pk, league=league)
     _owner(claim.team, actor)
     _enabled(league, actor)
-    if claim.submitted_by_id != actor.pk or claim.status != 'pending' or claim.round.processed_at or claim.round.closes_at <= timezone.now():
+    if claim.submitted_by_id != actor.pk or claim.status != 'pending' or claim.round.processed_at or claim.round.closes_at <= domain_clock.now():
         raise ValidationError('This claim can no longer be changed.')
     if action == 'cancel':
-        claim.status, claim.reason, claim.resolved_at = 'cancelled', 'Cancelled by the owner.', timezone.now()
+        claim.status, claim.reason, claim.resolved_at = 'cancelled', 'Cancelled by the owner.', domain_clock.now()
         claim.save(update_fields=['status', 'reason', 'resolved_at'])
     elif action in {'up', 'down'}:
         peers = list(claim.round.claims.filter(team=claim.team, status='pending').order_by('rank', 'pk'))
@@ -144,7 +145,7 @@ def change_claim(claim, *, actor, action):
 
 def cancel_pending_waivers(league, reason='Waivers were disabled.'):
     """Called under the league mutation lock when its policy is disabled."""
-    now = timezone.now()
+    now = domain_clock.now()
     WaiverClaim.objects.filter(league=league, status='pending').update(status='cancelled', reason=reason, resolved_at=now)
     WaiverRound.objects.filter(league=league, processed_at__isnull=True).update(processed_at=now)
 
@@ -157,7 +158,7 @@ def cancel_round(round, *, actor, reason='Cancelled the waiver deadline.'):
     round = WaiverRound.objects.get(pk=round.pk, league=league)
     if round.processed_at:
         return
-    now = timezone.now()
+    now = domain_clock.now()
     round.claims.filter(status='pending').update(status='cancelled', reason=reason, resolved_at=now)
     round.processed_at = now
     round.save(update_fields=['processed_at'])
@@ -172,15 +173,15 @@ def process_round(round, *, actor):
     round = WaiverRound.objects.get(pk=round.pk, league=league)
     if round.processed_at:
         return {'succeeded': 0, 'failed': 0, 'already_processed': True}
-    if round.closes_at > timezone.now():
+    if round.closes_at > domain_clock.now():
         raise ValidationError('This waiver deadline has not passed.')
-    return _execute_round(league, round, actor=actor, now=timezone.now())
+    return _execute_round(league, round, actor=actor, now=domain_clock.now())
 
 
 @transaction.atomic
 def process_due_round(round_id, *, now=None):
     """System entry point: no manager is impersonated and all state is fresh."""
-    now = now or timezone.now()
+    now = now or domain_clock.now()
     if not hasattr(now, 'utcoffset') or timezone.is_naive(now):
         raise ValidationError('The processing time must include a timezone.')
     candidate = WaiverRound.objects.select_related('league').filter(pk=round_id).first()

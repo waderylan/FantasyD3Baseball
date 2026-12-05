@@ -6,6 +6,7 @@ from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
 from django.db.models import Q
 from django.utils import timezone
+from fantasy_baseball import clock as domain_clock
 
 from .models import (Activity, CoachRosterEntry, Draft, DraftPick, Invitation,
                      League, LeaguePolicy, Lineup, Matchup, RosterEntry, SiteAudit,
@@ -73,7 +74,7 @@ def update_policy(league, *, actor, roster_locked, features, reason):
     if policy.features.get('coaches', True) and not features['coaches']:
         services._freeze_started(league)
         released_coaches = list(CoachRosterEntry.objects.filter(league=league, released_at__isnull=True).values_list('pk', flat=True))
-        CoachRosterEntry.objects.filter(pk__in=released_coaches).update(released_at=timezone.now())
+        CoachRosterEntry.objects.filter(pk__in=released_coaches).update(released_at=domain_clock.now())
         before['released_coach_entries'] = released_coaches
     policy.roster_locked, policy.features = roster_locked, features
     policy.save(update_fields=['roster_locked', 'features'])
@@ -163,7 +164,7 @@ def reassign_team(team, owner, *, actor, reason):
         from .waiver_models import WaiverClaim
         from .preparation import DraftQueueItem
         WaiverClaim.objects.filter(league=league, team=team, status='pending').update(
-            status='cancelled', reason='Team manager changed.', resolved_at=timezone.now())
+            status='cancelled', reason='Team manager changed.', resolved_at=domain_clock.now())
         DraftQueueItem.objects.filter(team=team).delete()
         from .notifications import draft_turn, trade_event
         draft = Draft.objects.filter(league=league, status='live').first()
@@ -200,7 +201,7 @@ def undo_pick(league, *, actor, expected_pick, reason):
     draft = Draft.objects.select_for_update().filter(league=league).first()
     if type(expected_pick) is not int or draft is None or draft.current_pick != expected_pick or draft.status not in {'live', 'paused', 'complete'}:
         raise ValidationError('Refresh the draft before undoing a pick.')
-    if league.weeks.filter(Q(locked_at__isnull=False) | Q(start_date__lte=timezone.localdate())).exists():
+    if league.weeks.filter(Q(locked_at__isnull=False) | Q(start_date__lte=domain_clock.localdate())).exists():
         raise ValidationError('A scoring week has locked. Picks cannot be undone.')
     pick = draft.picks.order_by('-number').first()
     if pick is None:
@@ -209,7 +210,7 @@ def undo_pick(league, *, actor, expected_pick, reason):
     if entry is None:
         raise ValidationError('This player has moved since the pick. Correct the roster instead.')
     before = {'pick': pick.number, 'team_id': pick.team_id, 'player_id': pick.player_id}
-    entry.released_at = timezone.now()
+    entry.released_at = domain_clock.now()
     entry.save(update_fields=['released_at'])
     draft.current_pick, draft.status = pick.number, 'paused'
     draft.save(update_fields=['current_pick', 'status'])
@@ -245,7 +246,7 @@ def reset_competition(league, *, actor, confirmation, reason):
     league.weeks.all().delete()
     Trade.objects.filter(league=league).delete()
     Draft.objects.filter(league=league).delete()
-    now = timezone.now()
+    now = domain_clock.now()
     league.roster_entries.filter(released_at__isnull=True).update(released_at=now)
     league.coach_roster_entries.filter(released_at__isnull=True).update(released_at=now)
     league.invitations.update(expires_at=now)
@@ -315,7 +316,7 @@ def archive_league(league, archived, *, actor, reason):
     if policy.is_demo or policy.suspended_at:
         raise PermissionDenied('This league cannot be changed.')
     before = {'archived': bool(policy.archived_at)}
-    policy.archived_at = timezone.now() if archived else None
+    policy.archived_at = domain_clock.now() if archived else None
     policy.save(update_fields=['archived_at'])
     _audit(league, actor, 'league_archived' if archived else 'league_unarchived', reason, before, {'archived': archived})
 
@@ -327,11 +328,11 @@ def site_league_control(league, action, *, actor, reason, new_commissioner=None)
     policy, _ = LeaguePolicy.objects.get_or_create(league=league)
     before = {'suspended': bool(policy.suspended_at), 'archived': bool(policy.archived_at), 'commissioner_id': league.commissioner_id}
     if action == 'suspend':
-        policy.suspended_at, policy.suspension_reason = timezone.now(), _reason(reason)
+        policy.suspended_at, policy.suspension_reason = domain_clock.now(), _reason(reason)
     elif action == 'restore':
         policy.suspended_at, policy.suspension_reason = None, ''
     elif action == 'archive':
-        policy.archived_at = timezone.now()
+        policy.archived_at = domain_clock.now()
     elif action == 'unarchive':
         policy.archived_at = None
     elif action == 'recover_commissioner':

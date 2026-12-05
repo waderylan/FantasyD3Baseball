@@ -10,6 +10,7 @@ from django.core.exceptions import ValidationError
 from django.core.serializers.json import DjangoJSONEncoder
 from django.db import transaction
 from django.utils import timezone
+from fantasy_baseball import clock as domain_clock
 
 from . import operations, scoring, services
 from .models import CoachLineup, Lineup, Matchup, Team, Week
@@ -49,7 +50,7 @@ def configure_playoffs(league, *, actor, size, regular_end, start_date, tiebreak
 
 def _seed_groups(league, config):
     weeks = list(league.weeks.filter(number__lte=config.regular_end.number).prefetch_related('matchups'))
-    if not weeks or any(week.end_date >= timezone.localdate() for week in weeks):
+    if not weeks or any(week.end_date >= domain_clock.localdate() for week in weeks):
         raise ValidationError('The regular season must finish before seeding playoffs.')
     if any(week.start_date.year != league.season or week.end_date.year != league.season for week in weeks):
         raise ValidationError('Regular-season weeks must use this league season.')
@@ -144,7 +145,7 @@ def _advance(tournament):
                 if tournament.champion_id and tournament.champion_id != match.winner_id:
                     raise ValidationError('A completed championship cannot be replaced.')
                 if not tournament.champion_id:
-                    tournament.champion_id, tournament.completed_at = match.winner_id, timezone.now()
+                    tournament.champion_id, tournament.completed_at = match.winner_id, domain_clock.now()
                     tournament.save(update_fields=['champion', 'completed_at']); changed += 1
                 continue
             target = following.matches.get(position=(match.position + 1) // 2)
@@ -213,7 +214,7 @@ def process_playoffs(league, *, actor, reason):
     scoring_league = copy(league)
     scoring_league.scoring = tournament.rules['scoring']
     for round in tournament.rounds.select_related('week').order_by('number'):
-        if round.week.end_date >= timezone.localdate():
+        if round.week.end_date >= domain_clock.localdate():
             continue
         pending = list(round.matches.filter(state='pending', home__isnull=False, away__isnull=False).select_related('home', 'away'))
         if not pending:
@@ -225,7 +226,7 @@ def process_playoffs(league, *, actor, reason):
         for match in pending:
             match.home_points = totals[round.week_id, match.home_id]
             match.away_points = totals[round.week_id, match.away_id]
-            match.frozen_at = timezone.now()
+            match.frozen_at = domain_clock.now()
             match.score_snapshot = {'scoring': scoring_league.scoring, 'excluded_dates': round.week.excluded_dates,
                 'coach_lineups': list(CoachLineup.objects.filter(week=round.week, team_id__in=[match.home_id, match.away_id]).values('team_id', 'coach_id', 'coach__real_team_id')),
                 'lineups': list(Lineup.objects.filter(week=round.week, team_id__in=[match.home_id, match.away_id]).exclude(slot_type='BN').values('team_id', 'player_id', 'slot_type', 'slot_number'))}
@@ -256,7 +257,7 @@ def resolve_playoff_tie(league, match, winner, *, actor, reason):
         raise ValidationError('Select a current participating team in this league.')
     if match.state == 'final' and match.resolution_reason and match.winner_id == winner.pk:
         return match
-    if match.state != 'tied' or match.frozen_at is None or match.round.week.end_date >= timezone.localdate():
+    if match.state != 'tied' or match.frozen_at is None or match.round.week.end_date >= domain_clock.localdate():
         raise ValidationError('Only a completed, frozen tied match can be resolved.')
     match.winner, match.state, match.resolution_reason = winner, 'final', reason
     match.full_clean(); match.save(update_fields=['winner', 'state', 'resolution_reason'])
