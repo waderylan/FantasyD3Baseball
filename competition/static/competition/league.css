@@ -16,7 +16,7 @@
 .league-page .lineup-form select { min-width: 5.5rem; width: auto; }
 .league-matchup-score { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--space-6); text-align: center; padding: var(--space-8); }
 .league-matchup-score h2 { font-size: var(--text-lg); margin: 0; }
-.league-matchup-score .score { font-size: clamp(var(--text-title), 5vw, 3.5rem); font-weight: 750; font-variant-numeric: tabular-nums; line-height: 1.2; margin-block: var(--space-3); }
+.league-matchup-score .score { font-size: clamp(var(--text-xl), 5vw, 3.5rem); overflow-wrap: anywhere; font-weight: 750; font-variant-numeric: tabular-nums; line-height: 1.2; margin-block: var(--space-3); }
 .league-versus { color: var(--muted); font-size: var(--text-sm); }
 .league-matchup-lineups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
 .league-section-heading { margin-block-end: var(--space-3); }
