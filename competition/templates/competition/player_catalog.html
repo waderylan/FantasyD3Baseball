@@ -20,7 +20,7 @@
       </div>
     </details>
   </form>
-  <div class="catalog-results-heading"><p class="catalog-result-count" role="status">{{ page.paginator.count|floatformat:'0g' }} player{{ page.paginator.count|pluralize }}</p><p class="muted">{{ form.season.value }} rosters</p></div>
+  <div class="catalog-results-heading"><p class="catalog-result-count" role="status">{{ page.paginator.count|floatformat:'0g' }} player{{ page.paginator.count|pluralize }}</p>{% if form.cleaned_data.season %}<p class="muted">{{ form.cleaned_data.season }} rosters</p>{% endif %}</div>
   <div class="coverage-table-wrap"><table class="coverage-table catalog-table">
     <caption class="sr-only">College player rosters</caption><thead><tr><th scope="col">Player</th><th scope="col">Position</th><th scope="col">School</th><th scope="col">Sport</th><th scope="col">Conference</th><th scope="col" class="number">Year</th></tr></thead>
     <tbody>{% for player in page %}<tr><th scope="row">{% include 'competition/partials/player_identity.html' with player=player player_url='' %}</th><td>{{ player.get_position_display }}</td><td>{% include 'competition/partials/team_identity.html' with team=player.real_team team_url='' %}</td><td>{{ player.real_team.get_sport_display }}</td><td>{{ player.catalog_conference }}</td><td class="number">{{ player.season }}</td></tr>
