@@ -56,7 +56,7 @@ def school_games(team, season, *, excluded_team_ids=None):
         if game.source_url:
             by_url[_url_key(game.source_url)].append(game)
     consumed = set()
-    rows, mirrors = [], {}
+    rows, mirrors, box_mirrors = [], {}, {}
     scheduled = ScheduledGame.objects.filter(sport=team.sport, date__year=season).exclude(
         conference__is_sample=True).exclude(status='REMOVED').order_by('date', 'game_number', 'pk')
     for game in scheduled.iterator(chunk_size=500):
@@ -84,11 +84,6 @@ def school_games(team, season, *, excluded_team_ids=None):
                     and away and home and {item.away_team_id, item.home_team_id} == {away.pk, home.pk}]
         consumed.update(item.pk for item in matching)
         signature = _signature(game, resolve_team=resolve, away=away, home=home) if away and home else None
-        if signature and signature in mirrors:
-            mirrors[signature]['imported'] |= bool(matching)
-            if matching and not mirrors[signature]['imported_game']:
-                mirrors[signature]['imported_game'] = matching[0]
-            continue
         own_score, opponent_score = (game.home_score, game.away_score) if is_home else (game.away_score, game.home_score)
         result = ''
         if game.status == 'FINAL' and own_score is not None and opponent_score is not None:
@@ -101,8 +96,31 @@ def school_games(team, season, *, excluded_team_ids=None):
                'timezone': game.source_timezone, 'own_score': own_score, 'opponent_score': opponent_score,
                'result': result, 'box_score_url': game.box_score_url, 'imported': bool(matching)}
         row['imported_game'] = matching[0] if matching else None
-        rows.append(row)
+        # Sparse historical rows may predate fixture-key metadata. An exact
+        # box-score URL can still establish the same published fixture, but
+        # conflicting status/scores and separate doubleheader ordinals remain.
+        box_key = None
+        box_url = _url_key(game.box_score_url)
+        if box_url and away and home:
+            box_key = (box_url, game.sport, game.date, game.game_number, game.status,
+                       tuple(sorted(((away.pk, game.away_score), (home.pk, game.home_score)))))
+        row['_evidence_rank'] = (bool(signature), bool(game.source_url), bool(game.start_time_utc),
+                                 bool(game.conference_id), bool(game.game_time), bool(game.source_timezone))
+        previous = box_mirrors.get(box_key) if box_key else None
+        if previous is None and signature:
+            previous = mirrors.get(signature)
+        if previous is not None:
+            imported_game = previous['imported_game'] or row['imported_game']
+            imported_flag = previous['imported'] or row['imported']
+            if row['_evidence_rank'] > previous['_evidence_rank']:
+                previous.update(row)
+            previous.update(imported=imported_flag, imported_game=imported_game)
+            row = previous
+        else:
+            rows.append(row)
         if signature:
             mirrors[signature] = row
+        if box_key:
+            box_mirrors[box_key] = row
     missing = [game for game in imported if game.pk not in consumed]
     return rows, missing

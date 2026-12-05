@@ -189,6 +189,45 @@ class CollegeTeamTests(TestCase):
         self.assertEqual(response.context['schedule_page'].paginator.count, 2)
         self.assertEqual([row['game_number'] for row in response.context['schedule_page']], [1, 2])
 
+    def test_same_box_score_sparse_and_rich_rows_choose_published_metadata_in_either_order(self):
+        imported = RealGame.objects.create(date=date(2026, 3, 1), home_team=self.baseball,
+            away_team=self.opponent, source_url='https://school.example/boxscore?id=game%2Fone')
+        for rich_first in (False, True):
+            with self.subTest(rich_first=rich_first):
+                from league.models import ScheduledGame
+                ScheduledGame.objects.all().delete()
+                values = {'status': 'FINAL', 'home_score': 8, 'away_score': 3}
+                sparse = {'conference': None, 'box_score_url': 'https://school.example/boxscore?id=game%2fone',
+                          'game_time': '', 'source_details': {}}
+                rich = {'box_score_url': 'https://school.example/boxscore?id=game%2Fone',
+                        'game_time': '1:00 PM', 'source_timezone': 'America/New_York',
+                        'start_time_utc': datetime(2026, 3, 1, 18, tzinfo=timezone.utc),
+                        'source_url': 'https://conference.example/calendar/2026',
+                        'source_details': {'display_fixture_key': 'v1:' + 'b' * 64}}
+                variants = (rich, sparse) if rich_first else (sparse, rich)
+                for index, variant in enumerate(variants):
+                    self.scheduled(f'publisher-{index}', **values, **variant)
+                response = self.client.get(self.url())
+                rows = list(response.context['schedule_page'])
+                self.assertEqual(len(rows), 1)
+                self.assertEqual((rows[0]['game_time'], rows[0]['timezone']), ('1:00 PM', 'America/New_York'))
+                self.assertEqual(rows[0]['imported_game'].pk, imported.pk)
+                self.assertEqual(response.context['imported_page'].paginator.count, 0)
+
+    def test_shared_box_score_keeps_conflicting_scores_status_and_doubleheader_ordinals(self):
+        box = 'https://school.example/boxscore/one'
+        self.scheduled('final-one', box_score_url=box, status='FINAL', home_score=8, away_score=3)
+        self.scheduled('conflicting-score', box_score_url=box, status='FINAL', home_score=8, away_score=4)
+        self.scheduled('conflicting-status', box_score_url=box, status='POSTPONED', home_score=8, away_score=3)
+        self.scheduled('game-two', box_score_url=box, game_number=2, status='FINAL', home_score=8, away_score=3)
+        RealTeam.objects.create(name='Different opponent', abbreviation='OTHER-OPP', sport='baseball')
+        self.scheduled('different-opponent', away_team_name='Different opponent', box_score_url=box,
+                       status='FINAL', home_score=8, away_score=3)
+        response = self.client.get(self.url())
+        rows = list(response.context['schedule_page'])
+        self.assertEqual(len(rows), 5)
+        self.assertEqual([row['game_number'] for row in rows], [1, 1, 1, 1, 2])
+
     def test_ambiguous_alias_cannot_attach_another_schools_schedule(self):
         self.baseball.aliases.append('Ambiguous College')
         self.baseball.save(update_fields=['aliases'])
