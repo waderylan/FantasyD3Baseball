@@ -7,6 +7,7 @@ import gzip
 import hashlib
 import json
 from collections import defaultdict
+from copy import copy
 from pathlib import Path
 
 from django.contrib.auth import get_user_model
@@ -54,6 +55,7 @@ PRESERVED = {
 
 # Every current reverse FK has an explicit policy. New relations fail closed.
 POLICIES = {
+    'league.playerprofile': (),
     'league.hittinggamelog': ('game_id',),
     'league.pitchinggamelog': ('game_id',),
     'competition.rosterentry': None,
@@ -67,7 +69,7 @@ POLICIES = {
     'competition.tradelisting': ('team_id',),
     'competition.waiverclaim': ('round_id', 'team_id', 'submitted_by_id'),
 }
-DEDUPLICATE = {'league.hittinggamelog', 'league.pitchinggamelog',
+DEDUPLICATE = {'league.hittinggamelog', 'league.pitchinggamelog', 'league.playerprofile',
                'competition.statoverride', 'competition.watchedplayer'}
 LEAGUE_PATHS = {
     'competition.rosterentry': 'league_id',
@@ -125,13 +127,15 @@ def supporting_capture(url):
     return capture
 
 
-def _same_payload(first, second):
-    ignored = {'id', 'player_id', 'entered_at', 'created_at'}
+def _same_payload(first, second, *, include_timestamps=False):
+    ignored = {'id', 'player_id'}
+    if not include_timestamps:
+        ignored.update({'entered_at', 'created_at'})
     return {k: v for k, v in first.items() if k not in ignored} == {
         k: v for k, v in second.items() if k not in ignored}
 
 
-def reference_plan(players, target):
+def reference_plan(players, target, *, target_fields=None):
     """Reject semantic and constraint conflicts before any row is changed."""
     ids = [player.pk for player in players]
     transfers, redundant, conflicts = [], [], []
@@ -143,6 +147,20 @@ def reference_plan(players, target):
             if rows:
                 conflicts.append(f'Unsupported reference model {label}; add a reviewed policy.')
             continue
+        if label == 'league.playerprofile' and rows:
+            from league.profile_storage import PROFILE_FIELDS, validate_player_profile
+            from league.sources import SourceError
+            canonical = copy(target)
+            for key, value in (target_fields or {}).items():
+                setattr(canonical, key, value)
+            for row in rows:
+                values = {key: getattr(row, key) for key in (*PROFILE_FIELDS,
+                    'source_url', 'source_sha256', 'source_fields', 'retrieved_at')}
+                try:
+                    if validate_player_profile(canonical, values, season=canonical.season) is None:
+                        raise SourceError('Profile has no evidenced fields.')
+                except (SourceError, ValidationError) as exc:
+                    conflicts.append(f'Profile {row.pk} is invalid for canonical player {target.pk}: {exc}')
         # Duplicate live ownership is invalid even when slots/teams differ.
         if label == 'competition.rosterentry':
             live = defaultdict(list)
@@ -175,7 +193,9 @@ def reference_plan(players, target):
                     key_fields = None
                 elif row.drop_player_id in ids:
                     conflicts.append(f'Waiver claim {row.pk} would add and drop the same athlete.')
-            key = tuple(getattr(row, key) for key in key_fields) if key_fields else ('pk', row.pk)
+            # An empty key groups the one profile allowed per canonical player.
+            # None retains independent rows for relations without deduplication.
+            key = tuple(getattr(row, key) for key in key_fields) if key_fields is not None else ('pk', row.pk)
             groups[key].append(row)
         for group in groups.values():
             # Prefer the existing canonical reference, otherwise preserve oldest PK.
@@ -184,7 +204,8 @@ def reference_plan(players, target):
             if getattr(keeper, field) != target.pk:
                 transfers.append({'model': label, 'id': keeper.pk, 'field': field})
             for duplicate in group[1:]:
-                if label in DEDUPLICATE and _same_payload(snapshot(keeper), snapshot(duplicate)):
+                if label in DEDUPLICATE and _same_payload(snapshot(keeper), snapshot(duplicate),
+                        include_timestamps=label == 'league.playerprofile'):
                     redundant.append({'model': label, 'row': snapshot(duplicate), 'kept_id': keeper.pk})
                 else:
                     conflicts.append(f'Conflicting {label} records: {keeper.pk}, {duplicate.pk}.')
@@ -236,7 +257,7 @@ def build_plan(*, season, sport, conferences):
             removed = [p for p in named if p.pk != target.pk]
             if not removed and not fields:
                 continue
-            refs = reference_plan(named, target)
+            refs = reference_plan(named, target, target_fields=fields)
             for entry in RosterEntry.objects.filter(player__in=named, released_at__isnull=True):
                 if canonical['position'] not in SLOT_ELIGIBLE.get(entry.slot_type, set()):
                     refs['conflicts'].append(f'Canonical position is ineligible for live roster entry {entry.pk}.')

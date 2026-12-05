@@ -17,7 +17,7 @@ from competition.models import (Draft, DraftPick, DraftQueueItem, League, Lineup
                                 Team, Trade, TradeItem, WatchedPlayer, Week)
 from league.catalog_reconciliation import apply_reconciliation, build_plan, snapshot
 from league.models import (Conference, ConferenceMembership, HittingGameLog,
-                           PitchingGameLog, Player, RealGame, RealTeam)
+                           PitchingGameLog, Player, PlayerProfile, RealGame, RealTeam)
 
 
 class CatalogReconciliationTests(TestCase):
@@ -124,6 +124,91 @@ class CatalogReconciliationTests(TestCase):
         audit = SiteAudit.objects.get(after__canonical_player=self.ben.pk)
         self.assertEqual(audit.before['redundant_rows'][0]['row'], original)
         self.assertEqual(audit.before['redundant_rows'][0]['kept_id'], keep.pk)
+
+    def profile(self, player, **overrides):
+        url = 'https://unionathletics.com/sports/baseball/roster/ben-raphael/18738'
+        if player.real_team_id == self.bard.pk:
+            url = 'https://bardathletics.com/sports/baseball/roster/sergio-hormazabal/7966'
+        values = {'hometown': 'Albany, N.Y.', 'height_inches': '72.50',
+            'source_url': url, 'source_sha256': 'a' * 64,
+            'retrieved_at': datetime.datetime(2026, 12, 4, tzinfo=datetime.timezone.utc),
+            'source_fields': {key: {'source_url': url, 'source_sha256': 'a' * 64,
+                'season': 2026, 'raw_value': value} for key, value in
+                [('hometown', 'Albany, N.Y.'), ('height_inches', '6-0.5')]}}
+        values.update(overrides)
+        return PlayerProfile.objects.create(player=player, **values)
+
+    def test_profile_transfers_from_removed_identity_with_primary_key_and_evidence_preserved(self):
+        profile = self.profile(self.benjamin)
+        before = snapshot(profile)
+        self.apply()
+        profile.refresh_from_db()
+        self.assertEqual(snapshot(profile), {**before, 'player_id': self.ben.pk})
+        self.assertFalse(Player.objects.filter(pk=self.benjamin.pk).exists())
+        audit = SiteAudit.objects.get(after__canonical_player=self.ben.pk)
+        self.assertIn({'model': 'league.playerprofile', 'id': profile.pk, 'field': 'player_id'},
+            audit.after['transfers'])
+
+    def test_profile_on_canonical_identity_does_not_block_reviewed_correction(self):
+        profile = self.profile(self.sergio)
+        before = snapshot(profile)
+        self.assertEqual(self.plan()['conflicts'], [])
+        self.apply()
+        profile.refresh_from_db()
+        self.sergio.refresh_from_db()
+        self.assertEqual(snapshot(profile), before)
+        self.assertEqual(self.sergio.source_id, '7966')
+        self.assertEqual(profile.player_id, self.sergio.pk)
+
+    def test_identical_profiles_keep_canonical_row_and_archive_complete_redundant_evidence(self):
+        duplicate = self.profile(self.benjamin)
+        keep = self.profile(self.ben)
+        original = snapshot(duplicate)
+        self.apply()
+        self.assertFalse(PlayerProfile.objects.filter(pk=duplicate.pk).exists())
+        keep.refresh_from_db()
+        self.assertEqual(keep.player_id, self.ben.pk)
+        audit = SiteAudit.objects.get(after__canonical_player=self.ben.pk)
+        self.assertIn({'model': 'league.playerprofile', 'row': original, 'kept_id': keep.pk},
+            audit.before['redundant_rows'])
+
+    def test_different_profile_facts_or_evidence_stop_every_reconciliation_write(self):
+        for difference in ('hometown', 'height_inches', 'source_fields', 'retrieved_at'):
+            with self.subTest(difference=difference):
+                duplicate = self.profile(self.benjamin)
+                keep = self.profile(self.ben)
+                if difference == 'hometown':
+                    keep.hometown = 'Boston, Mass.'
+                elif difference == 'height_inches':
+                    keep.height_inches = '73.00'
+                elif difference == 'source_fields':
+                    keep.source_fields['hometown']['source_sha256'] = 'b' * 64
+                else:
+                    keep.retrieved_at += datetime.timedelta(seconds=1)
+                keep.save()
+                before_players = list(Player.objects.order_by('pk').values())
+                before_profiles = list(PlayerProfile.objects.order_by('pk').values())
+                self.assertTrue(any('Conflicting league.playerprofile records' in error
+                    for error in self.plan()['conflicts']))
+                with self.assertRaises(ValidationError):
+                    self.apply()
+                self.assertEqual(before_players, list(Player.objects.order_by('pk').values()))
+                self.assertEqual(before_profiles, list(PlayerProfile.objects.order_by('pk').values()))
+                self.assertFalse(SiteAudit.objects.exists())
+                PlayerProfile.objects.filter(pk__in=[duplicate.pk, keep.pk]).delete()
+
+    def test_profile_incompatible_with_canonical_source_scope_blocks_transfer(self):
+        profile = self.profile(self.benjamin)
+        profile.source_fields['hometown']['season'] = 2027
+        profile.save(update_fields=['source_fields'])
+        before = snapshot(profile)
+        self.assertTrue(any('invalid for canonical player' in error for error in self.plan()['conflicts']))
+        with self.assertRaises(ValidationError):
+            self.apply()
+        profile.refresh_from_db()
+        self.assertEqual(snapshot(profile), before)
+        self.assertTrue(Player.objects.filter(pk=self.benjamin.pk).exists())
+        self.assertFalse(SiteAudit.objects.exists())
 
     def test_new_feature_references_keep_claim_bids_and_both_player_roles(self):
         from competition.community_models import TradeListing
