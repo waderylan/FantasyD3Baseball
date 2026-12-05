@@ -1,4 +1,13 @@
 <div class="explore-navigation">
   <nav class="section-nav explore-sections" aria-label="Explore categories">{% for item in mode_links %}<a href="{{ item.url }}"{% if item.current %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor %}</nav>
-  <nav class="segmented-toggle explore-sports" aria-label="Explore sport">{% for item in sport_links %}<a href="{{ item.url }}"{% if item.current %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor %}</nav>
+  <fieldset class="sport-mode explore-sports" data-sport-mode>
+    <legend class="sr-only">Explore sport</legend>
+    {% for item in sport_links %}
+    <label class="sport-mode__option">
+      <input class="sr-only" type="radio" name="explore-sport" value="{{ item.value }}" data-sport-url="{{ item.url }}"{% if item.current %} checked{% endif %}>
+      <span>{{ item.label }}</span>
+    </label>
+    {% endfor %}
+  </fieldset>
+  <noscript><nav aria-label="Sport filters">{% for item in sport_links %}<a href="{{ item.url }}">{{ item.label }}</a> {% endfor %}</nav></noscript>
 </div>

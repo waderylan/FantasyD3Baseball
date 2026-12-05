@@ -1,4 +1,9 @@
 const menus = [...document.querySelectorAll('details[data-menu]')];
+document.querySelectorAll('[data-sport-mode] input[data-sport-url]').forEach(input => {
+  input.addEventListener('change', () => {
+    if (input.checked) window.location.assign(input.dataset.sportUrl);
+  });
+});
 const searchErrors = document.querySelector('[data-error-summary]');
 if (searchErrors) searchErrors.focus();
 menus.forEach(menu => {

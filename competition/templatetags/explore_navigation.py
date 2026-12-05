@@ -65,6 +65,6 @@ def explore_controls(context):
         query.pop('page', None)
         query['sport'] = value
         path = request.path if request else reverse('competition:player_catalog')
-        sport_links.append({'label': label, 'current': params.get('sport', '') == value,
+        sport_links.append({'label': label, 'value': value, 'current': params.get('sport', '') == value,
                             'url': path + '?' + query.urlencode()})
     return {'mode_links': mode_links, 'sport_links': sport_links}

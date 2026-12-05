@@ -7,7 +7,7 @@
 - `app.css` owns the common header, account and league disclosures, footer, and league context. `landing.css`, `catalog.css`, `league.css`, and `simulation/simulator.css` add page layout without declaring another palette or control system. `media.css` reserves portrait/logo space and styles image fallbacks.
 - `theme.js` respects the device preference until a user chooses a theme. The account or Display menu switches theme and stores the choice in that browser. Native source administration shares the preference and token values through `admin-theme.css`.
 - League, team, player, and conference identities are plain links. Main and local navigation use understated text and an underline for the current page; record section links use the shared `section-nav`. Pagination and secondary navigation remain unboxed. Filled blue buttons identify primary actions; secondary form actions use a muted surface. Anchors retain their destinations and normal browser navigation behavior.
-- Explore's All sports / Baseball / Softball filter uses one segmented toggle with a filled selected segment. Each choice retains its filtered URL, keyboard focus, and selected state. The toggle fills the available width on phones.
+- Explore's All sports / Baseball / Softball filter uses a native three-option radio control with a sliding selection indicator. Pointer, touch, and arrow keys change the selected mode and load its compatible filtered URL. Reduced motion disables the slide; a separate link fallback supports browsers without JavaScript. The control fills the available width on phones.
 - Conference search shows Baseball and Softball counts for All sports. Selecting one sport replaces both count columns with Teams for that sport.
 
 ## Navigation and content

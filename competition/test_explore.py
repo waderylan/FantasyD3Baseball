@@ -136,8 +136,8 @@ class ExploreDirectoryTests(TestCase):
         soup = BeautifulSoup(response.content, 'html.parser')
         mode = soup.select_one('.explore-sections a[aria-current="page"]')
         self.assertEqual(mode.get_text(), 'Teams')
-        for link in soup.select('.explore-sections a,.explore-sports a'):
-            query = parse_qs(urlsplit(link['href']).query, keep_blank_values=True)
+        for link in soup.select('.explore-sections a,.explore-sports input'):
+            query = parse_qs(urlsplit(link.get('href') or link['data-sport-url']).query, keep_blank_values=True)
             self.assertEqual(query['season'], ['2026'])
             self.assertEqual(query['q'], ['Transferred'])
             self.assertEqual(query['high_school'], ['Central & North'])
@@ -145,14 +145,14 @@ class ExploreDirectoryTests(TestCase):
             self.assertNotIn('page', query)
         hidden = soup.select_one('input[type="hidden"][name="high_school"]')
         self.assertEqual(hidden['value'], 'Central & North')
-        self.assertEqual(soup.select_one('.explore-sports a[aria-current="page"]').get_text(), 'Baseball')
+        self.assertEqual(soup.select_one('.explore-sports input[checked]')['value'], 'baseball')
 
     def test_sport_changes_drop_only_incompatible_dependent_source_filters(self):
         params = {'season': 2026, 'sport': 'baseball', 'school': self.baseball.pk,
                   'conference': self.b.slug, 'position': 'P', 'high_school': 'Central'}
         response = self.client.get('/explore/teams/', params)
         soup = BeautifulSoup(response.content, 'html.parser')
-        links = {link.get_text(): link['href'] for link in soup.select('.explore-sports a')}
+        links = {label.span.get_text(): label.input['data-sport-url'] for label in soup.select('.sport-mode__option')}
         softball = parse_qs(urlsplit(links['Softball']).query)
         self.assertNotIn('school', softball)
         self.assertNotIn('conference', softball)
@@ -166,7 +166,7 @@ class ExploreDirectoryTests(TestCase):
         ConferenceMembership.objects.create(team=self.opponent_team(), conference=self.b, season=2026, sport='softball')
         response = self.client.get('/explore/teams/', params)
         soup = BeautifulSoup(response.content, 'html.parser')
-        link = next(link['href'] for link in soup.select('.explore-sports a') if link.get_text() == 'Softball')
+        link = soup.select_one('.explore-sports input[value="softball"]')['data-sport-url']
         query = parse_qs(urlsplit(link).query)
         self.assertEqual(query['conference'], [self.b.slug])
         self.assertNotIn('school', query)
