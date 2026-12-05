@@ -89,6 +89,16 @@ class IndependentCheckTests(TestCase):
         self.assertTrue(result['ok'], result)
         self.assertEqual(len(result['source_gaps']), 1)
 
+    def test_source_application_errors_and_failed_status_block(self):
+        for source in ({'status': 'failed', 'errors': []},
+                       {'status': 'partial', 'errors': [{'kind': 'application', 'error': 'Unexpected exception'}]},
+                       {'status': 'partial', 'errors': [{'kind': 'invariant', 'error': 'Future source row'}]}):
+            with self.subTest(source=source):
+                self.run.source_summary = source
+                result = check_run(self.run, self.date)
+                self.assertFalse(result['ok'])
+                self.assertIn('source_application_or_invariant_failure', {item['code'] for item in result['failures']})
+
     def test_missing_due_lock_does_not_write_and_foreign_roster_fails(self):
         self.week.locked_at = None
         self.week.save(update_fields=['locked_at'])

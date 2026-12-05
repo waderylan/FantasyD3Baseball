@@ -87,6 +87,9 @@ def _league_records(league, date):
 def check_run(run, date):
     """Report application invariants separately from incomplete official sources."""
     from competition.scoring import standings
+    from competition.community_models import Notification, NotificationPreference, TradeListing
+    from competition.models import Trade
+    from competition.waiver_models import WaiverClaim
     failures, gaps, summaries, snapshots = [], [], [], {}
 
     def fail(code, **details):
@@ -115,6 +118,18 @@ def check_run(run, date):
         teams = {team.pk: team for team in league.teams.all()}
         if any(team.owner_id not in actor_ids for team in teams.values()):
             fail('foreign_team_owner', league_id=league.pk)
+        owners = {team.owner_id for team in teams.values()} | {league.commissioner_id}
+        if Notification.objects.filter(league=league).exclude(recipient_id__in=owners).exists() or NotificationPreference.objects.filter(league=league).exclude(owner_id__in=owners).exists():
+            fail('notification_recipient_boundary', league_id=league.pk)
+        for trade in Trade.objects.filter(league=league):
+            if trade.sender_id not in teams or trade.receiver_id not in teams:
+                fail('trade_league_boundary', trade_id=trade.pk)
+        for claim in WaiverClaim.objects.filter(league=league).select_related('round', 'team'):
+            if claim.team_id not in teams or claim.round.league_id != league.pk or claim.submitted_by_id != claim.team.owner_id:
+                fail('waiver_owner_boundary', claim_id=claim.pk)
+        for listing in TradeListing.objects.filter(league=league):
+            if listing.team_id not in teams:
+                fail('trade_listing_boundary', listing_id=listing.pk)
         active = list(RosterEntry.objects.filter(league=league, released_at__isnull=True).select_related('player__real_team', 'team'))
         owned, slots, sizes = set(), set(), defaultdict(int)
         for entry in active:
@@ -169,6 +184,8 @@ def check_run(run, date):
         fail('historical_snapshot_removed', week_id=int(key))
     day = run.days.filter(date=date).first()
     source = day.source_summary if day and day.source_summary else run.source_summary
+    if source.get('status') == 'failed' or any(error.get('kind') in ('application', 'invariant') for error in source.get('errors', []) if isinstance(error, dict)):
+        fail('source_application_or_invariant_failure', date=date.isoformat(), source_summary=source)
     if source.get('partial') or source.get('errors') or source.get('failed') or source.get('status') in ('partial', 'failed'):
         gaps.append({'date': date.isoformat(), 'source_summary': source})
     return {'ok': not failures, 'status': 'failed' if failures else 'passed', 'failures': failures,

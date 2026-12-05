@@ -323,7 +323,6 @@ def _active_day(run, league, actors, date, phase):
 
     if phase == 'before' and offset % 7 == 1:
         def open_waivers():
-            deadline = dt.datetime.combine(date, dt.time(18), tzinfo=dt.timezone.utc)
             # The simulation timezone may be west of UTC; 18:00 local is always
             # after the morning phase and before the evening phase.
             from django.utils import timezone
@@ -340,10 +339,13 @@ def _active_day(run, league, actors, date, phase):
                 owner_number = next(i for i, user in enumerate(actors) if user.pk == candidate_team.owner_id)
                 def claim(candidate_team=candidate_team, owner_number=owner_number):
                     occupied = RosterEntry.objects.filter(league=league, released_at__isnull=True).values('player_id')
-                    player = eligible_players(league).exclude(pk__in=occupied).order_by('pk').first()
-                    drop = candidate_team.roster.filter(released_at__isnull=True).order_by('-pk').first()
+                    owned = list(candidate_team.roster.filter(released_at__isnull=True).select_related('player').order_by('-pk'))
+                    free = eligible_players(league).exclude(pk__in=occupied).order_by('pk')
+                    pair = next(((player, drop) for player in free for drop in owned
+                                 if player.position == drop.player.position), None)
+                    player, drop = pair if pair else (None, None)
                     if player is None:
-                        return {'deferred': True, 'reason': 'No verified free agent for a waiver claim.'}
+                        return {'deferred': True, 'reason': 'No position-compatible verified waiver pickup/drop pair.'}
                     response = _post(_client(run, owner_number), reverse('competition:waiver_submit', args=[league.pk]),
                         {'player_id': player.pk, 'bid': 1 + owner_number, 'drop_player': drop.player_id if drop else ''})
                     item = WaiverClaim.objects.filter(round_id=opened['round_id'], team=candidate_team, player=player).first()
@@ -436,6 +438,43 @@ def _active_day(run, league, actors, date, phase):
                 raise AssertionError('Commissioner announcement failed.')
             return {'http_status': response.status_code}
         record('announcement', announce, who=actors[0])
+    elif offset % 7 == 6:
+        def pickup():
+            entry = team.roster.filter(released_at__isnull=True).select_related('player').order_by('-pk').first()
+            occupied = RosterEntry.objects.filter(league=league, released_at__isnull=True).values('player_id')
+            player = (eligible_players(league).exclude(pk__in=occupied).filter(position=entry.player.position)
+                      .order_by('pk').first()) if entry else None
+            if player is None:
+                return {'deferred': True, 'reason': 'No verified position-compatible free agent.'}
+            client = _client(run, manager_number)
+            _post(client, reverse('competition:player_action', args=[league.pk, entry.player_id, 'drop']), {})
+            response = _post(client, reverse('competition:player_action', args=[league.pk, player.pk, 'add']), {})
+            if not team.roster.filter(player=player, released_at__isnull=True).exists():
+                # Raising also rolls back the preceding normal HTTP drop.
+                raise AssertionError('Position-compatible free-agent pickup failed.')
+            return {'dropped_player_id': entry.player_id, 'player_id': player.pk, 'http_status': response.status_code}
+        record('free_agent_pickup', pickup)
+
+    if offset % 14 == 6:
+        def lock_check():
+            subject = teams[1]
+            entry = subject.roster.filter(released_at__isnull=True).first()
+            if entry is None:
+                return {'deferred': True, 'reason': 'No owned roster row to test the lock.'}
+            values = {'action': 'policy', 'reason': 'Check the temporary commissioner roster lock.',
+                      'roster_locked': 'on', **{key: 'on' for key in default_features()}}
+            _post(_client(run, 0), reverse('competition:controls', args=[league.pk]), values)
+            before = list(subject.roster.order_by('pk').values_list('pk', 'released_at'))
+            owner_number = next(i for i, user in enumerate(actors) if user.pk == subject.owner_id)
+            response = _post(_client(run, owner_number), reverse('competition:player_action',
+                args=[league.pk, entry.player_id, 'drop']), {})
+            if before != list(subject.roster.order_by('pk').values_list('pk', 'released_at')):
+                raise AssertionError('A noncommissioner changed ownership under a roster lock.')
+            values.pop('roster_locked')
+            values['reason'] = 'Restore normal roster management after the lock check.'
+            _post(_client(run, 0), reverse('competition:controls', args=[league.pk]), values)
+            return {'expected_denial': True, 'locked_drop_http_status': response.status_code, 'unlocked': True}
+        record('commissioner_roster_lock', lock_check, who=actors[0])
 
     if offset % 7 == 0:
         def boundaries():
@@ -445,8 +484,13 @@ def _active_day(run, league, actors, date, phase):
             forbidden = _client(run, 1).get(reverse('competition:controls', args=[league.pk])).status_code
             csrf = _post(_client(run, manager_number), reverse('competition:team_settings', args=[league.pk]),
                          {'name': 'Untrusted forged rename'}, csrf=False).status_code
-            if private_status != 404 or forbidden != 403 or csrf != 403:
+            current_name = Team.objects.get(pk=team.pk).name
+            foreign = next(other for other in _leagues(run) if other.pk != league.pk).teams.order_by('pk').first()
+            row = team.roster.filter(released_at__isnull=True).first()
+            cross = _post(_client(run, 0), reverse('competition:player_action',
+                args=[league.pk, row.player_id, 'drop']), {'team_id': foreign.pk}).status_code if row else 403
+            if private_status != 404 or forbidden != 403 or csrf != 403 or cross != 403 or current_name == 'Untrusted forged rename':
                 raise AssertionError(f'Privacy/role/CSRF boundary failed: {private_status}/{forbidden}/{csrf}.')
-            return {'expected_denial': True, 'outsider': private_status, 'noncommissioner': forbidden, 'csrf': csrf}
+            return {'expected_denial': True, 'outsider': private_status, 'noncommissioner': forbidden, 'csrf': csrf, 'cross_league_team': cross}
         record('expected_denials', boundaries)
     return results

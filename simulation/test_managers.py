@@ -7,7 +7,7 @@ from django.test import TestCase, override_settings
 
 from fantasy_baseball import clock
 from league.models import Coach, Conference, ConferenceMembership, Player, RealTeam
-from competition.models import Draft, DraftPick, League, RosterEntry
+from competition.models import Draft, DraftPick, League, RosterEntry, SLOT_LIMITS
 from simulation import managers
 from simulation.models import ActionEvent, Run
 
@@ -92,5 +92,32 @@ class ManagerHTTPTests(TestCase):
                     process_due_round(pending.pk)
                 managers.after_day(self.run, date)
         kinds = set(ActionEvent.objects.values_list('kind', flat=True))
-        self.assertTrue({'waiver_claim', 'trade', 'roster_move', 'trade_block', 'announcement'} <= kinds)
+        self.assertTrue({'waiver_claim', 'trade', 'roster_move', 'trade_block', 'announcement',
+                         'free_agent_pickup', 'commissioner_roster_lock'} <= kinds)
+
+    def test_full_roster_claim_uses_compatible_drop_despite_newest_other_position(self):
+        self.run.config.update(roster_size=18, sports=['baseball'])
+        self.run.save(update_fields=['config'])
+        self.bootstrap()
+        league = League.objects.order_by('pk').first()
+        league.status = 'active'
+        league.save(update_fields=['status'])
+        school = RealTeam.objects.filter(sport='baseball').first()
+        # Fixture only: two complete 18-slot rosters, with a newest catcher.
+        pools = {position: [Player.objects.create(real_team=school, season=2026, position=position,
+            first_name='Full', last_name=f'{position}{i}') for i in range(25)] for position in ('C', 'IF', 'OF', 'P')}
+        for team in league.teams.order_by('pk'):
+            for slot, limit in SLOT_LIMITS.items():
+                for number in range(1, limit + 1):
+                    position = 'IF' if slot == 'DH' else 'C' if slot == 'BN' else slot
+                    RosterEntry.objects.create(league=league, team=team, player=pools[position].pop(),
+                                              slot_type=slot, slot_number=number)
+        date = self.run.start_date + dt.timedelta(days=1)
+        with clock.bind(dt.datetime.combine(date, dt.time(8), tzinfo=dt.timezone.utc)):
+            managers._active_day(self.run, league, managers._users(self.run), date, 'before')
+        from competition.waiver_models import WaiverClaim
+        claims = list(WaiverClaim.objects.select_related('player', 'drop_player'))
+        self.assertEqual(len(claims), 2)
+        self.assertTrue(all(claim.player.position == claim.drop_player.position for claim in claims))
+        self.assertEqual(claims[0].player_id, claims[1].player_id)
 
