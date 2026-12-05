@@ -34,7 +34,7 @@
 .research-chart .stat-line { fill: none; stroke: var(--blue); stroke-width: 2.5; stroke-linejoin: round; }
 .research-chart .stat-point { fill: var(--blue); stroke: var(--surface); stroke-width: 2; }
 .research-chart text { fill: var(--muted); font: 12px var(--font-sans); }
-.research-chart a:hover .stat-point,.research-chart a:focus .stat-point { fill: var(--text); stroke-width: 3; }
+.research-chart a:hover .stat-point,.research-chart a:focus .stat-point,.research-chart [tabindex]:focus .stat-point { fill: var(--text); stroke-width: 3; }
 .research-chart-readout { padding-inline: var(--space-4); color: var(--muted); min-height: 1.5em; margin: 0; }
 .research-chart-data { margin-top: var(--space-4); }
 .research-comparison { min-width: 640px; }
