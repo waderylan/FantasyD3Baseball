@@ -67,6 +67,9 @@ input, textarea, select, .form-row { color: var(--text); }
 input, textarea, select { background: var(--surface); border-color: var(--border); }
 .object-tools a, .object-tools a:link, .object-tools a:visited { min-height: var(--control-height); display: inline-flex; align-items: center; border-radius: var(--radius); background-color: var(--button-bg); color: var(--button-fg); font-family: var(--font-sans); letter-spacing: normal; text-transform: none; }
 .object-tools a:hover { background-color: var(--button-hover-bg); }
+#content a.deletelink, #content a.deletelink:link, #content a.deletelink:visited,
+.delete-confirmation #content input[type="submit"] { background: var(--surface); color: var(--danger); border: 1px solid var(--danger); }
+#content a.deletelink:hover, .delete-confirmation #content input[type="submit"]:hover { background: var(--danger-bg); color: var(--danger); }
 #changelist-filter h2 { padding: var(--space-3); }
 #changelist-filter { background: var(--surface); border-inline-start: 1px solid var(--border); }
 #changelist-filter li.selected a { color: var(--text); }
