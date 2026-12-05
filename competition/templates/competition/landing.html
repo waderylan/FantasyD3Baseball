@@ -4,7 +4,7 @@
   <div class="landing-copy">
     <h1 id="hero-title">Fantasy baseball and softball for D3.</h1>
     <p class="page-subtitle">Draft the college players you follow and compete with friends in weekly matchups.</p>
-    <div class="actions"><a class="button" href="{% url 'competition:register' %}">Create an account</a>{% if not request.simulation_run %}<a class="button button-outline" href="/demo/">Explore the demo</a>{% endif %}</div>
+    <div class="actions"><a class="button" href="{% url 'competition:register' %}">Create an account</a>{% if not request.simulation_run %}<a class="action-link" href="/demo/">Explore the demo</a>{% endif %}</div>
     <p class="landing-note">Choose your sport, conferences, and scoring when you create a league.</p>
   </div>
   <aside class="landing-catalog" aria-labelledby="catalog-title">

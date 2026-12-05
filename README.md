@@ -28,7 +28,7 @@ uv run python manage.py createsuperuser --username rwade
 
 Sign in at `/login/`, then open `/site-admin/`. `/admin/` provides source catalog and account administration. Only active superusers can enter either administrator interface.
 
-After signing in, open `/players/` to search sourced college rosters by season, sport, conference, school, position, class, name, hometown, high school, biography, height, or weight. Player buttons open profiles; school buttons open real-world rosters, schedules, and team/player statistics. Imported game buttons open box scores connected to their players and opponents. See [player profiles](docs/PLAYER_PROFILES.md) for source imports and filtering. Fantasy ownership and scoring stay inside each league.
+After signing in, open Explore to search players, teams, or conferences by sport and season. `/players/` retains player filters for conference, school, position, class, name, hometown, high school, biography, height, and weight. Player names and portraits open profiles; school links open real-world rosters, schedules, and team/player statistics. Imported game links open box scores connected to their players and opponents. See [player profiles](docs/PLAYER_PROFILES.md) for source imports and filtering. Fantasy ownership and scoring stay inside each league.
 
 Back up an existing database before migrations or source corrections:
 

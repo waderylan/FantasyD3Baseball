@@ -47,10 +47,9 @@ body { font-family: var(--font-sans); font-size: var(--text-base); line-height: 
 #site-name a:link, #site-name a:visited { color: var(--header-text); }
 .admin-area-name { font-size: var(--text-sm); font-weight: 400; }
 #user-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-3); font-size: var(--text-sm); letter-spacing: normal; text-transform: none; }
-#header { --link-button-bg: transparent; --link-button-text: var(--header-text); --link-button-border: var(--header-control-border); --link-button-hover: var(--header-control-hover); --link-button-hover-border: var(--header-text); }
-#user-tools a, #user-tools button, #logout-form button { min-height: var(--control-height); display: inline-flex; align-items: center; padding: var(--space-2) var(--space-3); font: inherit; font-weight: 650; text-transform: none; border: 1px solid var(--header-control-border); border-radius: var(--radius); background: transparent; color: var(--header-text); text-decoration: none; }
-#user-tools a:hover, #user-tools button:hover, #logout-form button:hover { background: var(--header-control-hover); border-color: var(--header-text); }
-#header .admin-theme-toggle { border: 1px solid currentColor; border-radius: var(--radius); background: transparent; color: var(--header-link-color); }
+#user-tools a, #user-tools button, #logout-form button { min-height: var(--control-height); display: inline-flex; align-items: center; padding: var(--space-2); font: inherit; font-weight: 600; text-transform: none; border: 0; border-radius: var(--radius); background: transparent; color: var(--header-text); text-decoration: none; }
+#user-tools a:hover, #user-tools button:hover, #logout-form button:hover { background: var(--header-control-hover); }
+#header .admin-theme-toggle { border: 0; border-radius: var(--radius); background: transparent; color: var(--header-link-color); }
 #header a:focus-visible, #header button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 div.breadcrumbs { padding: var(--space-3) var(--space-6); font-size: var(--text-sm); }
 #content { padding: var(--space-6); min-width: 0; }

@@ -9,7 +9,7 @@
     {% if form.non_field_errors %}<div role="alert">{{ form.non_field_errors }}</div>{% endif %}
     {% if is_open %}
       {% if user.is_authenticated %}<form method="post" class="account-form">{% csrf_token %}<div class="form-field">{{ form.team_name.label_tag }}{{ form.team_name }}{{ form.team_name.errors }}</div><button type="submit">Join league</button></form>
-      {% else %}<p>Create an account or sign in to choose your team name.</p><div class="actions"><a class="button" href="{% url 'competition:register' %}?next={{ next|urlencode }}">Create account</a><a class="button button-outline" href="{% url 'competition:login' %}?next={{ next|urlencode }}">Sign in</a></div>{% endif %}
+      {% else %}<p>Create an account or sign in to choose your team name.</p><div class="actions"><a class="button" href="{% url 'competition:register' %}?next={{ next|urlencode }}">Create account</a><a class="action-link" href="{% url 'competition:login' %}?next={{ next|urlencode }}">Sign in</a></div>{% endif %}
     {% else %}<p>Joining is closed. This league is full or has started play.</p><a href="{% url 'competition:public_leagues' %}">Find another league</a>{% endif %}
   </div>
 </section>

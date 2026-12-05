@@ -1,7 +1,7 @@
 {% extends 'competition/base.html' %}
 {% block title %}Data issue queue | Fantasy D3{% endblock %}
 {% block content %}
-<div class="heading"><div><h1>Data issue queue</h1><p class="page-subtitle">Verify the source data before resolving a report. Each review records your decision.</p></div><a class="btn secondary" href="{% url 'competition:site_console' %}">Site administration</a></div>
+<div class="heading"><div><h1>Data issue queue</h1><p class="page-subtitle">Verify the source data before resolving a report. Each review records your decision.</p></div><a class="action-link" href="{% url 'competition:site_console' %}">Site administration</a></div>
 <form class="filters" method="get"><div><label for="issue-status">Status</label><select name="status" id="issue-status">{% for value,label in statuses %}<option value="{{ value }}" {% if selected_status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div><button>Filter reports</button></form>
 {% for issue in page %}<section class="panel">
   <div class="heading"><h2>{{ issue.get_kind_display }}</h2><span class="badge">{{ issue.get_status_display }}</span></div>

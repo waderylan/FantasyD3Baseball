@@ -2,9 +2,9 @@
 {% block title %}My leagues | Fantasy D3{% endblock %}
 {% block content %}
 <section aria-labelledby="my-leagues-title">
-  <div class="page-heading"><div><h1 id="my-leagues-title">My leagues</h1><p class="page-subtitle">Open a league to manage your team.</p></div><div class="actions"><a class="btn secondary" href="{% url 'competition:public_leagues' %}">Browse public leagues</a><a class="btn" href="{% url 'competition:league_create' %}">Create league</a></div></div>
+  <div class="page-heading"><div><h1 id="my-leagues-title">My leagues</h1><p class="page-subtitle">Open a league to manage your team.</p></div><div class="actions"><a class="action-link" href="{% url 'competition:public_leagues' %}">Browse public leagues</a><a class="btn" href="{% url 'competition:league_create' %}">Create league</a></div></div>
   {% if leagues %}<div class="table-wrap"><table><caption class="sr-only">Your fantasy leagues</caption><thead><tr><th scope="col">League</th><th scope="col">Sport</th><th scope="col" class="number">Season</th><th scope="col">Status</th></tr></thead><tbody>
   {% for item in leagues %}<tr><th scope="row"><a href="{% url 'competition:overview' item.id %}">{{ item.name }}</a></th><td>{{ item.get_sport_display }}</td><td class="number">{{ item.season }}</td><td>{{ item.get_status_display }}</td></tr>{% endfor %}
-  </tbody></table></div>{% else %}<div class="empty"><h2>Your first league starts here</h2><p>Create a league, or open an invitation link from your commissioner.</p><div class="actions"><a class="btn" href="{% url 'competition:league_create' %}">Create league</a><a class="btn secondary" href="{% url 'competition:player_catalog' %}">Browse players</a></div></div>{% endif %}
+  </tbody></table></div>{% else %}<div class="empty"><h2>Your first league starts here</h2><p>Create a league, or open an invitation link from your commissioner.</p><div class="actions"><a class="btn" href="{% url 'competition:league_create' %}">Create league</a><a class="action-link" href="{% url 'competition:player_catalog' %}">Browse players</a></div></div>{% endif %}
 </section>
 {% endblock %}

@@ -2,7 +2,7 @@
 <section class="league-context" aria-label="Current league">
   <div class="site-width">
     <div class="league-context-heading">
-      <div><p class="league-context-title">{{ league.name }}</p><div class="league-context-facts"><span>{{ league.season }} {{ league.get_sport_display }}</span>{% if my_team %}<span>{{ my_team.name }}</span>{% endif %}{% if demo_mode %}<span>Read-only demo</span>{% endif %}</div></div>
+      <div><p class="league-context-title"><a href="{% url 'competition:overview' league.id %}">{{ league.name }}</a></p><div class="league-context-facts"><span>{{ league.season }} {{ league.get_sport_display }}</span>{% if my_team %}<span><a href="{% url 'competition:roster' league.id my_team.id %}">{{ my_team.name }}</a></span>{% endif %}{% if demo_mode %}<span>Read-only demo</span>{% endif %}</div></div>
       {% if is_commissioner %}<a href="{% url 'competition:settings' league.id %}"{% nav_current 'settings' 'controls' 'manage_teams' %}>Commissioner</a>{% endif %}
     </div>
     <div class="league-navigation">

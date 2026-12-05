@@ -3,7 +3,7 @@
 {% block content %}
 <div class="heading">
   <div><h1>{{ inspected_league.name }}</h1><p class="page-subtitle">{{ inspected_league.season }} {{ inspected_league.get_sport_display }}. Commissioner: {{ inspected_league.commissioner.username }}</p></div>
-  <div class="actions"><a class="btn" href="{% url 'competition:overview' inspected_league.id %}">Inspect league</a><a class="btn secondary" href="{% url 'competition:site_console' %}">All leagues</a></div>
+  <div class="actions"><a class="action-link" href="{% url 'competition:overview' inspected_league.id %}">Inspect league</a><a class="action-link" href="{% url 'competition:site_console' %}">All leagues</a></div>
 </div>
 {% if policy.is_demo %}<p class="message">This demo league is read-only. Its sample managers and rosters are separate from real leagues.</p>{% else %}
 <div class="grid">

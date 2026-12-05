@@ -5,7 +5,7 @@
     <nav class="global-links" aria-label="Main navigation">
       {% if user.is_authenticated and not demo_mode and not request.demo_mode %}
       <a href="{% url 'competition:leagues' %}"{% nav_current 'leagues' 'league_create' %}>My leagues</a>
-      <a href="{% url 'competition:player_catalog' %}"{% nav_current 'player_catalog' 'player_profile' 'college_team' 'college_game' %}>Players</a>
+      <a href="{% url 'competition:player_catalog' %}"{% nav_current 'player_catalog' 'player_profile' 'college_team' 'college_game' 'explore_teams' 'explore_conferences' 'explore_conference' %}>Explore</a>
       {% endif %}
       <a href="{% url 'competition:public_leagues' %}"{% nav_current 'public_leagues' 'public_join' %}>Public leagues</a>
       {% if not user.is_authenticated or demo_mode or request.demo_mode %}

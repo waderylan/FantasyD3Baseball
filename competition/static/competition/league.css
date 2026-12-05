@@ -6,7 +6,7 @@
 .league-period, .league-section-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4); }
 .league-period { padding-block: var(--space-6); border-block: 1px solid var(--border); margin-block: var(--space-6); }
 .league-period h2, .league-period p, .league-section-heading h2 { margin: 0; }
-.league-overview-columns { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--space-8); }
+.league-overview-columns { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, .85fr); gap: var(--space-8); }
 .league-overview-columns > .league-section { margin-block-start: var(--space-2); }
 .league-source-summary { border-block-start: 1px solid var(--border); padding-block-start: var(--space-6); }
 .league-row-note { display: block; margin-block-start: var(--space-1); color: var(--muted); font-size: var(--text-xs); }
