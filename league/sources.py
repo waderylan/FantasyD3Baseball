@@ -359,6 +359,16 @@ def parse_roster(html, *, source_url, season, sport='baseball', position_overrid
     return players
 
 
+def parse_program_logo(content, *, source_url):
+    """Read an explicit primary school brand image from its official page."""
+    soup = BeautifulSoup(content, 'html.parser')
+    for image in soup.find_all('img'):
+        value = image.get('data-src') or image.get('src') or ''
+        if re.search(r'/logo[_-]main\.(?:svg|png|webp|jpe?g)(?:\?|$)', value, re.I):
+            return canonical_url(urllib.parse.urljoin(source_url, value))
+    return ''
+
+
 def calendar_api_url(html, *, calendar_url, start, end):
     text = html.decode('utf-8', errors='replace') if isinstance(html, bytes) else html
     sport = re.search(r'var\s+sport_id\s*=\s*(\d+)', text)

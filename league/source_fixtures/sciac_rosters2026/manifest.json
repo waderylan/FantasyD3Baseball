@@ -1,0 +1,299 @@
+{
+  "schema": 1,
+  "season": 2026,
+  "memberships": {
+    "baseball": 9,
+    "softball": 8
+  },
+  "sources": [
+    {
+      "school": "Claremont-Mudd-Scripps",
+      "host": "cmsathletics.org",
+      "sport": "baseball",
+      "url": "https://cmsathletics.org/sports/baseball/roster/2026",
+      "players": 44,
+      "photos": 44,
+      "source_ids": 44,
+      "logo_url": "https://dbukjj6eu5tsf.cloudfront.net/sidearm.sites/claremontmuddscrippsc.sidearmsports.com/images/responsive_2024/logo_main.svg"
+    },
+    {
+      "school": "Claremont-Mudd-Scripps",
+      "host": "cmsathletics.org",
+      "sport": "softball",
+      "url": "https://cmsathletics.org/sports/softball/roster/2026",
+      "players": 23,
+      "photos": 23,
+      "source_ids": 23,
+      "logo_url": "https://dbukjj6eu5tsf.cloudfront.net/sidearm.sites/claremontmuddscrippsc.sidearmsports.com/images/responsive_2024/logo_main.svg"
+    },
+    {
+      "school": "Pomona-Pitzer",
+      "host": "sagehens.com",
+      "sport": "baseball",
+      "url": "https://sagehens.com/sports/baseball/roster/2026",
+      "players": 38,
+      "photos": 37,
+      "source_ids": 38,
+      "logo_url": "https://dbukjj6eu5tsf.cloudfront.net/sidearm.sites/pomapitzer.sidearmsports.com/images/responsive_2023/logo-main.svg"
+    },
+    {
+      "school": "Pomona-Pitzer",
+      "host": "sagehens.com",
+      "sport": "softball",
+      "url": "https://sagehens.com/sports/softball/roster/2026",
+      "players": 17,
+      "photos": 17,
+      "source_ids": 17,
+      "logo_url": "https://dbukjj6eu5tsf.cloudfront.net/sidearm.sites/pomapitzer.sidearmsports.com/images/responsive_2023/logo-main.svg"
+    },
+    {
+      "school": "Redlands",
+      "host": "goredlands.com",
+      "sport": "baseball",
+      "url": "https://goredlands.com/sports/baseball/roster/2026",
+      "players": 33,
+      "photos": 33,
+      "source_ids": 33,
+      "logo_url": "https://dbukjj6eu5tsf.cloudfront.net/sidearm.sites/redlands.sidearmsports.com/images/responsive_2023/logo_main.png"
+    },
+    {
+      "school": "Redlands",
+      "host": "goredlands.com",
+      "sport": "softball",
+      "url": "https://goredlands.com/sports/softball/roster/2026",
+      "players": 22,
+      "photos": 22,
+      "source_ids": 22,
+      "logo_url": "https://dbukjj6eu5tsf.cloudfront.net/sidearm.sites/redlands.sidearmsports.com/images/responsive_2023/logo_main.png"
+    },
+    {
+      "school": "Chapman",
+      "host": "athletics.chapman.edu",
+      "sport": "baseball",
+      "url": "https://athletics.chapman.edu/sports/baseball/roster/2026",
+      "players": 30,
+      "photos": 30,
+      "source_ids": 30,
+      "logo_url": "https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/chapman.sidearmsports.com/images/responsive_2023/logo_main.svg"
+    },
+    {
+      "school": "Chapman",
+      "host": "athletics.chapman.edu",
+      "sport": "softball",
+      "url": "https://athletics.chapman.edu/sports/softball/roster/2026",
+      "players": 26,
+      "photos": 26,
+      "source_ids": 26,
+      "logo_url": "https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/chapman.sidearmsports.com/images/responsive_2023/logo_main.svg"
+    },
+    {
+      "school": "La Verne",
+      "host": "leopardathletics.com",
+      "sport": "baseball",
+      "url": "https://leopardathletics.com/sports/baseball/roster/2026",
+      "players": 41,
+      "photos": 39,
+      "source_ids": 41,
+      "logo_url": "https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/laverne.sidearmsports.com/images/responsive_2023/logo_main.svg"
+    },
+    {
+      "school": "La Verne",
+      "host": "leopardathletics.com",
+      "sport": "softball",
+      "url": "https://leopardathletics.com/sports/softball/roster/2026",
+      "recovery": "reviewed-pdf",
+      "provenance": [
+        {
+          "source_url": "https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/laverne.sidearmsports.com/documents/2026/5/7/SB_Tournament_History_26.pdf",
+          "sha256": "9f80d0bbefba1fe5058aed4983412882a02ccfb2a85237d9531badb0906aca3f",
+          "season": 2026,
+          "sport": "softball",
+          "transport": "reviewed-pdf",
+          "cover_label": "2026 SOFTBALL SCIAC TOURNAMENT",
+          "roster_page": 5,
+          "team_heading": "No. 3 La Verne LEOPARDS",
+          "statistics_url": "https://leopardathletics.com/sports/softball/stats/2026",
+          "statistics_sha256": "b9a644612bbdccd553b9979bf68445699c00c4d2832e542acaf1288fcffd646a",
+          "image_source_url": "https://leopardathletics.com/sports/softball/roster/2026",
+          "image_source_sha256": "e9a6826e2e08e7f6378233311eb31e47858da3c5e50b45d405be8f39057e4a96",
+          "linked_source_ids": 21
+        }
+      ],
+      "players": 23,
+      "photos": 20,
+      "source_ids": 21,
+      "logo_url": "https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/laverne.sidearmsports.com/images/responsive_2023/logo_main.svg"
+    },
+    {
+      "school": "California Lutheran",
+      "host": "clusports.com",
+      "sport": "baseball",
+      "url": "https://clusports.com/sports/baseball/roster/2026",
+      "players": 40,
+      "photos": 40,
+      "source_ids": 40,
+      "logo_url": "https://dbukjj6eu5tsf.cloudfront.net/sidearm.sites/calluth.sidearmsports.com/images/responsive_2023/logo_main.svg"
+    },
+    {
+      "school": "California Lutheran",
+      "host": "clusports.com",
+      "sport": "softball",
+      "url": "https://clusports.com/sports/softball/roster/2026",
+      "players": 26,
+      "photos": 26,
+      "source_ids": 26,
+      "logo_url": "https://dbukjj6eu5tsf.cloudfront.net/sidearm.sites/calluth.sidearmsports.com/images/responsive_2023/logo_main.svg"
+    },
+    {
+      "school": "Whittier",
+      "host": "wcpoets.com",
+      "sport": "baseball",
+      "url": "https://wcpoets.com/sports/baseball/roster/2026",
+      "players": 60,
+      "photos": 60,
+      "source_ids": 60,
+      "logo_url": "https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/whittier.sidearmsports.com/images/responsive_2023/logo_main.svg"
+    },
+    {
+      "school": "Whittier",
+      "host": "wcpoets.com",
+      "sport": "softball",
+      "url": "https://wcpoets.com/sports/softball/roster/2026",
+      "players": 20,
+      "photos": 20,
+      "source_ids": 20,
+      "logo_url": "https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/whittier.sidearmsports.com/images/responsive_2023/logo_main.svg"
+    },
+    {
+      "school": "Occidental",
+      "host": "oxyathletics.com",
+      "sport": "baseball",
+      "url": "https://oxyathletics.com/sports/baseball/roster/2026",
+      "players": 40,
+      "photos": 40,
+      "source_ids": 40,
+      "logo_url": "https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/oxyathletics.com/images/responsive_2023/logo_main.png"
+    },
+    {
+      "school": "Occidental",
+      "host": "oxyathletics.com",
+      "sport": "softball",
+      "url": "https://oxyathletics.com/sports/softball/roster/2026",
+      "players": 17,
+      "photos": 17,
+      "source_ids": 17,
+      "logo_url": "https://dxbhsrqyrr690.cloudfront.net/sidearm.nextgen.sites/oxyathletics.com/images/responsive_2023/logo_main.png"
+    },
+    {
+      "school": "Caltech",
+      "host": "gocaltech.com",
+      "sport": "baseball",
+      "url": "https://gocaltech.com/sports/baseball/roster/2026",
+      "players": 20,
+      "photos": 19,
+      "source_ids": 19,
+      "logo_url": "https://dbukjj6eu5tsf.cloudfront.net/gocaltech.com/images/responsive_2022/logo_main.svg"
+    }
+  ],
+  "captures": {
+    "https://cmsathletics.org/sports/baseball/roster/2026": {
+      "metadata": "c72f700bf022c1143548ad3ecf2c6aeaa3614ea81f97c26cece8ae09eadc981d-30a1e5148a11225b.source.json",
+      "sha256": "c72f700bf022c1143548ad3ecf2c6aeaa3614ea81f97c26cece8ae09eadc981d"
+    },
+    "https://cmsathletics.org/sports/softball/roster/2026": {
+      "metadata": "1800b2a9aa8f1fc136642d40e6f2c8b26541a69bb12f0cb46dcec655dcfeec3e-6cf82f2656c6d10e.source.json",
+      "sha256": "1800b2a9aa8f1fc136642d40e6f2c8b26541a69bb12f0cb46dcec655dcfeec3e"
+    },
+    "https://sagehens.com/sports/baseball/roster/2026": {
+      "metadata": "a72cc0329a8896241d0574b443c64d628dc360242880c92be851abac79b47d92-b2a3f9a6da5c1cb6.source.json",
+      "sha256": "a72cc0329a8896241d0574b443c64d628dc360242880c92be851abac79b47d92"
+    },
+    "https://sagehens.com/sports/softball/roster/2026": {
+      "metadata": "947088da74614dbd69ce2c0afb0e1e15aea6c0a99441fe9a3bc9967ac24be2e3-98b7716b60f84186.source.json",
+      "sha256": "947088da74614dbd69ce2c0afb0e1e15aea6c0a99441fe9a3bc9967ac24be2e3"
+    },
+    "https://goredlands.com/sports/baseball/roster/2026": {
+      "metadata": "3753c4d35192b5cfb7aa97af2d741139066c6c7cf47b26000e5138396ccec3f5-597fb819f1eef17b.source.json",
+      "sha256": "3753c4d35192b5cfb7aa97af2d741139066c6c7cf47b26000e5138396ccec3f5"
+    },
+    "https://goredlands.com/sports/softball/roster/2026": {
+      "metadata": "6688788766d60aadfaa76b80560dfc14e1849cd731633c6b46d33744815c39f8-522d3f024ed2dd08.source.json",
+      "sha256": "6688788766d60aadfaa76b80560dfc14e1849cd731633c6b46d33744815c39f8"
+    },
+    "https://athletics.chapman.edu/sports/baseball/roster/2026": {
+      "metadata": "dd6ceb715ef15c13aec25d06e0f57dffffd5a5691a8b46f0ad72f4fdcd03ce0c-9909e3a62d03d429.source.json",
+      "sha256": "dd6ceb715ef15c13aec25d06e0f57dffffd5a5691a8b46f0ad72f4fdcd03ce0c"
+    },
+    "https://athletics.chapman.edu/sports/softball/roster/2026": {
+      "metadata": "01a1c70ba0fd37c7d8a3c33153575199109ad76707358b976d2e3d42b6ae7873-94b4ea7de7fd1b4e.source.json",
+      "sha256": "01a1c70ba0fd37c7d8a3c33153575199109ad76707358b976d2e3d42b6ae7873"
+    },
+    "https://leopardathletics.com/sports/baseball/roster/2026": {
+      "metadata": "db2e13bdffa9b58a2b357ec1a25a50f4efc93fd22d78efc03088b2d7123e96dc-5fb296cde01adaf3.source.json",
+      "sha256": "db2e13bdffa9b58a2b357ec1a25a50f4efc93fd22d78efc03088b2d7123e96dc"
+    },
+    "https://leopardathletics.com/sports/softball/roster/2026": {
+      "metadata": "e9a6826e2e08e7f6378233311eb31e47858da3c5e50b45d405be8f39057e4a96-f70439132847316f.source.json",
+      "sha256": "e9a6826e2e08e7f6378233311eb31e47858da3c5e50b45d405be8f39057e4a96"
+    },
+    "https://clusports.com/sports/baseball/roster/2026": {
+      "metadata": "c8fb06449e260b2a865f88ea6588618eb331e3a7c69afa6ffab3be4861054d30-c62d65cdb1b04779.source.json",
+      "sha256": "c8fb06449e260b2a865f88ea6588618eb331e3a7c69afa6ffab3be4861054d30"
+    },
+    "https://clusports.com/sports/softball/roster/2026": {
+      "metadata": "81cbcad59af51e25fe567c3de9bccffc6f79d6a4dba5f4430d5b06ff249eaa92-2e5b55ee1a4b20c7.source.json",
+      "sha256": "81cbcad59af51e25fe567c3de9bccffc6f79d6a4dba5f4430d5b06ff249eaa92"
+    },
+    "https://wcpoets.com/sports/baseball/roster/2026": {
+      "metadata": "2f9dc2f9bfb9c9148b9d40b6de535d389496db32a1c0fb005819f5712638be6c-55270ad5fff608eb.source.json",
+      "sha256": "2f9dc2f9bfb9c9148b9d40b6de535d389496db32a1c0fb005819f5712638be6c"
+    },
+    "https://wcpoets.com/sports/softball/roster/2026": {
+      "metadata": "01b3f4f8726474d25a64daeee6e757b74a89a464d0cf9f50e00919e866b8f77e-157b6433dc8855d9.source.json",
+      "sha256": "01b3f4f8726474d25a64daeee6e757b74a89a464d0cf9f50e00919e866b8f77e"
+    },
+    "https://oxyathletics.com/sports/baseball/roster/2026": {
+      "metadata": "3fc509c0de1b3f91fd32367951065003c7dd888883f54b40c22eb67bd0e34d5a-d6b471dfd83dfc7b.source.json",
+      "sha256": "3fc509c0de1b3f91fd32367951065003c7dd888883f54b40c22eb67bd0e34d5a"
+    },
+    "https://oxyathletics.com/sports/softball/roster/2026": {
+      "metadata": "a6bf9e5cba4b4cbe3c7f049094c6fe31205886bd651e1e5314b280cc2621dfb0-df9f70ef075ba2d8.source.json",
+      "sha256": "a6bf9e5cba4b4cbe3c7f049094c6fe31205886bd651e1e5314b280cc2621dfb0"
+    },
+    "https://gocaltech.com/sports/baseball/roster/2026": {
+      "metadata": "0d1ba85bf25c1ada3a8102013e8751d57d9f7671b70e324a2e233889ece00753-33eac709013d89f1.source.json",
+      "sha256": "0d1ba85bf25c1ada3a8102013e8751d57d9f7671b70e324a2e233889ece00753"
+    },
+    "https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/laverne.sidearmsports.com/documents/2026/5/7/SB_Tournament_History_26.pdf": {
+      "metadata": "9f80d0bbefba1fe5058aed4983412882a02ccfb2a85237d9531badb0906aca3f-d1ac2aa85c22607a.source.json",
+      "sha256": "9f80d0bbefba1fe5058aed4983412882a02ccfb2a85237d9531badb0906aca3f"
+    },
+    "https://leopardathletics.com/sports/softball/stats/2026": {
+      "metadata": "b9a644612bbdccd553b9979bf68445699c00c4d2832e542acaf1288fcffd646a-601705ed28453555.source.json",
+      "sha256": "b9a644612bbdccd553b9979bf68445699c00c4d2832e542acaf1288fcffd646a"
+    },
+    "https://thesciac.org/standings.aspx?path=baseball": {
+      "metadata": "36fdc291158f4180859c3f4fba81e994ab106255afac893bcc285c532e6e8f29-967018f9b08e189c.source.json",
+      "sha256": "36fdc291158f4180859c3f4fba81e994ab106255afac893bcc285c532e6e8f29"
+    },
+    "https://thesciac.org/standings.aspx?path=softball": {
+      "metadata": "06f742645772dae30f8cc7a6882d94f5518dfdc12b1384d4d1c7aaefef64d927-38c2cb2f8cf17493.source.json",
+      "sha256": "06f742645772dae30f8cc7a6882d94f5518dfdc12b1384d4d1c7aaefef64d927"
+    }
+  },
+  "document_review": {
+    "document_sha256": "9f80d0bbefba1fe5058aed4983412882a02ccfb2a85237d9531badb0906aca3f",
+    "cover_image": "laverne-2026-document-cover.png",
+    "cover_label": "2026 SOFTBALL SCIAC TOURNAMENT",
+    "team_page": 5,
+    "team_heading": "No. 3 La Verne LEOPARDS",
+    "players": 23,
+    "season_evidence": "Cover artwork visually identifies 2026 softball. The exact reviewed PDF checksum and creation date are required; the URL year alone is not evidence."
+  },
+  "totals": {
+    "programs": 17,
+    "players": 520,
+    "photo_urls": 513,
+    "logos": 17
+  }
+}

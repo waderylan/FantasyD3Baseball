@@ -116,7 +116,9 @@ class ExpandedConferenceEvidenceTests(SimpleTestCase):
                     return content
                 with patch('league.catalog_discovery.fetch_source', side_effect=captured_fetch):
                     discovered = discover_roster_source(athletics_url=athletics_url, existing_url='', season=2026, sport=case['sport'])
-                self.assertEqual(discovered, {key: sample[key] for key in ('url', 'players', 'photos')})
+                self.assertEqual({key: discovered[key] for key in ('url', 'players', 'photos')},
+                                 {key: sample[key] for key in ('url', 'players', 'photos')})
+                self.assertIsInstance(discovered['logo_url'], str)
                 with self.assertRaises(SourceError):
                     parse_roster(content, source_url=sample['url'], season=2027, sport=case['sport'])
 

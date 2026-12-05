@@ -14,7 +14,7 @@ from bs4 import BeautifulSoup
 
 from league.sources import (SourceError, _public_url, canonical_url, capture_source,
                             fetch_source, normalize_name, parse_position, parse_roster, require_source_host, school_source_hosts,
-                            roster_season_matches)
+                            roster_season_matches, parse_program_logo)
 
 
 STAFF_ROLES = {'student assistant', 'student assistant coach', 'team manager',
@@ -238,7 +238,17 @@ def recover_roster(team=None, *, season, sport, capture_dir=None, refresh=False,
                                        position_overrides=position_overrides)
                 proof.append({'source_url': url, 'season': season, 'transport': 'browser-rendered'})
             proof.insert(0, {'source_url': url, 'season': season, 'sha256': hashlib.sha256(content).hexdigest()})
-            return {'url': url, 'records': records, 'provenance': proof}
+            return {'url': url, 'records': records, 'provenance': proof,
+                    'logo_url': parse_program_logo(content, source_url=url)}
         except SourceError as exc:
             failures.append({'url': url, 'error': str(exc), 'provenance': proof})
+    from league.roster_documents import recover_document_roster
+    try:
+        recovered = recover_document_roster(athletics_url=base, season=season, sport=sport,
+                                             capture_dir=capture_dir, refresh=refresh)
+        if recovered:
+            recovered['provenance'][0]['primary_failures'] = failures
+            return recovered
+    except SourceError as exc:
+        failures.append({'transport': 'reviewed-pdf', 'error': str(exc)})
     raise SourceError(f'No verified recovered {season} {sport} roster. Attempts: {failures}')

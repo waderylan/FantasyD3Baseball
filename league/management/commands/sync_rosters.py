@@ -9,7 +9,7 @@ from django.db import transaction
 from league.models import Player, RealTeam
 from league.catalog_sources import ROSTER_POSITION_CORRECTIONS
 from league.ingestion import selected_conferences
-from league.sources import SourceError, fetch_source, normalize_name, parse_roster, school_source_hosts
+from league.sources import SourceError, fetch_source, normalize_name, parse_roster, school_source_hosts, parse_program_logo
 from league.roster_recovery import recover_roster
 
 
@@ -106,19 +106,31 @@ class Command(BaseCommand):
                 try:
                     content = fetch_source(url, capture_dir=options['capture_dir'], refresh=options['refresh'], expected_hosts=school_source_hosts(team.roster_url))
                     records = parse_roster(content, source_url=url, season=season, sport=options['sport'], position_overrides=overrides)
+                    logo_url = parse_program_logo(content, source_url=url)
                 except SourceError as primary:
                     item['primary_error'] = str(primary)
                     recovered = recover_roster(team, season=season, sport=options['sport'], capture_dir=options['capture_dir'],
                                                 refresh=options['refresh'], position_overrides=overrides,
                                                 allow_unknown_positions=options['allow_unknown_positions'])
                     records = recovered['records']
+                    logo_url = recovered.get('logo_url', '')
                     item.update(url=recovered['url'], recovery=recovered['provenance'])
                 item['unknown_positions'] = [{'source_id': row['source_id'], 'first_name': row['first_name'],
                                                'last_name': row['last_name'], 'source_url': row['source_url']}
                                               for row in records if row['position'] == 'UNK']
                 if corrections:
                     item['position_corrections'] = corrections
-                result = {'unverified_database_players': roster_difference(team, records)} if options['dry_run'] else store_roster(team, records, complete_source=True)
+                if options['dry_run']:
+                    result = {'unverified_database_players': roster_difference(team, records)}
+                else:
+                    with transaction.atomic():
+                        result = store_roster(team, records, complete_source=True)
+                        if logo_url and team.logo_url != logo_url:
+                            team.logo_url = logo_url
+                            team.full_clean()
+                            team.save(update_fields=['logo_url'])
+                item['logo_url'] = logo_url
+                item['photo_urls'] = sum(bool(row.get('photo_url')) for row in records)
                 item.update(status='ok', players=len(records), **result)
                 if result.get('unverified_database_players'):
                     item['status'] = 'unverified'

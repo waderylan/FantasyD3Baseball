@@ -10,7 +10,7 @@ from django.db import transaction
 from league.ingestion import discover_games, resolve_team
 from league.management.commands.sync_rosters import store_roster, roster_difference
 from league.models import ConferenceMembership, RealTeam
-from league.sources import SourceError, canonical_url, fetch_source, normalize_name, parse_roster, school_source_hosts
+from league.sources import SourceError, canonical_url, fetch_source, normalize_name, parse_roster, school_source_hosts, parse_program_logo
 from league.roster_recovery import recover_roster
 from league.program_onboarding import resolve_program
 
@@ -59,8 +59,8 @@ def standings_for_season(conference, *, season, sport, capture_dir=None, refresh
 
 def discover_roster_source(*, athletics_url, existing_url, season, sport, capture_dir=None, position_overrides=None, refresh=False, allow_unknown_positions=False, include_records=False):
     expected_hosts = school_source_hosts(athletics_url or existing_url)
-    def result(url, records, provenance):
-        summary = {'url': url, 'players': len(records), 'photos': sum(bool(player['photo_url']) for player in records)}
+    def result(url, records, provenance, logo_url=''):
+        summary = {'url': url, 'players': len(records), 'photos': sum(bool(player['photo_url']) for player in records), 'logo_url': logo_url}
         if include_records:
             summary.update(records=records, provenance=provenance)
         return summary
@@ -81,7 +81,7 @@ def discover_roster_source(*, athletics_url, existing_url, season, sport, captur
         try:
             content = fetch_source(url, capture_dir=capture_dir, refresh=refresh, expected_hosts=expected_hosts)
             players = parse_roster(content, source_url=url, season=season, sport=sport, position_overrides=position_overrides)
-            return result(url, players, [{'source_url': url, 'season': season, 'sha256': hashlib.sha256(content).hexdigest()}])
+            return result(url, players, [{'source_url': url, 'season': season, 'sha256': hashlib.sha256(content).hexdigest()}], parse_program_logo(content, source_url=url))
         except SourceError as exc:
             failures.append({'url': url, 'error': str(exc)})
     # A school's sport page can expose a nonstandard roster route. Discover its
@@ -103,7 +103,7 @@ def discover_roster_source(*, athletics_url, existing_url, season, sport, captur
                 try:
                     content = fetch_source(url, capture_dir=capture_dir, refresh=refresh, expected_hosts=expected_hosts)
                     players = parse_roster(content, source_url=url, season=season, sport=sport, position_overrides=position_overrides)
-                    return result(url, players, [{'source_url': url, 'season': season, 'sha256': hashlib.sha256(content).hexdigest()}])
+                    return result(url, players, [{'source_url': url, 'season': season, 'sha256': hashlib.sha256(content).hexdigest()}], parse_program_logo(content, source_url=url))
                 except SourceError as exc:
                     failures.append({'url': url, 'error': str(exc)})
         except SourceError as exc:
@@ -112,7 +112,7 @@ def discover_roster_source(*, athletics_url, existing_url, season, sport, captur
         recovered = recover_roster(athletics_url=athletics_url, existing_url=existing_url, season=season, sport=sport,
                                     capture_dir=capture_dir, refresh=refresh, position_overrides=position_overrides,
                                     allow_unknown_positions=allow_unknown_positions)
-        return result(recovered['url'], recovered['records'], recovered['provenance'])
+        return result(recovered['url'], recovered['records'], recovered['provenance'], recovered.get('logo_url', ''))
     except SourceError as exc:
         failures.append({'recovery_error': str(exc)})
     raise SourceError(f'No verified {season} {sport} roster source. Attempts: {failures}')
@@ -206,7 +206,7 @@ def apply_discovery(conference, report, *, capture_dir=None, allow_removals=Fals
         team.roster_url = re.sub(rf'(?<=/){report["season"]}(?=/|$)', '{season}', url)
         team.roster_url = team.roster_url.replace(f'season={report["season"]}', 'season={season}')
         team.aliases = list(dict.fromkeys([*team.aliases, team.name, team.abbreviation, *member['aliases']]))
-        team.logo_url = member['logo_url']
+        team.logo_url = member['logo_url'] or member['roster'].get('logo_url') or team.logo_url
         team.conference = conference
         team.full_clean()
         team.save()
