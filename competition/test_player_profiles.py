@@ -176,6 +176,35 @@ class PlayerProfileFilterTests(SignedInPlayerCatalogTests):
         PlayerProfile.objects.create(player=cls.nadia, height_inches=70.5, weight_lbs=160, hometown='Pasadena, California')
         PlayerProfile.objects.create(player=cls.alice, height_inches=64, hometown='Boston, Massachusetts')
 
+    def test_class_and_biography_filters_combine_with_name_and_school(self):
+        self.signin()
+        self.nadia.class_year = 'SO'
+        self.nadia.save(update_fields=['class_year'])
+        PlayerProfile.objects.filter(player=self.nadia).update(bio='A chemistry major and volunteer coach.')
+        response = self.client.get('/players/', {'q': 'Nadia', 'class_year': 'SO', 'biography': 'CHEMISTRY',
+                                                 'school': self.baseball.pk, 'hometown': 'Pasadena'})
+        self.assertEqual(self.ids(response), {self.nadia.pk})
+        self.assertContains(response, '<details class="catalog-advanced" open>', html=False)
+        self.assertIn('biography=CHEMISTRY', response.context['query'])
+        self.assertIn('class_year=SO', response.context['query'])
+        self.assertEqual(self.ids(self.client.get('/players/', {'class_year': 'JR', 'biography': 'chemistry'})), set())
+        self.assertEqual(self.ids(self.client.get('/players/', {'q': 'chemistry'})), set())
+
+    def test_biography_filter_escapes_markup_and_rejects_invalid_class_or_length(self):
+        self.signin()
+        query = '<script>alert(1)</script>'
+        PlayerProfile.objects.filter(player=self.nadia).update(bio=query)
+        response = self.client.get('/players/', {'biography': query})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(self.ids(response), {self.nadia.pk})
+        self.assertNotContains(response, query)
+        self.assertContains(response, '&lt;script&gt;alert(1)&lt;/script&gt;')
+        for params in ({'biography': 'x' * 101}, {'class_year': 'Freshman'}, {'class_year': 'x' * 5000}):
+            with self.subTest(params=params):
+                response = self.client.get('/players/', params)
+                self.assertEqual(response.status_code, 400)
+                self.assertEqual(self.ids(response), set())
+
     def test_profile_filters_use_published_values_and_preserve_query(self):
         self.signin()
         for params, ids in [({'hometown': 'PASADENA'}, {self.nadia.pk}), ({'min_height': '70.50'}, {self.nadia.pk}),

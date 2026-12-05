@@ -10,7 +10,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_safe
 
 from fantasy_baseball import clock
-from league.models import Conference, ConferenceMembership, Player, POSITION_CHOICES, RealTeam
+from league.models import CLASS_YEAR_CHOICES, Conference, ConferenceMembership, Player, POSITION_CHOICES, RealTeam
 
 
 def roster_memberships(season, sport=''):
@@ -30,7 +30,9 @@ class PlayerCatalogForm(forms.Form):
                                          required=False, empty_label='All conferences')
     school = forms.ModelChoiceField(queryset=RealTeam.objects.none(), required=False, empty_label='All schools')
     position = forms.ChoiceField(required=False, choices=[('', 'All positions'), *POSITION_CHOICES])
+    class_year = forms.ChoiceField(label='Class', required=False, choices=[('', 'All classes'), *CLASS_YEAR_CHOICES])
     hometown = forms.CharField(label='Hometown', max_length=100, required=False)
+    biography = forms.CharField(label='Biography contains', max_length=100, required=False)
     min_height = forms.DecimalField(label='Minimum height (in)', min_value=36, max_value=100, decimal_places=2, max_digits=5, required=False)
     max_height = forms.DecimalField(label='Maximum height (in)', min_value=36, max_value=100, decimal_places=2, max_digits=5, required=False)
     min_weight = forms.DecimalField(label='Minimum weight (lb)', min_value=40, max_value=600, decimal_places=2, max_digits=6, required=False)
@@ -82,8 +84,12 @@ def player_catalog(request):
             players = players.filter(real_team=data['school'])
         if data['position']:
             players = players.filter(position=data['position'])
+        if data['class_year']:
+            players = players.filter(class_year=data['class_year'])
         if data['hometown']:
             players = players.filter(profile__hometown__icontains=data['hometown'])
+        if data['biography']:
+            players = players.filter(profile__bio__icontains=data['biography'])
         for key, lookup in (('min_height', 'height_inches__gte'), ('max_height', 'height_inches__lte'),
                             ('min_weight', 'weight_lbs__gte'), ('max_weight', 'weight_lbs__lte')):
             if data[key] is not None:
