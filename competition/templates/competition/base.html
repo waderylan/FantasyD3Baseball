@@ -8,6 +8,7 @@
   <title>{% block title %}Fantasy D3 Baseball/Softball{% endblock %}</title>
   <link rel="stylesheet" href="{% static 'competition/app.css' %}">
   <link rel="stylesheet" href="{% static 'competition/media.css' %}">
+  {% if request.simulation_run %}<link rel="stylesheet" href="{% static 'simulation/simulator.css' %}">{% endif %}
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -44,6 +45,7 @@
 </nav>
 {% endif %}
 <main id="content" class="{% if not user.is_authenticated and not demo_mode %}anonymous{% endif %}">
+  {% if request.simulation_run %}<aside class="simulation-banner">Simulation date: {{ request.simulation_current_at|date:'M j, Y g:i a T' }} <a href="{% url 'simulation:dashboard' %}">Season simulator</a></aside>{% endif %}
   {% if demo_mode and league %}{% include 'competition/demo/banner.html' %}{% endif %}
   {% if inspection_mode %}<aside class="message">Site administrator inspection. <a href="{% url 'competition:site_league' league.id %}">League controls</a></aside>{% endif %}
   {% for message in messages %}<div class="message {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}

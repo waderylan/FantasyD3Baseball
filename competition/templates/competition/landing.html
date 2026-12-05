@@ -7,7 +7,7 @@
     <p class="hero-lede">Draft the college players you follow. Set your lineup, make trades, and compete with friends in weekly matchups.</p>
     <div class="actions">
       <a class="button" href="{% url 'competition:register' %}">Create an account</a>
-      <a class="button button-outline" href="/demo/">Explore the demo</a>
+      {% if not request.simulation_run %}<a class="button button-outline" href="/demo/">Explore the demo</a>{% endif %}
     </div>
     <p class="hero-note">Choose baseball or softball when you create your league.</p>
   </div>
@@ -32,7 +32,7 @@
       <div class="conference-links" aria-label="Conferences in this catalog">
         {% for row in coverage_rows|slice:':6' %}<a href="{% url 'competition:coverage' %}?sport={{ sport }}&amp;season={{ season }}&amp;conference={{ row.slug|urlencode }}">{{ row.name }}</a>{% endfor %}
       </div>
-      {% else %}<p class="catalog-empty">No conference rosters are listed for this season yet. Check coverage for other seasons and sports, or explore the demo.</p>{% endif %}
+      {% else %}<p class="catalog-empty">No conference rosters are listed for this season yet. Check coverage for other seasons and sports{% if not request.simulation_run %}, or explore the demo{% endif %}.</p>{% endif %}
       <p class="data-note">Counts reflect the imported catalog for this sport and season. Coverage varies by conference.</p>
     </div>
   </div>
@@ -69,7 +69,7 @@
   </div>
 </section>
 
-<section class="closing-section" aria-labelledby="closing-title">
+{% if not request.simulation_run %}<section class="closing-section" aria-labelledby="closing-title">
   <div class="wrap closing-inner"><div><h2 id="closing-title">Give your D3 season a team of your own.</h2><p>Try the demo to see the league, roster, and draft screens.</p></div><a class="button button-white" href="/demo/">Explore the demo</a></div>
-</section>
+</section>{% endif %}
 {% endblock %}
