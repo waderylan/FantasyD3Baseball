@@ -74,7 +74,7 @@ class ResearchTests(TestCase):
         self.assertEqual(response.context['start_date'], dt.date(2026, 3, 9))
 
     def test_analysis_renders_chart_links_and_splits(self):
-        with self.assertNumQueries(8):
+        with self.assertNumQueries(10):
             response = self.client.get(reverse('competition:player_analysis', args=[self.players[0].pk]))
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'player-trend-data')
@@ -107,3 +107,29 @@ class ResearchTests(TestCase):
         rows = list(response.context['page'])
         self.assertEqual([row['player'] for row in rows], [self.players[0]])
         self.assertEqual(research.profile_research(self.players[0])['totals']['hitting']['ab'], 56)
+
+    def test_minimum_innings_uses_baseball_out_notation(self):
+        form = research.ResearchForm(self.params(kind='pitching', min_ip='3.2'))
+        self.assertTrue(form.is_valid(), form.errors)
+        self.assertFalse(research.qualified({'games': 2, 'outs': 10}, form.cleaned_data))
+        self.assertTrue(research.qualified({'games': 2, 'outs': 11}, form.cleaned_data))
+        form = research.ResearchForm(self.params(kind='pitching', min_ip='3.3'))
+        self.assertFalse(form.is_valid())
+        self.assertIn('min_ip', form.errors)
+
+    def test_verified_annual_summaries_have_career_rows_without_invented_game_points(self):
+        from league.models import PlayerCareerSeason
+        from django.utils import timezone
+        PlayerCareerSeason.objects.create(player=self.players[0], season=2025, source_player_id='prior-official-id',
+            publisher='sidearm', school_name=self.school.name,
+            hitting={'games': 20, 'ab': 80, 'hits': 24, 'doubles': 5, 'triples': 0, 'hr': 2,
+                'bb': 8, 'hbp': 1, 'sac_flies': 0}, source_url='https://school.example/career',
+            bio_source_url='https://school.example/bio', source_sha256='a' * 64, bio_sha256='b' * 64,
+            retrieved_at=timezone.now())
+        response = self.client.get(reverse('competition:player_analysis', args=[self.players[0].pk]))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'career-trend-data')
+        self.assertContains(response, 'Official season totals')
+        self.assertContains(response, '2025')
+        self.assertEqual(response.context['research']['totals']['hitting']['games'], 14)
+        self.assertEqual(response.context['research']['career_rows'][1]['hitting']['games'], 20)

@@ -54,7 +54,8 @@ class ResearchForm(forms.Form):
     start = forms.DateField(label='From', required=False, widget=forms.DateInput(attrs={'type': 'date'}))
     end = forms.DateField(label='Through', required=False, widget=forms.DateInput(attrs={'type': 'date'}))
     min_ab = forms.IntegerField(label='Minimum AB', min_value=0, max_value=10000, required=False)
-    min_ip = forms.DecimalField(label='Minimum innings', min_value=0, max_value=1000, decimal_places=2, required=False)
+    min_ip = forms.CharField(label='Minimum IP', max_length=8, required=False,
+        widget=forms.NumberInput(attrs={'min': '0', 'max': '1000', 'step': '0.1'}))
     min_games = forms.IntegerField(label='Minimum games', min_value=1, max_value=500, required=False)
     max_whip = forms.DecimalField(label='WHIP at most', min_value=0, max_value=100, decimal_places=3, required=False)
     min_k_bb = forms.DecimalField(label='K/BB at least', min_value=0, max_value=1000, decimal_places=3, required=False)
@@ -96,6 +97,16 @@ class ResearchForm(forms.Form):
                 self.add_error(key, 'Choose a date in this season.')
         return data
 
+    def clean_min_ip(self):
+        from league.sources import parse_outs, SourceError
+        value = self.cleaned_data.get('min_ip', '').strip() or '0'
+        try:
+            if parse_outs(value) > 3000:
+                raise SourceError('Choose 0–1000 innings.')
+        except SourceError as exc:
+            raise forms.ValidationError(str(exc))
+        return value
+
 
 def source_players(data):
     players = eligible_players(data['season'], data['sport'])
@@ -134,8 +145,10 @@ def qualified(stats, data):
         return False
     if kind == 'hitting' and stats['ab'] < (data.get('min_ab') or 0):
         return False
-    if kind == 'pitching' and Decimal(stats['outs']) < (data.get('min_ip') or 0) * 3:
-        return False
+    if kind == 'pitching':
+        from league.sources import parse_outs
+        if stats['outs'] < parse_outs(str(data.get('min_ip') or '0')):
+            return False
     for form_key, metric, lower in [('max_whip', 'whip', False), ('min_k_bb', 'k_bb', True),
             ('max_era', 'era', False), ('min_ops', 'ops', True), ('min_slg', 'slugging', True)]:
         threshold = data.get(form_key)
@@ -214,7 +227,22 @@ def profile_research(player, params=None, *, lines=None):
             normalized[key].sort(key=lambda row: (row['date'], row['game_number'], row['game_id']))
         lines = normalized
     totals = {key: summarize(rows, key, sport=player.real_team.sport) for key, rows in lines.items()}
+    career_rows = career_research(player)
+    career_series = [{'label': str(row['season']), 'value': row[kind].get(metric),
+        'player_id': row['player'].pk if row['player'] else None} for row in reversed(career_rows)]
     return {'kind': kind, 'metric': metric, 'metric_label': dict(options)[metric],
         'metric_options': options, 'window': window, 'window_options': [1, 3, 5, 10], 'totals': totals,
         'cells': metric_cells(totals[kind], kind), 'lines': lines,
+        'career_rows': career_rows, 'career_series': career_series,
         'series': rolling_series(player, kind=kind, metric=metric, window=window, lines=lines[kind])}
+
+
+def career_research(player):
+    from django.db.models import Q
+    from league.models import PlayerCareerLink, PlayerCareerSeason
+    has_summary = PlayerCareerSeason.objects.filter(player=player, season__lt=clock.current_year()).exists()
+    has_link = False if has_summary else PlayerCareerLink.objects.filter(Q(player=player) | Q(other_player=player)).exists()
+    if not has_summary and not has_link:
+        return []
+    from league.careers import career_statistics
+    return career_statistics(player)

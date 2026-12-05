@@ -3,9 +3,11 @@
 {% block research_content %}
 <p><a href="{% url 'competition:player_profile' player.pk %}">{{ player.real_team.name }} · {{ player.season }} profile and game logs</a></p>
 <div class="actions"><a href="{% url 'competition:player_comparison' %}?players={{ player.pk }}&amp;season={{ player.season }}&amp;sport={{ player.real_team.sport }}&amp;kind={{ research.kind }}">Compare player</a>{% if follow_player_url %}<form method="post" action="{{ follow_player_url }}">{% csrf_token %}<button class="secondary">{% if is_followed %}Unfollow{% else %}Follow{% endif %}</button></form>{% endif %}</div>
+<nav class="section-nav" aria-label="Player sections"><a href="#trend-heading">Trends</a><a href="#splits-heading">Splits</a><a href="#player-career">Career</a><a href="{% url 'competition:player_profile' player.pk %}#stats-heading">Game logs</a></nav>
 {% include 'competition/research/chart.html' %}
-<section><h2>Splits</h2>{% include 'competition/research/splits.html' with rows=splits %}</section>
+<section><h2 id="splits-heading">Splits</h2>{% include 'competition/research/splits.html' with rows=splits %}</section>
 <section><h2>By month</h2>{% include 'competition/research/splits.html' with rows=months %}</section>
+{% include 'competition/research/career.html' %}
 <p class="muted research-coverage">{{ research.totals.hitting.games }} hitting and {{ research.totals.pitching.games }} pitching appearances imported. Rates cover imported games; missing fields remain blank.</p>
 <details><summary>Stat coverage</summary><div class="table-wrap"><table><caption class="sr-only">Additional published fields by appearance</caption><thead><tr><th scope="col">Statistic</th><th scope="col" class="number">Known appearances</th><th scope="col" class="number">Imported appearances</th></tr></thead><tbody>{% for key,count in research.totals.hitting.known_games.items %}<tr><th scope="row">{{ key|stat_label }}</th><td class="number">{{ count }}</td><td class="number">{{ research.totals.hitting.games }}</td></tr>{% endfor %}{% for key,count in research.totals.pitching.known_games.items %}<tr><th scope="row">{{ key|stat_label }}</th><td class="number">{{ count }}</td><td class="number">{{ research.totals.pitching.games }}</td></tr>{% endfor %}</tbody></table></div></details>
 {% endblock %}

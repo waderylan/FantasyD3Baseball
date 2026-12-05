@@ -36,16 +36,17 @@
     svg.append(node('path', {d: path, class: 'stat-line'}));
     rows.forEach((row, index) => {
       if (row.value === null || !Number.isFinite(Number(row.value))) return;
-      const label = `${row.date}, game ${row.game_number}: ${Number(row.value).toFixed(3)} (${row.games} appearances)`;
-      const link = node('a', {href: `/college-games/${Number(row.game_id)}/`, 'aria-label': label});
+      const label = row.date ? `${row.date}, game ${row.game_number}: ${Number(row.value).toFixed(3)} (${row.games} appearances)` : `${row.label}: ${Number(row.value).toFixed(3)}`;
+      const href = row.game_id ? `/college-games/${Number(row.game_id)}/` : row.player_id ? `/players/${Number(row.player_id)}/` : null;
+      const link = href ? node('a', {href, 'aria-label': label}) : node('g', {tabindex: '0', 'aria-label': label});
       link.append(node('circle', {cx: x(index), cy: y(row.value), r: 4, class: 'stat-point'}));
       link.append(node('title', {}, label));
       link.addEventListener('focus', () => { readout.textContent = label; });
       link.addEventListener('pointerenter', () => { readout.textContent = label; });
       svg.append(link);
     });
-    svg.append(node('text', {x: 58, y: 224}, rows[0].date));
-    svg.append(node('text', {x: 696, y: 224, 'text-anchor': 'end'}, rows[rows.length - 1].date));
+    svg.append(node('text', {x: 58, y: 224}, rows[0].date || rows[0].label));
+    svg.append(node('text', {x: 696, y: 224, 'text-anchor': 'end'}, rows[rows.length - 1].date || rows[rows.length - 1].label));
   });
   document.querySelectorAll('[data-player-comparison]').forEach(form => {
     const boxes = [...form.querySelectorAll('input[type=checkbox]')];
