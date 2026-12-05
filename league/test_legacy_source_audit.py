@@ -7,6 +7,7 @@ from unittest.mock import patch
 from bs4 import BeautifulSoup
 from django.test import SimpleTestCase, TestCase
 
+from league.extra_statistics import HITTING_EXTRA_FIELDS
 from league.ingestion import TeamIdentityConflict, prepare_game_logs, resolve_team
 from league.management.commands.scrape_stats import read_game
 from league.models import RealTeam
@@ -15,6 +16,21 @@ from league.sources import SourceError, parse_boxscore, parse_calendar_json, rea
 
 ROOT = Path(__file__).parent / 'source_fixtures' / 'legacy_statistics2026'
 MANIFEST = json.loads((ROOT / 'manifest.json').read_text())
+
+# Independently read from each captured Composite batting table (SF, SH,
+# KL, GDP, PO, A). E is published in named fielding notes where present.
+EXTRA_COLUMNS = ('sac_flies', 'sac_bunts', 'strikeouts_looking', 'grounded_into_double_plays', 'putouts', 'assists')
+EXPECTED_EXTRAS = {
+    ('68186', 'Jack', 'Johnson'): ((0, 0, 0, 0, 0, 0), None),
+    ('68186', 'Eric', 'Wallick'): ((0, 0, 0, 0, 1, 0), None),
+    ('67851', 'Evan', 'Kurtz'): ((0, 0, 1, 0, 0, 0), 0),
+    ('67906', 'Daniel', 'Gudin'): ((0, 0, 0, 0, 0, 0), 0),
+    ('67905', 'Carlos', 'Barajas'): ((0, 0, 0, 0, 3, 2), 1),
+    ('67990', 'Jack', 'Collins'): ((0, 0, 0, 0, 5, 0), 1),
+    ('67990', 'Quinn', 'McDonald'): ((0, 0, 1, 0, 2, 1), 1),
+    ('67990', 'Quinn', 'Hocom'): ((0, 0, 0, 0, 0, 2), 1),
+    ('68049', 'Kieran', 'McGrath'): ((1, 1, 0, 0, 3, 1), 0),
+}
 
 
 class LegacyStatisticsEvidenceTests(SimpleTestCase):
@@ -53,7 +69,15 @@ class LegacyStatisticsEvidenceTests(SimpleTestCase):
                 for expected in case['expected']:
                     rows = [row for row in parsed['hitting'][expected['team']]
                             if (row['first_name'], row['last_name']) == (expected['first_name'], expected['last_name'])]
-                    self.assertEqual(rows, [{key: value for key, value in expected.items() if key != 'team'}])
+                    self.assertEqual(len(rows), 1)
+                    row = rows[0]
+                    self.assertEqual({key: value for key, value in row.items() if key not in HITTING_EXTRA_FIELDS},
+                                     {key: value for key, value in expected.items() if key != 'team'})
+                    values, errors = EXPECTED_EXTRAS[case['event'].rsplit(':', 1)[-1], expected['first_name'], expected['last_name']]
+                    extras = dict(zip(EXTRA_COLUMNS, values))
+                    if errors is not None:
+                        extras['errors'] = errors
+                    self.assertEqual({key: value for key, value in row.items() if key in HITTING_EXTRA_FIELDS}, extras)
                     count += 1
         self.assertEqual(count, 9)
 

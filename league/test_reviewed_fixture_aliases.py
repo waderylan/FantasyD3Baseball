@@ -17,6 +17,7 @@ from competition.models import SiteAudit
 from league.calendar_reviews import apply_reviewed_calendar_aliases
 from league.game_reconciliation import apply_game_reconciliation, build_game_plan
 from league.calendar_reviews import validate_reviewed_replacement
+from league.extra_statistics import HITTING_EXTRA_FIELDS, PITCHING_EXTRA_FIELDS
 from league.ingestion import prepare_game_logs, schedule_snapshot_plan, store_game, store_schedule
 from league.models import Conference, ConferenceMembership, Player, RealGame, RealTeam, ScheduledGame
 from league.sources import SourceError, canonical_url, normalize_name, parse_boxscore, parse_calendar_json, read_capture
@@ -32,9 +33,9 @@ def context(raw):
     return game
 
 
-def fingerprint(rows):
+def fingerprint(rows, optional_fields):
     return sorted(json.dumps({key: value.casefold() if key in {'first_name', 'last_name'} else value
-                              for key, value in row.items()}, sort_keys=True) for row in rows)
+                              for key, value in row.items() if key not in optional_fields}, sort_keys=True) for row in rows)
 
 
 class ReviewedFixtureAliasesTests(TestCase):
@@ -110,7 +111,20 @@ class ReviewedFixtureAliasesTests(TestCase):
                     for name in prior[kind]:
                         if name in {'Cal Lutheran', 'Roger Williams', 'Gwynedd Mercy University'}:
                             continue
-                        self.assertEqual(fingerprint(prior[kind][name]), fingerprint(parsed[kind][name]), (event, kind, name))
+                        optional = HITTING_EXTRA_FIELDS if kind == 'hitting' else PITCHING_EXTRA_FIELDS
+                        prior_rows, native_rows = prior[kind][name], parsed[kind][name]
+                        # Identity and every baseline count must match exactly;
+                        # a richer mirror can independently publish more columns.
+                        self.assertEqual(fingerprint(prior_rows, optional), fingerprint(native_rows, optional), (event, kind, name))
+                        by_name = lambda rows: {(row['first_name'].casefold(), row['last_name'].casefold()): row for row in rows}
+                        prior_by_name, native_by_name = by_name(prior_rows), by_name(native_rows)
+                        self.assertEqual(len(prior_by_name), len(prior_rows), (event, kind, name))
+                        self.assertEqual(len(native_by_name), len(native_rows), (event, kind, name))
+                        for identity, row in prior_by_name.items():
+                            for field in optional:
+                                other = native_by_name[identity].get(field)
+                                if row.get(field) is not None and other is not None:
+                                    self.assertEqual(row[field], other, (event, kind, name, identity, field))
             schedule = next(row for row in MANIFEST['captures'] if row['url'] == rule['school_schedule_url'])
             raw, _ = read_capture(ROOT / schedule['metadata'])
             soup = BeautifulSoup(raw, 'html.parser')
