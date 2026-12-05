@@ -1,6 +1,6 @@
 # Fantasy D3 Baseball/Softball
 
-Fantasy leagues for NCAA Division III baseball and softball. Managers create accounts, choose a sport and conferences, invite friends or join a public league, draft players, and play weekly head-to-head matchups.
+Player statistics and fantasy leagues for NCAA Division III baseball and softball. Research imported game statistics, follow player trends, and compare players. Managers can also create leagues, draft players, and play weekly head-to-head matchups.
 
 ## Run locally
 
@@ -15,10 +15,12 @@ uv run python -c "from django.core.management.utils import get_random_secret_key
 uv run python manage.py migrate
 uv run python manage.py setup_catalog --season 2026 --sport all
 uv run python manage.py seed_demo
-uv run python manage.py runserver
+uv run python manage.py serve_leagues
 ```
 
 Open http://127.0.0.1:8000/. The public demo works without downloading college statistics. Real leagues use the shared catalog populated by the source commands below.
+
+`serve_leagues` runs the local web server, timed league actions, and private stat alerts together. Ctrl+C stops all processes. Use `--port 8001` for another port. A plain `runserver` also works; run `run_league_jobs` and `process_stat_alerts` separately for timed actions and alerts. Source collection remains separate. See the [live draft guide](docs/DRAFT.md).
 
 For site administration:
 
@@ -47,7 +49,8 @@ Use the [local simulator guide](docs/SIMULATOR.md) to create an isolated 2026 ru
 - Separate baseball and softball universes, with season-specific conference membership.
 - One user account across multiple private or public leagues; single-use and reusable invitation links.
 - Public league listings on the home page and a searchable directory, with commissioner-set team limits.
-- Snake drafts with custom order, pause/resume, commissioner picks, undo, and optional autopick.
+- Live snake drafts with synchronized picks, rosters, private queues, and a round-by-team board; custom order, pause/resume, commissioner picks, undo, and optional autopick.
+- Current- and previous-season draft statistics, in-room player research, comparisons, and optional turn sound. Previous-season data requires a verified career source or historical identity link.
 - Configurable draft clocks with queue-based timeout picks and a local processor.
 - Private watchlists and ordered draft queues.
 - Up to 18 players: C, four IF, three OF, DH, five P, and four bench slots. An optional coaching staff slot scores school wins. Setup supplies one slot for every verified baseball and softball program.
@@ -63,6 +66,16 @@ Use the [local simulator guide](docs/SIMULATOR.md) to create an isolated 2026 ru
 Feature switches are under **Commissioner / League controls**. Watchlists, queues, trades, coaches, notifications, trade blocks, and playoffs are enabled by default. Waivers, draft clocks, and commissioner autopick require opt-in. Disabling coaches preserves locked weeks and removes coaches from future lineups. Disabling waivers cancels pending claims.
 
 Weekly lineups lock at Monday midnight in `America/New_York`. Roster changes after that boundary affect future scoring weeks. Commissioner corrections explicitly replace a week's recorded lineup and require an audit reason.
+
+## Player statistics
+
+- **Stats** (`/stats/`) provides sortable hitting and pitching tables, selectable columns, sport/season/conference/school filters, minimum AB/IP, custom dates, statistic thresholds, and CSV export. A signed-in account can research players without joining a fantasy league.
+- **Hot / cold** compares qualified players with the preceding period. **Weekly report** (`/stats/weekly/`) shows best/worst performances, improvement, and standout games for a selected week.
+- Player profiles and `/players/<id>/analysis/` show weighted rolling trends, advanced rates, monthly and opponent splits, additional fielding/pitching statistics, and per-field coverage. Listed home/away splits use published fixture orientation.
+- **Compare** (`/stats/compare/`) shows up to four players, percentiles within the selected peer filters, and similar statistical profiles.
+- Verified career tables connect completed annual summaries and explicitly linked season identities. Annual source totals stay separate from dated game logs; they never create appearances for trend charts or historical fantasy scoring. See [career collection](docs/PLAYER_CAREERS.md).
+- SLG, ISO, WHIP and K/BB use existing raw fields. OBP/OPS, percentage rates, and other statistics appear when their required source fields are known. Missing optional fields stay unknown; partial pitch tracking does not become zero. See [additional source statistics](docs/EXTRA_STATISTICS.md).
+- Shared research uses real source facts. Fantasy scoring, ownership, queues, and corrections remain inside the selected league. Coverage is limited to imported games and verified sources, rather than a claim of complete national coverage.
 
 ## Conference catalog
 
@@ -168,6 +181,9 @@ A partial import or source disagreement must fail this audit. Capture and replay
 
 - [Architecture and data rules](docs/ARCHITECTURE.md)
 - [Interface theme and navigation](docs/UI.md)
+- [Live draft and local processors](docs/DRAFT.md)
+- [Verified careers and previous-season statistics](docs/PLAYER_CAREERS.md)
+- [Additional published game statistics](docs/EXTRA_STATISTICS.md)
 - [Roles and operating procedures](docs/OPERATIONS.md)
 - [Waiver claims and bidding budgets](docs/WAIVERS.md)
 - [Playoff seeding and results](docs/PLAYOFFS.md)
