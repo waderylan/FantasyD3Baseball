@@ -80,6 +80,18 @@ class _PublicRedirect(urllib.request.HTTPRedirectHandler):
 
 
 def fetch_source(url, *, capture_dir=None, maximum_bytes=15_000_000, refresh=False, expected_hosts=None):
+    from league.source_session import current_source_session, observe_source_request
+    session = current_source_session()
+    options = {'capture_dir': capture_dir, 'maximum_bytes': maximum_bytes,
+               'refresh': refresh, 'expected_hosts': expected_hosts}
+    if session is None:
+        return _fetch_source(url, **options)
+    options.update(refresh=True, capture_dir=capture_dir or session.capture_dir)
+    with observe_source_request(url) as trace:
+        return _fetch_source(url, **options, trace=trace)
+
+
+def _fetch_source(url, *, capture_dir=None, maximum_bytes=15_000_000, refresh=False, expected_hosts=None, trace=None):
     url = canonical_url(url)
     require_source_host(url, expected_hosts)
     cache_index = Path(capture_dir) / ('url-' + hashlib.sha256(url.encode()).hexdigest() + '.index.json') if capture_dir else None
@@ -110,15 +122,23 @@ def fetch_source(url, *, capture_dir=None, maximum_bytes=15_000_000, refresh=Fal
                                                   'Accept': 'text/html,application/json,application/pdf'})
     try:
         time.sleep(0.25)
+        if trace is not None:
+            trace['http_attempted'] = True
         with urllib.request.build_opener(_PublicRedirect(expected_hosts)).open(request, timeout=45) as response:
             final_url = response.geturl()
+            if trace is not None:
+                trace.update(final_url=final_url, http_status=response.status)
             require_source_host(final_url, expected_hosts)
             content = response.read(maximum_bytes + 1)
             content_type = response.headers.get('Content-Type', '')
     except (OSError, urllib.error.URLError) as exc:
+        if trace is not None and isinstance(exc, urllib.error.HTTPError):
+            trace['http_status'] = exc.code
         raise SourceError(f'Cannot fetch {url}: {exc}') from exc
     if len(content) > maximum_bytes:
         raise SourceError(f'Source exceeds {maximum_bytes} bytes: {url}')
+    if trace is not None:
+        trace.update(sha256=hashlib.sha256(content).hexdigest(), bytes=len(content), content_type=content_type)
     if capture_dir:
         metadata = capture_source(content, url=final_url, directory=capture_dir, content_type=content_type)
         cache_index.write_text(json.dumps({'metadata': metadata['metadata_file'],

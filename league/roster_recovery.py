@@ -132,6 +132,19 @@ def parse_roster_with_biographies(content, *, source_url, season, sport='basebal
 
 
 def fetch_rendered_roster(url, *, season, sport, capture_dir=None, expected_hosts=None):
+    from league.source_session import current_source_session, observe_source_request
+    session = current_source_session()
+    options = {'season': season, 'sport': sport, 'capture_dir': capture_dir, 'expected_hosts': expected_hosts}
+    if session is None:
+        return _fetch_rendered_roster(url, **options)
+    options['capture_dir'] = capture_dir or session.capture_dir
+    with observe_source_request(url, transport='browser-rendered') as trace:
+        result = _fetch_rendered_roster(url, **options, trace=trace)
+        trace.update(sha256=hashlib.sha256(result).hexdigest(), bytes=len(result))
+        return result
+
+
+def _fetch_rendered_roster(url, *, season, sport, capture_dir=None, expected_hosts=None, trace=None):
     """Render a public roster in a fresh browser; save no authentication state."""
     if os.environ.get('FANTASY_SOURCE_OFFLINE', '').lower() in ('1', 'true', 'yes'):
         raise SourceError('Browser recovery is unavailable; offline source mode blocks network requests.')
@@ -175,7 +188,11 @@ def fetch_rendered_roster(url, *, season, sport, capture_dir=None, expected_host
                     route.continue_()
                 context.route('**/*', guard)
                 page = context.new_page()
+                if trace is not None:
+                    trace['http_attempted'] = True
                 response = page.goto(url, wait_until='domcontentloaded', timeout=45000)
+                if trace is not None:
+                    trace.update(final_url=page.url, http_status=response.status if response else None)
                 if response is None or response.status >= 400:
                     raise SourceError(f'Browser roster returned HTTP {response.status if response else "no response"}.')
                 page.wait_for_function("""() => document.querySelector('table tbody tr') &&
