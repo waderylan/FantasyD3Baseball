@@ -51,8 +51,7 @@ class SourcePipelineTests(TransactionTestCase):
         self.responses = {}
         for root, manifest in ((SOURCES, SOURCE_MANIFEST), (ROSTERS, ROSTER_MANIFEST)):
             for url, info in manifest['captures'].items():
-                body, metadata = read_capture(root / info['metadata'])
-                self.responses[canonical_url(url)] = (body, info.get('final_url', metadata['url']), metadata['content_type'])
+                self.responses[canonical_url(url)] = (root / info['metadata'], info.get('final_url'))
         self.requests = []
         self.api_events = None
         self.day = None
@@ -77,8 +76,9 @@ class SourcePipelineTests(TransactionTestCase):
             return Response(json.dumps(self.api_events).encode(), url, 'application/json')
         if url not in self.responses:
             raise urllib.error.HTTPError(url, 404, 'No fixture', {}, None)
-        body, final_url, content_type = self.responses[url]
-        return Response(body, final_url, content_type)
+        metadata_path, final_url = self.responses[url]
+        body, metadata = read_capture(metadata_path)
+        return Response(body, final_url or metadata['url'], metadata['content_type'])
 
     def live_fixture_transport(self):
         self.enterContext(patch('simulation.source_pipeline.require_simulation_instance', return_value=self.workspace))
