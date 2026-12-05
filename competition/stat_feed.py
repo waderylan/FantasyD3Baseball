@@ -70,25 +70,29 @@ def save_search(values, *, actor, name, alerts_enabled=True):
         raise ValidationError('Enter a search name of 1–80 characters and choose an alert setting.')
     filters, form = canonical_filters(values)
     fingerprint = hashlib.sha256(json.dumps(filters, sort_keys=True).encode()).hexdigest()
-    existing = SavedStatSearch.objects.filter(owner=actor, fingerprint=fingerprint).first()
-    rows = []
-    if existing is None:
-        rows, _, _ = research.ranked_rows(research.source_players(form.cleaned_data), form.cleaned_data)
     # Rank outside SQLite's writer transaction; a draft pick must not wait for
     # an account's full-catalog statistical search.
-    with transaction.atomic():
-        _actor(actor)
+    for attempt in range(3):
         existing = SavedStatSearch.objects.filter(owner=actor, fingerprint=fingerprint).first()
-        if existing:
-            existing.name, existing.alerts_enabled = name, alerts_enabled
-            existing.save(update_fields=['name', 'alerts_enabled'])
-            return existing
-        # This small source watermark read belongs inside the commit. Imports
-        # which committed before creation are the initial baseline, not alerts.
         scope = research.source_players(form.cleaned_data)
-        state = _source_state(scope)
-        return SavedStatSearch.objects.create(owner=actor, name=name, filters=filters, fingerprint=fingerprint,
-            alerts_enabled=alerts_enabled, matched_player_ids=[row['player'].pk for row in rows], source_state=state)
+        state, rows = None, []
+        if existing is None:
+            state = _source_state(scope)
+            rows, _, _ = research.ranked_rows(scope, form.cleaned_data)
+        with transaction.atomic():
+            _actor(actor)
+            existing = SavedStatSearch.objects.filter(owner=actor, fingerprint=fingerprint).first()
+            if existing:
+                existing.name, existing.alerts_enabled = name, alerts_enabled
+                existing.save(update_fields=['name', 'alerts_enabled'])
+                return existing
+            # The initial membership and source watermark must describe the
+            # same committed snapshot, just like a later alert read plan.
+            if state is None or _source_signature(scope) != state['signature']:
+                continue
+            return SavedStatSearch.objects.create(owner=actor, name=name, filters=filters, fingerprint=fingerprint,
+                alerts_enabled=alerts_enabled, matched_player_ids=[row['player'].pk for row in rows], source_state=state)
+    raise ValidationError('Statistics changed while saving. Try again.')
 
 
 @transaction.atomic

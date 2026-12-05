@@ -153,9 +153,13 @@ def save_search(request):
     if error:
         form.add_error(None, error)
     if request.method == 'POST' and not error and form.is_valid():
-        stat_feed.save_search(filters, actor=request.user, **form.cleaned_data)
-        messages.success(request, 'Search saved.')
-        return redirect('competition:stat_feed')
+        try:
+            stat_feed.save_search(filters, actor=request.user, **form.cleaned_data)
+        except ValidationError as exc:
+            form.add_error(None, ' '.join(exc.messages))
+        else:
+            messages.success(request, 'Search saved.')
+            return redirect('competition:stat_feed')
     items = [(key, item) for key, value in filters.items() for item in (value if isinstance(value, list) else [value])]
     return render(request, 'competition/research/save_search.html', {'save_form': form, 'filter_items': items,
         'research_form': research_form}, status=400 if error or request.method == 'POST' else 200)

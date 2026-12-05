@@ -194,6 +194,37 @@ class StatFeedTests(TestCase):
             self.new_game()
             self.assertEqual(stat_feed.process_stat_alerts()['search_alerts'], 1)
 
+    def test_initial_search_baseline_retries_an_import_committed_after_ranking(self):
+        original = stat_feed.research.ranked_rows
+        calls = []
+        def late_import(*args, **kwargs):
+            result = original(*args, **kwargs)
+            if not calls:
+                self.new_game()
+            calls.append(True)
+            return result
+        with patch.object(stat_feed.research, 'ranked_rows', side_effect=late_import):
+            search = stat_feed.save_search(self.filters, actor=self.reader, name='Consistent baseline')
+        self.assertEqual(len(calls), 2)
+        self.assertIn(self.player.pk, search.matched_player_ids)
+        self.new_game(date=dt.date(2026, 3, 3))
+        self.assertEqual(stat_feed.process_stat_alerts()['search_alerts'], 0)
+
+    def test_continuously_changing_initial_source_has_a_bounded_visible_error(self):
+        original = stat_feed.research.ranked_rows
+        calls = []
+        def changing_import(*args, **kwargs):
+            result = original(*args, **kwargs)
+            self.new_game(date=dt.date(2026, 3, 2 + len(calls)))
+            calls.append(True)
+            return result
+        with patch.object(stat_feed.research, 'ranked_rows', side_effect=changing_import):
+            response = self.client.post(self.url('save_stat_search'),
+                {**self.filters, 'name': 'Changing source', 'alerts_enabled': 'on'})
+        self.assertEqual(len(calls), 3)
+        self.assertContains(response, 'Statistics changed while saving. Try again.', status_code=400)
+        self.assertEqual(SavedStatSearch.objects.count(), 0)
+
     def test_existing_source_corrections_update_research_without_new_game_alerts(self):
         stat_feed.follow_player(self.player, actor=self.reader)
         stat_feed.save_search(self.filters, actor=self.reader, name='New games only')
