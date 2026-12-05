@@ -144,6 +144,20 @@ class EngineTests(TransactionTestCase):
         self.assertEqual(engine.advance_batch(self.run.pk, max_days=3), {'completed_days': 3, 'status': 'complete'})
         self.assertEqual(Day.objects.count(), 3)
 
+    def test_startup_recovers_crashed_paused_lease_but_never_steals_active_worker(self):
+        self.prepare()
+        engine.queue_advance(self.run.pk, self.run.start_date)
+        day = Day.objects.create(run=self.run, date=self.run.start_date, status='running', phase='sources')
+        end = timezone.make_aware(dt.datetime(2026, 1, 1, 23, 59, 59))
+        Run.objects.filter(pk=self.run.pk).update(lease_token='dead-process', pause_requested=True, current_at=end)
+        self.assertEqual(engine.recover_worker_state(self.run.pk), {'recovered': True, 'busy': False})
+        self.run.refresh_from_db(); day.refresh_from_db()
+        self.assertEqual((self.run.status, self.run.lease_token, self.run.current_at, day.phase), ('paused', '', end, 'sources'))
+        with engine._lease(self.run.pk):
+            self.assertEqual(engine.recover_worker_state(self.run.pk), {'recovered': False, 'busy': True})
+        with patch('simulation.engine._lease', side_effect=AssertionError('Idle recovery must not write')):
+            self.assertEqual(engine.recover_worker_state(self.run.pk), {'recovered': False, 'busy': False})
+
     def test_action_retry_key_commits_once_and_exception_rolls_back_domain_action(self):
         day = self.run.start_date
         def create_user():

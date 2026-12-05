@@ -4,7 +4,7 @@ import time
 from django.core.exceptions import ValidationError
 from django.core.management.base import BaseCommand, CommandError
 
-from simulation.engine import (SimulationBusy, advance_batch, bootstrap_run, queue_advance, queue_bootstrap)
+from simulation.engine import (SimulationBusy, advance_batch, bootstrap_run, queue_advance, queue_bootstrap, recover_worker_state)
 from simulation.isolation import current_run, require_simulation_instance
 from simulation.models import Run
 
@@ -26,6 +26,7 @@ class Command(BaseCommand):
         run = current_run()
         if run is None:
             raise CommandError('Initialize a run before starting the worker.')
+        recover_worker_state(run.pk)
         try:
             if options['bootstrap']:
                 queue_bootstrap(run.pk)

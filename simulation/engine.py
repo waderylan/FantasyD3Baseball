@@ -146,6 +146,23 @@ def resume_run(run_id):
         return _save(run, status=status, pause_requested=False, error='')
 
 
+def recover_worker_state(run_id):
+    """At worker startup, clear a crashed lease only after taking its OS lock."""
+    require_simulation_instance()
+    if not Run.objects.filter(pk=run_id).exclude(lease_token='').exists():
+        return {'recovered': False, 'busy': False}
+    try:
+        with _lease(run_id) as token:
+            with transaction.atomic():
+                run = _owned(run_id, token)
+                if run.pause_requested and run.status != Run.Status.COMPLETE:
+                    _save(run, status=Run.Status.PAUSED)
+            _log(run, 'worker_lease_recovered', pause_requested=run.pause_requested)
+        return {'recovered': True, 'busy': False}
+    except SimulationBusy:
+        return {'recovered': False, 'busy': True}
+
+
 def _is_partial(result):
     return result.get('status', 'ok') not in ('ok', 'complete')
 
