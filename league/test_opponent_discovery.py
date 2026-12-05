@@ -6,7 +6,7 @@ from unittest.mock import patch
 from django.test import SimpleTestCase, TestCase
 
 from league.models import Conference, ConferenceMembership, RealTeam
-from league.opponent_discovery import _candidates, cached_fetch, discover_schedule_opponents, parse_school_schedule, schedule_urls
+from league.opponent_discovery import _candidates, cached_fetch, discover_schedule_opponents, opponent_label, parse_school_schedule, schedule_urls
 from league.sources import SourceError
 
 
@@ -66,6 +66,34 @@ class ScheduleOpponentParserTests(SimpleTestCase):
         self.assertEqual(rows[0]['team_id'], 1)
         self.assertEqual(rows[0]['appearances'], 2)
         self.assertEqual({row['status'] for row in rows}, {'annual_program', 'ambiguous', 'unverified_candidate'})
+
+    def test_rank_doubleheader_and_game_decorations_preserve_geography(self):
+        for raw, expected in [('#4 Chapman (Game 2)', 'Chapman'), ('No. 18 Colby (DH)', 'Colby'),
+                              ('RV Ithaca (Game 1)', 'Ithaca'), ('#4/6 Trinity (Conn.)', 'Trinity (Conn.)'),
+                              ('Washington (Md.)', 'Washington (Md.)'), ('No. 1 St. John Fisher vs. No. 3 Alfred', 'St. John Fisher vs. No. 3 Alfred')]:
+            with self.subTest(raw=raw):
+                self.assertEqual(opponent_label(raw), expected)
+
+    def test_ranked_annual_programs_merge_but_tournament_matchups_remain_ambiguous(self):
+        team = SimpleNamespace(pk=1, sport='baseball', name='Ithaca College', abbreviation='IC', aliases=['Ithaca'], roster_url='https://ithaca.edu/roster')
+        source = {'sport': 'baseball', 'conference': 'one', 'team_id': 5, 'source_url': 'https://example.edu/', 'opponents': [
+            {'label': '#4 Ithaca (Game 1)', 'athletics_url': ''},
+            {'label': 'RV Ithaca (DH)', 'athletics_url': ''},
+            {'label': 'No. 1 St. John Fisher vs. No. 3 Alfred', 'athletics_url': 'https://ithaca.edu/'},
+        ]}
+        rows = _candidates([source], [team], {1})
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[0]['status'], 'annual_program')
+        self.assertEqual(rows[0]['appearances'], 2)
+        self.assertEqual(rows[1]['status'], 'ambiguous')
+        self.assertIsNone(rows[1]['team_id'])
+
+    def test_verified_school_redirect_host_aliases_resolve_existing_program(self):
+        team = SimpleNamespace(pk=1, sport='softball', name='Fisher', abbreviation='FISHER', aliases=[], roster_url='https://athletics.sjfc.edu/sports/softball/roster/2026')
+        source = {'sport': 'softball', 'conference': 'one', 'opponents': [{'label': 'Different athletics label', 'athletics_url': 'https://sjfathletics.com/'}]}
+        rows = _candidates([source], [team], {1})
+        self.assertEqual(rows[0]['status'], 'annual_program')
+        self.assertEqual(rows[0]['team_id'], 1)
 
 
 class ScheduleOpponentCommandTests(TestCase):

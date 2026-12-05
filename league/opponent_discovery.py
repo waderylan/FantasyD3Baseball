@@ -129,20 +129,36 @@ def _crawl_school(item, *, season, capture_dir, offline, refresh):
     return result
 
 
+def opponent_label(value):
+    """Remove published rank/game decorations while preserving campus qualifiers."""
+    value = ' '.join(str(value).split())
+    rank = r'(?:(?:no\.?\s*|#)\d+(?:\s*/\s*(?:(?:no\.?)\s*|#)?\d+)*|\(?RV\)?)'
+    value = re.sub(r'^' + rank + r'\s*[:.\-]?\s*', '', value, flags=re.I)
+    value = re.sub(r'\s*\((?:DH|doubleheader|game\s*\d+|DH\s*game\s*\d+)\)\s*$', '', value, flags=re.I)
+    return value.strip()
+
+
+def _matchup_label(value):
+    return bool(re.search(r'\b(?:vs\.?|versus|winner|loser)\b', value, re.I))
+
+
 def _candidates(sources, teams, annual_ids):
     by_name, by_host = defaultdict(set), defaultdict(set)
     for team in teams:
         for value in [team.name, team.abbreviation, *team.aliases]:
-            by_name[(team.sport, normalize_name(value))].add(team.pk)
+            by_name[(team.sport, normalize_name(opponent_label(value)))].add(team.pk)
         if team.roster_url:
-            by_host[(team.sport, _host(team.roster_url))].add(team.pk)
+            for host in school_source_hosts(team.roster_url):
+                by_host[(team.sport, host)].add(team.pk)
     groups = {}
     for source in sources:
         for row in source['opponents']:
             sport, label = source['sport'], row['label']
-            named = by_name[(sport, normalize_name(label))]
+            clean_label = opponent_label(label)
+            matchup = _matchup_label(label)
+            named = by_name[(sport, normalize_name(clean_label))]
             hosted = by_host[(sport, _host(row.get('athletics_url', '')))] if row.get('athletics_url') else set()
-            conflicts = bool(named and hosted and named != hosted)
+            conflicts = bool(named and hosted and named != hosted) or matchup
             matched = hosted or named
             if len(matched) == 1 and not conflicts:
                 team_id = next(iter(matched))
@@ -151,7 +167,10 @@ def _candidates(sources, teams, annual_ids):
             else:
                 team_id = None
                 status = 'ambiguous' if matched or conflicts else 'unverified_candidate'
-                key = (sport, 'host', _host(row['athletics_url'])) if row.get('athletics_url') and not conflicts else (sport, 'name', normalize_name(label))
+                if matchup:
+                    key = (sport, 'matchup', normalize_name(label), _host(row.get('athletics_url', '')))
+                else:
+                    key = (sport, 'host', _host(row['athletics_url'])) if row.get('athletics_url') and not conflicts else (sport, 'name', normalize_name(clean_label))
             group = groups.setdefault(key, {'sport': sport, 'status': status, 'team_id': team_id, 'labels': set(),
                                             'athletics_urls': set(), 'appearances': 0, 'school_ids': set(), 'evidence': []})
             if status == 'ambiguous':
