@@ -112,7 +112,7 @@ legend { padding-inline: var(--space-2); font-weight: 650; }
 .message.warning { background: var(--warning-bg); color: var(--warning); }
 .message p:last-child { margin-bottom: 0; }
 .danger-note { color: var(--danger); }
-.table-wrap, .coverage-table-wrap { width: 100%; min-width: 0; overflow: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.table-wrap, .coverage-table-wrap { position: relative; width: 100%; min-width: 0; overflow: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
 table { width: 100%; border-collapse: collapse; text-align: left; font-size: var(--text-sm); }
 caption { text-align: left; padding: var(--space-3) var(--space-4); color: var(--muted); font-size: var(--text-sm); font-weight: 600; border-bottom: 1px solid var(--border); }
 th { background: var(--surface-muted); color: var(--text); font-size: var(--text-xs); font-weight: 650; text-align: left; white-space: nowrap; }

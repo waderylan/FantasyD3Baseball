@@ -1,4 +1,5 @@
 .player-catalog { min-width: 0; padding-block: var(--space-8) var(--space-12); }
+.college-season > div { flex: 0 1 8rem; }
 .catalog-filters { margin-block: var(--space-6); }
 .catalog-search-row { display: grid; grid-template-columns: minmax(14rem, 1fr) minmax(9rem, .35fr) minmax(6rem, .2fr) auto; align-items: end; gap: var(--space-3); }
 .catalog-search-row > div, .catalog-advanced-fields > div { min-width: 0; }

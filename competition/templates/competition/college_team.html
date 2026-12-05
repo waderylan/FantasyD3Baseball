@@ -5,7 +5,7 @@
 <section class="wrap player-catalog" aria-labelledby="college-team-title">
   <p><a href="{% url 'competition:player_catalog' %}{% if season %}?season={{ season }}&amp;sport={{ school.sport }}{% endif %}">Back to players</a></p>
   {% if school %}<header class="page-heading"><div><h1 id="college-team-title">{% include 'competition/partials/team_identity.html' with team=school large=True %}</h1><p class="page-subtitle">{{ season }} {{ school.get_sport_display|lower }} · {{ school_membership.conference.name }}</p></div></header>{% else %}<h1 id="college-team-title">College roster</h1>{% endif %}
-  <form method="get" class="filters" aria-label="Choose roster season"><div>{{ season_form.season.label_tag }}{{ season_form.season }}{{ season_form.season.errors }}</div><button type="submit">View season</button></form>
+  <form method="get" class="filters college-season" aria-label="Choose roster season"><div>{{ season_form.season.label_tag }}{{ season_form.season }}{{ season_form.season.errors }}</div><button type="submit">View season</button></form>
   {% if school %}
   <nav class="actions" aria-label="School sections"><a href="#school-roster">Roster</a><a href="#school-stats">Stats</a><a href="#school-schedule">Schedule</a>{% if imported_page.paginator.count %}<a href="#school-imported-games">Other imported box scores</a>{% endif %}</nav>
   <h2 id="school-roster">Roster</h2><p class="muted">{{ page.paginator.count }} player{{ page.paginator.count|pluralize }} imported for {{ season }}.</p>
