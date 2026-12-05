@@ -345,6 +345,23 @@ class SourcePipelineTests(TransactionTestCase):
         self.assertTrue(result['steps'][0]['stage'].startswith('discover-v2-'))
         self.assertEqual(hashlib.sha256(Path(old['report_path']).read_bytes()).hexdigest(), old['report_sha256'])
 
+    def test_supplemental_limitation_preserves_ready_primary_program_on_partial_approval(self):
+        self.live_fixture_transport()
+        self.metadata_completer.side_effect = lambda team, records, **kwargs: {
+            'records': records, 'status': 'unsupported' if team.abbreviation == 'SCICMS' else 'complete',
+            'limitations': [{'reason': 'Unsupported supplemental publisher.'}] if team.abbreviation == 'SCICMS' else []}
+        strict = bootstrap_sources(self.run)
+        self.assertEqual(strict['status'], 'partial')
+        self.assertEqual(strict['counts']['programs_ready'], 9)
+        self.assertEqual(RealTeam.objects.count(), 0)
+        self.assertEqual(strict['errors'][0]['category'], 'completeness_limitation')
+        self.run.config['allow_partial_sources'] = True
+        self.run.save(update_fields=['config'])
+        approved = bootstrap_sources(self.run)
+        self.assertEqual(approved['status'], 'partial')
+        self.assertEqual(approved['counts']['programs_applied'], 9)
+        self.assertTrue(RealTeam.objects.filter(abbreviation='SCICMS').exists())
+
     def test_completed_policy_one_run_keeps_its_original_daily_scope_and_reports_policy_one(self):
         self.live_fixture_transport()
         root = self.artifact_directory(self.run, 'sources')

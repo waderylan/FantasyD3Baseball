@@ -58,7 +58,14 @@ uv run python manage.py backtest_season --season 2026 --sport baseball --confere
 uv run python manage.py sync_program_coaches --season 2026 --sport all --conference all
 ```
 
-- Preview official played-athlete supplements after the normal roster sync. Check source IDs and biography-season mappings; unresolved rows remain explicit. Unknown positions are ineligible for fantasy drafting:
+- To stage primary rosters and played-athlete metadata together before applying, add the discovery opt-in. This example explicitly permits unlisted positions; omit that flag when every position must be verified. Inspect `played_identity_discovery` and `completeness_limitations`; unsupported publishers and anonymous statistics rows do not prove full supplemental coverage:
+
+```powershell
+uv run python manage.py discover_catalog --season 2026 --sport softball --conference sciac --include-played-identities --allow-unknown-positions --capture-dir .local/catalog-run/captures --output .local/catalog-run/complete-rosters-preview.json
+uv run python manage.py discover_catalog --season 2026 --sport softball --conference sciac --include-played-identities --allow-unknown-positions --capture-dir .local/catalog-run/captures --output .local/catalog-run/complete-rosters-applied.json --apply
+```
+
+- For an already imported primary roster, preview supplements, inspect source IDs and biography-season mappings, then apply. Unresolved rows remain explicit; unknown positions stay ineligible for drafting:
 
 ```powershell
 uv run python manage.py sync_roster_supplements --season 2026 --sport all --conference all --capture-dir .local/catalog-run/captures --allow-unknown-positions --dry-run --report .local/catalog-run/supplements-preview.json

@@ -42,9 +42,10 @@ class Command(BaseCommand):
                 if options['apply']:
                     apply_discovery(conference, report, capture_dir=options['capture_dir'], allow_removals=options['allow_removals'])
                     report['applied'] = True
-                output['failures'] += report['failures']
+                output['failures'] += report['failures'] + len(report.get('completeness_limitations', []))
                 output['conferences'].append(report)
-                self.stdout.write(f'{conference}: {len(report["members"])} schools discovered; {report["failures"]} unresolved.')
+                self.stdout.write(f'{conference}: {len(report["members"])} schools discovered; {report["failures"]} unresolved; '
+                                  f'{len(report.get("completeness_limitations", []))} played-identity coverage limitations.')
             except SourceError as exc:
                 output['conferences'].append({'conference': conference.slug, 'error': str(exc), 'applied': False})
                 output['failures'] += 1

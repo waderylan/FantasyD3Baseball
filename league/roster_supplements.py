@@ -9,7 +9,7 @@ from bs4 import BeautifulSoup
 from django.db import transaction
 
 from league.models import Player, RealTeam
-from league.roster_recovery import biography_position
+from league.roster_recovery import BiographyRoleConflict, biography_position
 from league.sources import SourceError, _split_full_name, canonical_url, fetch_source, normalize_name, require_source_host, school_source_hosts
 
 
@@ -19,6 +19,10 @@ def host(url):
 
 class SupplementIdentityError(SourceError):
     """An unknown-position opt-in cannot waive contradictory identity evidence."""
+
+
+class SupplementCapabilityError(SourceError):
+    """A verified requested-season page uses an unsupported identity layout."""
 
 
 def biography_season_identity(content, *, source_id, season, sport, player_name):
@@ -145,7 +149,7 @@ def parse_stat_identities(content, *, source_url, season, sport, athletics_url):
                                          'statistics_url': canonical_url(source_url), 'appearances': appearances,
                                          'display_names': [display]}
     if not recognized:
-        raise SourceError('Unsupported statistics layout: no player appearance and linked biography tables.')
+        raise SupplementCapabilityError('Unsupported statistics layout: no player appearance and linked biography tables.')
     return {'identities': list(identities.values()), 'unresolved_rows': unresolved}
 
 
@@ -161,13 +165,17 @@ def discover_stat_identities(team, *, season, capture_dir=None, refresh=False):
                   for suffix in (f'stats/{season}', f'stats?year={season}', 'stats')
                   for authority in dict.fromkeys(authorities)]
     failures = []
+    unsupported = False
     for url in candidates:
         try:
             content = fetch_source(url, capture_dir=capture_dir, refresh=refresh, expected_hosts=school_source_hosts(team.roster_url))
             result = parse_stat_identities(content, source_url=url, season=season, sport=team.sport, athletics_url=team.roster_url)
             return {**result, 'url': url, 'sha256': hashlib.sha256(content).hexdigest(), 'source_failures': failures}
         except SourceError as exc:
+            unsupported |= isinstance(exc, SupplementCapabilityError)
             failures.append({'url': url, 'error': str(exc)})
+    if unsupported:
+        raise SupplementCapabilityError(f'Requested-season statistics identity layout is unsupported: {failures}')
     raise SourceError(f'No verified {season} {team.sport} statistics source: {failures}')
 
 
@@ -244,7 +252,7 @@ def supplement_records(team, identities, *, season, capture_dir=None, refresh=Fa
                     proof['photo_error'] = str(exc)
             proof['position_source'] = position
         except SourceError as exc:
-            if staff or isinstance(exc, SupplementIdentityError):
+            if staff or isinstance(exc, (SupplementIdentityError, BiographyRoleConflict)):
                 raise
             proof['position_error'] = str(exc)
             if primary_position:
@@ -272,9 +280,17 @@ def complete_roster_identities(team, primary_records, *, season, capture_dir=Non
     Primary roster IDs, names and known positions remain authoritative.
     """
     primary_records = list(primary_records)
-    source = discover_stat_identities(team, season=season, capture_dir=capture_dir, refresh=refresh)
-    if source['unresolved_rows']:
-        raise SourceError(f'Unresolved played-athlete identities: {source["unresolved_rows"]}')
+    supplement_records(team, [], season=season, primary_records=primary_records)
+    supported_links = any(re.fullmatch(rf'/sports/{team.sport}/roster/[^/]+/[1-9]\d*/?',
+                                      urlsplit(record['source_url']).path) for record in primary_records)
+    if not supported_links:
+        return {'records': primary_records, 'status': 'unsupported', 'added': 0, 'enriched': 0,
+                'limitations': [{'reason': 'Primary publisher does not expose supported numeric season-biography identity links.'}]}
+    try:
+        source = discover_stat_identities(team, season=season, capture_dir=capture_dir, refresh=refresh)
+    except SupplementCapabilityError as exc:
+        return {'records': primary_records, 'status': 'unsupported', 'added': 0, 'enriched': 0,
+                'limitations': [{'reason': str(exc)}]}
     prepared = supplement_records(team, source['identities'], season=season, capture_dir=capture_dir,
                                   refresh=refresh, allow_unknown_positions=allow_unknown_positions,
                                   primary_records=primary_records)
@@ -309,7 +325,10 @@ def complete_roster_identities(team, primary_records, *, season, capture_dir=Non
         else:
             merged.append(record)
             added += 1
-    return {'records': merged, 'added': added, 'enriched': enriched, 'statistics_url': source['url'],
+    return {'records': merged, 'status': 'incomplete' if source['unresolved_rows'] else 'complete',
+            'limitations': [{'reason': 'Published played-athlete row has no verified complete identity.', **row}
+                            for row in source['unresolved_rows']],
+            'added': added, 'enriched': enriched, 'statistics_url': source['url'],
             'statistics_sha256': source['sha256'], 'played_identities': len(source['identities']),
             'source_failures': source['source_failures'], 'provenance': prepared['provenance'],
             'alias_candidates': prepared['alias_candidates']}

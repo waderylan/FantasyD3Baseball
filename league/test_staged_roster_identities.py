@@ -96,3 +96,53 @@ class StagedRosterIdentityTests(SimpleTestCase):
                                         allow_unknown_positions=True)
         self.assertEqual(result['records'], [])
         self.assertEqual(result['alias_candidates'][0]['canonical_first_name'], 'Nadiya')
+
+    def test_mixed_requested_season_staff_role_cannot_become_unknown(self):
+        from league.roster_recovery import parse_roster_with_biographies
+        bio = '''<title>2026 Softball Roster</title><h2 class="sidearm-roster-player-heading"><span class="sidearm-roster-player-name">Nadia Collins</span></h2><div class="sidearm-roster-player-fields"><span class="sidearm-roster-player-field-label">Position</span><span>Pitcher</span><span class="sidearm-roster-player-field-label">Position</span><span>Assistant Coach</span></div>'''
+        with patch('league.roster_supplements.fetch_source', return_value=bio), self.assertRaisesRegex(SourceError, 'staff roles'):
+            supplement_records(self.team, [self.identity], season=2026, primary_records=self.primary,
+                               allow_unknown_positions=True)
+        with patch('league.roster_supplements.fetch_source', return_value=bio.replace('2026', '2027')):
+            result = supplement_records(self.team, [self.identity], season=2026, primary_records=self.primary,
+                                        allow_unknown_positions=True)
+        self.assertEqual(result['records'][0]['position'], 'UNK')
+        primary = f'''<h1>2026 Softball Roster</h1><table><thead><tr><th>Name</th><th>Pos.</th></tr></thead><tbody><tr><td><a href="{BIO_URL}">Nadia Collins</a></td><td></td></tr></tbody></table>'''
+        with patch('league.roster_recovery.fetch_source', return_value=bio), self.assertRaisesRegex(SourceError, 'staff roles'):
+            parse_roster_with_biographies(primary, source_url=ROSTER_URL, season=2026, sport='softball',
+                                          allow_unknown_positions=True)
+
+    def test_actual_presto_primary_roster_remains_ready_with_explicit_capability_limitation(self):
+        fixture = Path(__file__).parent / 'source_fixtures' / 'roster_audit2026'
+        manifest = json.loads((fixture / 'manifest.json').read_text())
+        url = 'https://www.sagegators.com/sports/bsb/2025-26/roster'
+        raw, _ = read_capture(fixture / manifest['captures'][url]['metadata'])
+        primary = parse_roster(raw, source_url=url, season=2026, sport='baseball')
+        team = RealTeam(name='Russell Sage College', abbreviation='EMPSAGE', sport='baseball', roster_url=url)
+        with patch('league.roster_supplements.fetch_source', side_effect=AssertionError('Unsupported supplemental HTTP')):
+            result = complete_roster_identities(team, primary, season=2026)
+        self.assertEqual(len(primary), 39)
+        self.assertEqual(result['records'], primary)
+        self.assertEqual(result['status'], 'unsupported')
+        self.assertTrue(result['limitations'])
+
+    def test_unresolved_anonymous_stat_rows_do_not_discard_verified_document_roster(self):
+        from league.roster_documents import DOCUMENTS, parse_roster_document, _enrich_identities
+        fixture = Path(__file__).parent / 'source_fixtures' / 'sciac_rosters2026'
+        manifest = json.loads((fixture / 'manifest.json').read_text())
+        review = DOCUMENTS[('leopardathletics.com', 'softball', 2026)]
+        raw, _ = read_capture(fixture / manifest['captures'][review['url']]['metadata'])
+        primary = parse_roster_document(raw, review=review, season=2026, sport='softball')
+        url = 'https://leopardathletics.com/sports/softball/stats/2026'
+        stats, _ = read_capture(fixture / manifest['captures'][url]['metadata'])
+        _enrich_identities(primary, stats, source_url=url, season=2026, sport='softball')
+        for row in primary:
+            row.pop('_jersey', None)
+        team = RealTeam(name='University of La Verne', abbreviation='SCILV', sport='softball',
+                        roster_url='https://leopardathletics.com/sports/softball/roster/2026')
+        with patch('league.roster_supplements.fetch_source', return_value=stats):
+            result = complete_roster_identities(team, primary, season=2026)
+        self.assertEqual(len(result['records']), 23)
+        self.assertEqual(result['records'], primary)
+        self.assertEqual(result['status'], 'incomplete')
+        self.assertTrue(result['limitations'])

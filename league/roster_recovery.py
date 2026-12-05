@@ -25,6 +25,10 @@ def _headings(soup):
     return ' '.join(tag.get_text(' ', strip=True) for tag in soup.select('title,h1,h2,table caption'))
 
 
+class BiographyRoleConflict(SourceError):
+    """Requested-season staff evidence conflicts with another explicit role."""
+
+
 def biography_position(content, *, source_url, season, sport, player_name):
     """Return a named athlete's explicit position in the requested season only."""
     soup = BeautifulSoup(content, 'html.parser')
@@ -52,6 +56,9 @@ def biography_position(content, *, source_url, season, sport, player_name):
                     values.append(sibling.get_text(' ', strip=True))
     normalized = {value.casefold() for value in values}
     if len(normalized) != 1:
+        if any(value.casefold() in STAFF_ROLES or re.search(r'\b(?:assistant|asst|coach|manager|mgr|staff)\b', value, re.I)
+               for value in values):
+            raise BiographyRoleConflict('Requested-season biography has conflicting explicit staff roles.')
         raise SourceError(f'Biography has no unique explicit {season} position or staff role.')
     value = values[0]
     if value.casefold() in STAFF_ROLES or re.search(r'\b(?:assistant|asst|coach|manager|mgr|staff)\b', value, re.I):
@@ -112,6 +119,8 @@ def parse_roster_with_biographies(content, *, source_url, season, sport='basebal
                     cells[pos_index].string = 'manager' if proof['role'] == 'staff' else proof['value']
                     changed = True
                 except SourceError as exc:
+                    if isinstance(exc, BiographyRoleConflict):
+                        raise
                     problem = {'player': name, 'source_id': source_id, 'source_url': href,
                                'roster_value': position, 'error': str(exc), 'season': season}
                     if allow_unknown_positions and not position.strip():

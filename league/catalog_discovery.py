@@ -145,6 +145,7 @@ def discover_conference(conference, *, season, sport, capture_dir=None, refresh=
               'standings_url': standings_url, 'members': [], 'removed_team_ids': [], 'failures': 0,
               'allow_unknown_positions': allow_unknown_positions}
     report['calendar_source_errors'] = calendar_errors
+    report['completeness_limitations'] = []
     report['metadata_mode'] = 'registry' if prefer_registry_metadata else 'calendar'
     found_ids = set()
     for member in members:
@@ -188,6 +189,8 @@ def discover_conference(conference, *, season, sport, capture_dir=None, refresh=
                 roster.update(primary_players=len(primary), records=completed['records'], players=len(completed['records']),
                               photos=sum(bool(record.get('photo_url')) for record in completed['records']),
                               played_identity_discovery={key: value for key, value in completed.items() if key != 'records'})
+                report['completeness_limitations'].extend({'program': member['label'], **limitation}
+                                                         for limitation in completed.get('limitations', []))
             exact_aliases = list(dict.fromkeys([member['label'], *metadata.get('aliases', []),
                                                *(existing.aliases if existing else [])]))
             candidate = resolve_program(name=name,

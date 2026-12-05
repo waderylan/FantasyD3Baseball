@@ -276,6 +276,8 @@ def _discovery_operation(run, conference, sport, scope):
         _write(output / 'discovery.json', report)
         errors = [{'kind': 'source', 'program': member['label'], 'message': member.get('error', 'Roster is unresolved.')}
                   for member in report['members'] if member['status'] != 'ready']
+        errors.extend({'kind': 'source', 'category': 'completeness_limitation', 'program': item['program'],
+                       'message': item['reason']} for item in report.get('completeness_limitations', []))
         return {'status': 'partial' if errors else 'ok', 'data': report, 'errors': errors,
                 'counts': {'programs_discovered': len(report['members']), 'programs_ready': sum(
                     member['status'] == 'ready' for member in report['members'])}}

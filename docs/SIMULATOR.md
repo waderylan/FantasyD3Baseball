@@ -38,11 +38,13 @@ uv run python manage.py serve_simulation --name sciac-smoke-2026 --port 8775
 - Default behavior pauses for source review. Inspect the source report before choosing **Continue with available sources**. That explicit approval continues with independently validated source data and retains every missing-program or rejected-game warning.
 - To approve partial coverage at creation, add `--allow-partial-sources`. It does not permit application errors or broken invariants to pass.
 - For officially published players with unlisted positions, choose **Keep players with unlisted positions** during Setup, or create with `--allow-unknown-positions`. Those players remain unavailable for drafting. Wrong-year and wrong-school sources still fail validation.
+- Fresh discovery also checks official requested-season played-athlete links for people omitted from a primary roster. An unavailable biography can yield `UNK` only with that explicit option. Known primary positions stay unchanged. Unsupported supplemental publishers and anonymous rows keep verified primary rosters with a source-coverage warning; they do not establish complete metadata coverage.
 - Failed application or invariant checks stop the run. Read the error and worker log, correct the issue, then use **Resume**. A zero-usable-roster bootstrap cannot continue.
 
 ## Sources, clock, and reports
 
 - For each date and selected conference/sport, the worker runs the normal `scrape_schedule` command, then `scrape_stats`, with refresh enabled and identical start/end dates. Statistics come only from the actual discovered game box scores. There is no complete-season log preload, synthetic-stat generation, or cumulative-stat backfill.
+- Roster supplementation imports identity/position metadata before games, using verified season links and available profiles. It does not import cumulative game points. Use a new instance name to exercise discovery changes against a fresh catalog; completed instances retain their recorded discovery policy and checkpoints.
 - The simulated clock controls fantasy deadlines and actions. Source retrieval timestamps remain real wall time. Future game/stat rows are rejected; public historical pages may still contain later revisions or navigation content in their raw captures.
 - Logs: `.local/simulations/<name>/creation.log`, `server.log`, and `worker.log`.
 - Evidence: `.local/simulations/<name>/artifacts/run-<id>/`. `engine.jsonl` records phases; `sources/` contains immutable source attempts, request journals, report hashes, and captures. `sources/progress.json` is display-only telemetry.
