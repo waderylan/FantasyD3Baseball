@@ -12,11 +12,52 @@ from django.core.management.base import CommandError
 from django.test import TestCase
 
 from league.management.commands.audit_game_sources import Ledger, can_resume, encode, summarize
+from league.management.commands.restore_source_cache import restore_cache
+from league.ingestion import discover_games
 from league.models import Conference, ConferenceMembership, HittingGameLog, Player, RealGame, RealTeam
-from league.sources import read_capture
+from league.sources import SourceError, read_capture
 
 
 class FullSourceAuditTests(TestCase):
+    def test_presto_feeds_capture_actual_season_url_without_sidearm_api(self):
+        root = Path(__file__).parent / 'source_fixtures' / 'sunyac2026'
+        manifest = json.loads((root / 'manifest.json').read_text())
+        conference = Conference.objects.create(name='SUNYAC', slug='sunyac', adapter='presto')
+        for templated in (True, False):
+            conference.calendar_url = 'https://sunyacsports.com/sports/bsb/{academic_season}/schedule'
+            conference.softball_calendar_url = 'https://sunyacsports.com/sports/sball/{academic_season}/schedule'
+            if not templated:
+                conference.calendar_url = conference.calendar_url.format(academic_season='2025-26')
+                conference.softball_calendar_url = conference.softball_calendar_url.format(academic_season='2025-26')
+            conference.save()
+            for sport in ('baseball', 'softball'):
+                with self.subTest(sport=sport, templated=templated), tempfile.TemporaryDirectory() as directory:
+                    restore_cache(root / 'manifest.json', directory)
+                    report = Path(directory) / 'audit.json'
+
+                    def first_final(*args, **kwargs):
+                        return [next(game for game in discover_games(*args, **kwargs) if game['status'] == 'FINAL')]
+
+                    with patch.dict('os.environ', FANTASY_SOURCE_OFFLINE='1'), \
+                            patch('league.management.commands.audit_game_sources.discover_games', side_effect=first_final), \
+                            patch('league.management.commands.audit_game_sources.calendar_api_url') as sidearm_api, \
+                            patch('league.management.commands.audit_game_sources.prepare_source_game', side_effect=SourceError('Box review pending')):
+                        with self.assertRaises(CommandError):
+                            call_command('audit_game_sources', season=2026, sport=sport, conference=['sunyac'],
+                                capture_dir=directory, report=str(report), stdout=io.StringIO(), stderr=io.StringIO())
+                    result = json.loads(report.read_text())
+                    self.assertEqual((result['feed_failures'], result['attempted'], result['rejected']), (0, 1, 1))
+                    feed = result['discovery'][0]
+                    expected = manifest['evidence'][sport + '_calendar']
+                    _, metadata = read_capture(root / expected['capture'])
+                    self.assertEqual(feed['calendar_capture']['requested_url'], expected['url'])
+                    self.assertEqual(feed['calendar_capture']['sha256'], metadata['sha256'])
+                    self.assertNotIn('api_capture', feed)
+                    self.assertTrue(result['all_discovered_finals_attempted'])
+                    sidearm_api.assert_not_called()
+        self.assertFalse(RealGame.objects.exists())
+        self.assertFalse(HittingGameLog.objects.exists())
+
     def test_changed_source_or_calendar_context_cannot_reuse_a_pass(self):
         with tempfile.TemporaryDirectory() as directory:
             ledger = Ledger(Path(directory) / 'events.jsonl', 'code')

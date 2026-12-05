@@ -206,8 +206,11 @@ class Command(BaseCommand):
                                 with_boxscore=sum(bool(game['box_score_url']) for game in finished),
                                 duplicate_events=sum(len(game.get('duplicate_source_event_ids', [])) for game in games))
                     page_url = conference.softball_calendar_url if sport == 'softball' else conference.calendar_url
+                    if conference.adapter == 'presto':
+                        from league.presto_calendar import calendar_url
+                        page_url = calendar_url(page_url, season)
                     feed['calendar_capture'] = source_capture(page_url, options['capture_dir'])
-                    if feed['calendar_capture']:
+                    if conference.adapter == 'sidearm' and feed['calendar_capture']:
                         page, metadata = read_capture(Path(options['capture_dir']) / feed['calendar_capture']['metadata'])
                         api_url = calendar_api_url(page, calendar_url=page_url, start=dt.date(season, 1, 1), end=dt.date(season, 12, 31))
                         feed['api_capture'] = source_capture(api_url, options['capture_dir'])
