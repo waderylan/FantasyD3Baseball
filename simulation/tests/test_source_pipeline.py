@@ -16,9 +16,9 @@ from django.test import TransactionTestCase
 from league.catalog_discovery import discover_roster_source
 from league.catalog_sources import conference_teams
 from league.models import ConferenceMembership, HittingGameLog, Player, RealGame, RealTeam, ScheduledGame
-from league.sources import SourceError, canonical_url, read_capture
+from league.sources import SourceError, canonical_url, fetch_source, read_capture
 from simulation.models import Run
-from simulation.source_pipeline import bootstrap_sources, ingest_source_day, _source_lock
+from simulation.source_pipeline import bootstrap_sources, ingest_source_day, _source_lock, _stage, _io_path
 
 
 FIXTURES = Path(__file__).resolve().parents[2] / 'league' / 'source_fixtures'
@@ -109,6 +109,9 @@ class SourcePipelineTests(TransactionTestCase):
         self.assertFalse(any('calendar' in url for url in self.requests))
         self.assertEqual(len(self.requests), 10)
         self.assertEqual(sum(step['request_count'] for step in result['steps']), 10)
+        capture_path = Path(result['steps'][0]['capture_directory'])
+        self.assertEqual(capture_path.name, '1')
+        self.assertEqual(len(capture_path.parent.name), 16)
         path = Path(result['report_path'])
         self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), result['report_sha256'])
         again = bootstrap_sources(self.run)
@@ -150,6 +153,28 @@ class SourcePipelineTests(TransactionTestCase):
         self.assertEqual(len(self.requests), calls)
         self.assertNotEqual(resumed['report_path'], result['report_path'])
         self.assertTrue(Path(result['report_path']).exists())
+
+    def test_reviewed_partial_approval_reuses_completed_discovery_and_applies_only_ready_rosters(self):
+        self.live_fixture_transport()
+        def source(**kwargs):
+            if 'cmsathletics.org' in kwargs['athletics_url']:
+                raise SourceError('Unavailable roster remains an explicit coverage gap.')
+            return discover_roster_source(**kwargs)
+        with patch('league.catalog_discovery.discover_roster_source', side_effect=source):
+            strict = bootstrap_sources(self.run)
+        self.assertEqual(strict['status'], 'partial')
+        self.assertEqual(Player.objects.count(), 0)
+        calls = len(self.requests)
+        self.run.config['allow_partial_sources'] = True
+        self.run.save(update_fields=['config'])
+        approved = bootstrap_sources(self.run)
+        self.assertEqual(approved['status'], 'partial')
+        self.assertEqual(approved['counts']['programs_applied'], 8)
+        self.assertEqual(approved['errors'], strict['errors'])
+        self.assertFalse(RealTeam.objects.filter(abbreviation='SCICMS').exists())
+        self.assertEqual(len(self.requests), calls)
+        self.assertTrue(approved['steps'][0]['resumed'])
+        self.assertTrue(Path(strict['steps'][0]['report_path']).exists())
 
     def prepare_day(self):
         self.live_fixture_transport()
@@ -237,3 +262,27 @@ class SourcePipelineTests(TransactionTestCase):
         with self.assertRaisesRegex(SourceError, 'checksum'):
             bootstrap_sources(self.run)
         self.assertEqual(len(self.requests), calls)
+
+    def test_capture_metadata_survives_a_64_character_run_name_and_long_windows_path(self):
+        self.live_fixture_transport()
+        root = self.workspace / 'base' / '.local' / 'simulations' / ('r' * 64) / 'artifacts' / 'run-1' / 'sources'
+        root.mkdir(parents=True)
+        def cleanup_long_capture_files():
+            # Only unlink files beneath this test's explicitly allocated root;
+            # TemporaryDirectory can then remove the empty directories normally.
+            self.assertIn(self.workspace.resolve(), root.resolve().parents)
+            for path in _io_path(root / 'c').rglob('*'):
+                if path.is_file():
+                    path.unlink()
+        self.addCleanup(cleanup_long_capture_files)
+        url = 'https://thesciac.org/calendar.aspx?path=baseball'
+        def operation(output, captures):
+            fetch_source(url, capture_dir=captures)
+            paths = list(captures.glob('*.source.json'))
+            self.assertTrue(paths)
+            self.assertGreater(max(len(str(path)) for path in paths), 260)
+            self.assertTrue(all(read_capture(path)[0] for path in paths))
+            return {'status': 'ok', 'errors': []}
+        result = _stage(root, '2026-02-07-scrape_schedule-sciac-baseball', {'season': 2026}, operation)
+        self.assertEqual(result['status'], 'ok', result.get('errors'))
+        self.assertEqual(result['request_count'], 1)

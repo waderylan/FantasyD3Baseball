@@ -33,14 +33,23 @@ def _json_bytes(value):
     return (json.dumps(value, cls=DjangoJSONEncoder, indent=2, sort_keys=True) + '\n').encode('utf-8')
 
 
+def _io_path(path):
+    path = Path(path).absolute()
+    value = str(path)
+    if os.name == 'nt' and not value.startswith('\\\\?\\'):
+        value = '\\\\?\\UNC\\' + value[2:] if value.startswith('\\\\') else '\\\\?\\' + value
+    return Path(value)
+
+
 def _write(path, value):
-    temporary = path.with_name(path.name + '.' + uuid.uuid4().hex + '.tmp')
+    path = _io_path(path)
+    temporary = path.with_name('.' + uuid.uuid4().hex + '.tmp')
     temporary.write_bytes(_json_bytes(value))
     os.replace(temporary, path)
 
 
 def _sha(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    return hashlib.sha256(_io_path(path).read_bytes()).hexdigest()
 
 
 def _revision():
@@ -132,21 +141,32 @@ def _checkpoint(root, name, scope):
     if directory.resolve() not in path.parents or not path.is_file() or _sha(path) != reference['report_sha256']:
         raise SourceError('Source checkpoint path or checksum is invalid.')
     previous = json.loads(path.read_text(encoding='utf-8'))
-    if previous['scope'] != scope:
+    previous_identity = {key: value for key, value in previous['scope'].items() if key != 'allow_partial_sources'}
+    current_identity = {key: value for key, value in scope.items() if key != 'allow_partial_sources'}
+    if previous_identity != current_identity:
         raise SourceError('Source scope changed after checkpoint creation; create a separate run.')
+    if previous['scope'].get('allow_partial_sources') and not scope['allow_partial_sources']:
+        raise SourceError('Partial source approval cannot be revoked after source checkpoints exist.')
     return directory, {**previous, **reference}
 
 
 def _stage(root, name, scope, operation, *, retry_failed=False):
     directory, previous = _checkpoint(root, name, scope)
-    if previous and (previous['status'] == 'ok' or not retry_failed):
+    approval = previous and not previous['scope'].get('allow_partial_sources') and scope['allow_partial_sources']
+    if previous and (previous['status'] == 'ok' or not retry_failed or
+                     approval and previous['status'] == 'partial' and name.startswith('discover-')):
         return {**previous, 'resumed': True}
     attempt = max([int(path.name.split('-')[1]) for path in directory.glob('attempt-*')
                    if path.is_dir() and path.name.split('-')[1].isdigit()], default=0) + 1
     output = directory / f'attempt-{attempt:04d}'
     output.mkdir()
-    captures = output / 'captures'
-    captures.mkdir()
+    # Keep the 95-character digest metadata filenames out of the readable
+    # stage/attempt tree. Windows otherwise hits MAX_PATH in normal worktrees.
+    capture_path = (root / 'c' / hashlib.sha256(name.encode()).hexdigest()[:16] / str(attempt)).resolve()
+    if root.resolve() not in capture_path.parents:
+        raise SourceError('Source capture directory escapes the simulation artifacts.')
+    captures = _io_path(capture_path)
+    captures.mkdir(parents=True)
     journal = output / 'requests.jsonl'
     request_count = 0
     source_attempt_count = 0
@@ -161,6 +181,7 @@ def _stage(root, name, scope, operation, *, retry_failed=False):
             os.fsync(stream.fileno())
 
     outcome = {'stage': name, 'attempt': attempt, 'scope': scope, 'code_revision': _revision(),
+               'capture_directory': str(captures),
                'started_at': dt.datetime.now(dt.timezone.utc).isoformat(), 'resumed': False}
     try:
         with live_sources(observe, capture_dir=captures):
