@@ -160,6 +160,7 @@ A partial import or source disagreement must fail this audit. Capture and replay
 ## Documentation
 
 - [Architecture and data rules](docs/ARCHITECTURE.md)
+- [Interface theme and navigation](docs/UI.md)
 - [Roles and operating procedures](docs/OPERATIONS.md)
 - [Waiver claims and bidding budgets](docs/WAIVERS.md)
 - [Playoff seeding and results](docs/PLAYOFFS.md)

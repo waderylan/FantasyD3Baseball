@@ -1,5 +1,6 @@
 """Validate remote image URLs without fetching them during rendering."""
 import ipaddress
+import re
 from urllib.parse import urlsplit
 
 from django import template
@@ -40,7 +41,6 @@ def person_initials(player):
 
 @register.filter
 def school_initials(team):
-    abbreviation = (getattr(team, 'abbreviation', '') or '').strip()
-    if abbreviation:
-        return abbreviation[:4].upper()
-    return ''.join(word[:1] for word in (getattr(team, 'name', '') or '').split()[:3]).upper() or '?'
+    words = re.findall(r"[^\W\d_]+", getattr(team, 'name', '') or '', re.UNICODE)
+    initials = ''.join(word[0] for word in words if word.lower() not in {'the', 'of', 'and', 'at'})[:3]
+    return initials.upper() or (getattr(team, 'abbreviation', '') or '?')[:3].upper()

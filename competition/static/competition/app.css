@@ -40,7 +40,7 @@
 .league-more { margin-left: auto; flex-shrink: 0; align-self: center; color: var(--text); }
 .league-more.nav-disclosure[open] > summary { background: var(--surface-muted); }
 .league-more:has([aria-current="page"]) > summary { color: var(--blue); font-weight: 650; }
-.league-page { padding-top: var(--space-6); }
+.site-main.league-page { padding-top: var(--space-6); }
 .site-footer { border-top: 1px solid var(--border); color: var(--muted); font-size: var(--text-xs); }
 .footer-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; padding-block: var(--space-4); }
 .footer-inner p { margin: 0; }

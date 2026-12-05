@@ -1,5 +1,5 @@
 /* Shared tokens and controls for every Fantasy D3 screen. */
-:root {
+:root, html[data-theme="light"] {
   color-scheme: light;
   --bg: #f4f6fa; --surface: #ffffff; --surface-muted: #edf2f8;
   --text: #17283f; --muted: #52627a; --border: #d6dfea; --control-border: #7c8da4;
@@ -134,7 +134,7 @@ code { font-size: .9em; overflow-wrap: anywhere; }
 .skip { position: fixed; top: -100px; left: var(--space-4); z-index: 100; padding: var(--space-3) var(--space-4); background: var(--surface); color: var(--text); border: 2px solid var(--focus); border-radius: var(--radius); }
 .skip:focus { top: var(--space-3); }
 @media (max-width: 640px) {
-  :root { --control-height: 44px; }
+  :root, html[data-theme] { --control-height: 44px; }
   html { scroll-padding-top: 140px; }
   .wrap, .site-width, .page-layout { width: calc(100% - 32px); }
   .page-layout { padding-block: var(--space-6) var(--space-10); }
