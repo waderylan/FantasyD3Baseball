@@ -123,9 +123,19 @@ class Player(models.Model):
         return self.position in PITCHING_POSITIONS
 
 
+class PlayerProfileManager(models.Manager):
+    def get_by_natural_key(self, abbreviation, sport, season, source_id, first_name, last_name):
+        try:
+            player = Player.objects.get_by_natural_key(abbreviation, sport, season, source_id, first_name, last_name)
+        except Player.DoesNotExist as exc:
+            raise self.model.DoesNotExist from exc
+        return self.get(player=player)
+
+
 class PlayerProfile(models.Model):
     """Published roster details for one stable, school-and-season player record."""
 
+    objects = PlayerProfileManager()
     player = models.OneToOneField(Player, on_delete=models.CASCADE, related_name='profile')
     height_inches = models.DecimalField(max_digits=5, decimal_places=2, null=True, blank=True,
         validators=[MinValueValidator(36), MaxValueValidator(100)])
@@ -149,6 +159,11 @@ class PlayerProfile(models.Model):
 
     def __str__(self):
         return f'{self.player.first_name} {self.player.last_name} ({self.player.season})'
+
+    def natural_key(self):
+        return self.player.natural_key()
+
+    natural_key.dependencies = ['league.player']
 
 
 class RealGame(models.Model):
