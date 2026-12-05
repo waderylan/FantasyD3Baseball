@@ -102,8 +102,9 @@ class ClockMiddlewareTests(TestCase):
             observed.extend([clock.now(), clock.now(), request.simulation_run.pk, request.simulation_current_at])
             return HttpResponse('ok')
         with patch('simulation.middleware.require_simulation_instance'), patch('simulation.isolation.require_simulation_instance'):
-            request = RequestFactory().get('/', REMOTE_ADDR='127.0.0.1', HTTP_X_SIMULATED_DATE='2000-01-01')
+            request = RequestFactory().get('/', REMOTE_ADDR='127.0.0.1', HTTP_HOST='localhost', HTTP_X_SIMULATED_DATE='2000-01-01')
             with self.assertNumQueries(1):
                 self.assertEqual(SimulationClockMiddleware(response)(request).status_code, 200)
-            self.assertEqual(SimulationClockMiddleware(response)(RequestFactory().get('/', REMOTE_ADDR='203.0.113.9')).status_code, 403)
+            self.assertEqual(SimulationClockMiddleware(response)(RequestFactory().get('/', REMOTE_ADDR='203.0.113.9', HTTP_HOST='localhost')).status_code, 403)
+            self.assertEqual(SimulationClockMiddleware(response)(RequestFactory().get('/', REMOTE_ADDR='127.0.0.1', HTTP_HOST='attacker.example')).status_code, 403)
         self.assertEqual(observed, [instant, instant, run.pk, instant])

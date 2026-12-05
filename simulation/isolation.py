@@ -1,6 +1,7 @@
 """Fail closed before any simulation process can open an ordinary database."""
 import json
 import re
+import os
 from pathlib import Path
 
 from django.core.exceptions import ImproperlyConfigured
@@ -58,3 +59,17 @@ def artifact_directory(run, *parts):
         raise ImproperlyConfigured('Simulation artifacts must remain inside this run directory.')
     target.mkdir(parents=True, exist_ok=True)
     return target
+
+
+def instance_environment(workspace):
+    from django.conf import settings
+    workspace, marker = load_workspace(workspace, base_dir=settings.BASE_DIR)
+    environment = os.environ.copy()
+    environment.update(DJANGO_SETTINGS_MODULE='fantasy_baseball.simulation_settings',
+        FANTASY_SIMULATION='1', FANTASY_SIMULATION_WORKSPACE=str(workspace),
+        FANTASY_DATABASE_PATH=marker['database'], SECRET_KEY=marker['secret_key'], DEBUG='True',
+        ALLOWED_HOSTS='127.0.0.1,localhost,[::1]')
+    # A simulation always makes fresh public requests; a developer's replay
+    # setting must not accidentally turn its execution into a cached replay.
+    environment.pop('FANTASY_SOURCE_OFFLINE', None)
+    return environment

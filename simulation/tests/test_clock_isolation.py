@@ -10,6 +10,7 @@ from django.utils import timezone
 
 from fantasy_baseball import clock
 from simulation.isolation import load_workspace, require_simulation_instance
+from simulation.workspaces import create_workspace, validate_config
 
 
 class ClockIsolationTests(SimpleTestCase):
@@ -54,3 +55,20 @@ class ClockIsolationTests(SimpleTestCase):
                 load_workspace(workspace, base_dir=base)
         with self.assertRaises(ImproperlyConfigured):
             require_simulation_instance()
+
+    def test_creation_refuses_existing_paths_and_never_copies_any_database(self):
+        start, end = dt.date(2026, 1, 1), dt.date(2026, 1, 3)
+        config = validate_config(season=2026, start_date=start, end_date=end,
+                                  conferences=['liberty'], sports=['baseball'])
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            ordinary = base / 'db.sqlite3'
+            ordinary.write_bytes(b'ordinary-data-must-not-be-copied-or-changed')
+            workspace = create_workspace(base_dir=base, name='new-run', season=2026,
+                                         start_date=start, end_date=end, config=config)
+            self.assertEqual((workspace / 'simulation.sqlite3').read_bytes(), b'')
+            self.assertEqual(ordinary.read_bytes(), b'ordinary-data-must-not-be-copied-or-changed')
+            marker = (workspace / 'simulation-instance.json').read_bytes()
+            with self.assertRaises(FileExistsError):
+                create_workspace(base_dir=base, name='new-run', season=2026, start_date=start, end_date=end, config=config)
+            self.assertEqual((workspace / 'simulation-instance.json').read_bytes(), marker)
