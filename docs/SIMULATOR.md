@@ -23,6 +23,7 @@ uv run python manage.py serve_simulation --name sciac-smoke-2026 --port 8775
 - Open [http://127.0.0.1:8775/simulation/](http://127.0.0.1:8775/simulation/). Choose another port if one is occupied.
 - `serve_simulation` runs the loopback server and worker together. Ctrl+C stops both. Run the same serve command to reopen the existing instance; completed checkpoints are preserved. Creation requires a new, unused name.
 - Repeat `--conference SLUG` to select several conferences. Use `--sport baseball` or `--sport softball` for one sport. The default is both sports and every configured conference.
+- Roster discovery stores published height, weight, hometown, and detailed position alongside stable player IDs. Add `--include-roster-bios`, or select **Read player biographies** during Setup, to fetch individual official profiles as well. This requires additional requests; unpublished fields remain empty. Profile warnings and field counts remain in each discovery report.
 
 ## Operate the run
 
@@ -45,6 +46,7 @@ uv run python manage.py serve_simulation --name sciac-smoke-2026 --port 8775
 
 - For each date and selected conference/sport, the worker runs the normal `scrape_schedule` command, then `scrape_stats`, with refresh enabled and identical start/end dates. Statistics come only from the actual discovered game box scores. There is no complete-season log preload, synthetic-stat generation, or cumulative-stat backfill.
 - Roster supplementation imports identity/position metadata before games, using verified season links and available profiles. It does not import cumulative game points. Use a new instance name to exercise discovery changes against a fresh catalog; completed instances retain their recorded discovery policy and checkpoints.
+- Each stored profile field retains the requested season, source URL, response checksum, and published raw value. Missing fields on a later refresh preserve earlier verified values. Profile retrieval uses real wall time; it does not claim those details were available on the simulated date. Completed roster checkpoints retain their original metadata coverage.
 - The simulated clock controls fantasy deadlines and actions. Source retrieval timestamps remain real wall time. Future game/stat rows are rejected; public historical pages may still contain later revisions or navigation content in their raw captures.
 - Logs: `.local/simulations/<name>/creation.log`, `server.log`, and `worker.log`.
 - Evidence: `.local/simulations/<name>/artifacts/run-<id>/`. `engine.jsonl` records phases; `sources/` contains immutable source attempts, request journals, report hashes, and captures. `sources/progress.json` is display-only telemetry.

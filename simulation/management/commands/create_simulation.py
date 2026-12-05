@@ -30,6 +30,8 @@ class Command(BaseCommand):
         parser.add_argument('--regular-weeks', type=int, default=12)
         parser.add_argument('--allow-partial-sources', action='store_true')
         parser.add_argument('--allow-unknown-positions', action='store_true')
+        parser.add_argument('--include-roster-bios', action='store_true',
+            help='Fetch individual official player biographies during live roster discovery.')
 
     def handle(self, *args, **options):
         try:
@@ -41,7 +43,7 @@ class Command(BaseCommand):
                 seed=options['seed'], teams_per_league=options['teams_per_league'],
                 roster_size=options['roster_size'], allow_unknown_positions=options['allow_unknown_positions'],
                 first_week_date=options['first_week_date'], regular_weeks=options['regular_weeks'],
-                allow_partial_sources=options['allow_partial_sources'])
+                allow_partial_sources=options['allow_partial_sources'], include_roster_bios=options['include_roster_bios'])
             workspace = create_workspace(base_dir=settings.BASE_DIR, name=options['name'], season=season,
                 start_date=start, end_date=end, config=config)
             environment = instance_environment(workspace)

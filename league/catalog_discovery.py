@@ -57,10 +57,25 @@ def standings_for_season(conference, *, season, sport, capture_dir=None, refresh
         return url, parse_standings(content, source_url=url, season=season, sport=sport)
 
 
-def discover_roster_source(*, athletics_url, existing_url, season, sport, capture_dir=None, position_overrides=None, refresh=False, allow_unknown_positions=False, include_records=False):
+def discover_roster_source(*, athletics_url, existing_url, season, sport, capture_dir=None, position_overrides=None, refresh=False, allow_unknown_positions=False, include_records=False, include_profiles=False, include_profile_bios=False):
     expected_hosts = school_source_hosts(athletics_url or existing_url)
-    def result(url, records, provenance, logo_url=''):
+    def result(url, records, provenance, logo_url='', content=None):
         summary = {'url': url, 'players': len(records), 'photos': sum(bool(player['photo_url']) for player in records), 'logo_url': logo_url}
+        if include_profiles:
+            from league.player_profiles import enrich_roster_profiles
+            try:
+                if content is None:
+                    content = fetch_source(url, capture_dir=capture_dir, refresh=refresh, expected_hosts=expected_hosts)
+                enriched = enrich_roster_profiles(content, records, source_url=url, season=season, sport=sport,
+                    include_bios=include_profile_bios, capture_dir=capture_dir, refresh=refresh)
+                records = enriched['records']
+                summary['profile_warnings'] = enriched['warnings']
+                summary['profile_counts'] = enriched['counts']
+            except SourceError as exc:
+                # Optional profile details cannot replace or invalidate the
+                # independently verified primary roster. No profile is applied.
+                summary['profile_warnings'] = [{'source_url': url, 'message': str(exc)}]
+                summary['profile_counts'] = {}
         if include_records:
             summary.update(records=records, provenance=provenance)
         return summary
@@ -81,7 +96,7 @@ def discover_roster_source(*, athletics_url, existing_url, season, sport, captur
         try:
             content = fetch_source(url, capture_dir=capture_dir, refresh=refresh, expected_hosts=expected_hosts)
             players = parse_roster(content, source_url=url, season=season, sport=sport, position_overrides=position_overrides)
-            return result(url, players, [{'source_url': url, 'season': season, 'sha256': hashlib.sha256(content).hexdigest()}], parse_program_logo(content, source_url=url))
+            return result(url, players, [{'source_url': url, 'season': season, 'sha256': hashlib.sha256(content).hexdigest()}], parse_program_logo(content, source_url=url), content)
         except SourceError as exc:
             failures.append({'url': url, 'error': str(exc)})
     # A school's sport page can expose a nonstandard roster route. Discover its
@@ -103,7 +118,7 @@ def discover_roster_source(*, athletics_url, existing_url, season, sport, captur
                 try:
                     content = fetch_source(url, capture_dir=capture_dir, refresh=refresh, expected_hosts=expected_hosts)
                     players = parse_roster(content, source_url=url, season=season, sport=sport, position_overrides=position_overrides)
-                    return result(url, players, [{'source_url': url, 'season': season, 'sha256': hashlib.sha256(content).hexdigest()}], parse_program_logo(content, source_url=url))
+                    return result(url, players, [{'source_url': url, 'season': season, 'sha256': hashlib.sha256(content).hexdigest()}], parse_program_logo(content, source_url=url), content)
                 except SourceError as exc:
                     failures.append({'url': url, 'error': str(exc)})
         except SourceError as exc:
@@ -119,7 +134,8 @@ def discover_roster_source(*, athletics_url, existing_url, season, sport, captur
 
 
 def discover_conference(conference, *, season, sport, capture_dir=None, refresh=True, allow_unknown_positions=False,
-                        prefer_registry_metadata=False, include_played_identities=False):
+                        prefer_registry_metadata=False, include_played_identities=False,
+                        include_profiles=False, include_profile_bios=False):
     from league.catalog_sources import ROSTER_POSITION_CORRECTIONS
     standings_url, members = standings_for_season(conference, season=season, sport=sport, capture_dir=capture_dir, refresh=refresh)
     calendar_errors = []
@@ -179,7 +195,8 @@ def discover_conference(conference, *, season, sport, capture_dir=None, refresh=
             roster = discover_roster_source(athletics_url=athletics_url, existing_url=existing.roster_url if existing else '',
                                              season=season, sport=sport, capture_dir=capture_dir,
                                              position_overrides={key: value['position'] for key, value in corrections.items()}, refresh=refresh,
-                                             allow_unknown_positions=allow_unknown_positions, include_records=True)
+                                             allow_unknown_positions=allow_unknown_positions, include_records=True,
+                                             include_profiles=include_profiles, include_profile_bios=include_profile_bios)
             if include_played_identities:
                 from league.roster_supplements import complete_roster_identities
                 primary = roster['records']

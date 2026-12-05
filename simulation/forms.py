@@ -20,6 +20,8 @@ class SetupForm(forms.Form):
     allow_partial_sources = forms.BooleanField(required=False, label='Continue with available rosters when a source fails')
     allow_unknown_positions = forms.BooleanField(required=False, label='Keep players with unlisted positions',
         help_text='These players stay unavailable for drafting.')
+    include_roster_bios = forms.BooleanField(required=False, label='Read player biographies',
+        help_text='Fetch individual player pages during roster discovery. This takes longer.')
 
     def __init__(self, *args, season=2026, **kwargs):
         self.season = season

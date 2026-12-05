@@ -15,7 +15,7 @@ from django.test import TransactionTestCase
 
 from league.catalog_discovery import discover_roster_source
 from league.catalog_sources import conference_teams
-from league.models import ConferenceMembership, HittingGameLog, Player, RealGame, RealTeam, ScheduledGame
+from league.models import ConferenceMembership, HittingGameLog, Player, PlayerProfile, RealGame, RealTeam, ScheduledGame
 from league.sources import SourceError, canonical_url, fetch_source, read_capture
 from django.core.management import call_command
 from simulation.models import Run
@@ -106,13 +106,20 @@ class SourcePipelineTests(TransactionTestCase):
         self.live_fixture_transport()
         result = bootstrap_sources(self.run)
         self.assertEqual(result['status'], 'ok', result['errors'])
-        self.assertEqual(result['roster_discovery_policy'], 2)
+        self.assertEqual(result['roster_discovery_policy'], 3)
         self.assertEqual(self.metadata_completer.call_count, 9)
         self.assertEqual(result['counts']['programs_applied'], 9)
         self.assertEqual(set(RealTeam.objects.values_list('abbreviation', flat=True)),
                          {row[1] for row in conference_teams('sciac', 'baseball')})
         self.assertEqual(ConferenceMembership.objects.filter(season=2026, sport='baseball').count(), 9)
         self.assertGreater(Player.objects.count(), 250)
+        self.assertGreater(PlayerProfile.objects.count(), 0)
+        self.assertEqual(result['counts']['player_profiles'], PlayerProfile.objects.count())
+        self.assertTrue(PlayerProfile.objects.filter(height_inches__isnull=False).exists())
+        for profile in PlayerProfile.objects.select_related('player'):
+            for evidence in profile.source_fields.values():
+                self.assertEqual(evidence['season'], profile.player.season)
+                self.assertEqual(len(evidence['source_sha256']), 64)
         self.assertEqual((ScheduledGame.objects.count(), RealGame.objects.count(), HittingGameLog.objects.count()), (0, 0, 0))
         self.assertFalse(any('calendar' in url for url in self.requests))
         self.assertEqual(len(self.requests), 10)
@@ -333,16 +340,16 @@ class SourcePipelineTests(TransactionTestCase):
         self.assertEqual(progress['request_count'], 1)
         self.assertEqual(first['report_sha256'], resumed['report_sha256'])
 
-    def test_fresh_policy_two_does_not_reuse_primary_only_discovery_checkpoint(self):
+    def test_fresh_profile_policy_does_not_reuse_primary_only_discovery_checkpoint(self):
         self.live_fixture_transport()
         root = self.artifact_directory(self.run, 'sources')
         old = _stage(root, 'discover-sciac-baseball', _scope(self.run),
                      lambda *args: {'status': 'ok', 'errors': [], 'data': {'primary_only_fixture': True}})
         result = bootstrap_sources(self.run)
         self.assertEqual(result['status'], 'ok', result['errors'])
-        self.assertEqual(result['roster_discovery_policy'], 2)
+        self.assertEqual(result['roster_discovery_policy'], 3)
         self.assertGreater(len(self.requests), 0)
-        self.assertTrue(result['steps'][0]['stage'].startswith('discover-v2-'))
+        self.assertTrue(result['steps'][0]['stage'].startswith('discover-v3-'))
         self.assertEqual(hashlib.sha256(Path(old['report_path']).read_bytes()).hexdigest(), old['report_sha256'])
 
     def test_supplemental_limitation_preserves_ready_primary_program_on_partial_approval(self):
@@ -382,3 +389,38 @@ class SourcePipelineTests(TransactionTestCase):
         self.assertEqual(result['roster_discovery_policy'], 1)
         self.assertEqual(before, tuple(hashlib.sha256(Path(row['report_path']).read_bytes()).hexdigest()
                                        for row in (discovery, applied)))
+
+    def test_completed_policy_two_rosters_remain_readable_without_profile_retrieval(self):
+        self.live_fixture_transport()
+        root = self.artifact_directory(self.run, 'sources')
+        scope = _scope(self.run)
+        call_command('setup_catalog', season=2026, conference=['sciac'], sources_only=True, stdout=io.StringIO())
+        discovery = _stage(root, 'discover-v2-sciac-baseball', scope,
+            lambda *args: {'status': 'ok', 'errors': [], 'counts': {'programs_ready': 9}})
+        applied = _stage(root, 'bootstrap-apply-v2', scope,
+            lambda *args: {'status': 'ok', 'errors': [], 'counts': {'programs_applied': 9}})
+        resumed = bootstrap_sources(self.run)
+        self.assertEqual(resumed['roster_discovery_policy'], 2)
+        self.assertEqual(self.requests, [])
+        self.assertFalse(PlayerProfile.objects.exists())
+        self.day, self.api_events = self.run.start_date, []
+        result = ingest_source_day(self.run, self.day)
+        self.assertEqual(result['roster_discovery_policy'], 2)
+        for old in (discovery, applied):
+            self.assertEqual(hashlib.sha256(Path(old['report_path']).read_bytes()).hexdigest(), old['report_sha256'])
+
+    def test_biography_option_is_explicit_and_part_of_fresh_source_scope(self):
+        self.assertNotIn('include_roster_bios', _scope(self.run))
+        self.run.config['include_roster_bios'] = True
+        self.run.save(update_fields=['config'])
+        self.assertTrue(_scope(self.run)['include_roster_bios'])
+        self.live_fixture_transport()
+        from league.player_profiles import enrich_roster_profiles
+        def listing_only(content, records, **kwargs):
+            self.assertTrue(kwargs.pop('include_bios'))
+            return enrich_roster_profiles(content, records, include_bios=False, **kwargs)
+        with patch('league.player_profiles.enrich_roster_profiles', side_effect=listing_only) as enrichment:
+            result = bootstrap_sources(self.run)
+        self.assertEqual(result['status'], 'ok', result['errors'])
+        self.assertEqual(enrichment.call_count, 9)
+        self.assertGreater(PlayerProfile.objects.count(), 0)

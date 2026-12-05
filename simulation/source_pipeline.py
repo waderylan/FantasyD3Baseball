@@ -28,7 +28,7 @@ from league.sources import SourceError
 from simulation.isolation import artifact_directory, require_simulation_instance
 from simulation.models import Run
 
-ROSTER_DISCOVERY_POLICY = 2
+ROSTER_DISCOVERY_POLICY = 3
 
 
 def _json_bytes(value):
@@ -89,12 +89,16 @@ def _scope(run):
         raise SourceError('Simulation sports must be baseball and/or softball.')
     if not 1900 <= run.season <= 2200 or run.start_date.year != run.season or run.end_date.year != run.season:
         raise SourceError('Simulation dates must remain within the requested season.')
-    if any(not isinstance(run.config.get(flag, False), bool) for flag in ('allow_partial_sources', 'allow_unknown_positions')):
-        raise SourceError('Partial source coverage and unknown positions require explicit boolean configuration.')
-    return {'season': run.season, 'start_date': run.start_date.isoformat(), 'end_date': run.end_date.isoformat(),
+    if any(not isinstance(run.config.get(flag, False), bool) for flag in ('allow_partial_sources', 'allow_unknown_positions', 'include_roster_bios')):
+        raise SourceError('Source options require explicit boolean configuration.')
+    scope = {'season': run.season, 'start_date': run.start_date.isoformat(), 'end_date': run.end_date.isoformat(),
             'conferences': slugs, 'sports': sports,
             'allow_partial_sources': bool(run.config.get('allow_partial_sources', False)),
             'allow_unknown_positions': bool(run.config.get('allow_unknown_positions', False))}
+    # Omit the default so completed v1/v2 scope identities remain readable.
+    if run.config.get('include_roster_bios', False):
+        scope['include_roster_bios'] = True
+    return scope
 
 
 @contextmanager
@@ -272,13 +276,16 @@ def _discovery_operation(run, conference, sport, scope):
     def execute(output, captures):
         report = discover_conference(conference, season=run.season, sport=sport, capture_dir=captures,
             refresh=True, prefer_registry_metadata=True,
-            allow_unknown_positions=scope['allow_unknown_positions'], include_played_identities=True)
+            allow_unknown_positions=scope['allow_unknown_positions'], include_played_identities=True,
+            include_profiles=True, include_profile_bios=scope.get('include_roster_bios', False))
         _write(output / 'discovery.json', report)
         errors = [{'kind': 'source', 'program': member['label'], 'message': member.get('error', 'Roster is unresolved.')}
                   for member in report['members'] if member['status'] != 'ready']
         errors.extend({'kind': 'source', 'category': 'completeness_limitation', 'program': item['program'],
                        'message': item['reason']} for item in report.get('completeness_limitations', []))
         return {'status': 'partial' if errors else 'ok', 'data': report, 'errors': errors,
+                'warnings': [{'program': member['label'], 'details': warning}
+                    for member in report['members'] for warning in member.get('roster', {}).get('profile_warnings', [])],
                 'counts': {'programs_discovered': len(report['members']), 'programs_ready': sum(
                     member['status'] == 'ready' for member in report['members'])}}
     return execute
@@ -286,7 +293,8 @@ def _discovery_operation(run, conference, sport, scope):
 
 def _apply_operation(discoveries, *, partial):
     def execute(output, captures):
-        counts = {'programs_applied': 0, 'players_validated': 0, 'unknown_positions': 0, 'photo_urls': 0}
+        counts = {'programs_applied': 0, 'players_validated': 0, 'unknown_positions': 0, 'photo_urls': 0,
+                  'player_profiles': 0}
         errors = []
         # No HTTP is called during these short catalog transactions.
         for stage in discoveries:
@@ -308,6 +316,7 @@ def _apply_operation(discoveries, *, partial):
                 counts['players_validated'] += len(records)
                 counts['unknown_positions'] += sum(record['position'] == 'UNK' for record in records)
                 counts['photo_urls'] += sum(bool(record.get('photo_url')) for record in records)
+                counts['player_profiles'] += sum(bool(record.get('profile', {}).get('source_fields')) for record in records)
         if not counts['programs_applied']:
             return {'status': 'failed', 'errors': [*errors, {'kind': 'source',
                     'message': 'No independently validated program roster could be applied.'}], 'counts': counts}
@@ -325,7 +334,8 @@ def bootstrap_sources(run):
     run, root = _guard(run)
     scope = _scope(run)
     with _source_lock(root):
-        for policy, apply_name, discovery_prefix in ((ROSTER_DISCOVERY_POLICY, 'bootstrap-apply-v2', 'discover-v2'),
+        for policy, apply_name, discovery_prefix in ((ROSTER_DISCOVERY_POLICY, 'bootstrap-apply-v3', 'discover-v3'),
+                                                     (2, 'bootstrap-apply-v2', 'discover-v2'),
                                                      (1, 'bootstrap-apply', 'discover')):
             _, existing = _checkpoint(root, apply_name, scope)
             if existing and (existing['status'] == 'ok' or scope['allow_partial_sources'] and existing['status'] == 'partial'):
@@ -345,7 +355,7 @@ def bootstrap_sources(run):
         for slug in scope['conferences']:
             conference = Conference.objects.get(slug=slug)
             for sport in scope['sports']:
-                discoveries.append(_stage(root, f'discover-v2-{slug}-{sport}', scope,
+                discoveries.append(_stage(root, f'discover-v3-{slug}-{sport}', scope,
                     _discovery_operation(run, conference, sport, scope), retry_failed=True))
         # Strict discovery remains all-or-none across the entire requested scope.
         if any(stage['status'] == 'failed' for stage in discoveries) or (
@@ -353,7 +363,7 @@ def bootstrap_sources(run):
             return _summary(root, 'bootstrap.json', run, scope, discoveries, invariants=_invariants(),
                             discovery_policy=ROSTER_DISCOVERY_POLICY)
         ready = [stage for stage in discoveries if 'data' in stage]
-        applied = _stage(root, 'bootstrap-apply-v2', scope,
+        applied = _stage(root, 'bootstrap-apply-v3', scope,
                          _apply_operation(ready, partial=scope['allow_partial_sources']), retry_failed=True)
         return _summary(root, 'bootstrap.json', run, scope, [*discoveries, applied], invariants=_invariants(),
                         discovery_policy=ROSTER_DISCOVERY_POLICY)
@@ -416,11 +426,11 @@ def ingest_source_day(run, date, retry_failed=False):
     if run.last_completed_date and date < run.last_completed_date:
         raise SourceError('Source ingestion cannot move backwards through completed days.')
     with _source_lock(root):
-        _, bootstrap = _checkpoint(root, 'bootstrap-apply-v2', scope)
-        policy = ROSTER_DISCOVERY_POLICY
-        if bootstrap is None:
-            _, bootstrap = _checkpoint(root, 'bootstrap-apply', scope)
-            policy = 1
+        bootstrap = None
+        for policy, stage_name in ((3, 'bootstrap-apply-v3'), (2, 'bootstrap-apply-v2'), (1, 'bootstrap-apply')):
+            _, bootstrap = _checkpoint(root, stage_name, scope)
+            if bootstrap is not None:
+                break
         if not bootstrap or not (bootstrap['status'] == 'ok' or scope['allow_partial_sources'] and bootstrap['status'] == 'partial'):
             raise SourceError('Live roster bootstrap must finish before daily game discovery.')
         initial = _invariants(date=date)

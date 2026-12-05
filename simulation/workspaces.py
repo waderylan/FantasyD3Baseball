@@ -14,7 +14,8 @@ from simulation.isolation import MARKER, load_workspace, require_simulation_inst
 
 def validate_config(*, season, start_date, end_date, conferences, sports, seed=1,
                     teams_per_league=4, roster_size=18, allow_partial_sources=False,
-                    allow_unknown_positions=False, first_week_date=None, regular_weeks=12):
+                    allow_unknown_positions=False, first_week_date=None, regular_weeks=12,
+                    include_roster_bios=False):
     if type(season) is not int or not 2020 <= season <= 2100:
         raise ValidationError('Season must be between 2020 and 2100.')
     if (type(start_date) is not dt.date or type(end_date) is not dt.date or start_date.year != season
@@ -40,12 +41,12 @@ def validate_config(*, season, start_date, end_date, conferences, sports, seed=1
         raise ValidationError('First fantasy week must begin on a Monday after the simulation start within the selected year.')
     if (first_week_date + dt.timedelta(weeks=regular_weeks, days=-1)).year != season:
         raise ValidationError('The final regular week must end within the selected season.')
-    if type(allow_partial_sources) is not bool or type(allow_unknown_positions) is not bool:
-        raise ValidationError('Partial source coverage and unknown positions require explicit boolean flags.')
+    if any(type(flag) is not bool for flag in (allow_partial_sources, allow_unknown_positions, include_roster_bios)):
+        raise ValidationError('Source options require explicit boolean flags.')
     return {'conferences': conferences, 'sports': sports, 'seed': seed, 'teams_per_league': teams_per_league,
             'roster_size': roster_size, 'allow_partial_sources': allow_partial_sources,
             'allow_unknown_positions': allow_unknown_positions, 'first_week_date': first_week_date.isoformat(),
-            'regular_weeks': regular_weeks}
+            'regular_weeks': regular_weeks, 'include_roster_bios': include_roster_bios}
 
 
 def create_workspace(*, base_dir, name, season, start_date, end_date, config):
