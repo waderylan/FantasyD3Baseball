@@ -20,6 +20,9 @@ def roster_source_url(configured_url, *, season, sport):
             and parts.path.rstrip('/') == f'/sports/{sport}/roster/{season}'):
         code = {'baseball': 'bsb', 'softball': 'sball'}[sport]
         return f'https://www.sagegators.com/sports/{code}/2025-26/roster'
+    if parsed_route := NORTHWEST_ROSTER_ROUTES.get((host, sport, season)):
+        if parts.path.rstrip('/') == f'/sports/{sport}/roster/{season}' and not parts.query:
+            return parsed_route
     return cne_roster_source_url(url, season=season, sport=sport)
 
 # Same-institution migrations verified by the captured official 2026 roster
@@ -34,6 +37,11 @@ SCHOOL_REDIRECT_HOSTS = [
 from .catalog_expansion import EXPANDED_CONFERENCES, EXPANSION_TEAM_ALIASES
 from .catalog_sciac import SCIAC_CONFERENCES, SCIAC_TEAM_ALIASES, SCIAC_SOURCE_HOST_ALIASES
 from .catalog_cne import CNE_CONFERENCES, CNE_TEAM_ALIASES, CNE_SOURCE_HOST_ALIASES, cne_roster_source_url
+from .catalog_northwest import (NORTHWEST_CONFERENCES, NORTHWEST_TEAM_ALIASES,
+    NORTHWEST_REDIRECT_HOSTS, NORTHWEST_ROSTER_ROUTES, NORTHWEST_POSITION_CORRECTIONS)
+from .catalog_sunyac import SUNYAC_CONFERENCES, SUNYAC_TEAM_ALIASES
+
+SCHOOL_REDIRECT_HOSTS.extend(NORTHWEST_REDIRECT_HOSTS)
 
 # Exact school display variants, scoped to the athletics host supplied by the
 # official conference feed. They cannot match an unrelated matchup opponent.
@@ -241,6 +249,8 @@ PLAYER_NAME_ALIASES = {
     },
 }
 
+ROSTER_POSITION_CORRECTIONS.update(NORTHWEST_POSITION_CORRECTIONS)
+
 CONFERENCES = {
     'liberty': {
         'name': 'Liberty League', 'website_url': 'https://libertyleagueathletics.com',
@@ -307,6 +317,8 @@ CONFERENCES = {
 CONFERENCES.update(EXPANDED_CONFERENCES)
 CONFERENCES.update(SCIAC_CONFERENCES)
 CONFERENCES.update(CNE_CONFERENCES)
+CONFERENCES.update(NORTHWEST_CONFERENCES)
+CONFERENCES.update(SUNYAC_CONFERENCES)
 
 # Verified separately against each official 2026 softball standings page.
 SOFTBALL_ABBREVIATIONS = {
@@ -333,11 +345,17 @@ def conference_defaults(slug):
     base = row['website_url']
     return {
         'name': row['name'], 'website_url': base,
-        'calendar_url': base + '/calendar.aspx?path=baseball',
-        'softball_calendar_url': base + '/calendar.aspx?path=softball',
-        'roster_directory_url': base + '/standings.aspx?path=baseball',
-        'adapter': 'sidearm',
+        'calendar_url': row.get('calendar_url', base + '/calendar.aspx?path=baseball'),
+        'softball_calendar_url': row.get('softball_calendar_url', base + '/calendar.aspx?path=softball'),
+        'roster_directory_url': row.get('roster_directory_url', base + '/standings.aspx?path=baseball'),
+        'adapter': row.get('adapter', 'sidearm'),
     }
+
+
+def conference_membership_source(slug, sport, season):
+    row = CONFERENCES[slug]
+    return row.get('membership_sources', {}).get((sport, season),
+        conference_defaults(slug)['roster_directory_url'].replace('path=baseball', f'path={sport}'))
 
 
 def school_aliases(name, abbreviation):
@@ -353,4 +371,14 @@ def school_aliases(name, abbreviation):
     return list(dict.fromkeys([abbreviation, short, *special.get(abbreviation, []),
                               *EXPANSION_TEAM_ALIASES.get(abbreviation, []),
                               *SCIAC_TEAM_ALIASES.get(abbreviation, []),
-                              *CNE_TEAM_ALIASES.get(abbreviation, [])]))
+                              *CNE_TEAM_ALIASES.get(abbreviation, []),
+                              *NORTHWEST_TEAM_ALIASES.get(abbreviation, []),
+                              *SUNYAC_TEAM_ALIASES.get(abbreviation, [])]))
+
+
+for _registry in (NORTHWEST_CONFERENCES, SUNYAC_CONFERENCES):
+    for _row in _registry.values():
+        for _name, _abbreviation, _domain in [*_row['teams'], *_row['softball_teams']]:
+            _host = _domain.lower().removeprefix('www.')
+            SOURCE_HOST_ALIASES[_host] = list(dict.fromkeys([
+                *SOURCE_HOST_ALIASES.get(_host, []), _name, *school_aliases(_name, _abbreviation)]))

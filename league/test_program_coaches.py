@@ -51,9 +51,9 @@ class ProgramCoachingSlotsTests(TestCase):
         with patch('league.sources._public_url', side_effect=AssertionError('Unexpected HTTP')):
             call_command('setup_catalog', season=2026, sport='all', stdout=io.StringIO())
             ids = set(Coach.objects.filter(kind='program').values_list('pk', flat=True))
-            self.assertEqual(len(ids), 231)
-            self.assertEqual(Coach.objects.filter(kind='program', real_team__sport='baseball').count(), 115)
-            self.assertEqual(Coach.objects.filter(kind='program', real_team__sport='softball').count(), 116)
+            self.assertEqual(len(ids), 265)
+            self.assertEqual(Coach.objects.filter(kind='program', real_team__sport='baseball').count(), 131)
+            self.assertEqual(Coach.objects.filter(kind='program', real_team__sport='softball').count(), 134)
             call_command('setup_catalog', season=2026, sport='all', stdout=io.StringIO())
             call_command('sync_program_coaches', season=2026, sport='all', stdout=io.StringIO())
         self.assertEqual(set(Coach.objects.filter(kind='program').values_list('pk', flat=True)), ids)

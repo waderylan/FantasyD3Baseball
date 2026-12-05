@@ -2,7 +2,8 @@
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
-from league.catalog_sources import CONFERENCES, conference_defaults, school_aliases, conference_teams
+from league.catalog_sources import (CONFERENCES, conference_defaults, school_aliases, conference_teams,
+                                    conference_membership_source)
 from league.models import Conference, ConferenceMembership
 from league.program_onboarding import resolve_program
 from league.sources import SourceError
@@ -55,7 +56,7 @@ class Command(BaseCommand):
             membership, created = ConferenceMembership.objects.get_or_create(
                 team=team, season=season,
                 defaults={'conference': conference, 'sport': sport,
-                          'source_url': conference.roster_directory_url.replace('path=baseball', f'path={sport}')},
+                          'source_url': conference_membership_source(slug, sport, season)},
             )
             if not created and (membership.conference_id != conference.pk or membership.sport != sport):
                 raise CommandError(f'{team} already has conflicting conference or sport membership in {season}.')
