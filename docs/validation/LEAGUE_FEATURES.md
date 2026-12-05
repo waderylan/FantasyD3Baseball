@@ -25,7 +25,7 @@
 ## Annual pools and coaching staff
 
 - Player and coaching pools require an explicit membership for the league's selected conference, sport, and season. Removing the final membership cannot revive eligibility through a program's current conference label. Sample programs stay outside real leagues even when conflicting annual metadata points to a real conference.
-- Verified setup creates 193 program coaching slots: 96 baseball and 97 softball. Repeated setup and synchronization retain their IDs. The unverified 2027 season admits none of those slots until its memberships exist.
+- Verified setup creates 210 program coaching slots: 105 baseball and 105 softball. Repeated setup and synchronization retain their IDs. The unverified 2027 season admits none of those slots until its memberships exist.
 - A program slot represents school wins, without inventing a coach's name or employment. Migration regressions preserve named coach primary keys, current ownership, historical lineup references, and scoring through forward, reverse, and repeated application.
 - Commissioner controls can assign or drop a school's staff for a selected team. Managers cannot target another team. Owned named staff remain visible and droppable after a canonical program slot is created or membership is removed.
 - Owned players remain droppable after a source position becomes unknown or season membership is removed. Acquisitions still require current eligibility; moves retain roster and position checks. Frozen historical lineup IDs and points remain unchanged.

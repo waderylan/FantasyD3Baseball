@@ -60,7 +60,7 @@ Weekly lineups lock at Monday midnight in `America/New_York`. Roster changes aft
 
 ## Conference catalog
 
-The verified 2026 registry includes **10 conferences, 96 baseball programs, and 97 softball programs**:
+The verified 2026 registry includes **11 conferences, 105 baseball programs, and 105 softball programs**:
 
 | Conference | Slug | Baseball | Softball |
 | --- | --- | ---: | ---: |
@@ -74,8 +74,12 @@ The verified 2026 registry includes **10 conferences, 96 baseball programs, and 
 | Empire 8 | `empire8` | 9 | 12 |
 | NJAC | `njac` | 10 | 10 |
 | Little East | `littleeast` | 9 | 9 |
+| Southern California Intercollegiate Athletic Conference (SCIAC) | `sciac` | 9 | 8 |
+| **Total** | | **105** | **105** |
 
 Official standings establish membership separately for each sport. Directory discovery does not establish eligibility. The public coverage page reports what is actually imported, including pending positions; it does not claim every source is complete.
+
+SCIAC's 2026 baseball membership includes Caltech; its softball membership does not. Future members are not assigned 2026 membership.
 
 ## Catalog maintenance
 
