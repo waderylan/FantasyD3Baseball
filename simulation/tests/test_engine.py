@@ -187,6 +187,24 @@ class EngineTests(TransactionTestCase):
         self.assertEqual(resumed.status, 'ready')
         self.assertEqual(resumed.last_completed_date, self.run.start_date)
 
+    def test_final_day_evidence_failure_resumes_as_complete_without_repeating_finished_days(self):
+        self.prepare()
+        engine.queue_advance(self.run.pk, self.run.end_date)
+        def log_failure(run, event, **data):
+            if event == 'day_complete' and data.get('date') == self.run.end_date:
+                raise OSError('Final evidence write needs repair')
+        with patch('simulation.engine._log', side_effect=log_failure):
+            with self.assertRaisesMessage(OSError, 'Final evidence write'):
+                engine.advance_batch(self.run.pk, max_days=3)
+        self.run.refresh_from_db()
+        instant = self.run.current_at
+        self.assertEqual(self.run.status, 'failed')
+        self.assertEqual(Day.objects.filter(status='complete').count(), 3)
+        resumed = engine.resume_run(self.run.pk)
+        self.assertEqual((resumed.status, resumed.error, resumed.pause_requested), ('complete', '', False))
+        self.assertEqual((resumed.current_at, resumed.last_completed_date), (instant, self.run.end_date))
+        self.assertEqual(engine.advance_batch(self.run.pk)['completed_days'], 0)
+
     def test_worker_keeps_controls_available_after_persisted_failure_then_explicit_resume(self):
         self.prepare()
         engine.queue_advance(self.run.pk, self.run.start_date)

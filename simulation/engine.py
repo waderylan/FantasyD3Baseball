@@ -151,6 +151,8 @@ def resume_run(run_id):
         if run.config.get('_bootstrap_phase') != 'done':
             return _save(run, status=Run.Status.BOOTSTRAP, pause_requested=False, error='',
                          config={**run.config, '_bootstrap_requested': True})
+        if run.last_completed_date and run.last_completed_date >= run.end_date:
+            return _save(run, status=Run.Status.COMPLETE, pause_requested=False, error='')
         next_date = run.start_date if run.last_completed_date is None else run.last_completed_date + dt.timedelta(days=1)
         status = Run.Status.RUNNING if run.requested_until and next_date <= run.requested_until else Run.Status.READY
         return _save(run, status=status, pause_requested=False, error='')
