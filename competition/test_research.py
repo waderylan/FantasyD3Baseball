@@ -190,3 +190,33 @@ class ResearchTests(TestCase):
         self.assertEqual(research.formatted(Decimal('1.225'), 'era'), '1.23')
         self.assertEqual(research.formatted(Decimal('-1.225'), 'k_bb_pct'), '-1.23')
         self.assertEqual(average, Decimal('0.2025'))
+
+    def test_career_pitching_without_a_published_game_count_is_still_visible(self):
+        from league.models import PlayerCareerSeason
+        from django.utils import timezone
+        from bs4 import BeautifulSoup
+        PlayerCareerSeason.objects.create(player=self.players[0], season=2025, source_player_id='partial-prior',
+            publisher='sidearm', school_name=self.school.name, pitching={'outs': 18, 'so': 5, 'er': 1, 'bb': 2, 'hits': 3},
+            source_url='https://school.example/career', bio_source_url='https://school.example/bio',
+            source_sha256='a' * 64, bio_sha256='b' * 64, retrieved_at=timezone.now())
+        response = self.client.get(reverse('competition:player_analysis', args=[self.players[0].pk]))
+        self.assertEqual(response.status_code, 200)
+        soup = BeautifulSoup(response.content, 'html.parser')
+        table = next(table for table in soup.select('.research-career') if 'pitching' in table.caption.get_text())
+        row = next(row for row in table.select('tbody tr') if row.th.get_text(strip=True) == '2025')
+        cells = [cell.get_text(strip=True) for cell in row.select('td')]
+        self.assertEqual(cells[1], '—')
+        self.assertEqual(cells[2], '6.0')
+        self.assertEqual(cells[3], '5')
+
+    def test_research_tables_have_named_keyboard_scroll_regions_without_javascript(self):
+        from bs4 import BeautifulSoup
+        for path in ('/stats/', '/stats/weekly/?week=2026-03-09', '/stats/compare/',
+                     reverse('competition:player_analysis', args=[self.players[0].pk])):
+            response = self.client.get(path, self.params())
+            self.assertEqual(response.status_code, 200)
+            soup = BeautifulSoup(response.content, 'html.parser')
+            for region in soup.select('.table-wrap'):
+                self.assertEqual(region.get('role'), 'region', path)
+                self.assertEqual(region.get('tabindex'), '0', path)
+                self.assertTrue(region.get('aria-label') or region.get('aria-labelledby'), path)

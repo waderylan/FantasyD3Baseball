@@ -268,6 +268,12 @@ def profile_research(player, params=None, *, lines=None):
         lines = normalized
     totals = {key: summarize(rows, key, sport=player.real_team.sport) for key, rows in lines.items()}
     career_rows = career_research(player)
+    for row in career_rows:
+        for key, fields in [('hitting', ('ab', 'hits', 'bb', 'hbp', 'plate_appearances')),
+                            ('pitching', ('outs', 'so', 'bb', 'hits', 'batters_faced'))]:
+            stats = row[key]
+            row['has_' + key] = bool(stats) and (row.get('summary_only', False) or bool(stats.get('games')) or
+                any(stats.get(field) not in (None, 0) for field in fields))
     career_series = [{'label': str(row['season']), 'value': row[kind].get(metric),
         'display_value': formatted(row[kind].get(metric), metric),
         'player_id': row['player'].pk if row['player'] else None} for row in reversed(career_rows)]
@@ -278,8 +284,8 @@ def profile_research(player, params=None, *, lines=None):
         'metric_options': options, 'window': window, 'window_options': [1, 3, 5, 10], 'totals': totals,
         'cells': metric_cells(totals[kind], kind), 'lines': lines,
         'career_rows': career_rows, 'career_series': career_series,
-        'has_career_hitting': any(row['hitting'].get('games') for row in career_rows),
-        'has_career_pitching': any(row['pitching'].get('games') for row in career_rows),
+        'has_career_hitting': any(row['has_hitting'] for row in career_rows),
+        'has_career_pitching': any(row['has_pitching'] for row in career_rows),
         'extra_hitting': [{'key': key, 'label': label, 'value': formatted(totals['hitting'].get(key), key),
             'known': totals['hitting']['known_games'].get(key, totals['hitting']['games'])} for key, label in HITTING_EXTRA_COLUMNS],
         'extra_pitching': [{'key': key, 'label': label, 'value': formatted(totals['pitching'].get(key), key),
