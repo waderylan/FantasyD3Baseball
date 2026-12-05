@@ -5,7 +5,7 @@ from django.test import TestCase
 
 from fantasy_baseball import clock
 from .models import Conference, ConferenceMembership, HittingGameLog, PitchingGameLog, Player, RealGame, RealTeam
-from .player_statistics import player_totals, rolling_series, summarize
+from .player_statistics import player_totals, rolling_series, summarize, totals_from_raw
 
 
 class PlayerStatisticsTests(TestCase):
@@ -76,3 +76,39 @@ class PlayerStatisticsTests(TestCase):
         self.assertEqual(summarize([{'outs': 21, 'er': 2}], 'pitching', sport='softball')['era'], Decimal(2))
         self.assertIsNone(summarize([], 'pitching')['era'])
         self.assertIsNone(summarize([], 'hitting')['average'])
+
+    def test_sql_query_budget_and_appearance_parity(self):
+        players = [self.player]
+        for index in range(12):
+            player = Player.objects.create(real_team=self.school, season=2026, first_name='Batch', last_name=str(index), position='IF')
+            players.append(player)
+            for game in RealGame.objects.all():
+                HittingGameLog.objects.create(player=player, game=game, ab=4, hits=1, sac_flies=0)
+        with self.assertNumQueries(4):
+            totals = player_totals(players)
+        self.assertEqual(totals[self.player.pk]['hitting']['hits'], 3)
+        for player in players[1:]:
+            self.assertEqual(totals[player.pk]['hitting']['average'], Decimal('0.25'))
+            self.assertEqual(totals[player.pk]['hitting']['games'], 2)
+
+    def test_annual_summary_preserves_unknown_components_and_known_zeros(self):
+        batting = totals_from_raw({'games': 20, 'ab': 40, 'hits': 10, 'doubles': 2,
+            'triples': 0, 'hr': 1, 'bb': 5, 'hbp': 0, 'sac_flies': 0}, 'hitting')
+        self.assertEqual(batting['games'], 20)
+        self.assertEqual(batting['average'], Decimal('0.25'))
+        self.assertEqual(batting['slugging'], Decimal(15) / 40)
+        self.assertEqual(batting['obp'], Decimal(15) / 45)
+        self.assertIsNone(batting['so'])
+        self.assertIsNone(batting['babip'])
+        self.assertIsNone(batting['k_pct'])
+        pitching = totals_from_raw({'games': 10, 'outs': 21, 'er': 2, 'hits': 4, 'bb': 0}, 'pitching', sport='softball')
+        self.assertEqual(pitching['era'], 2)
+        self.assertIsNone(pitching['so'])
+        self.assertIsNone(pitching['k_bb'])
+        self.assertEqual(pitching['ip'], '7.0')
+
+    def test_annual_summary_rejects_invalid_types_and_negative_denominators_are_unknown(self):
+        for value in (True, '4', Decimal('4'), -1):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                totals_from_raw({'ab': value}, 'hitting')
+        self.assertIsNone(summarize([{'ab': 0, 'hits': 0, 'so': 1, 'sac_flies': 0}], 'hitting')['babip'])

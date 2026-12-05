@@ -184,18 +184,16 @@ def player_profile(request, player_id):
                                          game__date__lte=clock.localdate()).exclude(excluded_games)
     pitching = player.pitching_logs.filter(game_scope, sport_scope, game__date__year=player.season,
                                            game__date__lte=clock.localdate()).exclude(excluded_games)
-    batting_totals = _totals(hitting, ('ab', 'runs', 'hits', 'doubles', 'triples', 'hr', 'rbi', 'bb', 'so', 'sb', 'cs', 'hbp'))
-    pitching_totals = _totals(pitching, ('outs', 'hits', 'runs', 'er', 'bb', 'so', 'hr', 'win', 'loss', 'save_game'))
-    batting_totals['average'] = Decimal(batting_totals['hits']) / batting_totals['ab'] if batting_totals['ab'] else None
-    pitching_totals['ip'] = f"{pitching_totals['outs'] // 3}.{pitching_totals['outs'] % 3}"
-    # College softball uses seven-inning ERA; college baseball uses nine innings.
-    innings = 7 if player.real_team.sport == 'softball' else 9
-    pitching_totals['era'] = Decimal(pitching_totals['er'] * innings * 3) / pitching_totals['outs'] if pitching_totals['outs'] else None
     related = ('game__away_team', 'game__home_team')
-    hitting_page = Paginator(hitting.select_related(*related).order_by('-game__date', '-game__game_number', '-pk'), 40).get_page(request.GET.get('hpage'))
-    pitching_page = Paginator(pitching.select_related(*related).order_by('-game__date', '-game__game_number', '-pk'), 40).get_page(request.GET.get('ppage'))
+    hitting = list(hitting.select_related(*related).order_by('-game__date', '-game__game_number', '-pk'))
+    pitching = list(pitching.select_related(*related).order_by('-game__date', '-game__game_number', '-pk'))
+    hitting_page = Paginator(hitting, 40).get_page(request.GET.get('hpage'))
+    pitching_page = Paginator(pitching, 40).get_page(request.GET.get('ppage'))
+    from .research import profile_research
+    research = profile_research(player, lines={'hitting': hitting, 'pitching': pitching})
     return render(request, 'competition/player_profile.html', {
         'player': player, 'profile': profile, 'height_display': _height_display(profile.height_inches) if profile else '',
-        'batting_totals': batting_totals, 'pitching_totals': pitching_totals,
+        'batting_totals': research['totals']['hitting'], 'pitching_totals': research['totals']['pitching'],
         'hitting_page': hitting_page, 'pitching_page': pitching_page,
+        'research': research,
     })

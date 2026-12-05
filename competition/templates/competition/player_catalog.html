@@ -3,7 +3,7 @@
 {% block head %}<link rel="stylesheet" href="{% static 'competition/catalog.css' %}">{% endblock %}
 {% block content %}
 <section class="wrap player-catalog" aria-labelledby="player-catalog-title">
-  <div class="page-heading"><h1 id="player-catalog-title">Explore</h1></div>
+  <div class="page-heading"><h1 id="player-catalog-title">Explore</h1><a href="{% url 'competition:statistics' %}?sport={{ form.sport.value|default:'baseball' }}&amp;season={{ form.season.value }}">Player statistics</a></div>
   {% explore_controls %}
   <form method="get" class="catalog-filters" aria-label="Find college players">
     {% include 'competition/partials/search_errors.html' %}

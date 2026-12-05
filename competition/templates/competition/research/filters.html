@@ -1,0 +1,20 @@
+{% if form.errors %}<div class="message error" role="alert" tabindex="-1" data-error-summary><strong>Check the filters.</strong><ul>{% for field in form %}{% for error in field.errors %}<li><a href="#{{ field.id_for_label }}">{{ field.label }}: {{ error }}</a></li>{% endfor %}{% endfor %}{% for error in form.non_field_errors %}<li>{{ error }}</li>{% endfor %}</ul></div>{% endif %}
+<div class="research-toolbar">
+  <div class="research-player-search">{{ form.q.label_tag }}{{ form.q }}</div>
+  <div>{{ form.sport.label_tag }}{{ form.sport }}</div><div>{{ form.season.label_tag }}{{ form.season }}</div>
+  <div>{{ form.kind.label_tag }}{{ form.kind }}</div><div>{{ form.range.label_tag }}{{ form.range }}</div>
+  <div>{{ form.metric.label_tag }}{{ form.metric }}</div><button>Apply</button>
+</div>
+<details class="research-filters"{% if form.errors or request.GET.conference or request.GET.school or request.GET.start or request.GET.position or request.GET.class_year or request.GET.max_whip or request.GET.min_k_bb or request.GET.max_era or request.GET.min_ops or request.GET.min_slg %} open{% endif %}>
+  <summary>Filters</summary>
+  <div class="research-filter-grid">
+    <div>{{ form.conference.label_tag }}{{ form.conference }}</div><div>{{ form.school.label_tag }}{{ form.school }}</div>
+    <div>{{ form.position.label_tag }}{{ form.position }}</div><div>{{ form.class_year.label_tag }}{{ form.class_year }}</div>
+    <div>{{ form.mode.label_tag }}{{ form.mode }}</div><div>{{ form.order.label_tag }}{{ form.order }}</div>
+    <div>{{ form.start.label_tag }}{{ form.start }}</div><div>{{ form.end.label_tag }}{{ form.end }}</div>
+    <div>{{ form.min_ab.label_tag }}{{ form.min_ab }}</div><div>{{ form.min_ip.label_tag }}{{ form.min_ip }}</div>
+    <div>{{ form.min_games.label_tag }}{{ form.min_games }}</div><div>{{ form.max_whip.label_tag }}{{ form.max_whip }}</div>
+    <div>{{ form.min_k_bb.label_tag }}{{ form.min_k_bb }}</div><div>{{ form.max_era.label_tag }}{{ form.max_era }}</div>
+    <div>{{ form.min_ops.label_tag }}{{ form.min_ops }}</div><div>{{ form.min_slg.label_tag }}{{ form.min_slg }}</div>
+  </div>
+</details>

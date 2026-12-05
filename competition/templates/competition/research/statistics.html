@@ -1,0 +1,26 @@
+{% extends 'competition/research/base.html' %}{% load research_stats %}
+{% block research_title %}{% if mode == 'hot' %}Hot players{% elif mode == 'cold' %}Cold players{% else %}Statistics{% endif %}{% endblock %}
+{% block research_content %}
+<form method="get" class="research-search">{% include 'competition/research/filters.html' %}</form>
+<div class="research-results-heading"><p>{{ page.paginator.count }} qualifying player{{ page.paginator.count|pluralize }}{% if start_date %} · {{ start_date|date:'M j' }}–{{ end_date|date:'M j, Y' }}{% endif %}</p><div class="actions"><a href="?{{ query }}&amp;format=csv">Export CSV</a>{% if save_search_url %}<a href="{{ save_search_url }}">Save search</a>{% endif %}</div></div>
+{% if mode != 'leaders' %}<p class="muted">Change from the preceding period. Both periods meet the selected minimums.</p>{% endif %}
+<form method="get" action="{% url 'competition:player_comparison' %}" data-player-comparison>
+  <input type="hidden" name="season" value="{{ form.season.value }}"><input type="hidden" name="sport" value="{{ form.sport.value }}"><input type="hidden" name="kind" value="{{ kind }}">
+  <input type="hidden" name="range" value="{{ form.range.value }}"><input type="hidden" name="start" value="{{ form.start.value|default:'' }}"><input type="hidden" name="end" value="{{ form.end.value|default:'' }}">
+  <div class="table-wrap" role="region" aria-label="Player statistics" tabindex="0"><table class="research-table"><caption class="sr-only">{{ form.sport.value|title }} {{ kind }} leaders from imported games</caption>
+    <thead><tr><th scope="col"><span class="sr-only">Compare</span></th><th scope="col" class="number">Rank</th><th scope="col">Player</th><th scope="col">School</th><th scope="col" class="number">G</th><th scope="col" class="number">{% if kind == 'pitching' %}IP{% else %}AB{% endif %}</th>
+    {% if kind == 'hitting' %}<th scope="col" class="number">H</th><th scope="col" class="number">HR</th><th scope="col" class="number">AVG</th><th scope="col" class="number">SLG</th><th scope="col" class="number">OBP</th><th scope="col" class="number">OPS</th>{% else %}<th scope="col" class="number">K</th><th scope="col" class="number">BB</th><th scope="col" class="number">ERA</th><th scope="col" class="number">WHIP</th><th scope="col" class="number">K/BB</th><th scope="col" class="number">K−BB%</th>{% endif %}
+    <th scope="col" class="number">{{ metric_label }}</th>{% if mode != 'leaders' %}<th scope="col" class="number">Change</th>{% endif %}<th scope="col">Latest game</th></tr></thead>
+    <tbody>{% for row in page %}<tr>
+      <td><input type="checkbox" name="player" value="{{ row.player.pk }}" aria-label="Compare {{ row.player.first_name }} {{ row.player.last_name }}"></td><td class="number">{{ row.rank }}</td>
+      <th scope="row">{% url 'competition:player_analysis' row.player.pk as player_url %}{% include 'competition/partials/player_identity.html' with player=row.player player_url=player_url %}</th>
+      <td>{% include 'competition/partials/team_identity.html' with team=row.player.real_team roster_season=row.player.season %}</td><td class="number">{{ row.stats.games }}</td><td class="number">{% if kind == 'pitching' %}{{ row.stats.ip }}{% else %}{{ row.stats.ab }}{% endif %}</td>
+      {% if kind == 'hitting' %}<td class="number">{{ row.stats.hits }}</td><td class="number">{{ row.stats.hr }}</td><td class="number">{{ row.stats.average|stat_value:'average' }}</td><td class="number">{{ row.stats.slugging|stat_value:'slugging' }}</td><td class="number">{{ row.stats.obp|stat_value:'obp' }}</td><td class="number">{{ row.stats.ops|stat_value:'ops' }}</td>{% else %}<td class="number">{{ row.stats.so }}</td><td class="number">{{ row.stats.bb }}</td><td class="number">{{ row.stats.era|stat_value:'era' }}</td><td class="number">{{ row.stats.whip|stat_value:'whip' }}</td><td class="number">{{ row.stats.k_bb|stat_value:'k_bb' }}</td><td class="number">{{ row.stats.k_bb_pct|stat_value:'k_bb_pct' }}</td>{% endif %}
+      <td class="number"><strong>{{ row.value_display }}</strong></td>{% if mode != 'leaders' %}<td class="number">{{ row.change_display }}</td>{% endif %}<td>{{ row.stats.last_game|date:'M j' }}</td>
+    </tr>{% empty %}<tr><td colspan="15">No players meet these filters. Lower the minimums or choose another period.</td></tr>{% endfor %}</tbody>
+  </table></div>
+  <div class="research-results-heading"><button class="secondary">Compare selected</button><span class="muted" data-comparison-count>Choose up to four players.</span></div>
+</form>
+{% include 'competition/pagination.html' %}
+<p class="muted research-coverage">Imported games only. Missing statistics remain blank. <a href="{% url 'competition:coverage' %}?sport={{ form.sport.value }}&amp;season={{ form.season.value }}">Data coverage</a></p>
+{% endblock %}

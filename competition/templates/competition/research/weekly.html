@@ -1,0 +1,9 @@
+{% extends 'competition/research/base.html' %}
+{% block research_title %}Weekly report{% endblock %}
+{% block research_content %}
+<form method="get" class="research-search">{% include 'competition/research/filters.html' %}<div class="research-toolbar"><div>{{ week_form.week.label_tag }}{{ week_form.week }}{{ week_form.week.errors }}</div><button>Show week</button></div></form>
+{% if start_date %}<div class="research-results-heading"><h2>{{ start_date|date:'M j' }}–{{ end_date|date:'M j, Y' }}</h2><nav class="actions" aria-label="Report weeks"><a href="?{{ query }}&amp;week={{ previous_week }}">Previous week</a>{% if next_week %}<a href="?{{ query }}&amp;week={{ next_week }}">Next week</a>{% endif %}</nav></div>{% endif %}
+<div class="research-report-columns"><section><h2>Best of the week</h2>{% include 'competition/research/report_table.html' with rows=best label='Best of the week' %}</section><section><h2>Worst of the week</h2>{% include 'competition/research/report_table.html' with rows=worst label='Worst of the week' %}</section></div>
+<section><h2>Most improved</h2>{% include 'competition/research/report_table.html' with rows=improvers label='Improvement from the previous week' show_change=True %}</section>
+<p class="muted research-coverage">Imported games only. Rankings use {{ metric_label }} and the selected minimums. Changes compare the preceding week.</p>
+{% endblock %}

@@ -1,0 +1,109 @@
+import csv
+import datetime as dt
+import io
+from decimal import Decimal
+
+from django.contrib.auth import get_user_model
+from django.test import TestCase
+from django.urls import reverse
+
+from fantasy_baseball import clock
+from league.models import Conference, ConferenceMembership, HittingGameLog, PitchingGameLog, Player, RealGame, RealTeam
+from . import research
+
+
+class ResearchTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.user = get_user_model().objects.create_user('reader')
+        cls.conference = Conference.objects.create(name='Research conference', slug='research')
+        cls.school = RealTeam.objects.create(name='Research school', abbreviation='RSC')
+        cls.opponent = RealTeam.objects.create(name='Opponent school', abbreviation='RSO')
+        for team in (cls.school, cls.opponent):
+            ConferenceMembership.objects.create(team=team, conference=cls.conference, season=2026)
+        cls.players = [Player.objects.create(real_team=cls.school, season=2026,
+            first_name=name, last_name='Batter', position='IF', class_year='SO') for name in ('Alice', 'Bea', '=Formula')]
+        for number in range(1, 15):
+            game = RealGame.objects.create(date=dt.date(2026, 3, number), home_team=cls.school, away_team=cls.opponent)
+            for index, player in enumerate(cls.players):
+                hits = (1 if number <= 7 else 3) if index == 0 else (2 if index == 1 else 0)
+                HittingGameLog.objects.create(player=player, game=game, ab=4, hits=hits, bb=1,
+                    doubles=int(hits > 0), sac_flies=0, plate_appearances=5)
+                PitchingGameLog.objects.create(player=player, game=game, outs=6, hits=index + 1,
+                    er=index, so=4 - index, bb=1, batters_faced=10)
+
+    def setUp(self):
+        self.client.force_login(self.user)
+        binding = clock.bind(dt.datetime(2026, 3, 15, 12, tzinfo=dt.timezone.utc))
+        binding.__enter__()
+        self.addCleanup(binding.__exit__, None, None, None)
+
+    def params(self, **kwargs):
+        return {'sport': 'baseball', 'season': 2026, 'min_ab': 1, **kwargs}
+
+    def test_reader_without_a_league_can_search_sort_and_export_raw_statistics(self):
+        response = self.client.get('/stats/', self.params())
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Alice Batter')
+        self.assertContains(response, 'Compare selected')
+        self.assertContains(response, 'Export CSV')
+        rows = list(response.context['page'])
+        self.assertEqual(rows[0]['player'], self.players[0])
+        self.assertEqual(rows[0]['stats']['ab'], 56)
+        csv_response = self.client.get('/stats/', self.params(format='csv'))
+        self.assertEqual(csv_response['Content-Type'], 'text/csv; charset=utf-8')
+        parsed = list(csv.reader(io.StringIO(csv_response.content.decode())))
+        self.assertIn("'=Formula Batter", [row[0] for row in parsed])
+
+    def test_hot_cold_compare_periods_with_qualification(self):
+        response = self.client.get('/stats/', self.params(mode='hot', range='custom', start='2026-03-08', end='2026-03-14', metric='average'))
+        self.assertEqual(response.status_code, 200)
+        rows = list(response.context['page'])
+        self.assertEqual(rows[0]['player'], self.players[0])
+        self.assertEqual(rows[0]['change'], Decimal('0.5'))
+        cold = self.client.get('/stats/', self.params(mode='cold', range='custom', start='2026-03-08', end='2026-03-14', metric='average'))
+        self.assertFalse(list(cold.context['page']))
+
+    def test_weekly_archive_and_previous_period_changes(self):
+        response = self.client.get('/stats/weekly/', self.params(week='2026-03-09', metric='average'))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Best of the week')
+        self.assertContains(response, 'Worst of the week')
+        self.assertContains(response, 'Most improved')
+        self.assertEqual(response.context['best'][0]['player'], self.players[0])
+        self.assertEqual(response.context['start_date'], dt.date(2026, 3, 9))
+
+    def test_analysis_renders_chart_links_and_splits(self):
+        with self.assertNumQueries(8):
+            response = self.client.get(reverse('competition:player_analysis', args=[self.players[0].pk]))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'player-trend-data')
+        self.assertContains(response, 'Conference opponents')
+        self.assertContains(response, 'Listed home')
+        self.assertContains(response, 'By month')
+        self.assertContains(response, 'Stat coverage')
+        self.assertEqual(response.context['research']['totals']['hitting']['hits'], 28)
+
+    def test_comparison_percentiles_and_similar_players(self):
+        response = self.client.get('/stats/compare/', self.params(players=f'{self.players[0].pk},{self.players[1].pk}'))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'percentile')
+        self.assertEqual(len(response.context['selected']), 2)
+        self.assertEqual(response.context['similar'], [self.players[2]])
+
+    def test_invalid_parameters_and_unrelated_seasons_are_rejected(self):
+        self.assertEqual(self.client.get('/stats/', self.params(start='bad', range='custom')).status_code, 400)
+        self.assertEqual(self.client.get('/stats/compare/', self.params(players='1,2,3,4,5')).status_code, 400)
+        self.assertEqual(self.client.get('/stats/compare/', self.params(players=str(self.players[0].pk), season=2025)).status_code, 404)
+        self.client.logout()
+        for path in ('/stats/', '/stats/weekly/', '/stats/compare/', f'/players/{self.players[0].pk}/analysis/'):
+            self.assertEqual(self.client.get(path).status_code, 302)
+
+    def test_filter_thresholds_and_future_games(self):
+        future = RealGame.objects.create(date=dt.date(2026, 3, 20), home_team=self.school, away_team=self.opponent)
+        HittingGameLog.objects.create(player=self.players[0], game=future, ab=100, hits=100)
+        response = self.client.get('/stats/', self.params(kind='pitching', min_ip=15, max_whip='1.2', min_k_bb=3))
+        self.assertEqual(response.status_code, 200)
+        rows = list(response.context['page'])
+        self.assertEqual([row['player'] for row in rows], [self.players[0]])
+        self.assertEqual(research.profile_research(self.players[0])['totals']['hitting']['ab'], 56)

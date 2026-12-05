@@ -1,0 +1,15 @@
+{% load research_stats %}
+<section class="research-trend" aria-labelledby="trend-heading">
+  <div class="research-results-heading"><h2 id="trend-heading">Trends</h2><a href="{% url 'competition:player_analysis' player.pk %}">All stats and splits</a></div>
+  <form method="get" action="{% url 'competition:player_analysis' player.pk %}" class="research-toolbar">
+    <div><label for="trend-kind">Stats</label><select name="kind" id="trend-kind"><option value="hitting"{% if research.kind == 'hitting' %} selected{% endif %}>Hitting</option><option value="pitching"{% if research.kind == 'pitching' %} selected{% endif %}>Pitching</option></select></div>
+    <div><label for="trend-metric">Metric</label><select name="metric" id="trend-metric">{% for key,label in research.metric_options %}<option value="{{ key }}"{% if key == research.metric %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+    <div><label for="trend-window">Rolling appearances</label><select name="window" id="trend-window">{% for count in research.window_options %}<option value="{{ count }}"{% if count == research.window %} selected{% endif %}>{{ count }}</option>{% endfor %}</select></div><button class="secondary">Update chart</button>
+  </form>
+  <dl class="research-metrics">{% for cell in research.cells %}<div><dt>{{ cell.label }}</dt><dd>{{ cell.value }}</dd></div>{% endfor %}</dl>
+  {% if research.series %}
+    {{ research.series|json_script:'player-trend-data' }}
+    <div class="research-chart" data-stat-chart data-chart-data="player-trend-data" data-chart-label="{{ research.metric_label }} · rolling {{ research.window }} appearances"><svg viewBox="0 0 720 240" role="img" aria-label="{{ research.metric_label }} through imported appearances"><title>{{ research.metric_label }} through imported appearances</title></svg><p class="research-chart-readout" data-chart-readout aria-live="polite">{{ research.window }}-appearance rolling {{ research.metric_label }}. Select a point to open its box score.</p></div>
+    <details class="research-chart-data"><summary>Chart data</summary><div class="table-wrap"><table><caption class="sr-only">Rolling {{ research.metric_label }} values</caption><thead><tr><th scope="col">Game</th><th scope="col" class="number">Appearances</th><th scope="col" class="number">{{ research.metric_label }}</th></tr></thead><tbody>{% for point in research.series %}<tr><th scope="row"><a href="{% url 'competition:college_game' point.game_id %}">{{ point.date }} · Game {{ point.game_number }}</a></th><td class="number">{{ point.games }}</td><td class="number">{{ point.value|stat_value:research.metric }}</td></tr>{% endfor %}</tbody></table></div></details>
+  {% else %}<p class="muted">No imported {{ research.kind }} appearances for this season.</p>{% endif %}
+</section>

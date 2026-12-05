@@ -1,6 +1,6 @@
 {% extends 'competition/public_base.html' %}{% load static identity_media %}
 {% block title %}{{ player.first_name }} {{ player.last_name }} | Fantasy D3{% endblock %}
-{% block head %}<link rel="stylesheet" href="{% static 'competition/player-profile.css' %}">{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'competition/player-profile.css' %}"><link rel="stylesheet" href="{% static 'competition/research.css' %}">{% endblock %}
 {% block content %}
 <article class="wrap college-profile" aria-labelledby="profile-title">
   <p class="profile-back"><a href="{% url 'competition:player_catalog' %}?season={{ player.season }}&amp;sport={{ player.real_team.sport }}">Back to players</a></p>
@@ -8,6 +8,8 @@
     <span class="identity__media profile-portrait" aria-hidden="true"><span class="identity__initials">{{ player|person_initials }}</span>{% with photo=player.photo_url|safe_image_url %}{% if photo %}<img src="{{ photo }}" alt="" width="112" height="136" decoding="async" referrerpolicy="no-referrer">{% endif %}{% endwith %}</span>
     <div class="profile-heading-copy"><h1 id="profile-title">{{ player.first_name }} {{ player.last_name }}</h1>{% include 'competition/partials/team_identity.html' with team=player.real_team roster_season=player.season %}<p class="profile-context"><span>{{ player.season }} {{ player.real_team.get_sport_display|lower }} roster</span><a href="{% url 'competition:explore_conference' player.catalog_conference_slug %}?season={{ player.season }}&amp;sport={{ player.real_team.sport }}">{{ player.catalog_conference }}</a></p></div>
   </header>
+  <nav class="section-nav" aria-label="Player research"><a href="#player-stat-trends">Trends</a><a href="#stats-heading">Game logs</a><a href="{% url 'competition:player_analysis' player.pk %}">Splits</a><a href="{% url 'competition:player_comparison' %}?players={{ player.pk }}&amp;sport={{ player.real_team.sport }}&amp;season={{ player.season }}">Compare</a><a href="#bio-heading">Biography</a></nav>
+  <div id="player-stat-trends">{% include 'competition/research/chart.html' %}</div>
   <dl class="profile-facts">
     <div><dt>Position</dt><dd>{% if profile.roster_position %}{{ profile.roster_position }}{% else %}{{ player.get_position_display }}{% endif %}</dd></div>
     <div><dt>Class</dt><dd>{% if player.class_year and player.class_year != 'N/A' %}{{ player.get_class_year_display }}{% else %}Not published{% endif %}</dd></div>
@@ -40,3 +42,4 @@
   </section>
 </article>
 {% endblock %}
+{% block scripts %}<script src="{% static 'competition/research.js' %}" defer></script>{% endblock %}

@@ -85,7 +85,8 @@ def totals_from_raw(raw, kind, *, sport='baseball'):
     fields = HITTING_FIELDS if kind == 'hitting' else PITCHING_FIELDS
     optional = HITTING_OPTIONAL if kind == 'hitting' else PITCHING_OPTIONAL
     values = {key: raw.get(key) for key in (*fields, *optional)}
-    if any(value is not None and (not isinstance(value, (int, bool)) or value < 0) for value in values.values()):
+    if any(value is not None and ((type(value) is not int and not (key in {'win', 'loss', 'save_game'} and type(value) is bool))
+            or value < 0) for key, value in values.items()):
         raise ValueError('Annual statistic totals must be nonnegative whole numbers or unknown.')
     totals = summarize([{**{key: values[key] or 0 for key in fields}, **{key: values[key] for key in optional}}], kind, sport=sport)
     totals.update(values)

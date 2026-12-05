@@ -2,6 +2,7 @@
 from django.urls import path
 
 from . import catalog_views, discovery_views, explore_views, game_catalog_views, landing_views
+from .research_urls import urlpatterns as research_patterns
 
 
 urlpatterns = [
@@ -17,3 +18,5 @@ urlpatterns = [
     path('public-leagues/', discovery_views.public_leagues, name='public_leagues'),
     path('public-leagues/<int:league_id>/join/', discovery_views.public_join, name='public_join'),
 ]
+
+urlpatterns += research_patterns
