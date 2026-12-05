@@ -746,7 +746,8 @@ def _team_label(label, teams):
                             'nc': 'northcarolina', 'ri': 'rhodeisland', 'tx': 'texas',
                             'pa': 'pennsylvania', 'mn': 'minnesota', 'minn': 'minnesota', 'il': 'illinois', 'ill': 'illinois',
                             'mo': 'missouri', 'va': 'virginia', 'tex': 'texas', 'wi': 'wisconsin', 'wis': 'wisconsin',
-                            'ia': 'iowa', 'tn': 'tennessee', 'tenn': 'tennessee', 'in': 'indiana', 'ind': 'indiana'}
+                            'ia': 'iowa', 'tn': 'tennessee', 'tenn': 'tennessee', 'in': 'indiana', 'ind': 'indiana',
+                            'la': 'louisiana'}
                 return {variants.get(normalize_name(part), normalize_name(part))
                         for part in re.findall(r'\(([^)]*)\)', value)}
             source_qualifiers = qualifiers(cleaned)

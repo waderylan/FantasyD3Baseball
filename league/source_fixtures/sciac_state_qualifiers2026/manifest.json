@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "season": 2026,
+  "sport": "baseball",
+  "date": "2026-02-07",
+  "captures": {
+    "https://thesciac.org/services/responsive-calendar.ashx?end=2026-02-07+23%3A59%3A59&school_id=0&sport_id=1&start=2026-02-07": {
+      "metadata": "6c660913460a490b63e2788318e22f2a6475b4dc558d2ea2c2477ee2cddc4238-cdb0b9247176f3b9.source.json",
+      "final_url": "https://thesciac.org/services/responsive-calendar.ashx?end=2026-02-07+23%3A59%3A59&school_id=0&sport_id=1&start=2026-02-07"
+    },
+    "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUP2zx08hjqqDiNJlSj8fjdTldnte303SyvNygHL9%2BoMSlZlAHC%2F92BOncQpaakrzZI9%2FIN%2BOClBUFL%2BRwUOuitYm8QgeA3W3lUnTbVpV7mBWA3YxuJtZuHxCOTINGIdW%2Bb&path=baseball": {
+      "metadata": "a666d26341f616dea6270a62cb9ac659130fc8f68c8db4b3ad524260691c408c-a5e7206277ff2f18.source.json",
+      "final_url": "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUP2zx08hjqqDiNJlSj8fjdTldnte303SyvNygHL9%2BoMSlZlAHC%2F92BOncQpaakrzZI9%2FIN%2BOClBUFL%2BRwUOuitYm8QgeA3W3lUnTbVpV7mBWA3YxuJtZuHxCOTINGIdW%2Bb&path=baseball"
+    },
+    "https://oxyathletics.com/sports/baseball/stats/2026/centenary-college-louisiana-/boxscore/8571": {
+      "metadata": "226645d488c9d77c0f87512ec318983754b009e40075d35c76329eb0907db0be-8f5065850816209a.source.json",
+      "final_url": "https://oxyathletics.com/sports/baseball/stats/2026/centenary-college-louisiana-/boxscore/8571"
+    },
+    "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUP2zx08hjqqDiNJlSj8fjdTldnte303SyvNygHL9%2BoMSlZlAHC%2F92BOncQpaakrzZI4ERQug3QR2fNvCJnhYmTWq52fcwhFph7%2FB0Rlyz8KaA%3D&path=baseball": {
+      "metadata": "31a4d565cf5cbeeb14b7006f38b0a2d257e5ad7e0b7eb197221b2b714f17c52e-319438fef773b2b8.source.json",
+      "final_url": "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUP2zx08hjqqDiNJlSj8fjdTldnte303SyvNygHL9%2BoMSlZlAHC%2F92BOncQpaakrzZI4ERQug3QR2fNvCJnhYmTWq52fcwhFph7%2FB0Rlyz8KaA%3D&path=baseball"
+    },
+    "https://oxyathletics.com/sports/baseball/stats/2026/centenary-college-louisiana-/boxscore/8572": {
+      "metadata": "d812082cfed3044fbe9cff0ff7ff4052c09fbccf953060a8c756dad785537842-792e493b6b61d701.source.json",
+      "final_url": "https://oxyathletics.com/sports/baseball/stats/2026/centenary-college-louisiana-/boxscore/8572"
+    }
+  },
+  "games": [
+    {
+      "game": {
+        "source_event_id": "sciac:baseball:60222",
+        "date": "2026-02-07",
+        "away_team_name": "Centenary College (Louisiana)",
+        "home_team_name": "Occidental College",
+        "game_time": "11:00 A.M.",
+        "away_score": 4,
+        "home_score": 28,
+        "status": "FINAL",
+        "box_score_url": "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUP2zx08hjqqDiNJlSj8fjdTldnte303SyvNygHL9%2BoMSlZlAHC%2F92BOncQpaakrzZI9%2FIN%2BOClBUFL%2BRwUOuitYm8QgeA3W3lUnTbVpV7mBWA3YxuJtZuHxCOTINGIdW%2Bb&path=baseball",
+        "game_number": 1,
+        "sport": "baseball",
+        "source_url": "https://thesciac.org/calendar.aspx?path=baseball",
+        "source_timezone": "PT",
+        "start_time_utc": "2026-02-07 19:00:00+00:00",
+        "source_details": {
+          "event_id": "60222",
+          "event_status": "O",
+          "result_status": "W",
+          "result_text": "W 28-4",
+          "local_datetime": "2026-02-07T11:00:00",
+          "utc_datetime": "2026-02-07T19:00:00",
+          "location_indicator": "H",
+          "neutral_hometeam": null,
+          "tba": false,
+          "all_day": false,
+          "display_fixture_key": "v1:c5af0b7c28143246fb2cc358f6815ddb175277dcc8a03d33c5f075e14edc1833"
+        },
+        "away_source": {
+          "aliases": [],
+          "logo_url": "",
+          "athletics_url": "http://www.gocentenary.com/"
+        },
+        "home_source": {
+          "aliases": [
+            "Occidental",
+            "Oxy"
+          ],
+          "logo_url": "https://thesciac.org/images/logos/Occidental_College.png",
+          "athletics_url": "https://oxyathletics.com/"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUP2zx08hjqqDiNJlSj8fjdTldnte303SyvNygHL9%2BoMSlZlAHC%2F92BOncQpaakrzZI9%2FIN%2BOClBUFL%2BRwUOuitYm8QgeA3W3lUnTbVpV7mBWA3YxuJtZuHxCOTINGIdW%2Bb&path=baseball",
+          "capture": "a666d26341f616dea6270a62cb9ac659130fc8f68c8db4b3ad524260691c408c-a5e7206277ff2f18.source.json"
+        },
+        {
+          "url": "https://oxyathletics.com/sports/baseball/stats/2026/centenary-college-louisiana-/boxscore/8571",
+          "capture": "226645d488c9d77c0f87512ec318983754b009e40075d35c76329eb0907db0be-8f5065850816209a.source.json"
+        }
+      ]
+    },
+    {
+      "game": {
+        "source_event_id": "sciac:baseball:60223",
+        "date": "2026-02-07",
+        "away_team_name": "Centenary College (Louisiana)",
+        "home_team_name": "Occidental College",
+        "game_time": "2:30 P.M.",
+        "away_score": 4,
+        "home_score": 3,
+        "status": "FINAL",
+        "box_score_url": "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUP2zx08hjqqDiNJlSj8fjdTldnte303SyvNygHL9%2BoMSlZlAHC%2F92BOncQpaakrzZI4ERQug3QR2fNvCJnhYmTWq52fcwhFph7%2FB0Rlyz8KaA%3D&path=baseball",
+        "game_number": 2,
+        "sport": "baseball",
+        "source_url": "https://thesciac.org/calendar.aspx?path=baseball",
+        "source_timezone": "PT",
+        "start_time_utc": "2026-02-07 22:30:00+00:00",
+        "source_details": {
+          "event_id": "60223",
+          "event_status": "O",
+          "result_status": "L",
+          "result_text": "L 3-4 (7 Innings)",
+          "local_datetime": "2026-02-07T14:30:00",
+          "utc_datetime": "2026-02-07T22:30:00",
+          "location_indicator": "H",
+          "neutral_hometeam": null,
+          "tba": false,
+          "all_day": false,
+          "display_fixture_key": "v1:2673c75e55c602b05d007ee820d636260a36a2c38de29e558dc2f8a3ad617428"
+        },
+        "away_source": {
+          "aliases": [],
+          "logo_url": "",
+          "athletics_url": "http://www.gocentenary.com/"
+        },
+        "home_source": {
+          "aliases": [
+            "Occidental",
+            "Oxy"
+          ],
+          "logo_url": "https://thesciac.org/images/logos/Occidental_College.png",
+          "athletics_url": "https://oxyathletics.com/"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://thesciac.org/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUP2zx08hjqqDiNJlSj8fjdTldnte303SyvNygHL9%2BoMSlZlAHC%2F92BOncQpaakrzZI4ERQug3QR2fNvCJnhYmTWq52fcwhFph7%2FB0Rlyz8KaA%3D&path=baseball",
+          "capture": "31a4d565cf5cbeeb14b7006f38b0a2d257e5ad7e0b7eb197221b2b714f17c52e-319438fef773b2b8.source.json"
+        },
+        {
+          "url": "https://oxyathletics.com/sports/baseball/stats/2026/centenary-college-louisiana-/boxscore/8572",
+          "capture": "d812082cfed3044fbe9cff0ff7ff4052c09fbccf953060a8c756dad785537842-792e493b6b61d701.source.json"
+        }
+      ]
+    }
+  ],
+  "calendar_capture": "6c660913460a490b63e2788318e22f2a6475b4dc558d2ea2c2477ee2cddc4238-cdb0b9247176f3b9.source.json"
+}
