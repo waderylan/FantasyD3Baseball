@@ -12,6 +12,7 @@ from league.management.commands.sync_rosters import store_roster, roster_differe
 from league.models import ConferenceMembership, RealTeam
 from league.sources import SourceError, canonical_url, fetch_source, normalize_name, parse_roster, school_source_hosts
 from league.roster_recovery import recover_roster
+from league.program_onboarding import resolve_program
 
 
 def parse_standings(content, *, source_url, season, sport):
@@ -163,6 +164,15 @@ def discover_conference(conference, *, season, sport, capture_dir=None, refresh=
                                              season=season, sport=sport, capture_dir=capture_dir,
                                              position_overrides={key: value['position'] for key, value in corrections.items()}, refresh=refresh,
                                              allow_unknown_positions=allow_unknown_positions, include_records=True)
+            exact_aliases = list(dict.fromkeys([member['label'], *metadata.get('aliases', []),
+                                               *(existing.aliases if existing else [])]))
+            candidate = resolve_program(name=name,
+                abbreviation=existing.abbreviation if existing else 'X' + hashlib.sha256((sport + name).encode()).hexdigest()[:8].upper(),
+                sport=sport, season=season, conference=conference, athletics_url=roster['url'], aliases=exact_aliases,
+                existing_id=existing.pk if existing else None)
+            if candidate.pk:
+                existing = candidate
+                found_ids.add(existing.pk)
             if existing:
                 records = roster['records']
                 roster['unverified_database_players'] = roster_difference(existing, records)
@@ -189,13 +199,13 @@ def apply_discovery(conference, report, *, capture_dir=None, allow_removals=Fals
     if report['removed_team_ids'] and not allow_removals:
         raise SourceError('Membership removals require --allow-removals after reviewing the output manifest.')
     for member in report['members']:
-        team = RealTeam.objects.select_for_update().filter(pk=member['team_id']).first() if member['team_id'] else None
-        if team is None:
-            team = RealTeam(name=member['name'], abbreviation=member['abbreviation'], sport=report['sport'])
         url = member['roster']['url']
+        team = resolve_program(name=member['name'], abbreviation=member['abbreviation'], sport=report['sport'],
+            season=report['season'], conference=conference, athletics_url=url, aliases=member['aliases'],
+            existing_id=member['team_id'])
         team.roster_url = re.sub(rf'(?<=/){report["season"]}(?=/|$)', '{season}', url)
         team.roster_url = team.roster_url.replace(f'season={report["season"]}', 'season={season}')
-        team.aliases = member['aliases']
+        team.aliases = list(dict.fromkeys([*team.aliases, team.name, team.abbreviation, *member['aliases']]))
         team.logo_url = member['logo_url']
         team.conference = conference
         team.full_clean()

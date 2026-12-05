@@ -3,7 +3,9 @@ from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
 from league.catalog_sources import CONFERENCES, conference_defaults, school_aliases, conference_teams
-from league.models import Conference, ConferenceMembership, RealTeam
+from league.models import Conference, ConferenceMembership
+from league.program_onboarding import resolve_program
+from league.sources import SourceError
 
 
 class Command(BaseCommand):
@@ -32,21 +34,16 @@ class Command(BaseCommand):
                 continue
             sports = ['baseball', 'softball'] if options['sport'] == 'all' else [options['sport']]
             for sport in sports:
-                self._seed_programs(conference, slug, sport, season)
+                try:
+                    self._seed_programs(conference, slug, sport, season)
+                except SourceError as exc:
+                    raise CommandError(str(exc)) from exc
 
     def _seed_programs(self, conference, slug, sport, season):
         count = 0
         for name, abbreviation, domain in conference_teams(slug, sport):
-            team = RealTeam.objects.filter(abbreviation=abbreviation, sport=sport).first()
-            if team is None:
-                named = list(RealTeam.objects.filter(name__iexact=name, sport=sport))
-                if len(named) > 1:
-                    raise CommandError(f'Multiple existing programs match {name}; reconcile their identities first.')
-                team = named[0] if named else None
-            if team is None:
-                team = RealTeam(name=name, abbreviation=abbreviation, sport=sport)
-            if RealTeam.objects.filter(name__iexact=name, sport=sport).exclude(pk=team.pk).exists():
-                raise CommandError(f'The canonical name and abbreviation for {name} identify different programs.')
+            team = resolve_program(name=name, abbreviation=abbreviation, sport=sport, season=season,
+                conference=conference, athletics_url='https://' + domain, aliases=school_aliases(name, abbreviation))
             previous_labels = [team.name, team.abbreviation]
             # Keep stable wire identities across independently seeded databases,
             # while retaining the original row and every statistics reference.

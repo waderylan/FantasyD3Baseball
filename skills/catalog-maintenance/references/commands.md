@@ -25,6 +25,8 @@ uv run python manage.py discover_catalog --season 2027 --sport baseball --confer
 
 - Discovery fetches current official sources by default. `--use-cache` reuses captured responses for reproducible investigation. If a verified membership change removes a program, inspect the official requested-season evidence before adding `--allow-removals` to the apply command. Keep prior season memberships intact. After a successful new season setup, use that year consistently in the roster, schedule, game, and cumulative audit commands below.
 
+- When onboarding a conference, setup adopts a unique exact verified external-opponent identity while preserving its primary key and references. If verified name variants identify multiple rows, use [program onboarding](../../../docs/validation/PROGRAM_ONBOARDING.md) to preview and audit cleanup of unreferenced external duplicates. Multiple referenced variants require separate source/reference reconciliation; no setup command guesses which historical program to discard.
+
 - Install the bundled verified membership registry, preview rosters, inspect `rosters-preview.json`, and apply the validated roster scope:
 
 ```powershell
