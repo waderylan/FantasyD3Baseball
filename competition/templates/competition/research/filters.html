@@ -18,3 +18,4 @@
     <div>{{ form.min_ops.label_tag }}{{ form.min_ops }}</div><div>{{ form.min_slg.label_tag }}{{ form.min_slg }}</div>
   </div>
 </details>
+<details class="research-columns"{% if form.columns.errors %} open{% endif %}><summary>Columns</summary><div class="research-column-options">{{ form.columns }}</div>{{ form.columns.errors }}</details>

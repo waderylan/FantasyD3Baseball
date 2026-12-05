@@ -6,10 +6,10 @@
   <div class="page-heading"><h1>{% block research_title %}Statistics{% endblock %}</h1><a href="{% url 'competition:player_catalog' %}">Player directory</a></div>
   {% firstof form.season.value player.season as research_season %}{% firstof form.sport.value player.real_team.sport 'baseball' as research_sport %}
   <nav class="section-nav" aria-label="Statistics">
-    <a href="{% url 'competition:statistics' %}?season={{ research_season }}&amp;sport={{ research_sport }}"{% if request.resolver_match.url_name == 'statistics' and mode == 'leaders' %} aria-current="page"{% endif %}>Leaders</a>
-    <a href="{% url 'competition:statistics' %}?season={{ research_season }}&amp;sport={{ research_sport }}&amp;mode=hot&amp;range=14"{% if mode == 'hot' or mode == 'cold' %} aria-current="page"{% endif %}>Hot / cold</a>
-    <a href="{% url 'competition:weekly_report' %}?season={{ research_season }}&amp;sport={{ research_sport }}"{% if request.resolver_match.url_name == 'weekly_report' %} aria-current="page"{% endif %}>Weekly report</a>
-    <a href="{% url 'competition:player_comparison' %}?season={{ research_season }}&amp;sport={{ research_sport }}"{% if request.resolver_match.url_name == 'player_comparison' %} aria-current="page"{% endif %}>Compare</a>
+    <a href="{% url 'competition:statistics' %}?{{ stats_nav_query }}&amp;mode=leaders"{% if request.resolver_match.url_name == 'statistics' and mode == 'leaders' %} aria-current="page"{% endif %}>Leaders</a>
+    <a href="{% url 'competition:statistics' %}?{{ hot_nav_query }}&amp;mode=hot"{% if mode == 'hot' or mode == 'cold' %} aria-current="page"{% endif %}>Hot / cold</a>
+    <a href="{% url 'competition:weekly_report' %}?{{ weekly_nav_query }}"{% if request.resolver_match.url_name == 'weekly_report' %} aria-current="page"{% endif %}>Weekly report</a>
+    <a href="{% url 'competition:player_comparison' %}?{{ stats_nav_query }}"{% if request.resolver_match.url_name == 'player_comparison' %} aria-current="page"{% endif %}>Compare</a>
   </nav>
   {% block research_content %}{% endblock %}
 </div>

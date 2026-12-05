@@ -1,6 +1,6 @@
 {% load research_stats %}
 <section class="research-trend" aria-labelledby="trend-heading">
-  <div class="research-results-heading"><h2 id="trend-heading">Trends</h2><a href="{% url 'competition:player_analysis' player.pk %}">All stats and splits</a></div>
+  <div class="research-results-heading"><h2 id="trend-heading">Trends</h2>{% if request.resolver_match.url_name != 'player_analysis' %}<a href="{% url 'competition:player_analysis' player.pk %}">All stats and splits</a>{% endif %}</div>
   <form method="get" action="{% url 'competition:player_analysis' player.pk %}" class="research-toolbar">
     <div><label for="trend-kind">Stats</label><select name="kind" id="trend-kind"><option value="hitting"{% if research.kind == 'hitting' %} selected{% endif %}>Hitting</option><option value="pitching"{% if research.kind == 'pitching' %} selected{% endif %}>Pitching</option></select></div>
     <div><label for="trend-metric">Metric</label><select name="metric" id="trend-metric">{% for key,label in research.metric_options %}<option value="{{ key }}"{% if key == research.metric %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>

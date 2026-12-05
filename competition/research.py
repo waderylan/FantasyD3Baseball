@@ -14,8 +14,20 @@ HITTING_METRICS = [('slugging', 'SLG'), ('average', 'AVG'), ('obp', 'OBP'), ('op
     ('babip', 'BABIP'), ('hits', 'H'), ('hr', 'HR'), ('rbi', 'RBI'), ('runs', 'R'), ('total_bases', 'TB'),
     ('bb', 'BB'), ('sb', 'SB'), ('k_pct', 'K%'), ('bb_pct', 'BB%')]
 PITCHING_METRICS = [('era', 'ERA'), ('whip', 'WHIP'), ('k_bb', 'K/BB'), ('k_pct', 'K%'), ('bb_pct', 'BB%'),
-    ('k_bb_pct', 'K−BB%'), ('so', 'K'), ('outs', 'Outs'), ('win', 'W'), ('save_game', 'SV'),
+    ('k_bb_pct', 'K−BB%'), ('so', 'K'), ('bb', 'BB'), ('outs', 'Outs'), ('win', 'W'), ('save_game', 'SV'),
     ('pitches_per_inning', 'Pitches/IP'), ('strike_pct', 'Strike%')]
+HITTING_EXTRA_COLUMNS = [('runs', 'R'), ('doubles', '2B'), ('triples', '3B'), ('so', 'K'), ('cs', 'CS'),
+    ('hbp', 'HBP'), ('sac_flies', 'SF'), ('sac_bunts', 'SH'), ('strikeouts_looking', 'KL'),
+    ('grounded_into_double_plays', 'GDP'), ('putouts', 'PO'), ('assists', 'A'), ('errors', 'E'),
+    ('plate_appearances', 'PA'), ('fielding_pct', 'FPCT')]
+PITCHING_EXTRA_COLUMNS = [('hits', 'H'), ('runs', 'R'), ('er', 'ER'), ('hr', 'HR'), ('loss', 'L'),
+    ('batters_faced', 'BF'), ('hit_batters', 'HBP'), ('intentional_walks', 'IBB'), ('wild_pitches', 'WP'),
+    ('balks', 'BK'), ('groundouts', 'GO'), ('flyouts', 'FO'), ('pitches', 'NP'), ('strikes', 'Strikes'),
+    ('k_per_game', 'K per game'), ('bb_per_game', 'BB per game')]
+HITTING_METRICS += [(key, label) for key, label in HITTING_EXTRA_COLUMNS if key not in dict(HITTING_METRICS)]
+PITCHING_METRICS += [(key, label) for key, label in PITCHING_EXTRA_COLUMNS if key not in dict(PITCHING_METRICS)]
+DEFAULT_COLUMNS = {'hitting': ['hits', 'hr', 'average', 'slugging', 'obp', 'ops'],
+                   'pitching': ['so', 'bb', 'era', 'whip', 'k_bb', 'k_bb_pct']}
 LOWER_BETTER = {'era', 'whip', 'bb_pct', 'pitches_per_inning'}
 THREE_PLACES = {'average', 'slugging', 'obp', 'ops', 'iso', 'babip', 'fielding_pct'}
 RATE_METRICS = THREE_PLACES | {'era', 'whip', 'k_bb', 'k_pct', 'bb_pct', 'k_bb_pct', 'pitches_per_inning', 'strike_pct'}
@@ -24,7 +36,10 @@ SPLIT_CHOICES = [('all', 'All games'), ('home', 'Listed home'), ('away', 'Listed
 
 
 def metric_lower(kind, metric):
-    return metric in LOWER_BETTER and not (kind == 'hitting' and metric == 'bb_pct') or (kind == 'hitting' and metric == 'k_pct')
+    if kind == 'hitting':
+        return metric in {'so', 'k_pct', 'strikeouts_looking', 'cs', 'grounded_into_double_plays', 'errors'}
+    return metric in LOWER_BETTER | {'bb', 'hits', 'runs', 'er', 'hr', 'loss', 'hit_batters', 'wild_pitches',
+                                    'balks', 'intentional_walks', 'bb_per_game'}
 
 
 def formatted(value, metric):
@@ -46,6 +61,7 @@ class ResearchForm(forms.Form):
         ('14', 'Last 14 days'), ('30', 'Last 30 days'), ('custom', 'Custom dates')])
     mode = forms.ChoiceField(label='View', choices=[('leaders', 'Leaders'), ('hot', 'Hot'), ('cold', 'Cold')])
     metric = forms.ChoiceField(label='Sort by', choices=HITTING_METRICS)
+    columns = forms.MultipleChoiceField(required=False, choices=HITTING_METRICS, widget=forms.CheckboxSelectMultiple)
     order = forms.ChoiceField(label='Order', choices=[('best', 'Best first'), ('worst', 'Worst first')], required=False)
     conference = forms.ModelChoiceField(queryset=Conference.objects.none(), to_field_name='slug', required=False, empty_label='All conferences')
     school = forms.ModelChoiceField(queryset=RealTeam.objects.none(), required=False, empty_label='All schools')
@@ -74,9 +90,16 @@ class ResearchForm(forms.Form):
         params.setdefault('min_ab', '10')
         params.setdefault('min_ip', '3')
         params.setdefault('min_games', '1')
+        if 'columns' not in params:
+            defaults = DEFAULT_COLUMNS.get(params.get('kind'), DEFAULT_COLUMNS['hitting'])
+            if hasattr(params, 'setlist'):
+                params.setlist('columns', defaults)
+            else:
+                params['columns'] = defaults
         super().__init__(params)
         if params.get('kind') == 'pitching':
             self.fields['metric'].choices = PITCHING_METRICS
+            self.fields['columns'].choices = PITCHING_METRICS
         raw_year = str(params.get('season', ''))
         year = int(raw_year) if raw_year.isascii() and raw_year.isdigit() and len(raw_year) == 4 else clock.current_year()
         members = ConferenceMembership.objects.filter(season=year, sport=params.get('sport'),
@@ -205,6 +228,23 @@ def metric_cells(stats, kind):
     return [{'key': key, 'label': label, 'value': formatted(stats.get(key), key)} for key, label in metrics]
 
 
+def standout_games(players, kind, start, end):
+    players = list(players)
+    lines = player_game_lines(players, start_date=start, end_date=end)
+    output = []
+    for player in players:
+        for row in lines[player.pk][kind]:
+            stats = summarize([row], kind, sport=player.real_team.sport)
+            if kind == 'hitting' and stats['ab'] < 3 or kind == 'pitching' and stats['outs'] < 3:
+                continue
+            value = stats['total_bases'] if kind == 'hitting' else stats['so']
+            output.append({'player': player, 'stats': stats, 'value': value, 'value_display': str(value),
+                'game_id': row['game_id'], 'game_date': row['date'], 'game_number': row['game_number']})
+    output.sort(key=lambda row: (-row['value'], -row['stats'].get('outs', row['stats'].get('rbi', 0)),
+                                row['player'].last_name, row['game_id']))
+    return output[:10]
+
+
 def profile_research(player, params=None, *, lines=None):
     """The same chart and rate cells appear on college profiles and analysis pages."""
     params = params or {}
@@ -234,6 +274,12 @@ def profile_research(player, params=None, *, lines=None):
         'metric_options': options, 'window': window, 'window_options': [1, 3, 5, 10], 'totals': totals,
         'cells': metric_cells(totals[kind], kind), 'lines': lines,
         'career_rows': career_rows, 'career_series': career_series,
+        'has_career_hitting': any(row['hitting'].get('games') for row in career_rows),
+        'has_career_pitching': any(row['pitching'].get('games') for row in career_rows),
+        'extra_hitting': [{'key': key, 'label': label, 'value': formatted(totals['hitting'].get(key), key),
+            'known': totals['hitting']['known_games'].get(key, totals['hitting']['games'])} for key, label in HITTING_EXTRA_COLUMNS],
+        'extra_pitching': [{'key': key, 'label': label, 'value': formatted(totals['pitching'].get(key), key),
+            'known': totals['pitching']['known_games'].get(key, totals['pitching']['games'])} for key, label in PITCHING_EXTRA_COLUMNS],
         'series': rolling_series(player, kind=kind, metric=metric, window=window, lines=lines[kind])}
 
 

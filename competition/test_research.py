@@ -70,8 +70,11 @@ class ResearchTests(TestCase):
         self.assertContains(response, 'Best of the week')
         self.assertContains(response, 'Worst of the week')
         self.assertContains(response, 'Most improved')
+        self.assertContains(response, 'Standout games')
         self.assertEqual(response.context['best'][0]['player'], self.players[0])
         self.assertEqual(response.context['start_date'], dt.date(2026, 3, 9))
+        self.assertTrue(response.context['standouts'])
+        self.assertIsInstance(response.context['standouts'][0]['game_id'], int)
 
     def test_analysis_renders_chart_links_and_splits(self):
         with self.assertNumQueries(10):
@@ -133,3 +136,50 @@ class ResearchTests(TestCase):
         self.assertContains(response, '2025')
         self.assertEqual(response.context['research']['totals']['hitting']['games'], 14)
         self.assertEqual(response.context['research']['career_rows'][1]['hitting']['games'], 20)
+
+    def test_sort_headers_reuse_metric_and_links_preserve_research_scope(self):
+        from bs4 import BeautifulSoup
+        from urllib.parse import parse_qs, urlsplit
+        response = self.client.get('/stats/', self.params(conference=self.conference.slug, metric='slugging', min_ab=20))
+        soup = BeautifulSoup(response.content, 'html.parser')
+        self.assertEqual(len([th for th in soup.select('.research-table thead th') if th.get_text(strip=True) == 'SLG']), 1)
+        selected = soup.select_one('.research-table th[aria-sort]')
+        self.assertEqual(selected['aria-sort'], 'descending')
+        query = parse_qs(urlsplit(selected.a['href']).query)
+        self.assertEqual(query['conference'], [self.conference.slug])
+        self.assertEqual(query['order'], ['worst'])
+        self.assertEqual(query['min_ab'], ['20'])
+        week = soup.select_one('nav[aria-label="Statistics"] a[href^="/stats/weekly/"]')
+        self.assertEqual(parse_qs(urlsplit(week['href']).query)['conference'], [self.conference.slug])
+        compare = soup.select_one('form[data-player-comparison]')
+        self.assertEqual(compare.select_one('input[name="conference"]')['value'], self.conference.slug)
+
+    def test_column_choices_are_whitelisted_preserved_and_exported(self):
+        from bs4 import BeautifulSoup
+        response = self.client.get('/stats/', self.params(columns=['sac_flies', 'plate_appearances']))
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual([column['key'] for column in response.context['columns']], ['sac_flies', 'plate_appearances', 'slugging'])
+        soup = BeautifulSoup(response.content, 'html.parser')
+        self.assertEqual(soup.select_one('.research-table th a[href*="metric=sac_flies"]').get_text(), 'SF')
+        exported = self.client.get('/stats/', self.params(columns=['sac_flies', 'plate_appearances'], format='csv'))
+        header = next(csv.reader(io.StringIO(exported.content.decode())))
+        self.assertIn('sac_flies', header)
+        self.assertIn('plate_appearances', header)
+        self.assertNotIn('hr', header)
+        self.assertIn('columns=sac_flies', response.context['query'])
+        invalid = self.client.get('/stats/', self.params(columns=['private_points']))
+        self.assertEqual(invalid.status_code, 400)
+        self.assertIn('columns', invalid.context['form'].errors)
+
+    def test_percentiles_respect_the_selected_position_cohort(self):
+        outsider = Player.objects.create(real_team=self.school, season=2026, first_name='Outfield', last_name='Leader', position='OF')
+        for game in RealGame.objects.all():
+            HittingGameLog.objects.create(player=outsider, game=game, ab=4, hits=4, sac_flies=0)
+        response = self.client.get('/stats/compare/', self.params(players=str(self.players[0].pk), position='IF'))
+        self.assertEqual(response.status_code, 200)
+        slugging = next(row for row in response.context['comparisons'] if row['label'] == 'SLG')
+        self.assertEqual(slugging['cells'][0]['percentile'], 100)
+        self.assertEqual(slugging['cells'][0]['samples'], 3)
+        unfiltered = self.client.get('/stats/compare/', self.params(players=str(self.players[0].pk)))
+        slugging = next(row for row in unfiltered.context['comparisons'] if row['label'] == 'SLG')
+        self.assertEqual(slugging['cells'][0]['percentile'], 75)

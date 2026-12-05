@@ -21,6 +21,51 @@ def _demo(request):
     return redirect('competition:players', league_id=request.demo_league_id) if getattr(request, 'demo_mode', False) else None
 
 
+def _navigation(params, *, season=None, sport=None, kind=None):
+    query = params.copy()
+    for key in ('page', 'players', 'player', 'week', 'format', 'mode'):
+        query.pop(key, None)
+    for key, value in (('season', season), ('sport', sport), ('kind', kind)):
+        if value is not None:
+            query[key] = str(value)
+    hot = query.copy()
+    if hot.get('range', 'season') == 'season':
+        hot['range'] = '14'
+    weekly = query.copy()
+    weekly['range'] = 'season'
+    weekly.pop('start', None)
+    weekly.pop('end', None)
+    return {'stats_nav_query': query.urlencode(), 'hot_nav_query': hot.urlencode(), 'weekly_nav_query': weekly.urlencode()}
+
+
+def _comparison_filters(params):
+    return [(key, value) for key, values in params.lists() for value in values
+            if key not in {'q', 'page', 'format', 'players', 'player'}]
+
+
+def _stat_columns(form):
+    kind, metric = form.data.get('kind'), form.data.get('metric')
+    choices = dict(form.fields['columns'].choices)
+    selected_keys = form.cleaned_data.get('columns', research.DEFAULT_COLUMNS.get(kind, research.DEFAULT_COLUMNS['hitting']))
+    keys = [(key, choices[key]) for key in selected_keys if key in choices]
+    if metric in dict(form.fields['metric'].choices) and metric not in dict(keys):
+        keys.append((metric, dict(form.fields['metric'].choices)[metric]))
+    columns = []
+    for key, label in keys:
+        query = form.data.copy()
+        query.pop('page', None)
+        query.pop('format', None)
+        query['metric'] = key
+        selected = key == metric
+        query['order'] = 'worst' if selected and form.data.get('order', 'best') != 'worst' else 'best'
+        lower = research.metric_lower(kind, key)
+        ascending = lower if form.data.get('order', 'best') != 'worst' else not lower
+        columns.append({'key': key, 'label': label, 'selected': selected,
+            'sort': ('ascending' if ascending else 'descending') if selected else '',
+            'url': '?' + query.urlencode()})
+    return columns
+
+
 def _csv_cell(value):
     if value is None:
         return ''
@@ -29,13 +74,16 @@ def _csv_cell(value):
     return value
 
 
-def _csv_response(rows, kind, season):
+def _csv_response(rows, kind, season, columns=None):
     response = HttpResponse(content_type='text/csv; charset=utf-8')
     response['Content-Disposition'] = f'attachment; filename="d3-{kind}-{season}.csv"'
     fields = ['games', 'ab', 'hits', 'hr', 'rbi', 'average', 'slugging', 'obp', 'ops', 'iso', 'babip',
         'bb', 'so', 'sac_flies', 'sac_bunts', 'plate_appearances'] if kind == 'hitting' else [
         'games', 'outs', 'ip', 'hits', 'er', 'bb', 'so', 'era', 'whip', 'k_bb', 'batters_faced',
         'k_pct', 'bb_pct', 'k_bb_pct', 'pitches', 'strikes', 'hit_batters', 'intentional_walks']
+    if columns is not None:
+        fields = list(dict.fromkeys((['games', 'ab'] if kind == 'hitting' else ['games', 'outs', 'ip']) +
+                                   [column['key'] for column in columns]))
     writer = csv.writer(response)
     writer.writerow(['player', 'school', 'sport', 'season', *fields, 'first_imported_game', 'last_imported_game'])
     for row in rows:
@@ -56,14 +104,20 @@ def statistics(request):
     if form.is_valid():
         rows, first, last = research.ranked_rows(research.source_players(form.cleaned_data), form.cleaned_data)
         if request.GET.get('format') == 'csv':
-            return _csv_response(rows, form.cleaned_data['kind'], form.cleaned_data['season'])
+            return _csv_response(rows, form.cleaned_data['kind'], form.cleaned_data['season'], _stat_columns(form))
     query = form.data.copy()
     query.pop('page', None)
     query.pop('format', None)
+    page = Paginator(rows, 40).get_page(request.GET.get('page'))
+    columns = _stat_columns(form)
+    for row in page:
+        row['stat_cells'] = [{'value': research.formatted(row['stats'].get(col['key']), col['key']),
+                              'selected': col['selected']} for col in columns]
     return render(request, 'competition/research/statistics.html', {'form': form,
-        'page': Paginator(rows, 40).get_page(request.GET.get('page')), 'query': query.urlencode(),
+        'page': page, 'columns': columns, 'query': query.urlencode(),
         'start_date': first, 'end_date': last, 'metric_label': dict(form.fields['metric'].choices).get(form.data.get('metric')),
-        'kind': form.cleaned_data.get('kind', 'hitting'), 'mode': form.cleaned_data.get('mode', 'leaders')},
+        'kind': form.cleaned_data.get('kind', 'hitting'), 'mode': form.cleaned_data.get('mode', 'leaders'),
+        'comparison_filters': _comparison_filters(form.data), **_navigation(form.data)},
         status=200 if form.is_valid() else 400)
 
 
@@ -87,7 +141,7 @@ def weekly_report(request):
     params.setdefault('min_ab', '10')
     params.setdefault('min_ip', '3')
     form = research.ResearchForm(params)
-    best, worst, improvers = [], [], []
+    best, worst, improvers, standouts = [], [], [], []
     first, last = None, None
     valid = form.is_valid() and week_form.is_valid()
     if valid:
@@ -99,8 +153,10 @@ def weekly_report(request):
         else:
             last = min(first + dt.timedelta(days=6), dt.date(first.year, 12, 31), today)
             data = {**form.cleaned_data, 'mode': 'leaders', 'order': 'best'}
-            rows, _, _ = research.ranked_rows(research.source_players(data), data, start=first, end=last, trends=True)
+            players = list(research.source_players(data))
+            rows, _, _ = research.ranked_rows(players, data, start=first, end=last, trends=True)
             best, worst = rows[:10], list(reversed(rows))[:10]
+            standouts = research.standout_games(players, data['kind'], first, last)
             lower = research.metric_lower(data['kind'], data['metric'])
             improvers = [row for row in rows if row['change'] is not None and
                 (row['change'] < 0 if lower else row['change'] > 0)]
@@ -109,11 +165,13 @@ def weekly_report(request):
     base_query = params.copy()
     base_query.pop('week', None)
     return render(request, 'competition/research/weekly.html', {'form': form, 'week_form': week_form,
-        'best': best, 'worst': worst, 'improvers': improvers, 'start_date': first, 'end_date': last,
+        'best': best, 'worst': worst, 'improvers': improvers, 'standouts': standouts,
+        'start_date': first, 'end_date': last,
         'previous_week': (first - dt.timedelta(days=7)).isoformat() if first else '',
         'next_week': (first + dt.timedelta(days=7)).isoformat() if first and first + dt.timedelta(days=7) <= today else '',
         'query': base_query.urlencode(), 'kind': form.cleaned_data.get('kind', 'hitting'),
-        'metric_label': dict(form.fields['metric'].choices).get(form.data.get('metric'))}, status=200 if valid else 400)
+        'metric_label': dict(form.fields['metric'].choices).get(form.data.get('metric')),
+        **_navigation(form.data)}, status=200 if valid else 400)
 
 
 @never_cache
@@ -146,7 +204,8 @@ def player_analysis(request, player_id):
                 'sample': stats.get('ab') if profile['kind'] == 'hitting' else stats['ip'],
                 'cells': research.metric_cells(stats, profile['kind'])})
     return render(request, 'competition/research/player_analysis.html', {'player': player,
-        'research': profile, 'splits': splits, 'months': months})
+        'research': profile, 'splits': splits, 'months': months,
+        **_navigation(request.GET, season=player.season, sport=player.real_team.sport, kind=profile['kind'])})
 
 
 @never_cache
@@ -165,7 +224,7 @@ def player_comparison(request):
     selected, comparisons, similar = [], [], []
     if form.is_valid():
         data = form.cleaned_data
-        pool = research.source_players({**data, 'q': '', 'school': None, 'position': '', 'class_year': ''})
+        pool = research.source_players({**data, 'q': ''})
         candidates = list(pool)
         by_id = {player.pk: player for player in candidates}
         if ids and any(int(value) not in by_id for value in ids):
@@ -184,7 +243,7 @@ def player_comparison(request):
                 if value is not None and peers:
                     bettered = sum(other >= value if research.metric_lower(data['kind'], key) else other <= value for other in peers)
                     percentile = round(100 * bettered / len(peers))
-                cells.append({'value': research.formatted(value, key), 'percentile': percentile})
+                cells.append({'value': research.formatted(value, key), 'percentile': percentile, 'samples': len(peers)})
             comparisons.append({'label': label, 'cells': cells})
         if selected:
             anchor = all_totals[selected[0].pk][data['kind']]
@@ -216,4 +275,5 @@ def player_comparison(request):
     return render(request, 'competition/research/compare.html', {'form': form, 'selected': selected,
         'comparisons': comparisons, 'similar': similar, 'candidates': candidates,
         'selected_ids': ','.join(str(p.pk) for p in selected), 'selected_id_list': [p.pk for p in selected],
-        'error': error, 'query': query.urlencode()}, status=400 if error or not form.is_valid() else 200)
+        'error': error, 'query': query.urlencode(), 'comparison_filters': _comparison_filters(form.data),
+        **_navigation(form.data)}, status=400 if error or not form.is_valid() else 200)
