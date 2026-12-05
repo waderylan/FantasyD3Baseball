@@ -38,11 +38,13 @@ def schedule_urls(team, season):
 def parse_school_schedule(content, *, source_url, season, sport, school_names):
     """Require the requested school/year/sport before inspecting schedule rows."""
     soup = BeautifulSoup(content, 'html.parser')
+    from .presto_calendar import _heading
+    _heading(soup, season=season, sport=sport, kind='schedule')
     headings = [tag.get_text(' ', strip=True) for tag in soup.select('title, h1')]
     names = [normalize_name(name) for name in school_names if name]
     valid = []
     for heading in headings:
-        if not re.search(rf'(?<!\d){season}(?!\d)', heading) or not re.search(rf'\b{sport}\b', heading, re.I) or 'schedule' not in heading.lower():
+        if not re.search(rf'\b{sport}\b', heading, re.I) or 'schedule' not in heading.lower():
             continue
         identity = normalize_name(heading)
         if any(name in identity for name in names):
@@ -52,11 +54,11 @@ def parse_school_schedule(content, *, source_url, season, sport, school_names):
     rows = soup.select('.sidearm-schedule-game')
     layout = 'sidearm'
     if not rows:
-        rows = soup.select('table.schedule tbody tr, .schedule-list .event, .schedule-content tbody tr, .schedule .event-row')
+        rows = soup.select('table.schedule tbody tr, .schedule-list .event, .schedule-content tbody tr, .schedule .event-row, .event-row[data-event-id]')
         layout = 'presto'
     opponents = []
     for index, row in enumerate(rows):
-        name = row.select_one('.sidearm-schedule-game-opponent-name, .opponent-name, td.opponent, .opponent')
+        name = row.select_one('.sidearm-schedule-game-opponent-name, .opponent-name, td.opponent, .opponent, .event-opponent-name')
         if not name:
             continue
         label = name.get_text(' ', strip=True)
@@ -77,7 +79,7 @@ def parse_school_schedule(content, *, source_url, season, sport, school_names):
         opponents.append({'label': label, 'athletics_url': athletics_url,
                           'box_score_url': canonical_url(urljoin(source_url, box['href'])) if box else '',
                           'date_label': date.get_text(' ', strip=True) if date else '',
-                          'source_event_id': row.get('data-game-id', ''), 'row': index + 1})
+                          'source_event_id': row.get('data-game-id') or row.get('data-event-id', ''), 'row': index + 1})
     if not opponents:
         raise SourceError('No supported opponent rows found; schedule coverage is unresolved.')
     # Responsive copies are not extra appearances. Genuine doubleheaders retain row/event IDs.
