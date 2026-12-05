@@ -69,7 +69,7 @@ def validate_player_profile(player, profile, *, season=None):
         elif not isinstance(value, str) or len(value) > _LENGTHS[field] or '\x00' in value:
             raise SourceError(f'Invalid published {field}.')
         else:
-            value = value.strip()
+            value = ' '.join(value.split()) if field == 'high_school' else value.strip()
             if not value:
                 continue
         source = evidence.get(field)

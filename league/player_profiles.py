@@ -124,6 +124,42 @@ def _node_text(row, selector):
     return node.get_text(' ', strip=True) if node else ''
 
 
+def _roster_headers(table):
+    return [re.sub('[^a-z]', '', node.get_text(' ', strip=True).lower())
+            for node in table.select('thead tr:last-child th')]
+
+
+def _school_cell_fields(cell, header):
+    """Read only explicitly named hometown/high-school parts, never a previous college."""
+    # Presto repeats responsive column labels inside cells. They are labels,
+    # not part of the athlete's hometown or school name.
+    value_cell = copy.copy(cell)
+    for label in value_cell.select('.label'):
+        label.decompose()
+    text = _text(value_cell.get_text(' ', strip=True))
+    result = {}
+    aliases = {'hometown': 'hometown', 'highschool': 'high_school', 'hs': 'high_school'}
+    normalized = re.sub('[^a-z]', '', header.lower())
+    if normalized in aliases:
+        return {aliases[normalized]: text}
+    components = [re.sub('[^a-z]', '', part.lower()) for part in header.split('/')]
+    # A combined column needs its own explicit high-school label. A generic
+    # "Hometown / Last School" or "Previous School" cannot establish this fact.
+    if 'highschool' not in components and 'hs' not in components:
+        return result
+    for field, selector in [('hometown', '.sidearm-roster-player-hometown, .player_hometown, [data-field="hometown"]'),
+                            ('high_school', '.sidearm-roster-player-highschool, .player_highschool, [data-field="highschool"]')]:
+        node = value_cell.select_one(selector)
+        if node:
+            result[field] = node.get_text(' ', strip=True)
+    parts = re.split(r'\s+/\s+', text)
+    if len(parts) > 1:
+        for index, component in enumerate(components):
+            if component in aliases and index < len(parts):
+                result.setdefault(aliases[component], parts[index].strip())
+    return result
+
+
 def parse_roster_profiles(content, *, source_url, season, sport, records):
     """Attach explicit optional fields to already validated roster identities."""
     soup = BeautifulSoup(content, 'html.parser')
@@ -131,6 +167,14 @@ def parse_roster_profiles(content, *, source_url, season, sport, records):
         raise ProfileSeasonMismatch(f'The profile source does not identify a {season} {sport} roster.')
     output = copy.deepcopy(records)
     raw_by_id = {}
+    school_headers = []
+    for table in soup.select('table'):
+        headers = _roster_headers(table)
+        if any(key in {'name', 'fullname', 'player'} for key in headers) and any(key in {'pos', 'position', 'positions'} for key in headers):
+            school_headers.extend(key for key in headers if 'school' in key or key == 'hs')
+    previous_school_only = bool(school_headers) and not any('highschool' in key or key == 'hs' for key in school_headers)
+    combined_previous_school = any('highschool' in key and ('previousschool' in key or 'prevschool' in key or 'lastschool' in key)
+                                   for key in school_headers)
     for card in soup.select('li.sidearm-roster-player'):
         anchor = card.select_one('.sidearm-roster-player-name a[href]')
         if anchor is None:
@@ -145,14 +189,16 @@ def parse_roster_profiles(content, *, source_url, season, sport, records):
             'height_inches': _node_text(card, '.sidearm-roster-player-height'),
             'weight_lbs': _node_text(card, '.sidearm-roster-player-weight'),
             'hometown': _node_text(card, '.sidearm-roster-player-hometown'),
+            'high_school': '' if previous_school_only or combined_previous_school else _node_text(card, '.sidearm-roster-player-highschool'),
             'roster_position': position.get_text(' ', strip=True) if position else '',
         }
     aliases = {'height_inches': {'ht', 'height'}, 'weight_lbs': {'wt', 'weight'},
-               'hometown': {'hometown', 'hometownhighschool', 'hometownhighschoolpreviousschool'},
+               'hometown': {'hometown'},
+               'high_school': {'highschool', 'hs'},
                'roster_position': {'pos', 'position', 'positions'}}
     for table in soup.select('table'):
-        headers = [re.sub('[^a-z]', '', node.get_text(' ', strip=True).lower())
-                   for node in table.select('thead tr:last-child th')]
+        header_nodes = table.select('thead tr:last-child th')
+        headers = _roster_headers(table)
         name_index = next((i for i, key in enumerate(headers) if key in {'name', 'fullname', 'player'}), None)
         if name_index is None or not any(key in aliases['roster_position'] for key in headers):
             continue
@@ -169,10 +215,15 @@ def parse_roster_profiles(content, *, source_url, season, sport, records):
                 index = next((i for i, key in enumerate(headers) if key in labels), None)
                 if index is not None and index < len(cells) and not raw.get(field):
                     value = cells[index].get_text(' ', strip=True)
-                    if field == 'hometown' and headers[index] != 'hometown':
-                        # Combined columns explicitly delimit hometown from school.
-                        value = value.split(' / ', 1)[0].strip()
+                    if field in {'hometown', 'high_school'}:
+                        value = _school_cell_fields(cells[index], header_nodes[index].get_text(' ', strip=True)).get(field, '')
                     raw[field] = value
+            for index, header in enumerate(headers):
+                if index >= len(cells) or not ('highschool' in header or header == 'hs'):
+                    continue
+                for field, value in _school_cell_fields(cells[index], header_nodes[index].get_text(' ', strip=True)).items():
+                    if not raw.get(field):
+                        raw[field] = value
             combined = next((i for i, key in enumerate(headers) if key in {'htwt', 'heightweight'}), None)
             if combined is not None and combined < len(cells):
                 pair = cells[combined].get_text(' ', strip=True).split('/')
@@ -224,13 +275,16 @@ def parse_biography_profile(content, *, source_url, season, sport, player_name, 
         raise SourceError('Biography selected athlete ID disagrees with the linked roster identity.')
     raw = {}
     labels = {'height': 'height_inches', 'ht.': 'height_inches', 'weight': 'weight_lbs', 'wt.': 'weight_lbs',
-              'hometown': 'hometown', 'home town': 'hometown', 'position': 'roster_position', 'pos.': 'roster_position'}
+              'hometown': 'hometown', 'home town': 'hometown', 'high school': 'high_school', 'highschool': 'high_school',
+              'h.s.': 'high_school', 'hs': 'high_school', 'position': 'roster_position', 'pos.': 'roster_position'}
     for label in soup.select('.sidearm-roster-player-fields .sidearm-roster-player-field-label, .sidearm-roster-player-fields dt, .bio-wrap .bio-card dt'):
         key = label.get_text(' ', strip=True).lower().rstrip(':')
         sibling = label.find_next_sibling()
         value = sibling.get_text(' ', strip=True) if sibling else ''
         if key in labels:
             raw[labels[key]] = value
+        elif sibling is not None and ('high school' in key or 'highschool' in key):
+            raw.update(_school_cell_fields(sibling, key))
         elif key in {'ht./wt.', 'ht/wt', 'height/weight'}:
             pair = value.split('/')
             if len(pair) == 2:

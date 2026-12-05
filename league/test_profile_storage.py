@@ -21,7 +21,7 @@ class PlayerProfileStorageTests(TestCase):
 
     def profile(self, **fields):
         values = {'height_inches': '72.50', 'weight_lbs': '185', 'hometown': 'Claremont, Calif.',
-                  'roster_position': 'SS / 2B', 'bio': 'Played baseball at Central High School.'}
+                  'high_school': 'Central High School', 'roster_position': 'SS / 2B', 'bio': 'Played baseball at Central High School.'}
         values.update(fields)
         evidence = {field: {'source_url': self.player.source_url, 'source_sha256': 'a' * 64,
                             'season': 2026, 'raw_value': str(value)}
@@ -32,12 +32,13 @@ class PlayerProfileStorageTests(TestCase):
     def test_profile_rerun_retains_id_missing_values_and_identity(self):
         profile = store_player_profile(self.player, self.profile())
         original_id = profile.pk
-        updated = store_player_profile(self.player, self.profile(height_inches=None, weight_lbs='', hometown='Orange, Calif.', bio=''))
+        updated = store_player_profile(self.player, self.profile(height_inches=None, weight_lbs='', hometown='Orange, Calif.', high_school='', bio=''))
         self.assertEqual(updated.pk, original_id)
         self.assertEqual(updated.height_inches, Decimal('72.50'))
         self.assertEqual(updated.weight_lbs, Decimal('185'))
         self.assertEqual(updated.bio, 'Played baseball at Central High School.')
         self.assertEqual(updated.hometown, 'Orange, Calif.')
+        self.assertEqual(updated.high_school, 'Central High School')
         self.assertEqual(updated.source_fields['height_inches']['raw_value'], '72.50')
         self.player.refresh_from_db()
         self.assertEqual((self.player.source_id, self.player.position), ('123', 'IF'))
@@ -46,6 +47,20 @@ class PlayerProfileStorageTests(TestCase):
     def test_all_empty_profile_does_not_create_a_row(self):
         self.assertIsNone(store_player_profile(self.player, {}))
         self.assertFalse(PlayerProfile.objects.exists())
+
+    def test_high_school_preserves_published_name_and_requires_matching_season_evidence(self):
+        saved = store_player_profile(self.player, self.profile(high_school=' Central\n\t High School '))
+        self.assertEqual(saved.high_school, 'Central High School')
+        self.assertEqual(saved.source_fields['high_school']['raw_value'], ' Central\n\t High School ')
+        for key, value in [('season', 2027), ('source_url', 'https://other-school.example/roster')]:
+            bad = self.profile(high_school='Other')
+            bad['source_fields']['high_school'][key] = value
+            with self.assertRaises(SourceError):
+                store_player_profile(self.player, bad)
+        with self.assertRaises(SourceError):
+            store_player_profile(self.player, self.profile(high_school='x' * 201))
+        saved.refresh_from_db()
+        self.assertEqual(saved.high_school, 'Central High School')
 
     def test_rejects_wrong_season_sport_unverified_evidence_and_nonfinite_values(self):
         cases = []

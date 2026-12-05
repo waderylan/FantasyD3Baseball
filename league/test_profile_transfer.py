@@ -26,7 +26,7 @@ class PlayerProfileTransferTests(TestCase):
             'retrieved_at': '2026-12-05T01:02:03+00:00'}}
         self.profile = PlayerProfile.objects.create(player=self.player, height_inches=Decimal('72.50'),
             weight_lbs=Decimal('185.25'), hometown='Ewa Beach, Hawai\u2019i', roster_position='SS / 2B',
-            bio='Public athlete biography.', source_url='https://school.example/roster/2026',
+            high_school='Central High School', bio='Public athlete biography.', source_url='https://school.example/roster/2026',
             source_sha256='a' * 64, source_fields=self.evidence,
             retrieved_at=dt.datetime(2026, 12, 5, 1, 2, 3, tzinfo=dt.timezone.utc))
 
@@ -45,6 +45,7 @@ class PlayerProfileTransferTests(TestCase):
             fields = profile_record['fields']
             self.assertEqual(fields['player'], ['SRC', 'baseball', 2026, '42', 'Pat', 'Athlete'])
             self.assertEqual(fields['height_inches'], '72.50')
+            self.assertEqual(fields['high_school'], 'Central High School')
             self.assertEqual(fields['source_fields'], self.evidence)
             self.assertTrue(all(row['model'].startswith('league.') and 'pk' not in row for row in records))
             self.assertGreater(records.index(profile_record), next(i for i, row in enumerate(records)
@@ -81,6 +82,7 @@ class PlayerProfileTransferTests(TestCase):
                              (stable_player_id, stable_profile_id, stable_player_id))
             self.assertEqual((profile.height_inches, profile.weight_lbs), (Decimal('72.50'), Decimal('185.25')))
             self.assertEqual(profile.source_fields, self.evidence)
+            self.assertEqual(profile.high_school, 'Central High School')
             self.assertEqual(profile.retrieved_at, dt.datetime(2026, 12, 5, 1, 2, 3, tzinfo=dt.timezone.utc))
             self.assertEqual((profile.hometown, profile.roster_position, profile.bio),
                              ('Ewa Beach, Hawai\u2019i', 'SS / 2B', 'Public athlete biography.'))
