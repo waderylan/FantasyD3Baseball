@@ -11,6 +11,7 @@
 ## Application behavior
 
 - All 40 day checks passed. They independently expanded raw stat categories using Decimal weights and integer pitching outs, reconstructed completed regular-season records, and checked fantasy ownership, source season/sport boundaries, frozen lineups, private notifications, claims, trades, and absence of future games.
+- A separate reviewer re-parsed all 26 captured official boxes offline and matched every field of all 543 stored stat rows. Independent SQL reconstructed all four leagues' points and records on every completed date; all matched. This capture check validates the live run's output and does not supply its ingestion data.
 - The run recorded 469 completed manager events, including 36 expected authorization or CSRF denials, 48 waiver claims, and 24 trades. Completed action keys were retained across worker restarts and source retries.
 - Across completed regular-season weeks, the first baseball league's totals were 40.0 versus 33.0 points. The second baseball league independently retained its configured scoring totals of 34.25 versus 28.50.
 - Browser checks passed at widths 1440 and 390 without document overflow. They covered next-day and date-range controls, pause/resume, source-review approval, report download, manager view, the simulation-date banner, standings, and return to controls. Unassigned privacy-probe accounts are excluded from manager choices.
