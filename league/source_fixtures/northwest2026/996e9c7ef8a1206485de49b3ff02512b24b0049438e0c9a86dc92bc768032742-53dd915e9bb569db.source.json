@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://nwcsports.com/calendar.aspx?path=baseball",
+  "fetched_at": "2026-12-05T17:33:22.059346+00:00",
+  "sha256": "996e9c7ef8a1206485de49b3ff02512b24b0049438e0c9a86dc92bc768032742",
+  "file": "996e9c7ef8a1206485de49b3ff02512b24b0049438e0c9a86dc92bc768032742.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "metadata_file": "996e9c7ef8a1206485de49b3ff02512b24b0049438e0c9a86dc92bc768032742-53dd915e9bb569db.source.json"
+}

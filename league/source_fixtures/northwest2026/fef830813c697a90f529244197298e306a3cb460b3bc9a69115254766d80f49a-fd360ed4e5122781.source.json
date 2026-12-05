@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://nwcsports.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=8&start=2026-01-01",
+  "fetched_at": "2026-12-05T17:33:26.343157+00:00",
+  "sha256": "fef830813c697a90f529244197298e306a3cb460b3bc9a69115254766d80f49a",
+  "file": "fef830813c697a90f529244197298e306a3cb460b3bc9a69115254766d80f49a.json.gz",
+  "content_type": "application/json; charset=utf-8",
+  "metadata_file": "fef830813c697a90f529244197298e306a3cb460b3bc9a69115254766d80f49a-fd360ed4e5122781.source.json"
+}

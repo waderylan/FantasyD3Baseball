@@ -1,0 +1,816 @@
+{
+  "calendars": [
+    {
+      "api_sha256": "6acd17a57ef276f7e32609d0892c30f1ca60cbf35474259cea0e5b5cb7dbc67e",
+      "api_url": "https://nwcsports.com/services/responsive-calendar.ashx?start=2026-01-01&end=2026-12-31+23%3A59%3A59&sport_id=1&school_id=0",
+      "box_urls": 246,
+      "doubleheader_second_games": 79,
+      "errors": [],
+      "final_box_urls": 245,
+      "final_without_box_score": [],
+      "games": 259,
+      "sport": "baseball",
+      "status_counts": {
+        "CANCELLED": 2,
+        "FINAL": 245,
+        "POSTPONED": 2,
+        "UPCOMING": 10
+      },
+      "url": "https://nwcsports.com/calendar.aspx?path=baseball"
+    },
+    {
+      "api_sha256": "fef830813c697a90f529244197298e306a3cb460b3bc9a69115254766d80f49a",
+      "api_url": "https://nwcsports.com/services/responsive-calendar.ashx?start=2026-01-01&end=2026-12-31+23%3A59%3A59&sport_id=8&school_id=0",
+      "box_urls": 218,
+      "doubleheader_second_games": 96,
+      "errors": [],
+      "final_box_urls": 218,
+      "final_without_box_score": [
+        {
+          "away": "Willamette University",
+          "date": "2026-03-01",
+          "home": "Trinity University (Texas)",
+          "id": "northwest:softball:57344"
+        }
+      ],
+      "games": 224,
+      "sport": "softball",
+      "status_counts": {
+        "CANCELLED": 2,
+        "FINAL": 219,
+        "UPCOMING": 3
+      },
+      "url": "https://nwcsports.com/calendar.aspx?path=softball"
+    }
+  ],
+  "captures": {
+    "https://athletics.georgefox.edu/sports/baseball/roster/2026": {
+      "final_url": "https://athletics.georgefox.edu/sports/baseball/roster/2026",
+      "metadata": "e5cbea07fb3460cf51f279f3fa9e2bcdc832b76c430b91fe4057e15d7e87c83a-2e0ac18db45d99ce.source.json",
+      "sha256": "e5cbea07fb3460cf51f279f3fa9e2bcdc832b76c430b91fe4057e15d7e87c83a"
+    },
+    "https://athletics.georgefox.edu/sports/baseball/schedule/2026": {
+      "final_url": "https://athletics.georgefox.edu/sports/baseball/schedule/2026",
+      "metadata": "8a42b75506e444ab9f4d2ea2989fc63279b022158bea0858a771fdab48634779-ca6d9cc04fada26c.source.json",
+      "sha256": "8a42b75506e444ab9f4d2ea2989fc63279b022158bea0858a771fdab48634779"
+    },
+    "https://athletics.georgefox.edu/sports/softball/roster/2026": {
+      "final_url": "https://athletics.georgefox.edu/sports/softball/roster/2026",
+      "metadata": "b8b295f8326650eb33c41212282f2b1abbd270b7a4ff4c4364f1a5cfc6899e20-ec767d108c6c1ab9.source.json",
+      "sha256": "b8b295f8326650eb33c41212282f2b1abbd270b7a4ff4c4364f1a5cfc6899e20"
+    },
+    "https://athletics.georgefox.edu/sports/softball/schedule/2026": {
+      "final_url": "https://athletics.georgefox.edu/sports/softball/schedule/2026",
+      "metadata": "457bf1f32eefe1a544021bf8dcee4d3ef8d1c535a43d98fdd7804907bd04ac27-69f37e3009ed4ec5.source.json",
+      "sha256": "457bf1f32eefe1a544021bf8dcee4d3ef8d1c535a43d98fdd7804907bd04ac27"
+    },
+    "https://athletics.whitman.edu/sports/baseball/roster/2026": {
+      "final_url": "https://whitmanblues.com/sports/baseball/roster/2026",
+      "metadata": "a76c8039ffc7af0232e72c0e0b1c4d175913d05a7b987201c8bc7bd3fe6a6d5a-3935055c7919811e.source.json",
+      "sha256": "a76c8039ffc7af0232e72c0e0b1c4d175913d05a7b987201c8bc7bd3fe6a6d5a"
+    },
+    "https://cmsathletics.org/sports/baseball/schedule/2026": {
+      "final_url": "https://cmsathletics.org/sports/baseball/schedule/2026",
+      "metadata": "07f88d79022f3f607d9b33c8937aeacdb132bc3e1229a0ff791c3f509dda967e-733cd90958569e6d.source.json",
+      "sha256": "07f88d79022f3f607d9b33c8937aeacdb132bc3e1229a0ff791c3f509dda967e"
+    },
+    "https://cmsathletics.org/sports/softball/schedule/2026": {
+      "final_url": "https://cmsathletics.org/sports/softball/schedule/2026",
+      "metadata": "76ac7f3727a7ed4d50420f4dca68477a3a98a769ae041fcead1323aeab6f84c3-5d949be048a6309e.source.json",
+      "sha256": "76ac7f3727a7ed4d50420f4dca68477a3a98a769ae041fcead1323aeab6f84c3"
+    },
+    "https://goboxers.com/sports/baseball/roster/2026": {
+      "final_url": "https://goboxers.com/sports/baseball/roster/2026",
+      "metadata": "965dc23a047a2a0e3a5a89c7dc311a91121ecae003701c2eb70e620c12db6f8d-3996419ac78cc276.source.json",
+      "sha256": "965dc23a047a2a0e3a5a89c7dc311a91121ecae003701c2eb70e620c12db6f8d"
+    },
+    "https://goboxers.com/sports/baseball/schedule/2026": {
+      "final_url": "https://goboxers.com/sports/baseball/schedule/2026",
+      "metadata": "975c7332f085b6a3234d8635b903dca3f951e2dcc5a74244b7c84a2bee0e9c0b-403abd2e0b366b98.source.json",
+      "sha256": "975c7332f085b6a3234d8635b903dca3f951e2dcc5a74244b7c84a2bee0e9c0b"
+    },
+    "https://goboxers.com/sports/softball/roster/2026": {
+      "final_url": "https://goboxers.com/sports/softball/roster/2026",
+      "metadata": "e2798da0341ac316599642acb559f0fc30f42739674bb4d4d3d496b0f52cd0fb-ec54ca3e99e9b05c.source.json",
+      "sha256": "e2798da0341ac316599642acb559f0fc30f42739674bb4d4d3d496b0f52cd0fb"
+    },
+    "https://goboxers.com/sports/softball/schedule/2026": {
+      "final_url": "https://goboxers.com/sports/softball/schedule/2026",
+      "metadata": "e64c17887abead1735153cccabdfae9692af7757a130377d53e8e06763749972-54fc6744b32f8e26.source.json",
+      "sha256": "e64c17887abead1735153cccabdfae9692af7757a130377d53e8e06763749972"
+    },
+    "https://golcathletics.com/sports/baseball/roster/2026": {
+      "final_url": "https://golcathletics.com/sports/baseball/roster/2026",
+      "metadata": "df067136263f68c3d22ad2f2209252f70274aaf4d2285d46f270fa0c2c0cdb89-953c0a0b21c2b84a.source.json",
+      "sha256": "df067136263f68c3d22ad2f2209252f70274aaf4d2285d46f270fa0c2c0cdb89"
+    },
+    "https://golcathletics.com/sports/baseball/schedule/2026": {
+      "final_url": "https://golcathletics.com/sports/baseball/schedule/2026",
+      "metadata": "138d7579ed14d39ad61e9caf489576fcc8ff8e1a04faded74cdabec88d2db8b2-1152480910010698.source.json",
+      "sha256": "138d7579ed14d39ad61e9caf489576fcc8ff8e1a04faded74cdabec88d2db8b2"
+    },
+    "https://golcathletics.com/sports/softball/roster/2026": {
+      "final_url": "https://golcathletics.com/sports/softball/roster/2026",
+      "metadata": "678cf40fb27e5090ba07bd55c4446748c53bc1b3f333a993b28af980f7b22be3-c46e7f400b976cf8.source.json",
+      "sha256": "678cf40fb27e5090ba07bd55c4446748c53bc1b3f333a993b28af980f7b22be3"
+    },
+    "https://golcathletics.com/sports/softball/schedule/2026": {
+      "final_url": "https://golcathletics.com/sports/softball/schedule/2026",
+      "metadata": "4186d81c96bcfe0a789a3df203d43031262abdb03c8a9310b75c224d5622a9a2-41542d307f464d30.source.json",
+      "sha256": "4186d81c96bcfe0a789a3df203d43031262abdb03c8a9310b75c224d5622a9a2"
+    },
+    "https://golinfieldwildcats.com/sports/baseball/roster/2026": {
+      "final_url": "https://golinfieldwildcats.com/sports/baseball/roster/2026",
+      "metadata": "05a1fbd7a6849922147493a4c8d23c69bf2c3a9b86b28c90068521261ef32df0-dc95b5b484b887e5.source.json",
+      "sha256": "05a1fbd7a6849922147493a4c8d23c69bf2c3a9b86b28c90068521261ef32df0"
+    },
+    "https://golinfieldwildcats.com/sports/baseball/schedule/2026": {
+      "final_url": "https://golinfieldwildcats.com/sports/baseball/schedule/2026",
+      "metadata": "47e07e448c44284b55016872e66995e7fbfe298cc3e2f2343639ca019608e1a5-8fdf28acca7087e4.source.json",
+      "sha256": "47e07e448c44284b55016872e66995e7fbfe298cc3e2f2343639ca019608e1a5"
+    },
+    "https://golinfieldwildcats.com/sports/softball/roster/2026": {
+      "final_url": "https://golinfieldwildcats.com/sports/softball/roster/2026",
+      "metadata": "55bd80e48d10fd30b901423f04f7b720d0235bd9278135e1e818fc00c5e361be-205f61f76b390046.source.json",
+      "sha256": "55bd80e48d10fd30b901423f04f7b720d0235bd9278135e1e818fc00c5e361be"
+    },
+    "https://golinfieldwildcats.com/sports/softball/schedule/2026": {
+      "final_url": "https://golinfieldwildcats.com/sports/softball/schedule/2026",
+      "metadata": "4634ff5e37e28938c68714da703f095a71cd5b012b3efffb9a09343325aaa221-9cdb9b5ea3976d67.source.json",
+      "sha256": "4634ff5e37e28938c68714da703f095a71cd5b012b3efffb9a09343325aaa221"
+    },
+    "https://golutes.com/sports/baseball/roster/2026": {
+      "final_url": "https://golutes.com/sports/baseball/roster/2026",
+      "metadata": "34f6be99930e0e7ee7adb80f7f668c479bdb48424ada42d3beb5d0ba8fac877f-ef0d386b340c921c.source.json",
+      "sha256": "34f6be99930e0e7ee7adb80f7f668c479bdb48424ada42d3beb5d0ba8fac877f"
+    },
+    "https://golutes.com/sports/baseball/schedule/2026": {
+      "final_url": "https://golutes.com/sports/baseball/schedule/2026",
+      "metadata": "fe84793070383a9a5c6aea0d751813833f09b14571181e99453c4b82cb5be68b-b98d58b72bf27631.source.json",
+      "sha256": "fe84793070383a9a5c6aea0d751813833f09b14571181e99453c4b82cb5be68b"
+    },
+    "https://golutes.com/sports/softball/roster/2026": {
+      "final_url": "https://golutes.com/sports/softball/roster/2026",
+      "metadata": "8d6286635fa8c445f5facfe33a82d091ddc2bdd19d1a35af57f5d8a9e373e480-ffc3088c4d77ddfd.source.json",
+      "sha256": "8d6286635fa8c445f5facfe33a82d091ddc2bdd19d1a35af57f5d8a9e373e480"
+    },
+    "https://golutes.com/sports/softball/roster/aby-redwine/15145": {
+      "final_url": "https://golutes.com/sports/softball/roster/aby-redwine/15145",
+      "metadata": "d80987cff0cf0881006b183334b5bfd68327a5bbcbcaf8691eca026b085231b4-6f27c21486f98941.source.json",
+      "sha256": "d80987cff0cf0881006b183334b5bfd68327a5bbcbcaf8691eca026b085231b4"
+    },
+    "https://golutes.com/sports/softball/schedule/2026": {
+      "final_url": "https://golutes.com/sports/softball/schedule/2026",
+      "metadata": "812d220f0fc2f16b55d803226b96876f84e283029462c448a8898184c2cbcf56-cd35b51e50c7daaf.source.json",
+      "sha256": "812d220f0fc2f16b55d803226b96876f84e283029462c448a8898184c2cbcf56"
+    },
+    "https://lcpioneers.com/sports/baseball/roster/2026": {
+      "final_url": "https://golcathletics.com/sports/baseball/roster/2026",
+      "metadata": "df067136263f68c3d22ad2f2209252f70274aaf4d2285d46f270fa0c2c0cdb89-953c0a0b21c2b84a.source.json",
+      "sha256": "df067136263f68c3d22ad2f2209252f70274aaf4d2285d46f270fa0c2c0cdb89"
+    },
+    "https://loggerathletics.com/sports/baseball/roster/2026": {
+      "final_url": "https://loggerathletics.com/sports/baseball/roster/2026",
+      "metadata": "5239b4b4d2ee7335a6813d4f8b43da58c543122ac228c33e33ed8cb478d10d52-a27de7be804abff8.source.json",
+      "sha256": "5239b4b4d2ee7335a6813d4f8b43da58c543122ac228c33e33ed8cb478d10d52"
+    },
+    "https://loggerathletics.com/sports/baseball/schedule/2026": {
+      "final_url": "https://loggerathletics.com/sports/baseball/schedule/2026",
+      "metadata": "7d02bfd5425eaa68e1ef62ef58c4ef6a0d082b1d52e58feb32bf5cb7f00e34d5-8bb142610fca3f48.source.json",
+      "sha256": "7d02bfd5425eaa68e1ef62ef58c4ef6a0d082b1d52e58feb32bf5cb7f00e34d5"
+    },
+    "https://loggerathletics.com/sports/softball/roster/2026": {
+      "final_url": "https://loggerathletics.com/sports/softball/roster/2026",
+      "metadata": "4dcf7b4fe5a26fdfcc12826fd0379b3db10e994169df7a756a5e074db0b72fa3-305e55a034d1df1f.source.json",
+      "sha256": "4dcf7b4fe5a26fdfcc12826fd0379b3db10e994169df7a756a5e074db0b72fa3"
+    },
+    "https://loggerathletics.com/sports/softball/schedule/2026": {
+      "final_url": "https://loggerathletics.com/sports/softball/schedule/2026",
+      "metadata": "ecbe0bdaf3380180d0a3edbbee3ce8f3717f5d99155988ad49cd6648992b053f-6c330c262825fe7b.source.json",
+      "sha256": "ecbe0bdaf3380180d0a3edbbee3ce8f3717f5d99155988ad49cd6648992b053f"
+    },
+    "https://nwcsports.com/calendar.aspx?path=baseball": {
+      "final_url": "https://nwcsports.com/calendar.aspx?path=baseball",
+      "metadata": "996e9c7ef8a1206485de49b3ff02512b24b0049438e0c9a86dc92bc768032742-53dd915e9bb569db.source.json",
+      "sha256": "996e9c7ef8a1206485de49b3ff02512b24b0049438e0c9a86dc92bc768032742"
+    },
+    "https://nwcsports.com/calendar.aspx?path=softball": {
+      "final_url": "https://nwcsports.com/calendar.aspx?path=softball",
+      "metadata": "68f9bb0808aa1d378cc4b0c42a2060cbb830121773e9cd0b5a276483d1e52649-e4f501cafe6d9ebb.source.json",
+      "sha256": "68f9bb0808aa1d378cc4b0c42a2060cbb830121773e9cd0b5a276483d1e52649"
+    },
+    "https://nwcsports.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01": {
+      "final_url": "https://nwcsports.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-01",
+      "metadata": "6acd17a57ef276f7e32609d0892c30f1ca60cbf35474259cea0e5b5cb7dbc67e-7525e80c8464d517.source.json",
+      "sha256": "6acd17a57ef276f7e32609d0892c30f1ca60cbf35474259cea0e5b5cb7dbc67e"
+    },
+    "https://nwcsports.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=8&start=2026-01-01": {
+      "final_url": "https://nwcsports.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=8&start=2026-01-01",
+      "metadata": "fef830813c697a90f529244197298e306a3cb460b3bc9a69115254766d80f49a-fd360ed4e5122781.source.json",
+      "sha256": "fef830813c697a90f529244197298e306a3cb460b3bc9a69115254766d80f49a"
+    },
+    "https://nwcsports.com/standings.aspx?path=baseball": {
+      "final_url": "https://nwcsports.com/standings.aspx?path=baseball",
+      "metadata": "131bcfead157832d693fadb173064b7ec630eaf32323fd7cc13f86b39b8d8362-9c2c1d66255e6df8.source.json",
+      "sha256": "131bcfead157832d693fadb173064b7ec630eaf32323fd7cc13f86b39b8d8362"
+    },
+    "https://nwcsports.com/standings.aspx?path=softball": {
+      "final_url": "https://nwcsports.com/standings.aspx?path=softball",
+      "metadata": "130286a1e71c4b57b50e208d4cea5fc0906abbcbff2d1a1751b7bd1484ca1881-cd22d41e1f5b74c8.source.json",
+      "sha256": "130286a1e71c4b57b50e208d4cea5fc0906abbcbff2d1a1751b7bd1484ca1881"
+    },
+    "https://whitmanblues.com/sports/baseball/roster/2026": {
+      "final_url": "https://whitmanblues.com/sports/baseball/roster/2026",
+      "metadata": "5504bbdacee9a8abe1dcc11248c7467cc34cceef3a92dd00257d899f3a89e756-3935055c7919811e.source.json",
+      "sha256": "5504bbdacee9a8abe1dcc11248c7467cc34cceef3a92dd00257d899f3a89e756"
+    },
+    "https://whitmanblues.com/sports/baseball/schedule/2026": {
+      "final_url": "https://whitmanblues.com/sports/baseball/schedule/2026",
+      "metadata": "004caca7ec6ad6773d15763441fa8d0e0e63f0fe8f004522f631fb3e3eeb3e16-9e1ed695c020829c.source.json",
+      "sha256": "004caca7ec6ad6773d15763441fa8d0e0e63f0fe8f004522f631fb3e3eeb3e16"
+    },
+    "https://whitworthpirates.com/sports/baseball/roster/2026": {
+      "final_url": "https://whitworthpirates.com/sports/baseball/roster/2026",
+      "metadata": "3d178573ebe3ae3d3d8f2a4e566d2243933ccea5d7264eff8630571da432252a-df34f4181aabc281.source.json",
+      "sha256": "3d178573ebe3ae3d3d8f2a4e566d2243933ccea5d7264eff8630571da432252a"
+    },
+    "https://whitworthpirates.com/sports/baseball/schedule/2026": {
+      "final_url": "https://whitworthpirates.com/sports/baseball/schedule/2026",
+      "metadata": "e4741c1c9d123463d91492cb8758f0d46157f74ce99def67321ea89d8654dca5-0875f90e4263e803.source.json",
+      "sha256": "e4741c1c9d123463d91492cb8758f0d46157f74ce99def67321ea89d8654dca5"
+    },
+    "https://whitworthpirates.com/sports/softball/roster/2026": {
+      "final_url": "https://whitworthpirates.com/sports/softball/roster/2026",
+      "metadata": "20d0ea920342c9ec6ffe97c467585c19c0417c1b3f79d5c95455a9342cafc79b-650eacfec7927bd2.source.json",
+      "sha256": "20d0ea920342c9ec6ffe97c467585c19c0417c1b3f79d5c95455a9342cafc79b"
+    },
+    "https://whitworthpirates.com/sports/softball/schedule/2026": {
+      "final_url": "https://whitworthpirates.com/sports/softball/schedule/2026",
+      "metadata": "a06e8e6ee1c820e46326859d66404f362edcbbca48bb75af8a6f7fbd58766a92-8640586a1b3fca10.source.json",
+      "sha256": "a06e8e6ee1c820e46326859d66404f362edcbbca48bb75af8a6f7fbd58766a92"
+    },
+    "https://wubearcats.com/sports/bsb/2025-26/roster": {
+      "final_url": "https://wubearcats.com/sports/bsb/2025-26/roster",
+      "metadata": "f917ef3ebf9f78b35082ce7e27bcc845597dc7ae2c262c461f2a294d4c7b8979-dfda1eb76e35bf6e.source.json",
+      "sha256": "f917ef3ebf9f78b35082ce7e27bcc845597dc7ae2c262c461f2a294d4c7b8979"
+    },
+    "https://wubearcats.com/sports/bsb/2025-26/schedule": {
+      "final_url": "https://wubearcats.com/sports/bsb/2025-26/schedule",
+      "metadata": "4fc09f73aef145c93a7939a3d18bfea085f861123bc455cd3691a47eb8f527d5-33916d7e52515def.source.json",
+      "sha256": "4fc09f73aef145c93a7939a3d18bfea085f861123bc455cd3691a47eb8f527d5"
+    },
+    "https://wubearcats.com/sports/sball/2025-26/roster": {
+      "final_url": "https://wubearcats.com/sports/sball/2025-26/roster",
+      "metadata": "259aceb8092eb3012bf482fc7d982bbb08923e99e794c570279ec8839452fdcd-1fe38cf7089a7937.source.json",
+      "sha256": "259aceb8092eb3012bf482fc7d982bbb08923e99e794c570279ec8839452fdcd"
+    },
+    "https://wubearcats.com/sports/sball/2025-26/schedule": {
+      "final_url": "https://wubearcats.com/sports/sball/2025-26/schedule",
+      "metadata": "f08dd8d68cb16c5274f7a5c6e6e69358217e14b19cb9d418fe4e12ade8f906e0-d55349055667c8df.source.json",
+      "sha256": "f08dd8d68cb16c5274f7a5c6e6e69358217e14b19cb9d418fe4e12ade8f906e0"
+    }
+  },
+  "conference": "northwest",
+  "programs": [
+    {
+      "abbreviation": "NWCGFU",
+      "host": "athletics.georgefox.edu",
+      "name": "George Fox University",
+      "roster": {
+        "bytes": 1167983,
+        "pending_positions": 0,
+        "photos": 47,
+        "players": 47,
+        "sha256": "e5cbea07fb3460cf51f279f3fa9e2bcdc832b76c430b91fe4057e15d7e87c83a",
+        "status": "verified",
+        "title": "2026 Baseball Roster - George Fox University",
+        "url": "https://athletics.georgefox.edu/sports/baseball/roster/2026"
+      },
+      "schedule": {
+        "box_links": 40,
+        "bytes": 697751,
+        "sha256": "8a42b75506e444ab9f4d2ea2989fc63279b022158bea0858a771fdab48634779",
+        "status": "verified",
+        "title": "2026 Baseball Schedule - George Fox University",
+        "url": "https://athletics.georgefox.edu/sports/baseball/schedule/2026"
+      },
+      "sport": "baseball"
+    },
+    {
+      "abbreviation": "NWCLC",
+      "host": "golcathletics.com",
+      "name": "Lewis & Clark College",
+      "roster": {
+        "bytes": 844734,
+        "pending_positions": 0,
+        "photos": 30,
+        "players": 30,
+        "sha256": "df067136263f68c3d22ad2f2209252f70274aaf4d2285d46f270fa0c2c0cdb89",
+        "status": "verified",
+        "title": "2026 Baseball Roster - Lewis & Clark College",
+        "url": "https://golcathletics.com/sports/baseball/roster/2026"
+      },
+      "schedule": {
+        "box_links": 41,
+        "bytes": 737989,
+        "sha256": "138d7579ed14d39ad61e9caf489576fcc8ff8e1a04faded74cdabec88d2db8b2",
+        "status": "verified",
+        "title": "2026 Baseball Schedule - Lewis & Clark College",
+        "url": "https://golcathletics.com/sports/baseball/schedule/2026"
+      },
+      "sport": "baseball"
+    },
+    {
+      "abbreviation": "NWCLIN",
+      "host": "golinfieldwildcats.com",
+      "name": "Linfield University",
+      "roster": {
+        "bytes": 1170309,
+        "pending_positions": 0,
+        "photos": 41,
+        "players": 41,
+        "sha256": "05a1fbd7a6849922147493a4c8d23c69bf2c3a9b86b28c90068521261ef32df0",
+        "status": "verified",
+        "title": "2026 Baseball Roster - Linfield University Athletics",
+        "url": "https://golinfieldwildcats.com/sports/baseball/roster/2026"
+      },
+      "schedule": {
+        "box_links": 42,
+        "bytes": 833845,
+        "sha256": "47e07e448c44284b55016872e66995e7fbfe298cc3e2f2343639ca019608e1a5",
+        "status": "verified",
+        "title": "2026 Baseball Schedule - Linfield University Athletics",
+        "url": "https://golinfieldwildcats.com/sports/baseball/schedule/2026"
+      },
+      "sport": "baseball"
+    },
+    {
+      "abbreviation": "NWCPAC",
+      "host": "goboxers.com",
+      "name": "Pacific University",
+      "roster": {
+        "bytes": 1254479,
+        "pending_positions": 0,
+        "photos": 53,
+        "players": 54,
+        "sha256": "965dc23a047a2a0e3a5a89c7dc311a91121ecae003701c2eb70e620c12db6f8d",
+        "status": "verified",
+        "title": "2026 Baseball Roster - Pacific University Athletics",
+        "url": "https://goboxers.com/sports/baseball/roster/2026"
+      },
+      "schedule": {
+        "box_links": 40,
+        "bytes": 764076,
+        "sha256": "975c7332f085b6a3234d8635b903dca3f951e2dcc5a74244b7c84a2bee0e9c0b",
+        "status": "verified",
+        "title": "2026 Baseball Schedule - Pacific University Athletics",
+        "url": "https://goboxers.com/sports/baseball/schedule/2026"
+      },
+      "sport": "baseball"
+    },
+    {
+      "abbreviation": "NWCPLU",
+      "host": "golutes.com",
+      "name": "Pacific Lutheran University",
+      "roster": {
+        "bytes": 1077681,
+        "pending_positions": 0,
+        "photos": 37,
+        "players": 37,
+        "sha256": "34f6be99930e0e7ee7adb80f7f668c479bdb48424ada42d3beb5d0ba8fac877f",
+        "status": "verified",
+        "title": "2026 Baseball Roster - Pacific Lutheran University Athletics",
+        "url": "https://golutes.com/sports/baseball/roster/2026"
+      },
+      "schedule": {
+        "box_links": 38,
+        "bytes": 797148,
+        "sha256": "fe84793070383a9a5c6aea0d751813833f09b14571181e99453c4b82cb5be68b",
+        "status": "verified",
+        "title": "2026 Baseball Schedule - Pacific Lutheran University Athletics",
+        "url": "https://golutes.com/sports/baseball/schedule/2026"
+      },
+      "sport": "baseball"
+    },
+    {
+      "abbreviation": "NWCUPS",
+      "host": "loggerathletics.com",
+      "name": "University of Puget Sound",
+      "roster": {
+        "bytes": 1104170,
+        "pending_positions": 0,
+        "photos": 48,
+        "players": 48,
+        "sha256": "5239b4b4d2ee7335a6813d4f8b43da58c543122ac228c33e33ed8cb478d10d52",
+        "status": "verified",
+        "title": "2026 Baseball Roster - University of Puget Sound",
+        "url": "https://loggerathletics.com/sports/baseball/roster/2026"
+      },
+      "schedule": {
+        "box_links": 40,
+        "bytes": 636175,
+        "sha256": "7d02bfd5425eaa68e1ef62ef58c4ef6a0d082b1d52e58feb32bf5cb7f00e34d5",
+        "status": "verified",
+        "title": "2026 Baseball Schedule - University of Puget Sound",
+        "url": "https://loggerathletics.com/sports/baseball/schedule/2026"
+      },
+      "sport": "baseball"
+    },
+    {
+      "abbreviation": "NWCWHM",
+      "host": "whitmanblues.com",
+      "name": "Whitman College",
+      "roster": {
+        "bytes": 1099228,
+        "pending_positions": 0,
+        "photos": 39,
+        "players": 39,
+        "sha256": "5504bbdacee9a8abe1dcc11248c7467cc34cceef3a92dd00257d899f3a89e756",
+        "status": "verified",
+        "title": "2026 Baseball Roster - Whitman College Athletics",
+        "url": "https://whitmanblues.com/sports/baseball/roster/2026"
+      },
+      "schedule": {
+        "box_links": 40,
+        "bytes": 757086,
+        "sha256": "004caca7ec6ad6773d15763441fa8d0e0e63f0fe8f004522f631fb3e3eeb3e16",
+        "status": "verified",
+        "title": "2026 Baseball Schedule - Whitman College Athletics",
+        "url": "https://whitmanblues.com/sports/baseball/schedule/2026"
+      },
+      "sport": "baseball"
+    },
+    {
+      "abbreviation": "NWCWHW",
+      "host": "whitworthpirates.com",
+      "name": "Whitworth University",
+      "roster": {
+        "bytes": 1344818,
+        "pending_positions": 0,
+        "photos": 44,
+        "players": 44,
+        "sha256": "3d178573ebe3ae3d3d8f2a4e566d2243933ccea5d7264eff8630571da432252a",
+        "status": "verified",
+        "title": "2026 Baseball Roster - Whitworth University",
+        "url": "https://whitworthpirates.com/sports/baseball/roster/2026"
+      },
+      "schedule": {
+        "box_links": 47,
+        "bytes": 984920,
+        "sha256": "e4741c1c9d123463d91492cb8758f0d46157f74ce99def67321ea89d8654dca5",
+        "status": "verified",
+        "title": "2026 Baseball Schedule - Whitworth University",
+        "url": "https://whitworthpirates.com/sports/baseball/schedule/2026"
+      },
+      "sport": "baseball"
+    },
+    {
+      "abbreviation": "NWCWIL",
+      "host": "wubearcats.com",
+      "name": "Willamette University",
+      "roster": {
+        "bytes": 454602,
+        "pending_positions": 0,
+        "photos": 33,
+        "players": 34,
+        "sha256": "f917ef3ebf9f78b35082ce7e27bcc845597dc7ae2c262c461f2a294d4c7b8979",
+        "status": "verified",
+        "title": "2026 Baseball Roster -  Willamette University",
+        "url": "https://wubearcats.com/sports/bsb/2025-26/roster"
+      },
+      "schedule": {
+        "box_links": 38,
+        "bytes": 501789,
+        "sha256": "4fc09f73aef145c93a7939a3d18bfea085f861123bc455cd3691a47eb8f527d5",
+        "status": "verified",
+        "title": "2026 Baseball Schedule -  Willamette University",
+        "url": "https://wubearcats.com/sports/bsb/2025-26/schedule"
+      },
+      "sport": "baseball"
+    },
+    {
+      "abbreviation": "NWCGFU",
+      "host": "athletics.georgefox.edu",
+      "name": "George Fox University",
+      "roster": {
+        "bytes": 785125,
+        "pending_positions": 0,
+        "photos": 27,
+        "players": 27,
+        "sha256": "b8b295f8326650eb33c41212282f2b1abbd270b7a4ff4c4364f1a5cfc6899e20",
+        "status": "verified",
+        "title": "2026 Softball Roster - George Fox University",
+        "url": "https://athletics.georgefox.edu/sports/softball/roster/2026"
+      },
+      "schedule": {
+        "box_links": 42,
+        "bytes": 719992,
+        "sha256": "457bf1f32eefe1a544021bf8dcee4d3ef8d1c535a43d98fdd7804907bd04ac27",
+        "status": "verified",
+        "title": "2026 Softball Schedule - George Fox University",
+        "url": "https://athletics.georgefox.edu/sports/softball/schedule/2026"
+      },
+      "sport": "softball"
+    },
+    {
+      "abbreviation": "NWCLC",
+      "host": "golcathletics.com",
+      "name": "Lewis & Clark College",
+      "roster": {
+        "bytes": 777738,
+        "pending_positions": 0,
+        "photos": 26,
+        "players": 26,
+        "sha256": "678cf40fb27e5090ba07bd55c4446748c53bc1b3f333a993b28af980f7b22be3",
+        "status": "verified",
+        "title": "2026 Softball Roster - Lewis & Clark College",
+        "url": "https://golcathletics.com/sports/softball/roster/2026"
+      },
+      "schedule": {
+        "box_links": 43,
+        "bytes": 757939,
+        "sha256": "4186d81c96bcfe0a789a3df203d43031262abdb03c8a9310b75c224d5622a9a2",
+        "status": "verified",
+        "title": "2026 Softball Schedule - Lewis & Clark College",
+        "url": "https://golcathletics.com/sports/softball/schedule/2026"
+      },
+      "sport": "softball"
+    },
+    {
+      "abbreviation": "NWCLIN",
+      "host": "golinfieldwildcats.com",
+      "name": "Linfield University",
+      "roster": {
+        "bytes": 882200,
+        "pending_positions": 0,
+        "photos": 24,
+        "players": 24,
+        "sha256": "55bd80e48d10fd30b901423f04f7b720d0235bd9278135e1e818fc00c5e361be",
+        "status": "verified",
+        "title": "2026 Softball Roster - Linfield University Athletics",
+        "url": "https://golinfieldwildcats.com/sports/softball/roster/2026"
+      },
+      "schedule": {
+        "box_links": 51,
+        "bytes": 895700,
+        "sha256": "4634ff5e37e28938c68714da703f095a71cd5b012b3efffb9a09343325aaa221",
+        "status": "verified",
+        "title": "2026 Softball Schedule - Linfield University Athletics",
+        "url": "https://golinfieldwildcats.com/sports/softball/schedule/2026"
+      },
+      "sport": "softball"
+    },
+    {
+      "abbreviation": "NWCPAC",
+      "host": "goboxers.com",
+      "name": "Pacific University",
+      "roster": {
+        "bytes": 922694,
+        "pending_positions": 0,
+        "photos": 33,
+        "players": 33,
+        "sha256": "e2798da0341ac316599642acb559f0fc30f42739674bb4d4d3d496b0f52cd0fb",
+        "status": "verified",
+        "title": "2026 Softball Roster - Pacific University Athletics",
+        "url": "https://goboxers.com/sports/softball/roster/2026"
+      },
+      "schedule": {
+        "box_links": 38,
+        "bytes": 742425,
+        "sha256": "e64c17887abead1735153cccabdfae9692af7757a130377d53e8e06763749972",
+        "status": "verified",
+        "title": "2026 Softball Schedule - Pacific University Athletics",
+        "url": "https://goboxers.com/sports/softball/schedule/2026"
+      },
+      "sport": "softball"
+    },
+    {
+      "abbreviation": "NWCPLU",
+      "host": "golutes.com",
+      "name": "Pacific Lutheran University",
+      "roster": {
+        "bytes": 957224,
+        "pending_positions": 0,
+        "photos": 30,
+        "players": 30,
+        "sha256": "8d6286635fa8c445f5facfe33a82d091ddc2bdd19d1a35af57f5d8a9e373e480",
+        "status": "verified",
+        "title": "2026 Softball Roster - Pacific Lutheran University Athletics",
+        "url": "https://golutes.com/sports/softball/roster/2026"
+      },
+      "schedule": {
+        "box_links": 47,
+        "bytes": 859058,
+        "sha256": "812d220f0fc2f16b55d803226b96876f84e283029462c448a8898184c2cbcf56",
+        "status": "verified",
+        "title": "2026 Softball Schedule - Pacific Lutheran University Athletics",
+        "url": "https://golutes.com/sports/softball/schedule/2026"
+      },
+      "sport": "softball"
+    },
+    {
+      "abbreviation": "NWCUPS",
+      "host": "loggerathletics.com",
+      "name": "University of Puget Sound",
+      "roster": {
+        "bytes": 651153,
+        "pending_positions": 0,
+        "photos": 22,
+        "players": 22,
+        "sha256": "4dcf7b4fe5a26fdfcc12826fd0379b3db10e994169df7a756a5e074db0b72fa3",
+        "status": "verified",
+        "title": "2026 Softball Roster - University of Puget Sound",
+        "url": "https://loggerathletics.com/sports/softball/roster/2026"
+      },
+      "schedule": {
+        "box_links": 38,
+        "bytes": 617949,
+        "sha256": "ecbe0bdaf3380180d0a3edbbee3ce8f3717f5d99155988ad49cd6648992b053f",
+        "status": "verified",
+        "title": "2026 Softball Schedule - University of Puget Sound",
+        "url": "https://loggerathletics.com/sports/softball/schedule/2026"
+      },
+      "sport": "softball"
+    },
+    {
+      "abbreviation": "NWCWHW",
+      "host": "whitworthpirates.com",
+      "name": "Whitworth University",
+      "roster": {
+        "bytes": 1029498,
+        "pending_positions": 0,
+        "photos": 27,
+        "players": 27,
+        "sha256": "20d0ea920342c9ec6ffe97c467585c19c0417c1b3f79d5c95455a9342cafc79b",
+        "status": "verified",
+        "title": "2026 Softball Roster - Whitworth University",
+        "url": "https://whitworthpirates.com/sports/softball/roster/2026"
+      },
+      "schedule": {
+        "box_links": 39,
+        "bytes": 917600,
+        "sha256": "a06e8e6ee1c820e46326859d66404f362edcbbca48bb75af8a6f7fbd58766a92",
+        "status": "verified",
+        "title": "2026 Softball Schedule - Whitworth University",
+        "url": "https://whitworthpirates.com/sports/softball/schedule/2026"
+      },
+      "sport": "softball"
+    },
+    {
+      "abbreviation": "NWCWIL",
+      "host": "wubearcats.com",
+      "name": "Willamette University",
+      "roster": {
+        "bytes": 348229,
+        "pending_positions": 0,
+        "photos": 21,
+        "players": 21,
+        "sha256": "259aceb8092eb3012bf482fc7d982bbb08923e99e794c570279ec8839452fdcd",
+        "status": "verified",
+        "title": "2026 Softball Roster -  Willamette University",
+        "url": "https://wubearcats.com/sports/sball/2025-26/roster"
+      },
+      "schedule": {
+        "box_links": 40,
+        "bytes": 510935,
+        "sha256": "f08dd8d68cb16c5274f7a5c6e6e69358217e14b19cb9d418fe4e12ade8f906e0",
+        "status": "verified",
+        "title": "2026 Softball Schedule -  Willamette University",
+        "url": "https://wubearcats.com/sports/sball/2025-26/schedule"
+      },
+      "sport": "softball"
+    }
+  ],
+  "redirects": [
+    {
+      "final_url": "https://golcathletics.com/sports/baseball/roster/2026",
+      "metadata": "df067136263f68c3d22ad2f2209252f70274aaf4d2285d46f270fa0c2c0cdb89-953c0a0b21c2b84a.source.json",
+      "requested_url": "https://lcpioneers.com/sports/baseball/roster/2026",
+      "sha256": "df067136263f68c3d22ad2f2209252f70274aaf4d2285d46f270fa0c2c0cdb89"
+    },
+    {
+      "final_url": "https://whitmanblues.com/sports/baseball/roster/2026",
+      "metadata": "a76c8039ffc7af0232e72c0e0b1c4d175913d05a7b987201c8bc7bd3fe6a6d5a-3935055c7919811e.source.json",
+      "requested_url": "https://athletics.whitman.edu/sports/baseball/roster/2026",
+      "sha256": "a76c8039ffc7af0232e72c0e0b1c4d175913d05a7b987201c8bc7bd3fe6a6d5a"
+    }
+  ],
+  "schema": 1,
+  "season": 2026,
+  "seeds": [
+    {
+      "opponents": {
+        "George Fox University": "http://athletics.georgefox.edu",
+        "Whitworth (at APU)": "http://www.whitworthpirates.com"
+      },
+      "sha256": "07f88d79022f3f607d9b33c8937aeacdb132bc3e1229a0ff791c3f509dda967e",
+      "sport": "baseball",
+      "url": "https://cmsathletics.org/sports/baseball/schedule/2026"
+    },
+    {
+      "opponents": {
+        "George Fox University": "http://athletics.georgefox.edu",
+        "Linfield University": "https://golinfieldwildcats.com/",
+        "Willamette University": "http://wubearcats.com/"
+      },
+      "sha256": "76ac7f3727a7ed4d50420f4dca68477a3a98a769ae041fcead1323aeab6f84c3",
+      "sport": "softball",
+      "url": "https://cmsathletics.org/sports/softball/schedule/2026"
+    }
+  ],
+  "standings": [
+    {
+      "caption": "2026 Baseball Standings",
+      "members": [
+        {
+          "name": "Whitworth",
+          "schedule_url": "https://nwcsports.com/schedule.aspx?schedule=2369"
+        },
+        {
+          "name": "Linfield",
+          "schedule_url": "https://nwcsports.com/schedule.aspx?schedule=2362"
+        },
+        {
+          "name": "Puget Sound",
+          "schedule_url": "https://nwcsports.com/schedule.aspx?schedule=2366"
+        },
+        {
+          "name": "Lewis & Clark",
+          "schedule_url": "https://nwcsports.com/schedule.aspx?schedule=2361"
+        },
+        {
+          "name": "Pacific",
+          "schedule_url": "https://nwcsports.com/schedule.aspx?schedule=2365"
+        },
+        {
+          "name": "George Fox",
+          "schedule_url": "https://nwcsports.com/schedule.aspx?schedule=2360"
+        },
+        {
+          "name": "Pacific Lutheran",
+          "schedule_url": "https://nwcsports.com/schedule.aspx?schedule=2363"
+        },
+        {
+          "name": "Whitman",
+          "schedule_url": "https://nwcsports.com/schedule.aspx?schedule=2368"
+        },
+        {
+          "name": "Willamette",
+          "schedule_url": "https://nwcsports.com/schedule.aspx?schedule=2370"
+        }
+      ],
+      "sha256": "131bcfead157832d693fadb173064b7ec630eaf32323fd7cc13f86b39b8d8362",
+      "sport": "baseball",
+      "url": "https://nwcsports.com/standings.aspx?path=baseball"
+    },
+    {
+      "caption": "2026 Softball Standings",
+      "members": [
+        {
+          "name": "Pacific Lutheran",
+          "schedule_url": "https://nwcsports.com/schedule.aspx?schedule=2374"
+        },
+        {
+          "name": "Linfield",
+          "schedule_url": "https://nwcsports.com/schedule.aspx?schedule=2373"
+        },
+        {
+          "name": "Lewis & Clark",
+          "schedule_url": "https://nwcsports.com/schedule.aspx?schedule=2372"
+        },
+        {
+          "name": "George Fox",
+          "schedule_url": "https://nwcsports.com/schedule.aspx?schedule=2371"
+        },
+        {
+          "name": "Pacific",
+          "schedule_url": "https://nwcsports.com/schedule.aspx?schedule=2375"
+        },
+        {
+          "name": "Whitworth",
+          "schedule_url": "https://nwcsports.com/schedule.aspx?schedule=2377"
+        },
+        {
+          "name": "Willamette",
+          "schedule_url": "https://nwcsports.com/schedule.aspx?schedule=2378"
+        },
+        {
+          "name": "Puget Sound",
+          "schedule_url": "https://nwcsports.com/schedule.aspx?schedule=2376"
+        }
+      ],
+      "sha256": "130286a1e71c4b57b50e208d4cea5fc0906abbcbff2d1a1751b7bd1484ca1881",
+      "sport": "softball",
+      "url": "https://nwcsports.com/standings.aspx?path=softball"
+    }
+  ],
+  "totals": {
+    "baseball_players": 374,
+    "calendar_fixtures": 483,
+    "photo_urls": 582,
+    "players": 584,
+    "programs": 17,
+    "school_schedules": 17,
+    "softball_players": 210
+  }
+}

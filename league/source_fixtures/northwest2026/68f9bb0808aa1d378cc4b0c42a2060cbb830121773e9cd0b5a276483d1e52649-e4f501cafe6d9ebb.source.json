@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://nwcsports.com/calendar.aspx?path=softball",
+  "fetched_at": "2026-12-05T17:33:24.661765+00:00",
+  "sha256": "68f9bb0808aa1d378cc4b0c42a2060cbb830121773e9cd0b5a276483d1e52649",
+  "file": "68f9bb0808aa1d378cc4b0c42a2060cbb830121773e9cd0b5a276483d1e52649.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "metadata_file": "68f9bb0808aa1d378cc4b0c42a2060cbb830121773e9cd0b5a276483d1e52649-e4f501cafe6d9ebb.source.json"
+}
