@@ -9,6 +9,7 @@ Signed-in users can open `/players/` to search the shared college roster catalog
 - Each field retains its published raw value, requested season, official source URL, response SHA-256, and available retrieval timestamp. A captured response keeps its capture time when parsed again. Parsing unrecorded bytes does not establish an HTTP retrieval time.
 - Imports match validated roster identities. Wrong-season biographies, conflicting identities, staff records, and unverified school hosts cannot supply profile details. Invalid individual measurements appear as warnings and remain empty; the import retains other valid fields.
 - An omitted field preserves a previously imported value and its evidence. Applying a program's metadata is atomic. Player IDs, fantasy ownership, and historical lineups remain unchanged.
+- Catalog fixtures export profiles after their players and resolve imports through player natural keys. Repeated imports preserve existing player and profile records. Reviewed identity repairs transfer a lone profile, archive exact duplicates, and stop on conflicting facts, timestamps, or source evidence.
 
 Roster list pages supply most measurements and hometowns. Individual biographies require additional requests. Baseball and softball publish different fields; an absent softball weight is not zero. Biography text stays escaped on the profile page.
 
@@ -40,3 +41,5 @@ Profiles show shared hitting and pitching game logs and totals for the player's 
 New simulator instances obtain roster details during fresh official roster discovery and store them in their own database before drafts and daily game imports. Add `--include-roster-bios` when creating an instance, or select the biography option in Setup before discovery starts, to request biographies too. This option can add one request per roster athlete.
 
 Completed simulator checkpoints keep their recorded discovery policy. Use a new instance to test changed discovery against live sources. Simulator retrieval evidence uses wall time; deadlines and displayed game statistics use the simulator's application date. See the [simulator guide](SIMULATOR.md).
+
+The [2026 validation report](validation/PLAYER_PROFILES_2026.md) records loaded field counts, unavailable programs, source audits, browser checks, and a fresh simulator run on a played date.
