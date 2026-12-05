@@ -1,0 +1,2 @@
+<p class="page-subtitle">Through {{ season_summary.as_of|date:'M j, Y' }}. Starting lineups only; bench players and excluded dates do not count. Includes the current regular-season week.</p>
+{% if season_summary.credited_games %}<p>{{ season_summary.credited_games }} credited college game{{ season_summary.credited_games|pluralize }} imported. Latest game: {{ season_summary.latest_game_date|date:'M j, Y' }}. Missing games are not included.</p>{% else %}<p>No imported games have scored for a starting lineup yet. Every team starts at zero.</p>{% endif %}

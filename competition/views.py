@@ -174,10 +174,12 @@ def join(request, token):
 
 @member
 def overview(request, league):
+    from .team_statistics import league_summary
     today = domain_clock.localdate()
     week = league.weeks.filter(start_date__lte=today, end_date__gte=today).first()
     upcoming = league.weeks.filter(end_date__gte=today).first()
-    return render_league(request, 'overview', teams=league.teams.select_related('owner'), current_week=week,
+    summary = league_summary(league)
+    return render_league(request, 'overview', teams=[row['team'] for row in summary['rows']], season_summary=summary, rows=summary['rows'], current_week=week,
                          upcoming_week=upcoming, activities=Activity.objects.filter(league=league)[:8],
                          draft=Draft.objects.filter(league=league).first())
 
@@ -329,7 +331,9 @@ def matchup(request, league, matchup_id):
 
 @member
 def standings_view(request, league):
-    return render_league(request, 'standings', rows=scoring.standings(league))
+    from .team_statistics import league_summary
+    summary = league_summary(league)
+    return render_league(request, 'standings', rows=summary['rows'], season_summary=summary)
 
 
 @member

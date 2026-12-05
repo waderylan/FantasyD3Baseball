@@ -2,7 +2,10 @@
 {% block content %}
 <div class="league-page">
 <div class="heading"><h1>Standings</h1><a href="{% url 'competition:schedule' league.id %}">Fantasy schedule</a></div>
-<p class="page-subtitle">Completed scoring weeks. Byes do not count as games played.</p>
-<div class="table-wrap"><table><caption class="sr-only">{{ league.name }} standings for completed scoring weeks</caption><thead><tr><th scope="col">Team</th><th scope="col" class="number"><abbr title="Wins">W</abbr></th><th scope="col" class="number"><abbr title="Losses">L</abbr></th><th scope="col" class="number"><abbr title="Ties">T</abbr></th><th scope="col" class="number"><abbr title="Winning percentage">Pct</abbr></th><th scope="col" class="number"><abbr title="Points for">PF</abbr></th><th scope="col" class="number"><abbr title="Points against">PA</abbr></th></tr></thead><tbody>{% for row in rows %}<tr><td><a href="{% url 'competition:roster' league.id row.team.id %}">{{ row.team.name }}</a></td><td class="number">{{ row.wins }}</td><td class="number">{{ row.losses }}</td><td class="number">{{ row.ties }}</td><td class="number">{{ row.pct|floatformat:3 }}</td><td class="number">{{ row.points_for|floatformat:2 }}</td><td class="number">{{ row.points_against|floatformat:2 }}</td></tr>{% empty %}<tr><td colspan="7">No standings yet.</td></tr>{% endfor %}</tbody></table></div>
+<p class="page-subtitle">Completed regular-season weeks. Byes add points but do not count as games played.</p>
+{% include 'competition/partials/standings_table.html' %}
+<section class="league-section" id="season-totals" aria-labelledby="team-totals-heading"><h2 id="team-totals-heading">Regular-season team totals</h2>{% include 'competition/partials/team_totals_note.html' %}{% include 'competition/partials/team_totals.html' %}</section>
+<section class="league-section" aria-labelledby="batting-totals-heading"><h2 id="batting-totals-heading">Batting</h2><p class="page-subtitle">GP counts player appearances in scoring lineups.</p>{% include 'competition/partials/team_batting_totals.html' %}</section>
+<section class="league-section" aria-labelledby="pitching-totals-heading"><h2 id="pitching-totals-heading">Pitching</h2><p class="page-subtitle">IP uses outs after the period: 6.2 means six innings and two outs. ERA uses {% if league.sport == 'softball' %}seven{% else %}nine{% endif %} innings.</p>{% include 'competition/partials/team_pitching_totals.html' %}</section>
 </div>
 {% endblock %}
