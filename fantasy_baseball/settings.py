@@ -35,11 +35,13 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'league',
     'competition',
+    'simulation',
 ]
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
+    'simulation.middleware.SimulationClockMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
