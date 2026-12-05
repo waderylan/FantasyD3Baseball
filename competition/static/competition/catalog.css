@@ -36,6 +36,7 @@
 .catalog-table .identity__copy { min-width: 9rem; }
 .catalog-table .identity--school .identity__copy { min-width: 11rem; }
 .catalog-table td:nth-child(2), .catalog-table td:nth-child(4) { white-space: nowrap; }
+.catalog-table .catalog-conference { white-space: nowrap; }
 .college-record .catalog-table td { white-space: nowrap; }
 .catalog-note { margin-top: var(--space-4); max-width: 78ch; color: var(--muted); font-size: var(--text-sm); }
 .catalog-empty { padding-block: var(--space-6); }

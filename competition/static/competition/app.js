@@ -1,4 +1,6 @@
 const menus = [...document.querySelectorAll('details[data-menu]')];
+const searchErrors = document.querySelector('[data-error-summary]');
+if (searchErrors) searchErrors.focus();
 menus.forEach(menu => {
   menu.addEventListener('toggle', () => {
     if (menu.open) menus.forEach(other => { if (other !== menu) other.open = false; });

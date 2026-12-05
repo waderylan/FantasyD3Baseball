@@ -6,6 +6,7 @@
   <div class="page-heading"><h1 id="player-catalog-title">Explore</h1></div>
   {% explore_controls %}
   <form method="get" class="catalog-filters" aria-label="Find college players">
+    {% include 'competition/partials/search_errors.html' %}
     {{ form.sport.as_hidden }}{{ form.sport.errors }}
     <div class="catalog-search-row">
       <div class="catalog-search">{{ form.q.label_tag }}{{ form.q }}{{ form.q.errors }}</div>
@@ -29,8 +30,8 @@
   </form>
   <div class="catalog-results-heading"><p class="catalog-result-count" role="status">{{ page.paginator.count|floatformat:'0g' }} player{{ page.paginator.count|pluralize }}</p>{% if form.cleaned_data.season %}<p class="muted">{{ form.cleaned_data.season }} rosters</p>{% endif %}</div>
   <div class="coverage-table-wrap"><table class="coverage-table catalog-table">
-    <caption class="sr-only">College player rosters</caption><thead><tr><th scope="col">Player</th><th scope="col">Position</th><th scope="col">School</th><th scope="col">Sport</th><th scope="col">Conference</th><th scope="col" class="number">Year</th></tr></thead>
-    <tbody>{% for player in page %}<tr><th scope="row">{% url 'competition:player_profile' player.id as player_url %}{% include 'competition/partials/player_identity.html' with player=player player_url=player_url %}</th><td>{{ player.get_position_display }}</td><td>{% include 'competition/partials/team_identity.html' with team=player.real_team roster_season=player.season %}</td><td>{{ player.real_team.get_sport_display }}</td><td><a href="{% url 'competition:explore_conference' player.catalog_conference_slug %}?season={{ player.season }}&amp;sport={{ player.real_team.sport }}">{{ player.catalog_conference }}</a></td><td class="number">{{ player.season }}</td></tr>
+    <caption class="sr-only">College player rosters</caption><thead><tr><th scope="col">Player</th><th scope="col">Position</th><th scope="col">School</th><th scope="col">Sport</th><th scope="col" class="catalog-conference">Conference</th><th scope="col" class="number">Year</th></tr></thead>
+    <tbody>{% for player in page %}<tr><th scope="row">{% url 'competition:player_profile' player.id as player_url %}{% include 'competition/partials/player_identity.html' with player=player player_url=player_url %}</th><td>{{ player.get_position_display }}</td><td>{% include 'competition/partials/team_identity.html' with team=player.real_team roster_season=player.season %}</td><td>{{ player.real_team.get_sport_display }}</td><td class="catalog-conference"><a href="{% url 'competition:explore_conference' player.catalog_conference_slug %}?season={{ player.season }}&amp;sport={{ player.real_team.sport }}">{{ player.catalog_conference }}</a></td><td class="number">{{ player.season }}</td></tr>
     {% empty %}<tr><td colspan="6"><div class="catalog-empty"><strong>No players match these filters.</strong><p>Try another name or clear the filters.</p><a href="{{ clear_url }}">Clear filters</a></div></td></tr>{% endfor %}</tbody>
   </table></div>
   {% if page.has_other_pages %}<nav class="public-pagination" aria-label="Player pages"><span>{% if page.has_previous %}<a href="?{{ query }}&amp;page={{ page.previous_page_number }}">Previous</a>{% endif %}</span><span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span><span>{% if page.has_next %}<a href="?{{ query }}&amp;page={{ page.next_page_number }}">Next</a>{% endif %}</span></nav>{% endif %}

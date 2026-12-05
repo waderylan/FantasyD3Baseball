@@ -77,6 +77,16 @@ class ExploreDirectoryTests(TestCase):
                 clear = next(link for link in soup.select('a[href]') if link.get_text(strip=True) == 'Clear filters')
                 self.assertEqual(self.client.get(path + clear['href']).status_code, 200)
 
+    def test_invalid_advanced_filter_has_a_linked_summary_near_search(self):
+        response = self.client.get('/players/', {'season': 2026, 'min_height': 80, 'max_height': 70})
+        self.assertEqual(response.status_code, 400)
+        soup = BeautifulSoup(response.content, 'html.parser')
+        summary = soup.select_one('[data-error-summary]')
+        self.assertEqual(summary['role'], 'alert')
+        self.assertEqual(summary['tabindex'], '-1')
+        self.assertTrue(summary.select_one('a[href="#id_max_height"]'))
+        self.assertTrue(soup.select_one('details.catalog-advanced[open]'))
+
     def test_conference_directory_counts_programs_and_season_players(self):
         response = self.client.get('/explore/conferences/?season=2026')
         rows = {row['conference'].pk: row for row in response.context['page']}

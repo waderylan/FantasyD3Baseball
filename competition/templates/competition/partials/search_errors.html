@@ -1,0 +1,6 @@
+{% if form.errors %}
+<div class="error-summary" role="alert" aria-labelledby="search-errors-title" tabindex="-1" data-error-summary>
+  <h2 id="search-errors-title">Check the search filters</h2>
+  <ul>{% for field in form %}{% for error in field.errors %}<li>{% if field.is_hidden %}{{ field.label }}: {{ error }}{% else %}<a href="#{{ field.id_for_label }}">{{ field.label }}: {{ error }}</a>{% endif %}</li>{% endfor %}{% endfor %}{% for error in form.non_field_errors %}<li>{{ error }}</li>{% endfor %}</ul>
+</div>
+{% endif %}
