@@ -183,11 +183,14 @@ def check_run(run, date):
     for key in prior.keys() - snapshots.keys():
         fail('historical_snapshot_removed', week_id=int(key))
     day = run.days.filter(date=date).first()
-    source = day.source_summary if day and day.source_summary else run.source_summary
-    if source.get('status') == 'failed' or any(error.get('kind') in ('application', 'invariant') for error in source.get('errors', []) if isinstance(error, dict)):
-        fail('source_application_or_invariant_failure', date=date.isoformat(), source_summary=source)
-    if source.get('partial') or source.get('errors') or source.get('failed') or source.get('status') in ('partial', 'failed'):
-        gaps.append({'date': date.isoformat(), 'source_summary': source})
+    sources = [('bootstrap', {key: value for key, value in run.source_summary.items() if key != 'last_day'})]
+    if day and day.source_summary:
+        sources.append(('day', day.source_summary))
+    for phase, source in sources:
+        if source.get('status') == 'failed' or any(error.get('kind') in ('application', 'invariant') for error in source.get('errors', []) if isinstance(error, dict)):
+            fail('source_application_or_invariant_failure', phase=phase, date=date.isoformat(), source_summary=source)
+        if source.get('partial') or source.get('errors') or source.get('failed') or source.get('status') in ('partial', 'failed'):
+            gaps.append({'phase': phase, 'date': date.isoformat(), 'source_summary': source})
     return {'ok': not failures, 'status': 'failed' if failures else 'passed', 'failures': failures,
         'source_gaps': gaps, 'standings': summaries, 'frozen_snapshots': snapshots,
         'counts': {'leagues': len(leagues), 'games': RealGame.objects.count(),

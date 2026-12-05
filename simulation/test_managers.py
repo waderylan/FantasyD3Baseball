@@ -69,6 +69,8 @@ class ManagerHTTPTests(TestCase):
         self.assertEqual(Draft.objects.filter(status='complete').count(), 4)
         self.assertEqual(RosterEntry.objects.filter(released_at__isnull=True).count(), 32)
         self.assertEqual(ActionEvent.objects.filter(kind='expected_denials', result__expected_denial=True).count(), 4)
+        from competition.playoff_models import PlayoffConfig
+        self.assertEqual(PlayoffConfig.objects.filter(size=2).count(), 4)
         for event in ActionEvent.objects.filter(kind='draft_pick'):
             if event.result.get('team_id') and event.payload['pick'] % 3:
                 self.assertEqual(event.actor_id, RosterEntry.objects.get(team_id=event.result['team_id'],
@@ -120,4 +122,39 @@ class ManagerHTTPTests(TestCase):
         self.assertEqual(len(claims), 2)
         self.assertTrue(all(claim.player.position == claim.drop_player.position for claim in claims))
         self.assertEqual(claims[0].player_id, claims[1].player_id)
+
+    def test_postseason_creates_before_evening_lock_and_does_not_resolve_tied_scores(self):
+        self.bootstrap()
+        with clock.bind(self.run.current_at):
+            managers.before_day(self.run, self.run.start_date)
+            managers.after_day(self.run, self.run.start_date)
+        from competition.playoff_models import PlayoffConfig, PlayoffMatch, PlayoffTournament
+        from league.models import HittingGameLog, RealGame
+        config = PlayoffConfig.objects.order_by('pk').first()
+        league = config.league
+        team = league.teams.order_by('pk').first()
+        player = team.roster.filter(released_at__isnull=True).exclude(slot_type='BN').first().player
+        other_school = RealTeam.objects.filter(sport=league.sport).exclude(pk=player.real_team_id).first()
+        # Test-only raw source fixture breaks the regular-season seeding tie.
+        game = RealGame.objects.create(date=config.regular_end.start_date, home_team=player.real_team,
+                                       away_team=other_school)
+        HittingGameLog.objects.create(player=player, game=game, ab=1, hits=1, hr=1)
+        date = config.regular_end.end_date + dt.timedelta(days=1)
+        from django.utils import timezone
+        self.run.current_at = timezone.make_aware(dt.datetime.combine(date, dt.time(0)))
+        with clock.bind(self.run.current_at):
+            managers._active_day(self.run, league, managers._users(self.run), date, 'before')
+        tournament = PlayoffTournament.objects.get(league=league)
+        self.assertFalse(tournament.rounds.first().week.locked_at)
+        from competition.services import freeze_week
+        due = tournament.rounds.first().week
+        self.run.current_at = dt.datetime.combine(due.end_date + dt.timedelta(days=1), dt.time(23), tzinfo=dt.timezone.utc)
+        with clock.bind(self.run.current_at):
+            freeze_week(due)
+            managers._active_day(self.run, league, managers._users(self.run), self.run.current_at.date(), 'after')
+        match = PlayoffMatch.objects.get(round__tournament=tournament)
+        self.assertEqual(match.state, 'tied')
+        self.assertIsNone(match.winner_id)
+        tournament.refresh_from_db()
+        self.assertIsNone(tournament.champion_id)
 

@@ -185,6 +185,17 @@ def bootstrap_managers(run):
                                  {'timeout_seconds': 15})
                 if response.status_code != 302:
                     raise AssertionError('Draft clock configuration failed.')
+                last = league.weeks.order_by('-number').first()
+                size = max(value for value in (2, 4, 6, 8) if value <= count)
+                playoff_start = last.end_date + dt.timedelta(days=1)
+                if (playoff_start + dt.timedelta(days=7 * (size - 1).bit_length() - 1)).year == run.season:
+                    response = _post(_client(run, 0), reverse('competition:playoffs', args=[league.pk]),
+                        {'action': 'configure', 'config-size': size, 'config-regular_end': last.pk,
+                         'config-start_date': playoff_start.isoformat(), 'config-tiebreaker_1': 'points_for',
+                         'config-tiebreaker_2': 'head_to_head',
+                         'config-reason': 'Schedule postseason using completed regular-season records and frozen weekly scores.'})
+                    if response.status_code != 302:
+                        raise AssertionError('Commissioner playoff configuration failed.')
                 return {'http_status': response.status_code, 'weeks': league.weeks.count(), 'first_week': first.isoformat()}
             _event(run, f'bootstrap:configure:{league.pk}', configure, date=run.start_date,
                    phase='bootstrap', kind='commissioner_configure', actor=actors[0], league=league)
@@ -321,6 +332,23 @@ def _active_day(run, league, actors, date, phase):
         results.append(value)
         return value
 
+    from competition.playoff_models import PlayoffConfig, PlayoffTournament
+    config = PlayoffConfig.objects.filter(league=league).select_related('regular_end').first()
+    tournament_exists = PlayoffTournament.objects.filter(league=league, season=run.season).exists()
+    if config and config.regular_end.end_date < date and ((phase == 'before' and not tournament_exists) or (phase == 'after' and tournament_exists)):
+        def postseason():
+            action = 'process' if tournament_exists else 'generate'
+            response = _post(_client(run, 0), reverse('competition:playoffs', args=[league.pk]),
+                {'action': action, f'{action}-reason': 'Apply completed regular-season records and frozen source-derived weekly points.'})
+            tournament = PlayoffTournament.objects.filter(league=league, season=run.season).first()
+            if tournament is None:
+                # Tied seeds require commissioner judgment, never a PK sort.
+                return {'deferred': True, 'reason': 'Automatic seeding needs commissioner review.', 'http_status': response.status_code}
+            tied = list(tournament.rounds.filter(matches__state='tied').values_list('matches__pk', flat=True))
+            return {'tournament_id': tournament.pk, 'champion_id': tournament.champion_id,
+                    'unresolved_tie_match_ids': tied, 'http_status': response.status_code}
+        record('playoffs', postseason, who=actors[0])
+
     if phase == 'before' and offset % 7 == 1:
         def open_waivers():
             # The simulation timezone may be west of UTC; 18:00 local is always
@@ -377,7 +405,9 @@ def _active_day(run, league, actors, date, phase):
                     for page in ('overview', 'players', 'standings', 'games', 'inbox', 'trade_block')}
         if any(status != 200 for status in statuses.values()):
             raise AssertionError(f'Member page failed: {statuses}')
-        _post(client, reverse('competition:read_notifications', args=[league.pk]), {})
+        response = _post(client, reverse('competition:read_notifications', args=[league.pk]), {})
+        if response.status_code != 302:
+            raise AssertionError('Notification mark-read form failed.')
         return {'pages': statuses, 'notifications_read': True}
     record('member_reads', browse)
 
@@ -477,6 +507,13 @@ def _active_day(run, league, actors, date, phase):
         record('commissioner_roster_lock', lock_check, who=actors[0])
 
     if offset % 7 == 0:
+        def preferences():
+            response = _post(_client(run, manager_number), reverse('competition:inbox', args=[league.pk]),
+                {'action': 'preferences', 'draft': 'on', 'trade': 'on', 'lineup': 'on', 'announcement': 'on'})
+            if response.status_code != 302:
+                raise AssertionError('Notification preferences form failed.')
+            return {'http_status': response.status_code}
+        record('notification_preferences', preferences)
         def boundaries():
             outsider = _client(run, len(actors) - 1)
             # Both public and private competition details remain member-only.
