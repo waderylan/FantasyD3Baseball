@@ -317,7 +317,7 @@ def after_day(run, date):
 
 def _active_day(run, league, actors, date, phase):
     """Use deterministic, current-roster choices, never future performance."""
-    from competition.waiver_models import WaiverClaim, WaiverRound
+    from competition.waiver_models import WaiverAccount, WaiverClaim, WaiverRound
     teams = list(league.teams.order_by('pk'))
     offset = (date - run.start_date).days
     number = offset % len(teams)
@@ -374,12 +374,15 @@ def _active_day(run, league, actors, date, phase):
                     player, drop = pair if pair else (None, None)
                     if player is None:
                         return {'deferred': True, 'reason': 'No position-compatible verified waiver pickup/drop pair.'}
+                    account = WaiverAccount.objects.get(league=league, team=candidate_team)
+                    round_mode = WaiverRound.objects.get(pk=opened['round_id'], league=league).mode
+                    bid = min(1 + owner_number, account.remaining) if round_mode == 'faab' else 0
                     response = _post(_client(run, owner_number), reverse('competition:waiver_submit', args=[league.pk]),
-                        {'player_id': player.pk, 'bid': 1 + owner_number, 'drop_player': drop.player_id if drop else ''})
+                        {'player_id': player.pk, 'bid': bid, 'drop_player': drop.player_id if drop else ''})
                     item = WaiverClaim.objects.filter(round_id=opened['round_id'], team=candidate_team, player=player).first()
                     if item is None:
                         raise AssertionError('Normal waiver claim form did not create a claim.')
-                    return {'claim_id': item.pk, 'player_id': player.pk, 'http_status': response.status_code}
+                    return {'claim_id': item.pk, 'player_id': player.pk, 'bid': item.bid, 'http_status': response.status_code}
                 record('waiver_claim', claim, who=actors[owner_number], suffix=f':{candidate_team.pk}')
     if phase != 'after':
         return results

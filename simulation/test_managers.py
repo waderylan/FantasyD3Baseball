@@ -134,6 +134,31 @@ class ManagerHTTPTests(TestCase):
         self.assertTrue(all(claim.player.position == claim.drop_player.position for claim in claims))
         self.assertEqual(claims[0].player_id, claims[1].player_id)
 
+    def test_late_season_claim_respects_exhausted_faab_budget(self):
+        self.bootstrap()
+        with clock.bind(self.run.current_at):
+            managers.before_day(self.run, self.run.start_date)
+            managers.after_day(self.run, self.run.start_date)
+        from django.core.management import call_command
+        from django.utils import timezone
+        from io import StringIO
+        from competition.waiver_models import WaiverAccount, WaiverClaim
+        first = self.run.start_date + dt.timedelta(days=1)
+        with clock.bind(timezone.make_aware(dt.datetime.combine(first, dt.time(9)))):
+            managers.before_day(self.run, first)
+        with clock.bind(timezone.make_aware(dt.datetime.combine(first, dt.time(23, 59)))):
+            call_command('run_league_jobs', iterations=1, interval=1, stdout=StringIO())
+        # Test fixture models the balances after a season of successful bids.
+        # The live manager must read balances and never reset or modify them.
+        WaiverAccount.objects.update(remaining=0)
+        later = first + dt.timedelta(days=7)
+        with clock.bind(timezone.make_aware(dt.datetime.combine(later, dt.time(9)))):
+            managers.before_day(self.run, later)
+        newest = WaiverClaim.objects.filter(round__created_at__date=later)
+        self.assertEqual(newest.count(), 8)
+        self.assertEqual(set(newest.values_list('bid', flat=True)), {0})
+        self.assertEqual(set(WaiverAccount.objects.values_list('remaining', flat=True)), {0})
+
     def test_postseason_creates_before_evening_lock_and_does_not_resolve_tied_scores(self):
         self.bootstrap()
         with clock.bind(self.run.current_at):
