@@ -5,7 +5,7 @@ Signed-in users can open `/players/` to search the shared college roster catalog
 ## Published roster fields
 
 - `Player` holds the athlete's name, school, sport through the school, season, class, fantasy position, official source identity, and portrait URL.
-- `PlayerProfile` adds optional height in inches, weight in pounds, hometown, the school's detailed position, and a plain-text biography. Height and weight support two decimal places. Missing fields remain empty.
+- `PlayerProfile` adds optional height in inches, weight in pounds, hometown, high school, the school's detailed position, and a plain-text biography. Height and weight support two decimal places. Missing fields remain empty. Explicit high-school labels remain separate from previous-college fields.
 - Each field retains its published raw value, requested season, official source URL, response SHA-256, and available retrieval timestamp. A captured response keeps its capture time when parsed again. Parsing unrecorded bytes does not establish an HTTP retrieval time.
 - Imports match validated roster identities. Wrong-season biographies, conflicting identities, staff records, and unverified school hosts cannot supply profile details. Invalid individual measurements appear as warnings and remain empty; the import retains other valid fields.
 - An omitted field preserves a previously imported value and its evidence. Applying a program's metadata is atomic. Player IDs, fantasy ownership, and historical lineups remain unchanged.
@@ -30,7 +30,9 @@ Review the preview and use the same scope for application. Repeat `--conference`
 
 Add `--include-bios` to fetch athlete biographies. `--bio-limit 2` limits biography requests to two athletes per program while retaining the full selected roster's list metadata. Reports count unrequested biographies. Omit that limit to request all selected biographies. Keep the same biography options when applying a reviewed preview.
 
-The signed-in catalog filters names, season, sport, conference, school, position, class, hometown, biography text, and numeric height/weight ranges. Height filters use inches; weight filters use pounds. The profile displays height in feet and inches. Biographies longer than 600 characters expand on request so game statistics remain near the roster details.
+The signed-in catalog filters names, season, sport, conference, school, position, class, hometown, high school, biography text, and numeric height/weight ranges. Height filters use inches; weight filters use pounds. The profile displays height in feet and inches. Biographies longer than 600 characters expand on request so game statistics remain near the roster details.
+
+School buttons open the player's real team for the same season and sport. The team page contains its roster, schedule, and aggregate/per-player imported statistics. Opponent and box-score buttons connect these pages; game-date buttons on player profiles open the imported game. Hometown, high-school, and conference buttons return matching players in the same season and sport.
 
 ## Imported game statistics
 

@@ -6,7 +6,7 @@
 .catalog-search-row input, .catalog-search-row select, .catalog-advanced-fields select { width: 100%; max-width: none; }
 .catalog-search-actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-3); }
 .catalog-advanced { margin-top: var(--space-3); }
-.catalog-advanced > summary { width: fit-content; min-height: var(--control-height); padding: var(--space-2) var(--space-1); list-style-position: inside; }
+.catalog-advanced > summary { width: fit-content; min-height: var(--control-height); list-style-position: inside; }
 .catalog-advanced-fields { display: grid; grid-template-columns: 1fr 1fr minmax(8rem, .5fr); gap: var(--space-3); padding-block: var(--space-3); }
 .catalog-advanced-fields .catalog-range { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
 .catalog-range input { max-width: none; }
