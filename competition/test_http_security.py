@@ -208,8 +208,8 @@ class HttpSecurityTests(TestCase):
         LoginThrottle.objects.update(window_started=timezone.now() - datetime.timedelta(minutes=16))
         self.assertTrue(reserve_attempt('owner', '192.0.2.123'))
 
-    def test_unscoped_team_and_legacy_demo_routes_are_unreachable(self):
+    def test_legacy_unscoped_fantasy_routes_are_unreachable(self):
         self.client.force_login(self.owner)
-        for path in ('/demo/start/', '/demo/team/1/', '/players/', '/commissioner/', '/settings/'):
+        for path in ('/demo/start/', '/demo/team/1/', '/commissioner/', '/settings/'):
             with self.subTest(path=path):
                 self.assertEqual(self.client.get(path).status_code, 404)

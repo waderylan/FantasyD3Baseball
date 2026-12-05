@@ -1,0 +1,42 @@
+{% load ui_navigation %}{% url 'demo:landing' as demo_landing_url %}
+<header class="app-masthead">
+  <div class="site-width masthead-inner">
+    <a class="app-brand" href="{% url 'competition:landing' %}">Fantasy D3<span>Baseball / Softball</span></a>
+    <nav class="global-links" aria-label="Main navigation">
+      {% if user.is_authenticated and not demo_mode and not request.demo_mode %}
+      <a href="{% url 'competition:leagues' %}"{% nav_current 'leagues' 'league_create' %}>My leagues</a>
+      <a href="{% url 'competition:player_catalog' %}"{% nav_current 'player_catalog' %}>Players</a>
+      {% endif %}
+      <a href="{% url 'competition:public_leagues' %}"{% nav_current 'public_leagues' 'public_join' %}>Public leagues</a>
+      {% if not user.is_authenticated or demo_mode or request.demo_mode %}
+        {% if not request.simulation_run %}<a href="{{ demo_landing_url|default:'/demo/' }}"{% nav_current 'demo:landing' %}>Demo</a>{% endif %}
+        <a href="{% url 'competition:coverage' %}"{% nav_current 'coverage' %}>Coverage</a>
+      {% endif %}
+      {% if request.simulation_run %}<a href="{% url 'simulation:dashboard' %}"{% nav_current 'dashboard' 'day' %}>Simulator</a>{% endif %}
+    </nav>
+    <div class="masthead-actions">
+      {% if user.is_authenticated and not demo_mode and not request.demo_mode %}
+      <details class="nav-disclosure account-menu" data-menu>
+        <summary>{{ user.username }}<span class="sr-only"> account</span></summary>
+        <div class="nav-menu">
+          <a href="{% url 'competition:leagues' %}">My leagues</a>
+          <a href="{% url 'competition:coverage' %}">Data coverage</a>
+          {% if user.is_superuser and user.is_staff %}
+          <hr><a href="{% url 'competition:site_console' %}">Site administration</a>
+          <a href="/admin/">Source catalog and accounts</a>
+          <a href="{% url 'competition:catalog_issue_queue' %}">Source issue queue</a>
+          {% endif %}
+          <hr><button type="button" data-theme-toggle>Use dark mode</button>
+          <a href="{% url 'competition:password' %}">Change password</a>
+          <form action="{% url 'competition:logout' %}" method="post">{% csrf_token %}<button type="submit">Log out</button></form>
+        </div>
+      </details>
+      {% else %}
+      <details class="nav-disclosure" data-menu>
+        <summary>Display</summary><div class="nav-menu"><button type="button" data-theme-toggle>Use dark mode</button></div>
+      </details>
+      <a href="{% url 'competition:login' %}">Sign in</a>
+      {% endif %}
+    </div>
+  </div>
+</header>

@@ -42,7 +42,7 @@ class PublicDemoTests(TestCase):
         self.assertNotIn('_auth_user_id', self.client.session)
         self.assertEqual(Team.objects.count(), before)
         response = self.client.get(self.url('overview'))
-        self.assertContains(response, 'DEMO')
+        self.assertContains(response, 'Read-only demo')
         self.assertEqual(response.context['my_team'].pk, self.team.pk)
 
     def test_all_member_read_pages_are_public_and_hide_login_names(self):

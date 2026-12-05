@@ -1,14 +1,13 @@
-<aside class="message" aria-label="Demo controls">
-  <strong>DEMO · Read-only · Sample data</strong>
-  <p>Fictional teams and statistics for the {{ league.season }} {{ league.get_sport_display|lower }} season.</p>
+<aside class="demo-notice" aria-label="Demo controls">
+  <div><strong>Read-only demo</strong><small>Fictional teams and statistics for {{ league.season }} {{ league.get_sport_display|lower }}.</small></div>
   <form action="{% url 'demo:switch' %}" method="post">
     {% csrf_token %}<input type="hidden" name="league_id" value="{{ league.pk }}">
-    <label for="demo-view-team">Viewing team</label>
+    <label for="demo-view-team">Team</label>
     <select id="demo-view-team" name="team_id">
       {% for team in demo_teams %}<option value="{{ team.pk }}"{% if team.pk == my_team.pk %} selected{% endif %}>{{ team.name }}</option>{% endfor %}
     </select>
     <button type="submit">Switch team</button>
   </form>
-  <a href="{% url 'demo:landing' %}">Choose baseball or softball</a>
-  <form action="{% url 'demo:exit' %}" method="post">{% csrf_token %}<button type="submit">Exit demo</button></form>
+  <a href="{% url 'demo:landing' %}">Choose a sport</a>
+  <form class="demo-exit" action="{% url 'demo:exit' %}" method="post">{% csrf_token %}<button class="secondary" type="submit">Exit demo</button></form>
 </aside>

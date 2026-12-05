@@ -1,58 +1,35 @@
-{% load static %}
-<!doctype html>
+{% load static %}<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="same-origin">
+  <meta name="theme-color" content="#173254">
   <title>{% block title %}Fantasy D3 Baseball/Softball{% endblock %}</title>
+  <meta name="description" content="Fantasy leagues for Division III baseball and softball. Create a league, invite friends, and draft your team.">
+  <script src="{% static 'competition/theme.js' %}"></script>
+  <link rel="stylesheet" href="{% static 'competition/theme.css' %}">
   <link rel="stylesheet" href="{% static 'competition/app.css' %}">
+  <link rel="stylesheet" href="{% static 'competition/landing.css' %}">
   <link rel="stylesheet" href="{% static 'competition/media.css' %}">
+  {% if league %}<link rel="stylesheet" href="{% static 'competition/league.css' %}">{% endif %}
   {% if request.simulation_run %}<link rel="stylesheet" href="{% static 'simulation/simulator.css' %}">{% endif %}
+  {% block head %}{% endblock %}
 </head>
 <body>
-<a class="skip" href="#content">Skip to content</a>
-{% if user.is_authenticated or demo_mode %}
-<button class="nav-toggle" type="button" aria-controls="navigation" aria-expanded="false">Menu</button>
-<nav class="sidebar" id="navigation" aria-label="Main navigation">
-  <a class="brand" href="{% url 'competition:leagues' %}">Fantasy D3</a>
-  {% if league %}
-  <div class="league-name">{{ league.name }}<small>{{ league.season }} {{ league.get_sport_display }}</small></div>
-  <a href="{% url 'competition:overview' league.id %}">Overview</a>
-  {% if my_team %}<a href="{% url 'competition:roster' league.id my_team.id %}">My roster</a>{% endif %}
-  <a href="{% url 'competition:players' league.id %}">Players</a>
-  {% if features.waivers %}<a href="{% url 'competition:waivers' league.id %}">Waivers</a>{% endif %}
-  {% if features.coaches %}<a href="{% url 'competition:coaches' league.id %}">Coaching staff</a>{% endif %}
-  <a href="{% url 'competition:draft' league.id %}">Draft</a>
-  {% if not demo_mode %}{% if features.watchlist or features.draft_queue %}<a href="{% url 'competition:preparation' league.id %}">Watchlist &amp; draft queue</a>{% endif %}{% endif %}
-  <a href="{% url 'competition:schedule' league.id %}">Fantasy schedule</a>
-  <a href="{% url 'competition:standings' league.id %}">Standings</a>
-  {% if features.playoffs %}<a href="{% url 'competition:playoffs' league.id %}">Playoffs</a>{% endif %}
-  <a href="{% url 'competition:games' league.id %}">College games</a>
-  <a href="{% url 'competition:trades' league.id %}">Trades</a>
-  {% if features.trade_block and features.trades %}<a href="{% url 'competition:trade_block' league.id %}">Trade block</a>{% endif %}
-  {% if features.notifications %}<a href="{% url 'competition:inbox' league.id %}">Inbox{% if unread_notifications %} ({{ unread_notifications }}){% endif %}</a>{% endif %}
-  <a href="{% url 'competition:disputes' league.id %}">Stat disputes</a>
-  {% if not demo_mode %}<a href="{% url 'competition:catalog_issues' league.id %}">Data issues</a>{% endif %}
-  <a href="{% url 'competition:activity' league.id %}">Activity</a>
-  {% if is_commissioner %}<a class="commissioner" href="{% url 'competition:settings' league.id %}">Commissioner</a>{% endif %}
-  {% endif %}
-  <div class="nav-bottom">{% if not demo_mode %}<a href="{% url 'competition:leagues' %}">My leagues</a><a href="{% url 'competition:player_catalog' %}">All players</a><a href="{% url 'competition:public_leagues' %}">Public leagues</a><span>{{ user.username }}</span>
-  {% if user.is_superuser and user.is_staff %}<a href="{% url 'competition:site_console' %}">Site administration</a><a href="{% url 'competition:catalog_issue_queue' %}">Source issue queue</a>{% endif %}
-  {% if league and my_team %}<a href="{% url 'competition:team_settings' league.id %}">Team settings</a>{% endif %}
-  <a href="{% url 'competition:password' %}">Change password</a>
-  <form action="{% url 'competition:logout' %}" method="post">{% csrf_token %}<button class="nav-logout">Log out</button></form>{% else %}<a href="{% url 'demo:landing' %}">Demo leagues</a>{% endif %}</div>
-</nav>
-{% endif %}
-<main id="content" class="{% if not user.is_authenticated and not demo_mode %}anonymous{% endif %}">
-  {% if request.simulation_run %}<aside class="simulation-banner">Simulation date: {{ request.simulation_current_at|date:'M j, Y g:i a T' }} <a href="{% url 'simulation:dashboard' %}">Season simulator</a></aside>{% endif %}
-  {% if demo_mode and league %}{% include 'competition/demo/banner.html' %}{% endif %}
-  {% if inspection_mode %}<aside class="message">Site administrator inspection. <a href="{% url 'competition:site_league' league.id %}">League controls</a></aside>{% endif %}
-  {% for message in messages %}<div class="message {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
-  {% block content %}{% endblock %}
-</main>
-<script src="{% static 'competition/app.js' %}" defer></script>
-<script src="{% static 'competition/media.js' %}" defer></script>
-{% block scripts %}{% endblock %}
+  <a class="skip" href="#content">Skip to content</a>
+  {% include 'competition/partials/header.html' %}
+  {% if league %}{% include 'competition/partials/league_navigation.html' %}{% endif %}
+  <main id="content" class="site-main {% block main_class %}page-layout{% endblock %}{% if league %} league-page{% endif %}">
+    {% if request.simulation_run %}<aside class="simulation-banner"><span>Simulation date: {{ request.simulation_current_at|date:'M j, Y g:i a T' }}</span><a href="{% url 'simulation:dashboard' %}">Season simulator</a></aside>{% endif %}
+    {% if demo_mode and league %}{% include 'competition/demo/banner.html' %}{% endif %}
+    {% if inspection_mode %}<aside class="message">Site administrator inspection. <a href="{% url 'competition:site_league' league.id %}">League controls</a></aside>{% endif %}
+    {% for message in messages %}<div class="message {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+  {% include 'competition/partials/footer.html' %}
+  <script src="{% static 'competition/app.js' %}" defer></script>
+  <script src="{% static 'competition/media.js' %}" defer></script>
+  {% block scripts %}{% endblock %}
 </body>
 </html>

@@ -56,7 +56,7 @@ ROOT_URLCONF = 'fantasy_baseball.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / 'competition' / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [

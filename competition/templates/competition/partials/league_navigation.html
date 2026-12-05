@@ -1,0 +1,38 @@
+{% load ui_navigation %}
+<section class="league-context" aria-label="Current league">
+  <div class="site-width">
+    <div class="league-context-heading">
+      <div><p class="league-context-title">{{ league.name }}</p><div class="league-context-facts"><span>{{ league.season }} {{ league.get_sport_display }}</span>{% if my_team %}<span>{{ my_team.name }}</span>{% endif %}{% if demo_mode %}<span>Read-only demo</span>{% endif %}</div></div>
+      {% if is_commissioner %}<a href="{% url 'competition:settings' league.id %}"{% nav_current 'settings' 'controls' 'manage_teams' %}>Commissioner</a>{% endif %}
+    </div>
+    <div class="league-navigation">
+      <nav class="league-tabs" aria-label="League navigation">
+        <a href="{% url 'competition:overview' league.id %}"{% nav_current 'overview' %}>Overview</a>
+        {% if my_team %}<a href="{% url 'competition:roster' league.id my_team.id %}"{% nav_current 'roster' %}>My roster</a>{% endif %}
+        <a href="{% url 'competition:players' league.id %}"{% nav_current 'players' 'player_detail' %}>Players</a>
+        <a href="{% url 'competition:draft' league.id %}"{% nav_current 'draft' %}>Draft</a>
+        <a href="{% url 'competition:standings' league.id %}"{% nav_current 'standings' %}>Standings</a>
+        <a href="{% url 'competition:schedule' league.id %}"{% nav_current 'schedule' 'matchup' %}>Fantasy schedule</a>
+      </nav>
+      <details class="nav-disclosure league-more" data-menu>
+        <summary>More</summary>
+        <div class="nav-menu">
+          <span class="nav-menu-heading">My team</span>
+          {% if not demo_mode and my_team %}{% if features.watchlist or features.draft_queue %}<a href="{% url 'competition:preparation' league.id %}"{% nav_current 'preparation' %}>Watchlist &amp; draft queue</a>{% endif %}{% endif %}
+          {% if features.waivers %}<a href="{% url 'competition:waivers' league.id %}"{% nav_current 'waivers' %}>Waivers</a>{% endif %}
+          <a href="{% url 'competition:trades' league.id %}"{% nav_current 'trades' %}>Trades</a>
+          {% if features.trade_block and features.trades %}<a href="{% url 'competition:trade_block' league.id %}"{% nav_current 'trade_block' %}>Trade block</a>{% endif %}
+          {% if features.notifications and my_team %}<a href="{% url 'competition:inbox' league.id %}"{% nav_current 'inbox' %}>Inbox{% if unread_notifications %} ({{ unread_notifications }}){% endif %}</a>{% endif %}
+          {% if not demo_mode and my_team %}<a href="{% url 'competition:team_settings' league.id %}"{% nav_current 'team_settings' %}>Team settings</a>{% endif %}
+          <hr><span class="nav-menu-heading">League</span>
+          {% if features.coaches %}<a href="{% url 'competition:coaches' league.id %}"{% nav_current 'coaches' %}>Coaching staff</a>{% endif %}
+          <a href="{% url 'competition:games' league.id %}"{% nav_current 'games' %}>College games</a>
+          {% if features.playoffs %}<a href="{% url 'competition:playoffs' league.id %}"{% nav_current 'playoffs' %}>Playoffs</a>{% endif %}
+          <a href="{% url 'competition:disputes' league.id %}"{% nav_current 'disputes' %}>Stat disputes</a>
+          {% if not demo_mode %}<a href="{% url 'competition:catalog_issues' league.id %}"{% nav_current 'catalog_issues' %}>Data issues</a>{% endif %}
+          <a href="{% url 'competition:activity' league.id %}"{% nav_current 'activity' %}>Activity</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>

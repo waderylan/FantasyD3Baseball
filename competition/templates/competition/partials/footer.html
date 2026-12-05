@@ -1,0 +1,1 @@
+{% url 'demo:landing' as demo_landing_url %}<footer class="site-footer"><div class="site-width footer-inner"><p>Fantasy D3 Baseball / Softball</p><nav aria-label="Footer"><a href="{% url 'competition:coverage' %}">Data coverage</a>{% if not request.simulation_run %}<a href="{{ demo_landing_url|default:'/demo/' }}">Demo leagues</a>{% endif %}</nav></div></footer>
