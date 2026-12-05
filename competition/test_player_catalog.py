@@ -131,6 +131,17 @@ class SignedInPlayerCatalogTests(TestCase):
         self.assertEqual(self.client.post('/players/', {'first_name': 'Changed'}).status_code, 405)
         self.assertEqual(before, list(Player.objects.order_by('pk').values()))
 
+    def test_extreme_numeric_input_returns_validation_or_safe_pagination(self):
+        self.signin()
+        for field in ('school', 'season'):
+            with self.subTest(field=field):
+                response = self.client.get('/players/', {field: '9' * 5000})
+                self.assertEqual(response.status_code, 400)
+                self.assertEqual(self.ids(response), set())
+        response = self.client.get('/players/', {'page': '9' * 5000})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(self.ids(response), {self.nadia.pk, self.alice.pk})
+
     def test_selected_demo_redirects_to_its_own_player_universe(self):
         self.signin()
         demo = League.objects.create(name='Fictional demo', commissioner=self.viewer, season=2026)
