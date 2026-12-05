@@ -64,7 +64,8 @@ th a, th a:link, th a:visited { color: var(--blue); }
 #content input:not([type="checkbox"]):not([type="radio"]), #content select, #content button, #content textarea { min-height: var(--control-height); font: inherit; border-radius: var(--radius); }
 #content input[type="checkbox"], #content input[type="radio"] { accent-color: var(--button-bg); }
 input, textarea, select, .form-row { color: var(--text); }
-input, textarea, select { background: var(--surface); border-color: var(--border); }
+input, textarea, select { background: var(--surface); border-color: var(--control-border, var(--border)); }
+#content input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]), #content select, #content textarea { border-color: var(--control-border, var(--border)); }
 .object-tools a, .object-tools a:link, .object-tools a:visited { min-height: var(--control-height); display: inline-flex; align-items: center; border-radius: var(--radius); background-color: var(--button-bg); color: var(--button-fg); font-family: var(--font-sans); letter-spacing: normal; text-transform: none; }
 .object-tools a:hover { background-color: var(--button-hover-bg); }
 #content a.deletelink, #content a.deletelink:link, #content a.deletelink:visited,
