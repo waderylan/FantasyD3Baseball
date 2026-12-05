@@ -62,6 +62,17 @@ class ManagerHTTPTests(TestCase):
             self.assertEqual(count, 4)
             managers.before_day(self.run, self.run.start_date)
             self.assertEqual(DraftPick.objects.count(), count)
+        from django.core.management import call_command
+        from io import StringIO
+        self.run.current_at += dt.timedelta(seconds=16)
+        with clock.bind(self.run.current_at):
+            output = StringIO()
+            call_command('run_league_jobs', iterations=1, interval=1, stdout=output)
+            self.assertIn('4 timer picks', output.getvalue())
+            self.assertEqual(DraftPick.objects.count(), 8)
+            # A resumed morning phase must not pick again after timer advancement.
+            managers.before_day(self.run, self.run.start_date)
+            self.assertEqual(DraftPick.objects.count(), 8)
             managers.after_day(self.run, self.run.start_date)
             events = ActionEvent.objects.count()
             managers.after_day(self.run, self.run.start_date)
