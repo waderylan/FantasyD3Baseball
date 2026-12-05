@@ -32,7 +32,7 @@ Add `--include-bios` to fetch athlete biographies. `--bio-limit 2` limits biogra
 
 The signed-in catalog filters names, season, sport, conference, school, position, class, hometown, high school, biography text, and numeric height/weight ranges. Height filters use inches; weight filters use pounds. The profile displays height in feet and inches. Biographies longer than 600 characters expand on request so game statistics remain near the roster details.
 
-School links open the player's real team for the same season and sport. The team page contains its roster, schedule, and aggregate/per-player imported statistics. Opponent and box-score links connect these pages; game dates on player profiles open the imported game. Hometown, high-school, and conference links return matching players in the same season and sport.
+School links open the player's real team for the same season and sport. The team page contains its roster, schedule, and aggregate/per-player imported statistics. Opponent and box-score links connect these pages; game dates on player profiles open the imported game. Hometown and high-school links return matching players in the same season and sport. Conference links open the season's program directory and player pool.
 
 ## Imported game statistics
 

@@ -5,7 +5,7 @@
 <section class="wrap player-catalog college-record" aria-labelledby="college-team-title">
   <p class="profile-back"><a href="{% url 'competition:player_catalog' %}{% if season %}?season={{ season }}&amp;sport={{ school.sport }}{% endif %}">Back to players</a></p>
   <div class="college-record-header">
-    {% if school %}<header class="page-heading"><div><h1 id="college-team-title">{% include 'competition/partials/team_identity.html' with team=school large=True %}</h1><p class="page-subtitle">{{ season }} {{ school.get_sport_display|lower }} roster in {{ school_membership.conference.name }}</p></div></header>{% else %}<h1 id="college-team-title">College roster</h1>{% endif %}
+    {% if school %}<header class="page-heading"><div><h1 id="college-team-title">{% include 'competition/partials/team_identity.html' with team=school large=True %}</h1><p class="page-subtitle">{{ season }} {{ school.get_sport_display|lower }} roster in <a href="{% url 'competition:explore_conference' school_membership.conference.slug %}?season={{ season }}&amp;sport={{ school.sport }}">{{ school_membership.conference.name }}</a></p></div></header>{% else %}<h1 id="college-team-title">College roster</h1>{% endif %}
     <form method="get" class="college-season" aria-label="Choose roster season"><div>{{ season_form.season.label_tag }}{{ season_form.season }}{{ season_form.season.errors }}</div><button type="submit">View season</button></form>
   </div>
   {% if school %}

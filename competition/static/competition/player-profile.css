@@ -12,6 +12,7 @@
 .profile-facts div { min-width: 0; }
 .profile-facts dt { color: var(--muted); font-size: var(--text-sm); margin-bottom: var(--space-1); }
 .profile-facts dd { margin: 0; overflow-wrap: anywhere; }
+.profile-facts dd a { display: inline-flex; align-items: center; min-height: var(--control-height); }
 .profile-bio { max-width: 78ch; overflow-wrap: anywhere; }
 .profile-bio p { white-space: pre-line; }
 .profile-bio h2 { margin-top: 0; font-size: var(--text-lg); }

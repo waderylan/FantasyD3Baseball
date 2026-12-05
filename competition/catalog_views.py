@@ -80,7 +80,8 @@ def player_catalog(request):
             memberships = memberships.filter(conference=data['conference'])
         scope = memberships.filter(team_id=OuterRef('real_team_id'))
         players = Player.objects.filter(season=data['season']).filter(Exists(scope)).select_related('real_team', 'profile').annotate(
-            catalog_conference=Subquery(scope.values('conference__name')[:1]))
+            catalog_conference=Subquery(scope.values('conference__name')[:1]),
+            catalog_conference_slug=Subquery(scope.values('conference__slug')[:1]))
         if data['school']:
             players = players.filter(real_team=data['school'])
         if data['position']:

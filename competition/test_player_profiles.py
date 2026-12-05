@@ -37,7 +37,7 @@ class PlayerProfileTests(TestCase):
     def url(self, player=None):
         return f'/players/{(player or self.nadia).pk}/'
 
-    def test_profile_discovery_buttons_keep_the_source_season_and_sport(self):
+    def test_profile_discovery_links_keep_the_source_season_and_sport(self):
         self.profile.high_school = 'Central & North / Academy'
         self.profile.save(update_fields=['high_school'])
         PlayerProfile.objects.create(player=self.alice, hometown=self.profile.hometown,
@@ -56,6 +56,9 @@ class PlayerProfileTests(TestCase):
                           if link.get_text(strip=True) == self.b.name)
         response = self.client.get(conference['href'])
         self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.context['conference'], self.b)
+        self.assertEqual([member.team_id for member in response.context['page']], [self.baseball.pk])
+        response = self.client.get(response.context['players_url'])
         self.assertEqual([player.pk for player in response.context['page']], [self.nadia.pk])
 
     def test_game_buttons_exclude_sample_and_invalid_participant_games(self):
