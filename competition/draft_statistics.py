@@ -9,7 +9,7 @@ from . import scoring
 
 def has_statistics(line, kind):
     """Published opportunity counts can establish activity when GP is unknown."""
-    fields = ('ab', 'bb', 'hbp', 'runs', 'sb') if kind == 'hitting' else ('outs', 'so', 'bb', 'hits', 'batters_faced')
+    fields = ('ab', 'bb', 'hbp', 'runs', 'sb') if kind == 'hitting' else ('outs', 'so', 'bb', 'hits', 'batters_faced', 'win', 'loss', 'save_game')
     return bool(line.get('games') or any(line.get(field) for field in fields))
 
 
@@ -23,7 +23,7 @@ def points_for_stats(stats, league):
         ('pitching', scoring.pitching_points, ('outs', 'so', 'er', 'hits', 'bb', 'win', 'loss', 'save_game')),
     ):
         line = stats.get(kind, {})
-        if line.get('games'):
+        if has_statistics(line, kind):
             if any(line.get(field) is None for field in fields):
                 return None
             total += calculate(SimpleNamespace(**line), weights)

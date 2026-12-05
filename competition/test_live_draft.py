@@ -183,3 +183,7 @@ class LiveDraftTests(TestCase):
         self.assertIsNone(points_for_stats({}, self.league))
         self.assertIsNone(points_for_stats({'hitting': {'games': None}}, self.league))
         self.assertIsNone(points_for_stats({'hitting': {'games': 1, 'hits': 2}}, self.league))
+        self.assertIsNone(points_for_stats({'hitting': summary.hitting,
+            'pitching': {'games': None, 'outs': 3}}, self.league))
+        self.assertIsNone(points_for_stats({'hitting': summary.hitting,
+            'pitching': {'games': None, 'win': 1}}, self.league))
