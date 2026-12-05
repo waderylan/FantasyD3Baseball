@@ -2,6 +2,7 @@
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
 from django.db.models import F, Max
+from fantasy_baseball import clock
 
 from . import operations, scoring, services
 from .models import Activity, Draft, RosterEntry, SiteAudit, Team
@@ -150,9 +151,15 @@ def autopick_candidates(league, team):
     queue_ids = []
     if feature_enabled(league, 'draft_queue'):
         queue_ids = list(DraftQueueItem.objects.filter(team=team, team__league=league, player_id__in=candidates).values_list('player_id', flat=True))
-    totals = scoring.player_point_totals(available, league)
-    fallback = sorted(available, key=lambda player: (-totals[player.pk], player.last_name.casefold(), player.first_name.casefold(), player.pk))
+    totals = scoring.player_point_totals(available, league, end_date=clock.localdate())
+    from league.careers import previous_season_statistics
+    from .draft_statistics import points_for_stats
+    previous = previous_season_statistics(available)
+    historical = {player.pk: points_for_stats(previous.get(player.pk, {}), league) for player in available}
+    fallback = sorted(available, key=lambda player: (-totals[player.pk],
+        historical[player.pk] is None, -(historical[player.pk] or 0),
+        player.last_name.casefold(), player.first_name.casefold(), player.pk))
     ordered = [(candidates[pk], 'private queue') for pk in queue_ids]
     queued_ids = set(queue_ids)
-    ordered.extend((player, 'recorded season points, then name') for player in fallback if player.pk not in queued_ids)
+    ordered.extend((player, 'recorded season points, verified prior-season points, then name') for player in fallback if player.pk not in queued_ids)
     return ordered

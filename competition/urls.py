@@ -4,6 +4,7 @@ from django.urls import path
 from . import views
 from .auth import AccountLoginView
 from . import management_views as management
+from . import draft_live
 
 app_name = 'competition'
 urlpatterns = [
@@ -20,6 +21,9 @@ urlpatterns = [
     path('leagues/<int:league_id>/players/<int:player_id>/<str:action>/', views.player_action, name='player_action'),
     path('leagues/<int:league_id>/rosters/<int:team_id>/', views.roster, name='roster'),
     path('leagues/<int:league_id>/draft/', views.draft_room, name='draft'),
+    path('leagues/<int:league_id>/draft-state/', draft_live.draft_state, name='draft_state'),
+    path('leagues/<int:league_id>/draft-command/', draft_live.draft_command, name='draft_command'),
+    path('leagues/<int:league_id>/draft-research/', draft_live.draft_research, name='draft_research'),
     path('leagues/<int:league_id>/draft/<str:action>/', views.draft_action, name='draft_action'),
     path('leagues/<int:league_id>/schedule/', views.schedule, name='schedule'),
     path('leagues/<int:league_id>/matchups/<int:matchup_id>/', views.matchup, name='matchup'),
