@@ -48,6 +48,19 @@ class CollegeTeamTests(TestCase):
         self.assertIn('no-store', response.headers['Cache-Control'])
         self.assertNotContains(response, self.baseball.name, status_code=302)
 
+    def test_schedule_needs_source_attribution_and_retains_unmatched_imported_games(self):
+        source = 'https://school.example/box/1'
+        self.scheduled('unattributed', conference=None, source_url='', box_score_url=source)
+        imported = RealGame.objects.create(date=date(2026, 3, 1), home_team=self.baseball,
+                                          away_team=self.opponent, source_url=source)
+        self.scheduled('conference', date=date(2026, 3, 2))
+        self.scheduled('school-source', conference=None, date=date(2026, 3, 3),
+                       source_url='https://school.example/schedule/2026')
+        response = self.client.get(self.url())
+        self.assertEqual([row['date'] for row in response.context['schedule_page']],
+                         [date(2026, 3, 2), date(2026, 3, 3)])
+        self.assertEqual([game.pk for game in response.context['imported_page']], [imported.pk])
+
     def test_roster_uses_source_team_season_and_preserves_player_links(self):
         with CaptureQueriesContext(connection) as queries:
             response = self.client.get(self.url())

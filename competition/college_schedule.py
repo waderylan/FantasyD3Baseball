@@ -58,7 +58,8 @@ def school_games(team, season, *, excluded_team_ids=None):
     consumed = set()
     rows, mirrors, box_mirrors = [], {}, {}
     scheduled = ScheduledGame.objects.filter(sport=team.sport, date__year=season).exclude(
-        conference__is_sample=True).exclude(status='REMOVED').order_by('date', 'game_number', 'pk')
+        conference__is_sample=True).exclude(status='REMOVED').filter(
+        Q(conference__isnull=False) | ~Q(source_url='')).order_by('date', 'game_number', 'pk')
     for game in scheduled.iterator(chunk_size=500):
         details = game.source_details if isinstance(game.source_details, dict) else {}
         if details.get('identity_quarantine'):
