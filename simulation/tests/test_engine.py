@@ -2,11 +2,15 @@ import datetime as dt
 import json
 import tempfile
 import types
+from io import StringIO
 from pathlib import Path
 from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
+from django.core.exceptions import ImproperlyConfigured
+from django.core.management import call_command
+from django.core.management.base import CommandError
 from django.test import TransactionTestCase
 from django.utils import timezone
 
@@ -157,6 +161,84 @@ class EngineTests(TransactionTestCase):
             self.assertEqual(engine.recover_worker_state(self.run.pk), {'recovered': False, 'busy': True})
         with patch('simulation.engine._lease', side_effect=AssertionError('Idle recovery must not write')):
             self.assertEqual(engine.recover_worker_state(self.run.pk), {'recovered': False, 'busy': False})
+
+    def test_pause_during_final_check_is_acknowledged_when_the_batch_releases_its_lease(self):
+        self.prepare()
+        engine.queue_advance(self.run.pk, self.run.end_date)
+        def check_and_pause(run, date):
+            engine.pause_run(run.pk)
+            return {'ok': True, 'status': 'passed', 'failures': []}
+        self.checks.check_run = check_and_pause
+        self.assertEqual(engine.advance_batch(self.run.pk), {'completed_days': 1, 'status': 'paused'})
+        self.run.refresh_from_db()
+        self.assertEqual((self.run.lease_token, self.run.last_completed_date), ('', self.run.start_date))
+        self.assertEqual(Day.objects.get().status, 'complete')
+        self.assertEqual(engine.advance_batch(self.run.pk)['completed_days'], 0)
+        engine.resume_run(self.run.pk)
+        self.run.refresh_from_db()
+        self.assertEqual(self.run.status, 'running')
+
+    def test_resuming_an_already_completed_target_waits_for_another_queued_date(self):
+        self.prepare()
+        engine.queue_advance(self.run.pk, self.run.start_date)
+        engine.advance_batch(self.run.pk)
+        engine.pause_run(self.run.pk)
+        resumed = engine.resume_run(self.run.pk)
+        self.assertEqual(resumed.status, 'ready')
+        self.assertEqual(resumed.last_completed_date, self.run.start_date)
+
+    def test_worker_keeps_controls_available_after_persisted_failure_then_explicit_resume(self):
+        self.prepare()
+        engine.queue_advance(self.run.pk, self.run.start_date)
+        def broken_checker(*args):
+            raise ValueError('Checker failure requires review')
+        self.checks.check_run = broken_checker
+        def operator_resume(_interval):
+            self.run.refresh_from_db()
+            self.assertEqual(self.run.status, 'failed')
+            self.assertIsNone(self.run.last_completed_date)
+            self.assertEqual(Day.objects.get().phase, 'checks')
+            self.checks.check_run = lambda *args: {'ok': True, 'failures': []}
+            engine.resume_run(self.run.pk)
+        output, errors = StringIO(), StringIO()
+        module = 'simulation.management.commands.simulation_worker'
+        with patch(module + '.require_simulation_instance', return_value=self.root), patch(module + '.time.sleep', side_effect=operator_resume):
+            call_command('simulation_worker', iterations=2, interval=.1, stdout=output, stderr=errors)
+        self.assertIn('Checker failure requires review', errors.getvalue())
+        self.assertIn('Checkpoint preserved', errors.getvalue())
+        self.assertIn('1 days completed; ready', output.getvalue())
+        self.assertEqual(Day.objects.get().status, 'complete')
+        self.assertEqual([name for name, _ in self.calls], ['jobs', 'before', 'sources', 'jobs', 'after'])
+
+    def test_worker_does_not_retry_persisted_failure_or_hide_unpersisted_isolation_errors(self):
+        self.prepare()
+        engine.queue_advance(self.run.pk, self.run.start_date)
+        self.checks.check_run = lambda *args: (_ for _ in ()).throw(ValueError('Needs operator repair'))
+        module = 'simulation.management.commands.simulation_worker'
+        with patch(module + '.require_simulation_instance', return_value=self.root), patch(module + '.time.sleep'):
+            call_command('simulation_worker', iterations=2, interval=.1, stdout=StringIO(), stderr=StringIO())
+        self.assertEqual([name for name, _ in self.calls].count('sources'), 1)
+        self.assertEqual(Day.objects.get().status, 'failed')
+        engine.resume_run(self.run.pk)
+        with patch(module + '.require_simulation_instance', return_value=self.root), \
+                patch(module + '.advance_batch', side_effect=ImproperlyConfigured('Marker invalid')):
+            with self.assertRaisesMessage(CommandError, 'Marker invalid'):
+                call_command('simulation_worker', stdout=StringIO(), stderr=StringIO())
+
+    def test_pending_cli_target_does_not_resume_a_failed_final_bootstrap_phase(self):
+        module = 'simulation.management.commands.simulation_worker'
+        def log_failure(run, event, **data):
+            if event == 'bootstrap_phase' and data.get('phase') == 'checks':
+                raise OSError('Evidence write failed after preparation')
+        with patch(module + '.require_simulation_instance', return_value=self.root), \
+                patch(module + '.time.sleep'), patch('simulation.engine._log', side_effect=log_failure):
+            call_command('simulation_worker', bootstrap=True, until=self.run.start_date, iterations=2,
+                         interval=.1, stdout=StringIO(), stderr=StringIO())
+        self.run.refresh_from_db()
+        self.assertEqual(self.run.status, 'failed')
+        self.assertEqual(self.run.config['_bootstrap_phase'], 'done')
+        self.assertIsNone(self.run.requested_until)
+        self.assertFalse(Day.objects.exists())
 
     def test_action_retry_key_commits_once_and_exception_rolls_back_domain_action(self):
         day = self.run.start_date

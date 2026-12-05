@@ -79,7 +79,16 @@ def _lease(run_id):
         try:
             yield token
         finally:
-            Run.objects.filter(pk=run_id, lease_token=token).update(lease_token='', lease_expires_at=None, updated_at=timezone.now())
+            with transaction.atomic():
+                run = _locked_run(run_id)
+                if run.lease_token == token:
+                    fields = {'lease_token': '', 'lease_expires_at': None}
+                    # A pause can arrive after the final per-phase check. Once
+                    # this batch stops, acknowledge it before releasing the OS
+                    # lock so an idle worker cannot leave the controls busy.
+                    if run.pause_requested and run.status not in (Run.Status.COMPLETE, Run.Status.FAILED, Run.Status.PARTIAL):
+                        fields['status'] = Run.Status.PAUSED
+                    _save(run, **fields)
     finally:
         if locked:
             stream.seek(0)
@@ -142,7 +151,8 @@ def resume_run(run_id):
         if run.config.get('_bootstrap_phase') != 'done':
             return _save(run, status=Run.Status.BOOTSTRAP, pause_requested=False, error='',
                          config={**run.config, '_bootstrap_requested': True})
-        status = Run.Status.RUNNING if run.requested_until else Run.Status.READY
+        next_date = run.start_date if run.last_completed_date is None else run.last_completed_date + dt.timedelta(days=1)
+        status = Run.Status.RUNNING if run.requested_until and next_date <= run.requested_until else Run.Status.READY
         return _save(run, status=status, pause_requested=False, error='')
 
 
