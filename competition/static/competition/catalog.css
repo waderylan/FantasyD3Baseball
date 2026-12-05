@@ -3,7 +3,6 @@
 .explore-navigation .section-nav { margin-block: 0; }
 .explore-sections { flex: 1 1 auto; }
 .explore-sports { margin-left: auto; }
-.explore-sports a { font-size: var(--text-sm); font-weight: 500; }
 .college-record .profile-back { margin-bottom: var(--space-5); font-size: var(--text-sm); }
 .college-record .profile-back a { display: inline-flex; align-items: center; min-height: var(--control-height); }
 .college-record-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-5); margin-bottom: var(--space-5); }
@@ -47,8 +46,9 @@
   .catalog-advanced-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
-  .explore-navigation { gap: 0; }
+  .explore-navigation { gap: var(--space-3); }
   .explore-navigation .section-nav { width: 100%; }
+  .explore-sports { width: 100%; }
   .college-record-header { align-items: start; }
   .college-record-header .page-heading { flex-basis: 100%; }
   .college-record-header h1 { font-size: var(--text-xl); }

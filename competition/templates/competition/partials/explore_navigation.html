@@ -1,4 +1,4 @@
 <div class="explore-navigation">
   <nav class="section-nav explore-sections" aria-label="Explore categories">{% for item in mode_links %}<a href="{{ item.url }}"{% if item.current %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor %}</nav>
-  <nav class="section-nav explore-sports" aria-label="Explore sport">{% for item in sport_links %}<a href="{{ item.url }}"{% if item.current %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor %}</nav>
+  <nav class="segmented-toggle explore-sports" aria-label="Explore sport">{% for item in sport_links %}<a href="{{ item.url }}"{% if item.current %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor %}</nav>
 </div>

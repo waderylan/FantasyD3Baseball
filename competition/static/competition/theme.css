@@ -137,6 +137,11 @@ td.number, th.number { text-align: right; font-variant-numeric: tabular-nums; }
 .section-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 0 var(--space-6); border-bottom: 1px solid var(--border); margin-block: var(--space-5) var(--space-6); }
 .section-nav > a { display: inline-flex; align-items: center; min-height: var(--control-height); padding-block: var(--space-2); border-bottom: 2px solid transparent; color: var(--muted); font-size: var(--text-sm); font-weight: 600; white-space: nowrap; }
 .section-nav > a:hover, .section-nav > a[aria-current] { color: var(--blue); border-bottom-color: var(--blue); text-decoration: none; }
+.segmented-toggle { display: inline-grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 100%; padding: var(--space-1); border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface-muted); }
+.segmented-toggle > a { display: flex; align-items: center; justify-content: center; min-height: var(--control-height); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); color: var(--muted); font-size: var(--text-sm); font-weight: 600; white-space: nowrap; }
+.segmented-toggle > a:hover { background: var(--hover); color: var(--text); text-decoration: none; }
+.segmented-toggle > a[aria-current] { background: var(--primary-bg); color: var(--primary-text); }
+.segmented-toggle > a:focus-visible { outline-offset: -3px; }
 details > summary { cursor: pointer; width: fit-content; max-width: 100%; min-height: var(--control-height); align-content: center; padding-block: var(--space-2); color: var(--text); font-size: var(--text-sm); font-weight: 600; list-style-position: inside; }
 details > summary:hover { color: var(--blue); }
 details[open] > summary { margin-bottom: var(--space-4); }
