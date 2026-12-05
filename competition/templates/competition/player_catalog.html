@@ -3,7 +3,7 @@
 {% block head %}<link rel="stylesheet" href="{% static 'competition/catalog.css' %}">{% endblock %}
 {% block content %}
 <section class="wrap player-catalog" aria-labelledby="player-catalog-title">
-  <div class="page-heading"><div><h1 id="player-catalog-title">Players</h1><p class="page-subtitle">College rosters for your next draft.</p></div></div>
+  <div class="page-heading"><h1 id="player-catalog-title">Players</h1></div>
   <form method="get" class="catalog-filters" aria-label="Find college players">
     <div class="catalog-search-row">
       <div class="catalog-search">{{ form.q.label_tag }}{{ form.q }}{{ form.q.errors }}</div>

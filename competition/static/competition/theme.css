@@ -11,6 +11,7 @@
   --green-dark: var(--primary-hover); --green-soft: var(--success-bg);
   --ink: var(--text); --line: var(--border); --pale: var(--surface-muted);
   --header-bg: #173254; --header-text: #ffffff; --header-muted: #cedbf0;
+  --header-control-border: rgb(255 255 255 / 55%); --header-control-hover: rgb(255 255 255 / 12%);
   --hover: #f0f4fa;
   --font-sans: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --text-xs: .75rem; --text-sm: .875rem; --text-base: .9375rem;
@@ -38,8 +39,7 @@ html[data-theme="dark"] {
 html { scroll-padding-top: 104px; }
 body { margin: 0; background: var(--bg); color: var(--text); font: var(--text-base)/1.5 var(--font-sans); }
 body, input, select, textarea, button { -webkit-font-smoothing: antialiased; }
-a { color: var(--blue); text-underline-offset: 3px; }
-a:hover { text-decoration-thickness: 2px; }
+a { color: var(--link-button-text, var(--text)); text-underline-offset: 3px; }
 button, input, select, textarea { font: inherit; }
 button, a, input, select, textarea, summary { touch-action: manipulation; }
 button, select, summary { -webkit-tap-highlight-color: transparent; }
@@ -72,10 +72,12 @@ hr { border: 0; border-top: 1px solid var(--border); margin: var(--space-6) 0; }
 .empty { padding: var(--space-8) 0; color: var(--muted); max-width: 72ch; }
 .badge { display: inline; color: var(--muted); font-size: var(--text-sm); font-weight: 550; white-space: normal; background: none; padding: 0; border: 0; border-radius: 0; }
 .status-live { color: var(--success); font-weight: 650; }
-.btn, .button, button, input[type="submit"] { display: inline-flex; justify-content: center; align-items: center; gap: var(--space-2); min-height: var(--control-height); padding: var(--space-2) var(--space-4); border: 1px solid transparent; border-radius: var(--radius); background: var(--primary-bg); color: var(--primary-text); cursor: pointer; text-decoration: none; font-size: var(--text-sm); line-height: 1.3; font-weight: 650; }
+:where(a[href]:not(.app-brand, .skip, #site-name a)), .btn, .button, button, input[type="submit"] { display: inline-flex; justify-content: center; align-items: center; gap: var(--space-2); min-height: var(--control-height); max-width: 100%; padding: var(--space-2) var(--space-4); border: 1px solid transparent; border-radius: var(--radius); background: var(--primary-bg); color: var(--primary-text); cursor: pointer; text-decoration: none; font-size: var(--text-sm); line-height: 1.3; font-weight: 650; text-align: center; vertical-align: middle; overflow-wrap: anywhere; }
+:where(a[href]:not(.app-brand, .skip, #site-name a)) { background: var(--link-button-bg, var(--surface)); color: var(--link-button-text, var(--text)); border-color: var(--link-button-border, var(--control-border)); }
+:where(a[href]:not(.app-brand, .skip, #site-name a):hover) { background: var(--link-button-hover, var(--hover)); color: var(--link-button-text, var(--text)); border-color: var(--link-button-hover-border, var(--muted)); }
 .btn:hover, .button:hover, button:hover, input[type="submit"]:hover { background: var(--primary-hover); color: var(--primary-text); text-decoration: none; }
-.btn.secondary, button.secondary, .button-outline, .button-white { background: var(--surface); color: var(--text); border-color: var(--control-border); }
-.btn.secondary:hover, button.secondary:hover, .button-outline:hover, .button-white:hover { background: var(--hover); color: var(--text); border-color: var(--muted); }
+.btn.secondary, .button.secondary, button.secondary, .button-outline, .button-white { background: var(--surface); color: var(--text); border-color: var(--control-border); }
+.btn.secondary:hover, .button.secondary:hover, button.secondary:hover, .button-outline:hover, .button-white:hover { background: var(--hover); color: var(--text); border-color: var(--muted); }
 button.danger, .btn.danger { background: var(--surface); color: var(--danger); border-color: var(--danger); }
 button.danger:hover, .btn.danger:hover { background: var(--danger-bg); color: var(--danger); }
 .btn.small, button.small, .button-small, .btn-sm { padding-inline: var(--space-3); font-size: var(--text-sm); }
@@ -121,7 +123,7 @@ tbody tr:hover { background: var(--hover); }
 td.number, th.number { text-align: right; font-variant-numeric: tabular-nums; }
 .player-name { white-space: nowrap; }
 .pagination, .public-pagination { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; margin-block: var(--space-5); color: var(--muted); font-size: var(--text-sm); }
-.pagination a, .public-pagination a { display: inline-flex; align-items: center; min-height: var(--control-height); padding-inline: var(--space-2); }
+.pagination a, .public-pagination a { min-width: 88px; }
 details > summary { cursor: pointer; color: var(--text); font-weight: 600; min-height: var(--control-height); align-content: center; }
 details[open] > summary { margin-bottom: var(--space-4); }
 details.panel { padding-block: var(--space-3); }
