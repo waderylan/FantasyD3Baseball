@@ -72,6 +72,18 @@
     },
     "https://libertyleagueathletics.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=10&start=2026-01-01": {
       "metadata": "e7819dc32e899b7d9588184f267f60f4ad20ed17addad843ead4f0fe94b63c28.source.json"
+    },
+    "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPuUnsarsKpG7C5eyWvvOCaIqWL%2FgmUFKaJCCL4mCHwTFaeO%2Fx7BdCi5vSUAgLkSAliz2K50b9HEew5sL4mrMmCsYHGEduUIaXkvwzB2Di7OU%3D&path=softball": {
+      "metadata": "dcf822e52a2d9ce9d3799a747bf458afaf3bfb80c856d6608fdad90a85805550.source.json"
+    },
+    "https://athletics.ithaca.edu/sports/softball/stats/2026/university-of-wisconsin-platteville/boxscore/22901": {
+      "metadata": "4a2c993a9046fb0ded12f471bd1975aaabc32295b094a2909199710e3056def5.source.json"
+    },
+    "https://letsgopioneers.com/sports/softball/schedule/2026?grid=true": {
+      "metadata": "e7e75573e835ed339bbd4fa0354584e416375a031b47e99f53af8dda83a04cd5.source.json"
+    },
+    "https://letsgopioneers.com/sports/softball/stats/2026/ithaca-college/boxscore/8098": {
+      "metadata": "6089c12a0d59edd69b3e1264518612857fb8e5a7a36f295570112b5a936f740e.source.json"
     }
   },
   "corrections": [
@@ -786,6 +798,123 @@
         }
       ],
       "reason": "Official school schedule and independently validated native box identify the corrected opponent; conference event retains its original date, score, time and box URL."
+    },
+    {
+      "season": 2026,
+      "sport": "softball",
+      "conference": "liberty",
+      "event": "liberty:softball:68281",
+      "legacy_facts": {
+        "date": "2026-03-19",
+        "sport": "softball",
+        "source_event_id": "liberty:softball:68281",
+        "source_url": "https://libertyleagueathletics.com/calendar.aspx?path=softball",
+        "away_team_name": "Wisconsin-Platteville",
+        "home_team_name": "Ithaca College",
+        "away_score": 6,
+        "home_score": 0,
+        "game_time": "12:15 P.M.",
+        "start_time_utc": "2026-03-19T16:15:00Z",
+        "status": "FINAL",
+        "box_score_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPuUnsarsKpG7C5eyWvvOCaIqWL%2FgmUFKaJCCL4mCHwTFaeO%2Fx7BdCi5vSUAgLkSAliz2K50b9HEew5sL4mrMmCsYHGEduUIaXkvwzB2Di7OU%3D&path=softball",
+        "away_source_host": "https://letsgopioneers.com",
+        "home_source_host": "http://bombers.ithaca.edu/"
+      },
+      "original_context": {
+        "source_event_id": "liberty:softball:68281",
+        "date": "2026-03-19",
+        "away_team_name": "Wisconsin-Platteville",
+        "home_team_name": "Ithaca College",
+        "game_time": "12:15 P.M.",
+        "away_score": 6,
+        "home_score": 0,
+        "status": "FINAL",
+        "box_score_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPuUnsarsKpG7C5eyWvvOCaIqWL%2FgmUFKaJCCL4mCHwTFaeO%2Fx7BdCi5vSUAgLkSAliz2K50b9HEew5sL4mrMmCsYHGEduUIaXkvwzB2Di7OU%3D&path=softball",
+        "game_number": 1,
+        "sport": "softball",
+        "source_url": "https://libertyleagueathletics.com/calendar.aspx?path=softball",
+        "source_timezone": "ET",
+        "start_time_utc": "2026-03-19T16:15:00Z",
+        "source_details": {
+          "event_id": "68281",
+          "event_status": "O",
+          "result_status": "L",
+          "result_text": "L 0-6",
+          "local_datetime": "2026-03-19T12:15:00",
+          "utc_datetime": "2026-03-19T16:15:00",
+          "location_indicator": "N",
+          "neutral_hometeam": true,
+          "tba": false,
+          "all_day": false,
+          "display_fixture_key": "v1:f7d7a4eaf77c5cf911820ba984973e9a2d531f4e46eb418a3e781f198cbc403a"
+        },
+        "away_source": {
+          "aliases": [
+            "Wis.-Platteville",
+            "UW-Platteville",
+            "UW-Plattville",
+            "University of Wisconsin Platteville"
+          ],
+          "logo_url": "",
+          "athletics_url": "https://letsgopioneers.com"
+        },
+        "home_source": {
+          "aliases": [
+            "Ithaca",
+            "ITHACA",
+            "ITH"
+          ],
+          "logo_url": "https://libertyleagueathletics.com/images/logos/Ithaca_.png",
+          "athletics_url": "http://bombers.ithaca.edu/"
+        }
+      },
+      "updates": {
+        "away_source": {
+          "aliases": [
+            "Wis.-Platteville",
+            "UW-Platteville",
+            "UW-Plattville",
+            "University of Wisconsin Platteville",
+            "Pioneer"
+          ],
+          "logo_url": "",
+          "athletics_url": "https://letsgopioneers.com"
+        }
+      },
+      "primary_sha256": "dcf822e52a2d9ce9d3799a747bf458afaf3bfb80c856d6608fdad90a85805550",
+      "native_evidence": [
+        {
+          "schedule_url": "https://athletics.ithaca.edu/sports/softball/schedule/2026?grid=true",
+          "schedule_sha256": "087cb4cfbf8e650efeddf895519081ccf003c2b971bbb7ab7f64be77e251a552",
+          "box_score_url": "https://athletics.ithaca.edu/sports/softball/stats/2026/university-of-wisconsin-platteville/boxscore/22901",
+          "box_sha256": "4a2c993a9046fb0ded12f471bd1975aaabc32295b094a2909199710e3056def5",
+          "schedule_row": {
+            "date": "2026-03-19",
+            "time": "12:15 PM",
+            "at": "neutral",
+            "opponent": "University of Wisconsin-Platteville",
+            "school_score": 0,
+            "opponent_score": 6,
+            "box_score_url": "https://athletics.ithaca.edu/sports/softball/stats/2026/university-of-wisconsin-platteville/boxscore/22901"
+          }
+        },
+        {
+          "schedule_url": "https://letsgopioneers.com/sports/softball/schedule/2026?grid=true",
+          "schedule_sha256": "e7e75573e835ed339bbd4fa0354584e416375a031b47e99f53af8dda83a04cd5",
+          "box_score_url": "https://letsgopioneers.com/sports/softball/stats/2026/ithaca-college/boxscore/8098",
+          "box_sha256": "6089c12a0d59edd69b3e1264518612857fb8e5a7a36f295570112b5a936f740e",
+          "schedule_row": {
+            "date": "2026-03-19",
+            "time": "11:15 AM",
+            "at": "neutral",
+            "opponent": "Ithaca College",
+            "school_score": 6,
+            "opponent_score": 0,
+            "box_score_url": "https://letsgopioneers.com/sports/softball/stats/2026/ithaca-college/boxscore/8098"
+          }
+        }
+      ],
+      "reason": "Both official school schedules and native boxes prove Wisconsin-Platteville versus Ithaca on this date and score. The published Pioneer label is authorized only within this exact reviewed fixture; no global mascot alias is added."
     }
   ],
   "calendar_url": "https://libertyleagueathletics.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=10&start=2026-01-01"

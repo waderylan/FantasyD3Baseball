@@ -1,4 +1,4 @@
-"""Exact official schedule evidence corrects seven mislabeled calendar opponents."""
+"""Exact official evidence corrects mislabeled opponents and one scoped label."""
 import copy
 import datetime as dt
 import hashlib
@@ -39,9 +39,9 @@ class ReviewedSoftballOpponentTests(SimpleTestCase):
             with self.subTest(event=review['event']):
                 game = original_context(review)
                 apply_reviewed_calendar_aliases({review['event']: game})
-                self.assertEqual(game['away_team_name'], review['updates']['away_team_name'])
+                self.assertEqual(game['away_team_name'], review['updates'].get('away_team_name', review['legacy_facts']['away_team_name']))
                 archive = game['source_details']['reviewed_fixture_correction']
-                self.assertEqual(archive['original']['away_team_name'], review['legacy_facts']['away_team_name'])
+                self.assertEqual(archive['original'], {key: review['original_context'][key] for key in review['updates']})
                 self.assertEqual(archive['original_facts'], review['legacy_facts'])
                 aliases = {game[side + '_team_name']: game[side + '_source']['aliases'] for side in ('home', 'away')}
                 primary = captured(game['box_score_url'])
@@ -62,7 +62,7 @@ class ReviewedSoftballOpponentTests(SimpleTestCase):
                         compare_published_totals(native, native_parsed)
                         validate_game_totals(native_parsed, game)
 
-    def test_full_conference_capture_applies_only_the_exact_seven_event_reviews(self):
+    def test_full_conference_capture_applies_only_the_exact_event_reviews(self):
         games = parse_calendar_json(captured(MANIFEST['calendar_url']), conference_slug='liberty',
             source_url='https://libertyleagueathletics.com/calendar.aspx?path=softball',
             start=dt.date(2026, 1, 1), end=dt.date(2026, 12, 31), sport='softball', errors=[])
@@ -78,6 +78,18 @@ class ReviewedSoftballOpponentTests(SimpleTestCase):
                 patch('league.published_totals.compare_published_totals', wraps=compare_published_totals) as audit:
             read_game(game, {'sport': 'softball', 'capture_dir': None, 'refresh': False})
         audit.assert_called_once()
+
+    def test_pioneer_alias_is_limited_to_one_reviewed_event(self):
+        review = next(row for row in MANIFEST['corrections'] if row['event'] == 'liberty:softball:68281')
+        game = original_context(review)
+        original_aliases = list(game['away_source']['aliases'])
+        self.assertNotIn('Pioneer', original_aliases)
+        apply_reviewed_calendar_aliases({review['event']: game})
+        self.assertEqual(game['away_source']['aliases'], [*original_aliases, 'Pioneer'])
+        other = original_context(review)
+        other['source_event_id'] = 'liberty:softball:999999'
+        apply_reviewed_calendar_aliases({other['source_event_id']: other})
+        self.assertEqual(other['away_source']['aliases'], original_aliases)
 
     def test_changed_year_scores_participants_hosts_or_source_never_receive_a_correction(self):
         for review in MANIFEST['corrections']:
@@ -116,6 +128,6 @@ class ReviewedSoftballSchedulePersistenceTests(TestCase):
             store_schedule(conference, [game], complete=False, sport='softball',
                            start=game['date'], end=game['date'])
             old.refresh_from_db()
-            self.assertEqual(old.away_team_name, review['updates']['away_team_name'])
+            self.assertEqual(old.away_team_name, review['updates'].get('away_team_name', review['legacy_facts']['away_team_name']))
             self.assertEqual(old.source_details['reviewed_fixture_correction']['original_facts'], review['legacy_facts'])
             self.assertEqual(ScheduledGame.objects.get(source_event_id=review['event']).pk, old.pk)

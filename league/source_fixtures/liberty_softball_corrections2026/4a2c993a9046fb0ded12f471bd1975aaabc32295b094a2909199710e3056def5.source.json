@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "url": "https://athletics.ithaca.edu/sports/softball/stats/2026/university-of-wisconsin-platteville/boxscore/22901",
+  "fetched_at": "2026-12-04T20:22:25.254572+00:00",
+  "sha256": "4a2c993a9046fb0ded12f471bd1975aaabc32295b094a2909199710e3056def5",
+  "file": "4a2c993a9046fb0ded12f471bd1975aaabc32295b094a2909199710e3056def5.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "metadata_file": "4a2c993a9046fb0ded12f471bd1975aaabc32295b094a2909199710e3056def5.source.json",
+  "requested_url": "https://athletics.ithaca.edu/sports/softball/stats/2026/university-of-wisconsin-platteville/boxscore/22901",
+  "transport": "http",
+  "merge_origin": {
+    "directory": "C:\\Users\\Rylan Wade\\Desktop\\fantasy_d3_source_audit\\.local\\full-2026-captures-a",
+    "index": "url-0d877ec4ca6766b81e38810db09f6957dddc64141a49cb9657c60d8cdbc29b37.index.json",
+    "requested_url": "https://athletics.ithaca.edu/sports/softball/stats/2026/university-of-wisconsin-platteville/boxscore/22901",
+    "final_url": "https://athletics.ithaca.edu/sports/softball/stats/2026/university-of-wisconsin-platteville/boxscore/22901",
+    "sha256": "4a2c993a9046fb0ded12f471bd1975aaabc32295b094a2909199710e3056def5",
+    "fetched_at": "2026-12-04T20:22:25.254572+00:00",
+    "transport": "http"
+  }
+}
