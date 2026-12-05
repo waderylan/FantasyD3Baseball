@@ -8,7 +8,7 @@ from decimal import Decimal, InvalidOperation
 
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
-from django.db.models import Exists, OuterRef, Q
+from django.db.models import Exists, F, OuterRef, Q
 
 from fantasy_baseball import clock
 from .models import ConferenceMembership, Player, PlayerCareerLink, PlayerCareerSeason
@@ -22,17 +22,18 @@ def _real_players():
     return Player.objects.exclude(real_team__conference__is_sample=True).exclude(Exists(samples))
 
 
-def _related_ids(player_ids):
+def _related_ids(player_ids, *, limit=1000):
     real = _real_players().values('pk')
     found = set(_real_players().filter(pk__in=player_ids).values_list('pk', flat=True))
     frontier = set(found)
     while frontier:
         links = PlayerCareerLink.objects.filter(Q(player_id__in=frontier) | Q(other_player_id__in=frontier),
-            player_id__in=real, other_player_id__in=real)
+            player_id__in=real, other_player_id__in=real,
+            player__real_team__sport=F('other_player__real_team__sport'))
         related = {pk for pair in links.values_list('player_id', 'other_player_id') for pk in pair}
         frontier = related - found
         found.update(frontier)
-        if len(found) > 1000:
+        if limit and len(found) > limit:
             raise ValidationError('Career identity group exceeds the review limit.')
     return found
 
@@ -67,12 +68,7 @@ def _snapshot_row(snapshot):
             'summary_only': True, 'retrieved_at': snapshot.retrieved_at}
 
 
-def career_statistics(player):
-    """Return verified annual lines, newest first, without inventing season rosters."""
-    ids = _related_ids([player.pk])
-    people = list(Player.objects.filter(pk__in=ids, real_team__sport=player.real_team.sport,
-        season__lte=clock.current_year()).select_related('real_team').order_by('-season', 'pk'))
-    totals = player_totals(people)
+def _annual_rows(player, people, totals, snapshots):
     rows = {}
     for person in people:
         line = totals[person.pk]
@@ -82,9 +78,7 @@ def career_statistics(player):
             'hitting': line['hitting'], 'pitching': line['pitching'], 'school': person.real_team,
             'school_name': person.real_team.name, 'source_url': person.source_url, 'summary_only': False}
     snapshots_by_year = {}
-    for snapshot in PlayerCareerSeason.objects.filter(player_id__in=ids,
-            player__real_team__sport=player.real_team.sport, season__lt=clock.current_year()).select_related(
-                'player__real_team').order_by('retrieved_at', 'pk'):
+    for snapshot in snapshots:
         snapshots_by_year.setdefault(snapshot.season, []).append(snapshot)
     for season, snapshots in snapshots_by_year.items():
         conflict = False
@@ -111,28 +105,56 @@ def career_statistics(player):
     return [rows[year] for year in sorted(rows, reverse=True)]
 
 
+def career_statistics(player):
+    """Return verified annual lines, newest first, without inventing season rosters."""
+    ids = _related_ids([player.pk])
+    people = list(Player.objects.filter(pk__in=ids, real_team__sport=player.real_team.sport,
+        season__lte=clock.current_year()).select_related('real_team').order_by('-season', 'pk'))
+    snapshots = PlayerCareerSeason.objects.filter(player_id__in=ids,
+        player__real_team__sport=player.real_team.sport, season__lt=clock.current_year()).select_related(
+            'player__real_team').order_by('retrieved_at', 'pk')
+    return _annual_rows(player, people, player_totals(people), snapshots)
+
+
 def previous_season_statistics(players):
     """Map current IDs to source-proven previous-year stats, including summary-only rows."""
     players = list(players)
     output = {player.pk: _empty(player) for player in players}
-    # Batch snapshot reads for a draft page; most players need no identity graph
-    # traversal because their current biography publishes the historical table.
+    # Traverse all requested careers together and aggregate dated historical
+    # games in batches. Read count depends on years/depth, not player count.
     real = set(_real_players().filter(pk__in=output).values_list('pk', flat=True))
     eligible = {player.pk: player for player in players if player.pk in real and player.season - 1 < clock.current_year()}
-    snapshots = PlayerCareerSeason.objects.filter(player_id__in=eligible,
-        season__lt=clock.current_year()).select_related('player__real_team').order_by('retrieved_at', 'pk')
+    if not eligible:
+        return output
+    ids = _related_ids(eligible, limit=None)
+    graph = {pk: set() for pk in ids}
+    for first, second in PlayerCareerLink.objects.filter(player_id__in=ids, other_player_id__in=ids,
+            player__real_team__sport=F('other_player__real_team__sport')).values_list('player_id', 'other_player_id'):
+        graph[first].add(second)
+        graph[second].add(first)
+    years = {person.season - 1 for person in eligible.values()}
+    people = list(Player.objects.filter(pk__in=ids, season__in=years).select_related('real_team'))
+    totals = player_totals(people)
+    snapshots = list(PlayerCareerSeason.objects.filter(player_id__in=ids, season__in=years,
+        season__lt=clock.current_year()).select_related('player__real_team').order_by('retrieved_at', 'pk'))
+    people_by_id = {person.pk: person for person in people}
+    snapshots_by_anchor = {}
     for snapshot in snapshots:
-        if snapshot.season == eligible[snapshot.player_id].season - 1:
-            output[snapshot.player_id] = _snapshot_row(snapshot)
-    linked = set(PlayerCareerLink.objects.filter(Q(player_id__in=eligible) | Q(other_player_id__in=eligible))
-        .values_list('player_id', flat=True)) | set(PlayerCareerLink.objects.filter(
-            Q(player_id__in=eligible) | Q(other_player_id__in=eligible)).values_list('other_player_id', flat=True))
-    for player in players:
-        if player.pk in eligible and player.pk in linked:
-            for row in career_statistics(player):
-                if row['season'] == player.season - 1:
-                    output[player.pk] = row
-                    break
+        snapshots_by_anchor.setdefault(snapshot.player_id, []).append(snapshot)
+    for player in eligible.values():
+        component, frontier = set(), {player.pk}
+        while frontier:
+            component.update(frontier)
+            frontier = {other for pk in frontier for other in graph.get(pk, ())} - component
+            if len(component) > 1000:
+                raise ValidationError('Career identity group exceeds the review limit.')
+        annual = _annual_rows(player,
+            [people_by_id[pk] for pk in component if pk in people_by_id and people_by_id[pk].real_team.sport == player.real_team.sport],
+            totals, [row for pk in component for row in snapshots_by_anchor.get(pk, ()) if row.player.real_team.sport == player.real_team.sport])
+        for row in annual:
+            if row['season'] == player.season - 1:
+                output[player.pk] = row
+                break
     return output
 
 

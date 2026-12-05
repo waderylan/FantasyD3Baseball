@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "roster_season": 2026,
+  "historical_year": 2025,
+  "cases": [
+    {
+      "first_name": "Caleb",
+      "last_name": "Miller",
+      "source_id": "18733",
+      "source_url": "https://unionathletics.com/sports/baseball/roster/caleb-miller/18733",
+      "sport": "baseball",
+      "team_name": "Union College",
+      "team_abbreviation": "UNIBB",
+      "roster_url": "https://unionathletics.com/sports/baseball/roster/2026"
+    },
+    {
+      "first_name": "Anthony",
+      "last_name": "Izzo",
+      "source_id": "18724",
+      "source_url": "https://unionathletics.com/sports/baseball/roster/anthony-izzo/18724",
+      "sport": "baseball",
+      "team_name": "Union College",
+      "team_abbreviation": "UNIBB",
+      "roster_url": "https://unionathletics.com/sports/baseball/roster/2026"
+    },
+    {
+      "first_name": "Riley",
+      "last_name": "Jahnle",
+      "source_id": "22624",
+      "source_url": "https://unionathletics.com/sports/softball/roster/riley-jahnle/22624",
+      "sport": "softball",
+      "team_name": "Union College",
+      "team_abbreviation": "UNISB",
+      "roster_url": "https://unionathletics.com/sports/softball/roster/2026"
+    },
+    {
+      "first_name": "Anthony",
+      "last_name": "Lucibello",
+      "source_id": "lucibello_anthony_7v0g",
+      "source_url": "https://ecgulls.com/sports/bsb/2025-26/bios/lucibello_anthony_7v0g",
+      "sport": "baseball",
+      "team_name": "Endicott",
+      "team_abbreviation": "END",
+      "roster_url": "https://ecgulls.com/sports/baseball/roster/2026"
+    }
+  ],
+  "captures": {
+    "https://ecgulls.com/sports/bsb/2025-26/bios/lucibello_anthony_7v0g": {
+      "metadata": "ab0d20a7fa91cf7ec159d4a5355311d862a4de5277a6110144bd239c02f657da-bfb6c1a4b03589da.source.json",
+      "final_url": "https://ecgulls.com/sports/bsb/2025-26/bios/lucibello_anthony_7v0g"
+    },
+    "https://unionathletics.com/services/responsive-roster-bio.ashx?path=baseball&rp_id=18724&type=career-stats": {
+      "metadata": "261fcca52e894fd38328dfef2af80c3860a49238a3fa66082000f8ff2e9ecda6-1fe4001833fcd940.source.json",
+      "final_url": "https://unionathletics.com/services/responsive-roster-bio.ashx?path=baseball&rp_id=18724&type=career-stats"
+    },
+    "https://unionathletics.com/services/responsive-roster-bio.ashx?path=baseball&rp_id=18733&type=career-stats": {
+      "metadata": "4e5a4c651b411ccefab728392c84c3a0ec792e3a358ca8c77a78cc7fe6e4e71a-29dcb543a13240d6.source.json",
+      "final_url": "https://unionathletics.com/services/responsive-roster-bio.ashx?path=baseball&rp_id=18733&type=career-stats"
+    },
+    "https://unionathletics.com/services/responsive-roster-bio.ashx?path=softball&player_id=0&rp_id=18484&type=stats&year=2025": {
+      "metadata": "9aee7b25b52613b69ccd26b02e819333bac7810eaa9de8489aaee7901564118e-9cff8363864f361e.source.json",
+      "final_url": "https://unionathletics.com/services/responsive-roster-bio.ashx?path=softball&player_id=0&rp_id=18484&type=stats&year=2025"
+    },
+    "https://unionathletics.com/sports/baseball/roster/anthony-izzo/18724": {
+      "metadata": "290230138d6304ded7ee408a3cfcbae74cccdb04aac6109b9f4bb4785a34f5be-60825d0d3f18e725.source.json",
+      "final_url": "https://unionathletics.com/sports/baseball/roster/anthony-izzo/18724"
+    },
+    "https://unionathletics.com/sports/baseball/roster/caleb-miller/18733": {
+      "metadata": "a9c6767a9f377ff8845e29dabba3825ab7c5fc1d0537d87ba15fd183300065ab-31742c4b66e04270.source.json",
+      "final_url": "https://unionathletics.com/sports/baseball/roster/caleb-miller/18733"
+    },
+    "https://unionathletics.com/sports/softball/roster/riley-jahnle/22624": {
+      "metadata": "2238c4da45fd6bd1c2e9917e610052be30d1f0af89efc703b544c871bbe556f9-079ff9b16a4160b8.source.json",
+      "final_url": "https://unionathletics.com/sports/softball/roster/riley-jahnle/22624"
+    }
+  }
+}

@@ -5,11 +5,13 @@ from decimal import Decimal
 from django.contrib.auth import get_user_model
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.test import TestCase
+from django.test.utils import CaptureQueriesContext
+from django.db import connection
 from django.utils import timezone
 
 from fantasy_baseball import clock
 from .careers import career_statistics, link_career_players, previous_season_statistics
-from .models import Conference, Player, PlayerCareerSeason, RealTeam
+from .models import Conference, Player, PlayerCareerLink, PlayerCareerSeason, RealTeam
 
 
 class CareerSummaryTests(TestCase):
@@ -98,3 +100,20 @@ class CareerSummaryTests(TestCase):
         row = previous_season_statistics([self.player])[self.player.pk]
         self.assertTrue(row['source_conflict'])
         self.assertEqual(row['hitting'], {})
+
+    def test_previous_season_read_count_does_not_grow_with_linked_draft_players(self):
+        people = []
+        for index in range(25):
+            current = Player.objects.create(first_name=f'Current{index}', last_name='Athlete', real_team=self.school,
+                season=2026, source_id=f'current-{index}', position='IF')
+            prior = Player.objects.create(first_name=f'Prior{index}', last_name='Athlete', real_team=self.school,
+                season=2025, source_id=f'prior-{index}', position='IF')
+            first, second = sorted([current.pk, prior.pk])
+            PlayerCareerLink.objects.create(player_id=first, other_player_id=second,
+                source_url=self.player.source_url, source_sha256='a' * 64, evidence='Synthetic verified identity fixture for bounded-query testing.')
+            people.append(current)
+        with CaptureQueriesContext(connection) as one:
+            previous_season_statistics(people[:1])
+        with CaptureQueriesContext(connection) as many:
+            previous_season_statistics(people)
+        self.assertLessEqual(len(many), len(one) + 1)

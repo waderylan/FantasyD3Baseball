@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://unionathletics.com/services/responsive-roster-bio.ashx?path=softball&player_id=0&rp_id=18484&type=stats&year=2025",
+  "fetched_at": "2026-12-05T21:00:56.191843+00:00",
+  "sha256": "9aee7b25b52613b69ccd26b02e819333bac7810eaa9de8489aaee7901564118e",
+  "file": "9aee7b25b52613b69ccd26b02e819333bac7810eaa9de8489aaee7901564118e.json.gz",
+  "content_type": "application/json; charset=utf-8",
+  "metadata_file": "9aee7b25b52613b69ccd26b02e819333bac7810eaa9de8489aaee7901564118e-9cff8363864f361e.source.json"
+}

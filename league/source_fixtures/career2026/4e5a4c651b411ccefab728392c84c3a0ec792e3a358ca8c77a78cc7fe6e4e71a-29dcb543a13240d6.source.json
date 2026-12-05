@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "url": "https://unionathletics.com/services/responsive-roster-bio.ashx?path=baseball&rp_id=18733&type=career-stats",
+  "fetched_at": "2026-12-05T20:56:28.527817+00:00",
+  "sha256": "4e5a4c651b411ccefab728392c84c3a0ec792e3a358ca8c77a78cc7fe6e4e71a",
+  "file": "4e5a4c651b411ccefab728392c84c3a0ec792e3a358ca8c77a78cc7fe6e4e71a.json.gz",
+  "content_type": "application/json; charset=utf-8",
+  "metadata_file": "4e5a4c651b411ccefab728392c84c3a0ec792e3a358ca8c77a78cc7fe6e4e71a-29dcb543a13240d6.source.json"
+}
