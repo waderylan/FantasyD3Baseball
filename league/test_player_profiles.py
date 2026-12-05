@@ -57,6 +57,24 @@ class ProfileParserTests(SimpleTestCase):
         self.assertEqual(profile['source_fields']['height_inches']['season'], 2026)
         self.assertEqual(RECORD, original)
 
+    def test_responsive_roster_labels_are_not_measurements_or_positions(self):
+        # Presto roster tables repeat the column label inside each mobile cell.
+        content = f'''<h1>2026 Baseball Roster</h1><table><thead><tr>
+            <th>Name</th><th>Pos.</th><th>Ht.</th><th>Wt.</th><th>Hometown / High School</th>
+            </tr></thead><tbody><tr><td><a href="{BIO_URL}">Alex Test</a></td>
+            <td><span class="label">Pos.:</span> RHP/1B</td>
+            <td><span class="label">Ht.:</span> 5-11</td>
+            <td><span class="label">Wt.:</span> 160</td>
+            <td><span class="label">Hometown / High School:</span> Albany / Central</td>
+            </tr></tbody></table>'''.encode()
+        result = enrich_roster_profiles(content, [RECORD], source_url=URL, season=2026, sport='baseball')
+        profile = result['records'][0]['profile']
+        self.assertEqual((profile['height_inches'], profile['weight_lbs']), ('71.00', '160.00'))
+        self.assertEqual((profile['roster_position'], profile['hometown'], profile['high_school']),
+                         ('RHP/1B', 'Albany', 'Central'))
+        self.assertEqual(result['warnings'], [])
+        self.assertEqual(profile['source_fields']['height_inches']['raw_value'], '5-11')
+
     def test_name_id_contradiction_fails_not_attached_to_neighbor(self):
         with self.assertRaisesMessage(SourceError, 'source ID and athlete name disagree'):
             parse_roster_profiles(ROSTER.replace(b'Alex Test</a>', b'Other Person</a>'), source_url=URL,

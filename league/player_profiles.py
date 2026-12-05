@@ -121,7 +121,15 @@ def _find_record(anchor, records, *, source_url, cell=None):
 
 def _node_text(row, selector):
     node = row.select_one(selector)
-    return node.get_text(' ', strip=True) if node else ''
+    return _value_cell(node).get_text(' ', strip=True) if node else ''
+
+
+def _value_cell(cell):
+    """Remove responsive field labels while retaining the published value."""
+    value = copy.copy(cell)
+    for label in value.select('.label'):
+        label.decompose()
+    return value
 
 
 def _roster_headers(table):
@@ -133,9 +141,7 @@ def _school_cell_fields(cell, header):
     """Read only explicitly named hometown/high-school parts, never a previous college."""
     # Presto repeats responsive column labels inside cells. They are labels,
     # not part of the athlete's hometown or school name.
-    value_cell = copy.copy(cell)
-    for label in value_cell.select('.label'):
-        label.decompose()
+    value_cell = _value_cell(cell)
     text = _text(value_cell.get_text(' ', strip=True))
     result = {}
     aliases = {'hometown': 'hometown', 'highschool': 'high_school', 'hs': 'high_school'}
@@ -216,7 +222,7 @@ def parse_roster_profiles(content, *, source_url, season, sport, records):
             for field, labels in aliases.items():
                 index = next((i for i, key in enumerate(headers) if key in labels), None)
                 if index is not None and index < len(cells) and not raw.get(field):
-                    value = cells[index].get_text(' ', strip=True)
+                    value = _value_cell(cells[index]).get_text(' ', strip=True)
                     if field in {'hometown', 'high_school'}:
                         value = _school_cell_fields(cells[index], header_nodes[index].get_text(' ', strip=True)).get(field, '')
                     raw[field] = value
@@ -228,7 +234,7 @@ def parse_roster_profiles(content, *, source_url, season, sport, records):
                         raw[field] = value
             combined = next((i for i, key in enumerate(headers) if key in {'htwt', 'heightweight'}), None)
             if combined is not None and combined < len(cells):
-                pair = cells[combined].get_text(' ', strip=True).split('/')
+                pair = _value_cell(cells[combined]).get_text(' ', strip=True).split('/')
                 if len(pair) == 2:
                     if not raw.get('height_inches'):
                         raw['height_inches'] = pair[0].strip()
