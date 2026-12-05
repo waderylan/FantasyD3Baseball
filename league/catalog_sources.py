@@ -16,6 +16,7 @@ SCHOOL_REDIRECT_HOSTS = [
 ]
 
 from .catalog_expansion import EXPANDED_CONFERENCES, EXPANSION_TEAM_ALIASES
+from .catalog_sciac import SCIAC_CONFERENCES, SCIAC_TEAM_ALIASES
 
 # Exact school display variants, scoped to the athletics host supplied by the
 # official conference feed. They cannot match an unrelated matchup opponent.
@@ -282,6 +283,7 @@ CONFERENCES = {
 }
 
 CONFERENCES.update(EXPANDED_CONFERENCES)
+CONFERENCES.update(SCIAC_CONFERENCES)
 
 # Verified separately against each official 2026 softball standings page.
 SOFTBALL_ABBREVIATIONS = {
@@ -325,4 +327,6 @@ def school_aliases(name, abbreviation):
         'WHEATONMA': ['Wheaton', 'Wheaton (Mass.)'], 'FANDM': ['Franklin & Marshall', 'F&M'],
         'WAC': ['Washington College', 'Washington (Md.)'],
     }
-    return list(dict.fromkeys([abbreviation, short, *special.get(abbreviation, []), *EXPANSION_TEAM_ALIASES.get(abbreviation, [])]))
+    return list(dict.fromkeys([abbreviation, short, *special.get(abbreviation, []),
+                              *EXPANSION_TEAM_ALIASES.get(abbreviation, []),
+                              *SCIAC_TEAM_ALIASES.get(abbreviation, [])]))
