@@ -138,6 +138,9 @@ ROSTER_POSITION_CORRECTIONS = {
 # Box-score display names differ from official roster names. Targets use the
 # school's own player ID; each alias is limited to one team, sport, and season.
 PLAYER_NAME_ALIASES = {
+    ('SUNOSW', 'baseball', 2026): {
+        'thomasharrington': {'source_id': '22156', 'source_url': 'https://oswegolakers.com/sports/baseball/roster/thomas-j-harrington/22156'},
+    },
     ('TRICT', 'baseball', 2026): {
         'timmydomizio': {'source_id': '14224', 'source_url': 'https://bantamsports.com/sports/baseball/roster/timothy-domizio/14224'},
         'quinnsotero': {'source_id': '14243', 'source_url': 'https://bantamsports.com/sports/baseball/roster/quintin-sotero/14243'},
