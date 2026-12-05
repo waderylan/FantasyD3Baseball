@@ -1097,6 +1097,8 @@ def parse_boxscore(html, *, teams, game_date=None, sport=None):
                     raise SourceError(f'{offense} batting {field} differ from {defense} pitching totals.')
     if native is not None:
         validate_native_totals(native, output)
+    from .extra_statistics import merge_extra_statistics
+    merge_extra_statistics(soup, output, teams)
     return output
 
 

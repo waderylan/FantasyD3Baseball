@@ -15,6 +15,7 @@ from django.views.decorators.http import require_POST
 
 from .models import HittingGameLog, PitchingGameLog, Player, RealGame, RealTeam, ScheduledGame
 from .schedule_identity import preserve_schedule_metadata
+from .extra_statistics import validate_optional_statistics
 
 logger = logging.getLogger(__name__)
 HITTING_FIELDS = ('ab', 'runs', 'hits', 'doubles', 'triples', 'hr', 'rbi', 'bb', 'so', 'sb', 'cs', 'hbp')
@@ -132,6 +133,10 @@ def validate_log_statistics(raw, *, pitching=False, label='Statistics'):
             stats[field] = raw[field]
         if stats['er'] > stats['runs'] or sum(stats[field] for field in DECISION_FIELDS) > 1:
             _error(f'{label}: earned runs cannot exceed runs; pitcher decisions must be mutually exclusive.')
+    try:
+        stats.update(validate_optional_statistics({**raw, **stats}, pitching=pitching))
+    except ValueError as exc:
+        _error(f'{label}: {exc}')
     return stats
 
 

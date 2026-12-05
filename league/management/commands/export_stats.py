@@ -7,6 +7,7 @@ from django.db.models import Exists, OuterRef, Q
 from django.db.models.functions import ExtractYear
 
 from league.api_views import HITTING_FIELDS, PITCHING_FIELDS, DECISION_FIELDS
+from league.extra_statistics import HITTING_EXTRA_FIELDS, PITCHING_EXTRA_FIELDS
 from league.models import ConferenceMembership, RealGame
 from league.transport import ingest_url, post_payload
 
@@ -32,8 +33,8 @@ def game_payload(game):
             'away_team': game.away_team.abbreviation, 'game_number': game.game_number,
             'source_url': game.source_url, 'winner': game.winner.abbreviation if game.winner_id else None,
             'replace_logs': True,
-            'hitting_logs': [_player_log(log, HITTING_FIELDS) for log in game.hitting_logs.all()],
-            'pitching_logs': [_player_log(log, PITCHING_FIELDS + DECISION_FIELDS) for log in game.pitching_logs.all()]}
+            'hitting_logs': [_player_log(log, HITTING_FIELDS + HITTING_EXTRA_FIELDS) for log in game.hitting_logs.all()],
+            'pitching_logs': [_player_log(log, PITCHING_FIELDS + DECISION_FIELDS + PITCHING_EXTRA_FIELDS) for log in game.pitching_logs.all()]}
 
 
 class Command(BaseCommand):

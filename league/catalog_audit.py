@@ -7,6 +7,7 @@ from django.db.models import Q
 from .api_views import DECISION_FIELDS, HITTING_FIELDS, PITCHING_FIELDS, validate_log_statistics
 from .models import Conference, ConferenceMembership, HittingGameLog, PitchingGameLog, Player, RealGame, RealTeam
 from .sources import canonical_url
+from .extra_statistics import HITTING_EXTRA_FIELDS, PITCHING_EXTRA_FIELDS
 
 
 def audit_catalog(*, season, sport, conferences=None):
@@ -66,8 +67,8 @@ def audit_catalog(*, season, sport, conferences=None):
                 (selected_team(row['home_team_id']) or selected_team(row['away_team_id'])) and
                 not {row['home_team_id'], row['away_team_id']} & sample_ids}
     winning = defaultdict(list)
-    for kind, model, fields in [('hitting', HittingGameLog, HITTING_FIELDS),
-                                ('pitching', PitchingGameLog, PITCHING_FIELDS + DECISION_FIELDS)]:
+    for kind, model, fields in [('hitting', HittingGameLog, HITTING_FIELDS + HITTING_EXTRA_FIELDS),
+                                ('pitching', PitchingGameLog, PITCHING_FIELDS + DECISION_FIELDS + PITCHING_EXTRA_FIELDS)]:
         for row in model.objects.filter(log_scope).order_by('pk').values('id', 'player_id', 'game_id', *fields).iterator():
             player, game = players.get(row['player_id']), games.get(row['game_id'])
             if row['game_id'] not in game_ids and row['player_id'] not in player_ids:

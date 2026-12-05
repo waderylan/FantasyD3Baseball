@@ -335,7 +335,12 @@ def store_game(game_data, prepared, *, force=False, dry_run=False):
             fields = sorted({field for player, stats in prepared[kind] for field in stats})
             actual = {row['player_id']: {field: row[field] for field in fields}
                       for row in model.objects.filter(game=game, player__real_team_id__in=imported_team_ids).values('player_id', *fields)}
-            expected = {player.pk: stats for player, stats in prepared[kind]}
+            expected = {player.pk: {key: value for key, value in stats.items() if value is not None}
+                        for player, stats in prepared[kind]}
+            # A source without an optional column cannot erase an earlier
+            # verified value or make an otherwise identical replay non-idempotent.
+            actual = {pk: {field: values[field] for field in expected.get(pk, {})}
+                      for pk, values in actual.items()}
             invalid = model.objects.filter(game=game).exclude(player__real_team_id__in=[away.pk, home.pk]).exists()
             wrong_season = model.objects.filter(game=game).exclude(player__season=game_data['date'].year).exists()
             if actual != expected or invalid or wrong_season:
@@ -360,7 +365,8 @@ def store_game(game_data, prepared, *, force=False, dry_run=False):
         removed_stale += wrong_season.count()
         wrong_season.delete()
         for player, stats in prepared[kind]:
-            model.objects.update_or_create(game=game, player=player, defaults=stats)
+            model.objects.update_or_create(game=game, player=player,
+                defaults={key: value for key, value in stats.items() if value is not None})
     if scores_known:
         game.winner = expected_winner
         game.save(update_fields=['winner'])

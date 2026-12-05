@@ -36,6 +36,7 @@ def prepare_source_game(game, options, *, imported_teams, reader, preparer, reco
         parsed = reader(context, source_options, phase=mark, content_sink=capture)
         trace.update(parsed=True, calendar_scores_validated=True, published_totals=parsed.get('totals', {}),
             parsed_rows={kind: sum(len(rows) for rows in parsed.get(kind, {}).values()) for kind in ('hitting', 'pitching')})
+        trace['extra_stat_warnings'] = parsed.get('extra_stat_warnings', [])
         if published_validator:
             mark('independent_totals')
             if not bodies:

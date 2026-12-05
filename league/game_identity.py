@@ -54,7 +54,15 @@ def require_matching_overlap(game, prepared):
             if not actual:
                 continue
             expected = {player.pk: {**defaults, **stats} for player, stats in prepared[kind] if player.real_team_id == team_id}
-            if actual != expected:
+            optional = {field.name for field in model._meta.fields if field.null}
+            conflict = set(actual) != set(expected)
+            for player_id, values in actual.items():
+                incoming = expected.get(player_id, {})
+                for name, value in values.items():
+                    if name in optional and (value is None or incoming.get(name) is None):
+                        continue
+                    conflict = conflict or value != incoming.get(name)
+            if conflict:
                 raise SourceError(f'Alternate box score conflicts with existing {kind} lines; game not combined or overwritten.')
 
 
