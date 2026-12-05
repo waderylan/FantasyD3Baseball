@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "season": 2026,
+  "cases": [
+    {
+      "school": "TCNJ",
+      "sport": "baseball",
+      "url": "https://www.tcnjathletics.com/sports/baseball/schedule/2026",
+      "capture": "8841f573a800b768f1e268503d3e0f737fd8ba0722031a9702d25d260cd8abdd-962829bd00064ac6.source.json",
+      "heading": "2026 Baseball Schedule - The College of New Jersey Athletics",
+      "opponents": 40
+    },
+    {
+      "school": "UW-Whitewater",
+      "sport": "softball",
+      "url": "https://www.uwwsports.com/sports/softball/schedule/2026",
+      "capture": "189d01f799a0dc758ab08f6c9f58a126084248a4c65f179337a5e9877197c29c-58fbe9b7610b8648.source.json",
+      "heading": "2026 Softball Schedule - University of Wisconsin-Whitewater Athletics",
+      "opponents": 43
+    },
+    {
+      "school": "UW-Stevens Point",
+      "sport": "softball",
+      "url": "https://athletics.uwsp.edu/sports/softball/schedule/2026",
+      "capture": "81a43df1535a7848ac9406d8d91068ade61b88badbf3f9eff6ba860f6d398825-4e48c1a22ca8e10c.source.json",
+      "heading": "2026 Softball Schedule - University of Wisconsin - Stevens Point Athletics",
+      "opponents": 51
+    },
+    {
+      "school": "UW-Whitewater",
+      "sport": "baseball",
+      "url": "https://www.uwwsports.com/sports/baseball/schedule/2026",
+      "capture": "a9461c94dc7c5543b86a6ddc1cbd1f35f1ada56c4b24b5e7073a835178db87d3-f1479ed2ed5dc661.source.json",
+      "heading": "2026 Baseball Schedule - University of Wisconsin-Whitewater Athletics",
+      "opponents": 50
+    },
+    {
+      "school": "UW-La Crosse",
+      "sport": "baseball",
+      "url": "https://www.uwlathletics.com/sports/baseball/schedule/2026",
+      "capture": "582d100b5abb7e112672c4203c4b0590dbec12659d6c7b03219b70a69840219d-3394ea1f10e942d3.source.json",
+      "heading": "2026 Baseball Schedule - University of Wisconsin La Crosse Athletics",
+      "opponents": 53
+    },
+    {
+      "school": "UW-Eau Claire",
+      "sport": "baseball",
+      "url": "https://www.blugolds.com/sports/baseball/schedule/2026",
+      "capture": "5dcb5a8b04b9022ce592f648941695a1b5fbba9f3a99daf7a8ecd9e7b141526e-488f85d07ee324ec.source.json",
+      "heading": "2026 Baseball Schedule - University of Wisconsin, Eau Claire",
+      "opponents": 43
+    },
+    {
+      "school": "UW-Platteville",
+      "sport": "baseball",
+      "url": "https://letsgopioneers.com/sports/baseball/schedule/2026",
+      "capture": "8bd791b3cf59bda2e02627e9a375b1e8f81b32327f0e41e9a3aea560aee98583-3de166c81e7b84fa.source.json",
+      "heading": "2026 Baseball Schedule - University of Wisconsin Platteville",
+      "opponents": 43
+    },
+    {
+      "school": "UW-Stevens Point",
+      "sport": "baseball",
+      "url": "https://athletics.uwsp.edu/sports/baseball/schedule/2026",
+      "capture": "6e7b576bab4f3bd31b4df9ab225f2236dfd862563c882efaf5d787e5e7bd3798-c999372b45d480fe.source.json",
+      "heading": "2026 Baseball Schedule - University of Wisconsin - Stevens Point Athletics",
+      "opponents": 40
+    },
+    {
+      "school": "UW-Platteville",
+      "sport": "softball",
+      "url": "https://letsgopioneers.com/sports/softball/schedule/2026",
+      "capture": "2cede78885ec0c3ba403d3ed84d5d8ce944aeee82d55b5b023e556f4263357bb-cdc8d29b0641e650.source.json",
+      "heading": "2026 Softball Schedule - University of Wisconsin Platteville",
+      "opponents": 41
+    },
+    {
+      "school": "UW-Eau Claire",
+      "sport": "softball",
+      "url": "https://www.blugolds.com/sports/softball/schedule/2026",
+      "capture": "e71eeeaae32ffec0aab07c75d074dcbcfc040a7e8a03d9d3d20330a3b175607e-fbdd5a4f6063cb9a.source.json",
+      "heading": "2026 Softball Schedule - University of Wisconsin, Eau Claire",
+      "opponents": 44
+    },
+    {
+      "school": "UW-La Crosse",
+      "sport": "softball",
+      "url": "https://www.uwlathletics.com/sports/softball/schedule/2026",
+      "capture": "fd246f6536c47e87e4564ecdc192af33e2d20e1ea3d8bf88e87167f2710c57f0-a4824f82219486af.source.json",
+      "heading": "2026 Softball Schedule - University of Wisconsin La Crosse Athletics",
+      "opponents": 42
+    },
+    {
+      "school": "TCNJ",
+      "sport": "softball",
+      "url": "https://www.tcnjathletics.com/sports/softball/schedule/2026",
+      "capture": "045011dc4862db861e7890f8fedae6b899ab3f88d53a07536247867650a219eb-a8eab063d3b47ea0.source.json",
+      "heading": "2026 Softball Schedule - The College of New Jersey Athletics",
+      "opponents": 44
+    }
+  ]
+}

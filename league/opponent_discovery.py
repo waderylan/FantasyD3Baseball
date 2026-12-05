@@ -102,6 +102,8 @@ def _crawl_school(item, *, season, capture_dir, offline, refresh):
     result = {'kind': 'school', 'team_id': team.pk, 'team': team.name, 'sport': team.sport,
               'conference': conference, 'attempts': [], 'status': 'error', 'opponents': []}
     names = [team.name, team.abbreviation, *team.aliases]
+    from .catalog_sources import SOURCE_HOST_ALIASES
+    names.extend(SOURCE_HOST_ALIASES.get(_host(team.roster_url), []))
     # Formal registry names often include a suffix omitted by athletics titles.
     for name in list(names):
         short = re.sub(r'\b(?:University|College|Institute|Polytechnic|of|the|SUNY)\b', ' ', name, flags=re.I)

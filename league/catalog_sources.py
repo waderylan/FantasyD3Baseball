@@ -39,8 +39,8 @@ from .catalog_cne import CNE_CONFERENCES, CNE_TEAM_ALIASES, CNE_SOURCE_HOST_ALIA
 # official conference feed. They cannot match an unrelated matchup opponent.
 SOURCE_HOST_ALIASES = {
     'beaconsathletics.com': ['UMass Boston', 'Mass.-Boston'],
-    'blugolds.com': ['UW-Eau Claire', 'Wis.-Eau Claire'],
-    'uwlathletics.com': ['UW-La Crosse', 'Wis.-La Crosse'],
+    'blugolds.com': ['UW-Eau Claire', 'Wis.-Eau Claire', 'University of Wisconsin Eau Claire'],
+    'uwlathletics.com': ['UW-La Crosse', 'Wis.-La Crosse', 'University of Wisconsin La Crosse'],
     'wnegoldenbears.com': ['Western New England', 'Western New Eng.'],
     'jwuathletics.com': ['Johnson & Wales (Providence)', 'JWU (Providence)',
                          'Johnson & Wales (RI)', 'Johnson & Wales (Rhode Island)'],
@@ -90,10 +90,10 @@ SOURCE_HOST_ALIASES = {
     'gomonks.com': ["Saint Joseph's (Me.)", "Saint Joseph's College of Maine"],
     'stoutbluedevils.com': ['Wis.-Stout', 'UW-Stout'],
     'uwrfsports.com': ['Wis.-River Falls', 'UW-River Falls'],
-    'letsgopioneers.com': ['Wis.-Platteville', 'UW-Platteville', 'UW-Plattville'],
+    'letsgopioneers.com': ['Wis.-Platteville', 'UW-Platteville', 'UW-Plattville', 'University of Wisconsin Platteville'],
     'gogusties.com': ['Gust. Adolphus', 'Gustavus Adolphus (MN)'],
     'iwusports.com': ['Ill. Wesleyan', 'Illinois Wesleyan'],
-    'athletics.uwsp.edu': ['UW-Stevens Point', 'Wis.-Stevens Point'],
+    'athletics.uwsp.edu': ['UW-Stevens Point', 'Wis.-Stevens Point', 'University of Wisconsin Stevens Point'],
     'johnjayathletics.com': ['John Jay', 'John Jay College'],
     'charlotte.jwuathletics.com': ['Johnson & Wales (Charlotte)', 'Johnson & Wales (N.C.)'],
     'emuroyals.com': ['East. Mennonite', 'Eastern Mennonite'],
@@ -102,7 +102,8 @@ SOURCE_HOST_ALIASES = {
     'washubears.com': ['Washington (Mo.)', 'Washington University in St. Louis'],
     'cucougars.com': ['Concordia (IL)', 'Concordia Chicago'],
     'stkatesathletics.com': ['St. Catherine', "St. Kate's", "St. Catherine's U"],
-    'uwwsports.com': ['Wis.-Whitewater', 'UW-Whitewater'],
+    'uwwsports.com': ['Wis.-Whitewater', 'UW-Whitewater', 'University of Wisconsin Whitewater'],
+    'tcnjathletics.com': ['TCNJ', 'The College of New Jersey'],
     'uwoshkoshtitans.com': ['Wis.-Oshkosh', 'UW-Oshkosh'],
 }
 
