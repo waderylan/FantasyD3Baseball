@@ -2,6 +2,9 @@
 .league-page { min-width: 0; }
 .league-page .league-section { margin-block: var(--space-8); min-width: 0; }
 .league-page .league-section > h2:first-child { margin-block-start: 0; }
+.league-section .heading h2 { margin: 0; }
+.league-section .heading { margin-bottom: var(--space-3); }
+.league-overview .activity-list { font-size: var(--text-sm); }
 .league-status { color: var(--muted); font-size: var(--text-sm); }
 .league-period, .league-section-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4); }
 .league-period { padding-block: var(--space-6); border-block: 1px solid var(--border); margin-block: var(--space-6); }

@@ -20,5 +20,6 @@ a.identity:hover .identity__copy > span { text-decoration: underline; text-under
 .identity--large.identity--school .identity__media { width: 64px; height: 64px; flex-basis: 64px; }
 .identity--large.identity--school .identity__initials { font-size: 1rem; }
 .identity--large .identity__copy { font-size: inherit; }
+.identity--large .identity__copy > span { font-weight: inherit; }
 .table-wrap .identity__copy { min-width: 8rem; max-width: 20rem; overflow-wrap: normal; }
 .table-wrap .identity--school .identity__copy { min-width: 10rem; }
