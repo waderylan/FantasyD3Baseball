@@ -1,0 +1,1544 @@
+{
+  "action_events": 469,
+  "actions_by_kind": {
+    "announcement": 20,
+    "coach_add": 8,
+    "commissioner_configure": 4,
+    "commissioner_roster_lock": 12,
+    "draft_pick": 28,
+    "draft_queue": 8,
+    "draft_start": 4,
+    "expected_denials": 24,
+    "free_agent_pickup": 20,
+    "invite": 2,
+    "league_create": 4,
+    "member_reads": 160,
+    "notification_preferences": 24,
+    "private_join": 2,
+    "public_join": 2,
+    "roster_move": 24,
+    "signup": 3,
+    "trade": 24,
+    "trade_block": 24,
+    "waiver_claim": 48,
+    "waiver_open": 24
+  },
+  "all_action_statuses": {
+    "complete": 469
+  },
+  "cache_reads": 0,
+  "completed_days": 40,
+  "counts": {
+    "competition_draftpick": 32,
+    "competition_league": 4,
+    "competition_lineup": 864,
+    "competition_team": 8,
+    "competition_trade": 24,
+    "competition_waiverclaim": 48,
+    "league_hittinggamelog": 444,
+    "league_pitchinggamelog": 99,
+    "league_player": 520,
+    "league_realgame": 26,
+    "league_scheduledgame": 48
+  },
+  "counts_by_sport": {
+    "baseball": {
+      "hitting_lines": 394,
+      "pitching_lines": 93,
+      "players": 346
+    },
+    "softball": {
+      "hitting_lines": 50,
+      "pitching_lines": 6,
+      "players": 174
+    }
+  },
+  "database_sha256": "742aa55b3ffff6d1cc3240eeab75ab82aceeaeeeea98040412f170ff7cdbf2f1",
+  "days": [
+    {
+      "checks": "passed",
+      "counts": {
+        "expected_denials": 4,
+        "games": 0,
+        "hitting_lines": 0,
+        "leagues": 4,
+        "pitching_lines": 0,
+        "source_deferred_actions": 0
+      },
+      "date": "2026-01-01",
+      "source_report_sha256": "c03d8fc04d18a39fcc6c9f052e928e468bf75f75ff834a62c27032c8f9afcbc7",
+      "source_status": "ok",
+      "status": "complete"
+    },
+    {
+      "checks": "passed",
+      "counts": {
+        "expected_denials": 4,
+        "games": 0,
+        "hitting_lines": 0,
+        "leagues": 4,
+        "pitching_lines": 0,
+        "source_deferred_actions": 0
+      },
+      "date": "2026-01-02",
+      "source_report_sha256": "35df444987858ff8c7199f4bf942f6b57962f68811346f7f46375b82ceff151d",
+      "source_status": "ok",
+      "status": "complete"
+    },
+    {
+      "checks": "passed",
+      "counts": {
+        "expected_denials": 4,
+        "games": 0,
+        "hitting_lines": 0,
+        "leagues": 4,
+        "pitching_lines": 0,
+        "source_deferred_actions": 0
+      },
+      "date": "2026-01-03",
+      "source_report_sha256": "bc9485d52a4a50490a96c5d1e09c00d6370d438c14390e6d78e26d61d7042378",
+      "source_status": "ok",
+      "status": "complete"
+    },
+    {
+      "checks": "passed",
+      "counts": {
+        "expected_denials": 4,
+        "games": 0,
+        "hitting_lines": 0,
+        "leagues": 4,
+        "pitching_lines": 0,
+        "source_deferred_actions": 0
+      },
+      "date": "2026-01-04",
+      "source_report_sha256": "ca732bd1501792a485c55d8d5c114eff17ab120b90d2f1d884e60545e6b08af3",
+      "source_status": "ok",
+      "status": "complete"
+    },
+    {
+      "checks": "passed",
+      "counts": {
+        "expected_denials": 4,
+        "games": 0,
+        "hitting_lines": 0,
+        "leagues": 4,
+        "pitching_lines": 0,
+        "source_deferred_actions": 0
+      },
+      "date": "2026-01-05",
+      "source_report_sha256": "30e434364d1885b3bf7d28a494f8bb4082bd284889f1af720f344ba386856cea",
+      "source_status": "ok",
+      "status": "complete"
+    },
+    {
+      "checks": "passed",
+      "counts": {
+        "expected_denials": 4,
+        "games": 0,
+        "hitting_lines": 0,
+        "leagues": 4,
+        "pitching_lines": 0,
+        "source_deferred_actions": 0
+      },
+      "date": "2026-01-06",
+      "source_report_sha256": "9274017d89b8d49d78989ac4e7d38eafbfbcc76356876d2ec75ff5a0c3bf9e5e",
+      "source_status": "ok",
+      "status": "complete"
+    },
+    {
+      "checks": "passed",
+      "counts": {
+        "expected_denials": 8,
+        "games": 0,
+        "hitting_lines": 0,
+        "leagues": 4,
+        "pitching_lines": 0,
+        "source_deferred_actions": 0
+      },
+      "date": "2026-01-07",
+      "source_report_sha256": "a1cf643c5beb55b4993d8be0b987560a56883df8a99e92b785614c2456c9638c",
+      "source_status": "ok",
+      "status": "complete"
+    },
+    {
+      "checks": "passed",
+      "counts": {
+        "expected_denials": 12,
+        "games": 0,
+        "hitting_lines": 0,
+        "leagues": 4,
+        "pitching_lines": 0,
+        "source_deferred_actions": 0
+      },
+      "date": "2026-01-08",
+      "source_report_sha256": "39f1ef9a7607c823f09339d1904ce913fa54aa11943f08282be46a63b6d786b3",
+      "source_status": "ok",
+      "status": "complete"
+    },
+    {
+      "checks": "passed",
+      "counts": {
+        "expected_denials": 12,
+        "games": 0,
+        "hitting_lines": 0,
+        "leagues": 4,
+        "pitching_lines": 0,
+        "source_deferred_actions": 0
+      },
+      "date": "2026-01-09",
+      "source_report_sha256": "1a3955362fe67f8f0e23a954bc1e995b7f8bfc14ec1405fe545e82735ce622b9",
+      "source_status": "ok",
+      "status": "complete"
+    },
+    {
+      "checks": "passed",
+      "counts": {
+        "expected_denials": 12,
+        "games": 0,
+        "hitting_lines": 0,
+        "leagues": 4,
+        "pitching_lines": 0,
+        "source_deferred_actions": 0
+      },
+      "date": "2026-01-10",
+      "source_report_sha256": "a10b676b8f6ffedf866dc35f24362e04a8e4319bcf31ebeedf6cb00e6782c7fb",
+      "source_status": "ok",
+      "status": "complete"
+    },
+    {
+      "checks": "passed",
+      "counts": {
+        "expected_denials": 12,
+        "games": 0,
+        "hitting_lines": 0,
+        "leagues": 4,
+        "pitching_lines": 0,
+        "source_deferred_actions": 0
+      },
+      "date": "2026-01-11",
+      "source_report_sha256": "70c8eaf65b450dd9513fd64ef08c9ad5a1dbfd88a54a0d24b11d3a79af3be979",
+      "source_status": "ok",
+      "status": "complete"
+    },
+    {
+      "checks": "passed",
+      "counts": {
+        "expected_denials": 12,
+        "games": 0,
+        "hitting_lines": 0,
+        "leagues": 4,
+        "pitching_lines": 0,
+        "source_deferred_actions": 0
+      },
+      "date": "2026-01-12",
+      "source_report_sha256": "726120ae0bee696b381937b5f4811417b77b2f34d1e9c6331f752788e1d870d5",
+      "source_status": "ok",
+      "status": "complete"
+    },
+    {
+      "checks": "passed",
+      "counts": {
+        "expected_denials": 12,
+        "games": 0,
+        "hitting_lines": 0,
+        "leagues": 4,
+        "pitching_lines": 0,
+        "source_deferred_actions": 0
+      },
+      "date": "2026-01-13",
+      "source_report_sha256": "3c808d10fa212d1d9dfe05bc0216c419ab33d1601a420c87a7cc1a56fdc2eba4",
+      "source_status": "ok",
+      "status": "complete"
+    },
+    {
+      "checks": "passed",
+      "counts": {
+        "expected_denials": 12,
+        "games": 0,
+        "hitting_lines": 0,
+        "leagues": 4,
+        "pitching_lines": 0,
+        "source_deferred_actions": 0
+      },
+      "date": "2026-01-14",
+      "source_report_sha256": "5dc8df4e0e0893ad3c6a24fa4ecb9f98805c2f20ba4ccaa190447a395ca721a6",
+      "source_status": "ok",
+      "status": "complete"
+    },
+    {
+      "checks": "passed",
+      "counts": {
+        "expected_denials": 16,
+        "games": 0,
+        "hitting_lines": 0,
+        "leagues": 4,
+        "pitching_lines": 0,
+        "source_deferred_actions": 0
+      },
+      "date": "2026-01-15",
+      "source_report_sha256": "54f9cb20364515a6316df2810eecf2645888326f44cdcaa6c9905dbbcca3a736",
+      "source_status": "ok",
+      "status": "complete"
+    },
+    {
+      "checks": "passed",
+      "counts": {
+        "expected_denials": 16,
+        "games": 0,
+        "hitting_lines": 0,
+        "leagues": 4,
+        "pitching_lines": 0,
+        "source_deferred_actions": 0
+      },
+      "date": "2026-01-16",
+      "source_report_sha256": "fe71bb5530a6fbe758b680d2ec9abbe3a387bbd4bc8090bd14135492d0f724ca",
+      "source_status": "ok",
+      "status": "complete"
+    },
+    {
+      "checks": "passed",
+      "counts": {
+        "expected_denials": 16,
+        "games": 0,
+        "hitting_lines": 0,
+        "leagues": 4,
+        "pitching_lines": 0,
+        "source_deferred_actions": 0
+      },
+      "date": "2026-01-17",
+      "source_report_sha256": "137bc4e8d0089279fdc4acfecd4198f6adffb1eaec68764fb692c85f61d8166d",
+      "source_status": "ok",
+      "status": "complete"
+    },
+    {
+      "checks": "passed",
+      "counts": {
+        "expected_denials": 16,
+        "games": 0,
+        "hitting_lines": 0,
+        "leagues": 4,
+        "pitching_lines": 0,
+        "source_deferred_actions": 0
+      },
+      "date": "2026-01-18",
+      "source_report_sha256": "4aaa496fe3508fa3de670e7277e80fd65ccf92273de52fbb607924969190aeb6",
+      "source_status": "ok",
+      "status": "complete"
+    },
+    {
+      "checks": "passed",
+      "counts": {
+        "expected_denials": 16,
+        "games": 0,
+        "hitting_lines": 0,
+        "leagues": 4,
+        "pitching_lines": 0,
+        "source_deferred_actions": 0
+      },
+      "date": "2026-01-19",
+      "source_report_sha256": "5381e70f96e5a5288a76a3a3cfe4abbf0488da7a8656839457b716122da0e311",
+      "source_status": "ok",
+      "status": "complete"
+    },
+    {
+      "checks": "passed",
+      "counts": {
+        "expected_denials": 16,
+        "games": 0,
+        "hitting_lines": 0,
+        "leagues": 4,
+        "pitching_lines": 0,
+        "source_deferred_actions": 0
+      },
+      "date": "2026-01-20",
+      "source_report_sha256": "9959ad96c1f92162550fa7f2726dc73dba46e08a1c1948097c1ec36896425add",
+      "source_status": "ok",
+      "status": "complete"
+    },
+    {
+      "checks": "passed",
+      "counts": {
+        "expected_denials": 20,
+        "games": 0,
+        "hitting_lines": 0,
+        "leagues": 4,
+        "pitching_lines": 0,
+        "source_deferred_actions": 0
+      },
+      "date": "2026-01-21",
+      "source_report_sha256": "35a63d249a9e6ca21cbba89c64310fcec434edd082536769cbd204a7b3b499a9",
+      "source_status": "ok",
+      "status": "complete"
+    },
+    {
+      "checks": "passed",
+      "counts": {
+        "expected_denials": 24,
+        "games": 0,
+        "hitting_lines": 0,
+        "leagues": 4,
+        "pitching_lines": 0,
+        "source_deferred_actions": 0
+      },
+      "date": "2026-01-22",
+      "source_report_sha256": "958549c0efa87a151252a6de3808dbea9ce3b9549dea8eb0b97fd3076b0fe1da",
+      "source_status": "ok",
+      "status": "complete"
+    },
+    {
+      "checks": "passed",
+      "counts": {
+        "expected_denials": 24,
+        "games": 0,
+        "hitting_lines": 0,
+        "leagues": 4,
+        "pitching_lines": 0,
+        "source_deferred_actions": 0
+      },
+      "date": "2026-01-23",
+      "source_report_sha256": "12d9d6a65c3cf1a4aa2f2e4321049c07f37173fbffc2a144c26478e607aaf8db",
+      "source_status": "ok",
+      "status": "complete"
+    },
+    {
+      "checks": "passed",
+      "counts": {
+        "expected_denials": 24,
+        "games": 0,
+        "hitting_lines": 0,
+        "leagues": 4,
+        "pitching_lines": 0,
+        "source_deferred_actions": 0
+      },
+      "date": "2026-01-24",
+      "source_report_sha256": "2832dd1b31ecba52b5287f1442fb6b554b1003d3a06956f97e428761cabee22e",
+      "source_status": "partial",
+      "status": "complete"
+    },
+    {
+      "checks": "passed",
+      "counts": {
+        "expected_denials": 24,
+        "games": 0,
+        "hitting_lines": 0,
+        "leagues": 4,
+        "pitching_lines": 0,
+        "source_deferred_actions": 0
+      },
+      "date": "2026-01-25",
+      "source_report_sha256": "5a9773adf0742ae71aa44e5ce2d19b50fbf3b2de51b213cdedcb8503a558224d",
+      "source_status": "ok",
+      "status": "complete"
+    },
+    {
+      "checks": "passed",
+      "counts": {
+        "expected_denials": 24,
+        "games": 0,
+        "hitting_lines": 0,
+        "leagues": 4,
+        "pitching_lines": 0,
+        "source_deferred_actions": 0
+      },
+      "date": "2026-01-26",
+      "source_report_sha256": "8b78882b93eeb265042462dbc5e001a272c649efc048c57225491e3019c40cb5",
+      "source_status": "ok",
+      "status": "complete"
+    },
+    {
+      "checks": "passed",
+      "counts": {
+        "expected_denials": 24,
+        "games": 0,
+        "hitting_lines": 0,
+        "leagues": 4,
+        "pitching_lines": 0,
+        "source_deferred_actions": 0
+      },
+      "date": "2026-01-27",
+      "source_report_sha256": "89f54f3577a9bedab3d8c4618356605942b9df3839510a76988a814ce973e697",
+      "source_status": "ok",
+      "status": "complete"
+    },
+    {
+      "checks": "passed",
+      "counts": {
+        "expected_denials": 24,
+        "games": 0,
+        "hitting_lines": 0,
+        "leagues": 4,
+        "pitching_lines": 0,
+        "source_deferred_actions": 0
+      },
+      "date": "2026-01-28",
+      "source_report_sha256": "c92f440051b9c40c4131609a8d43a837d56596558b7eb8a538ad615cac3a9299",
+      "source_status": "ok",
+      "status": "complete"
+    },
+    {
+      "checks": "passed",
+      "counts": {
+        "expected_denials": 28,
+        "games": 0,
+        "hitting_lines": 0,
+        "leagues": 4,
+        "pitching_lines": 0,
+        "source_deferred_actions": 0
+      },
+      "date": "2026-01-29",
+      "source_report_sha256": "db01fc5ae7e5af00ced86d2c0da72eb7db18062ccad6d69d7f0375c96ab8b6ed",
+      "source_status": "ok",
+      "status": "complete"
+    },
+    {
+      "checks": "passed",
+      "counts": {
+        "expected_denials": 28,
+        "games": 1,
+        "hitting_lines": 14,
+        "leagues": 4,
+        "pitching_lines": 4,
+        "source_deferred_actions": 0
+      },
+      "date": "2026-01-30",
+      "source_report_sha256": "86fb59e28deb6972b126d8d4bcbc5a548f9017bb4b50abe95ee319ff74a64c72",
+      "source_status": "ok",
+      "status": "complete"
+    },
+    {
+      "checks": "passed",
+      "counts": {
+        "expected_denials": 28,
+        "games": 4,
+        "hitting_lines": 49,
+        "leagues": 4,
+        "pitching_lines": 9,
+        "source_deferred_actions": 0
+      },
+      "date": "2026-01-31",
+      "source_report_sha256": "316a59c0511bd7dba7308a14ae100dd8660b564deca64c92f95cef571310adcf",
+      "source_status": "partial",
+      "status": "complete"
+    },
+    {
+      "checks": "passed",
+      "counts": {
+        "expected_denials": 28,
+        "games": 4,
+        "hitting_lines": 49,
+        "leagues": 4,
+        "pitching_lines": 9,
+        "source_deferred_actions": 0
+      },
+      "date": "2026-02-01",
+      "source_report_sha256": "ca978f9446e4379d3a4a72e4962c624fd5c0be69436811b385a65b87f0ed85a3",
+      "source_status": "partial",
+      "status": "complete"
+    },
+    {
+      "checks": "passed",
+      "counts": {
+        "expected_denials": 28,
+        "games": 4,
+        "hitting_lines": 49,
+        "leagues": 4,
+        "pitching_lines": 9,
+        "source_deferred_actions": 0
+      },
+      "date": "2026-02-02",
+      "source_report_sha256": "3780f16280f8293fead169345e0294efd25acbd9ab4b7d9a8b77d12372053309",
+      "source_status": "ok",
+      "status": "complete"
+    },
+    {
+      "checks": "passed",
+      "counts": {
+        "expected_denials": 28,
+        "games": 4,
+        "hitting_lines": 49,
+        "leagues": 4,
+        "pitching_lines": 9,
+        "source_deferred_actions": 0
+      },
+      "date": "2026-02-03",
+      "source_report_sha256": "aa782fad55746ddf3310fed8b977e79b57d22aab322e550effdddff624d1496d",
+      "source_status": "ok",
+      "status": "complete"
+    },
+    {
+      "checks": "passed",
+      "counts": {
+        "expected_denials": 32,
+        "games": 4,
+        "hitting_lines": 49,
+        "leagues": 4,
+        "pitching_lines": 9,
+        "source_deferred_actions": 0
+      },
+      "date": "2026-02-04",
+      "source_report_sha256": "19c7455b017b77f5b02862ac0fb08c667b02e7a40a900d16e7485683303bb6bf",
+      "source_status": "ok",
+      "status": "complete"
+    },
+    {
+      "checks": "passed",
+      "counts": {
+        "expected_denials": 36,
+        "games": 4,
+        "hitting_lines": 49,
+        "leagues": 4,
+        "pitching_lines": 9,
+        "source_deferred_actions": 0
+      },
+      "date": "2026-02-05",
+      "source_report_sha256": "461479a70623b3f11ad8f29f6bf2734079bceb46ad3366809711b76b209b3145",
+      "source_status": "ok",
+      "status": "complete"
+    },
+    {
+      "checks": "passed",
+      "counts": {
+        "expected_denials": 36,
+        "games": 12,
+        "hitting_lines": 187,
+        "leagues": 4,
+        "pitching_lines": 39,
+        "source_deferred_actions": 0
+      },
+      "date": "2026-02-06",
+      "source_report_sha256": "c966781f4790f0fe15968e0d361c480b705fa0d37834b0bc1a26098db0308f42",
+      "source_status": "ok",
+      "status": "complete"
+    },
+    {
+      "checks": "passed",
+      "counts": {
+        "expected_denials": 36,
+        "games": 23,
+        "hitting_lines": 389,
+        "leagues": 4,
+        "pitching_lines": 82,
+        "source_deferred_actions": 0
+      },
+      "date": "2026-02-07",
+      "source_report_sha256": "b6aa848d0290c952e600f808ac1ee87179e3c8c2c7823d4cf22649064d1beb77",
+      "source_status": "ok",
+      "status": "complete"
+    },
+    {
+      "checks": "passed",
+      "counts": {
+        "expected_denials": 36,
+        "games": 26,
+        "hitting_lines": 444,
+        "leagues": 4,
+        "pitching_lines": 99,
+        "source_deferred_actions": 0
+      },
+      "date": "2026-02-08",
+      "source_report_sha256": "ca8c24460e795b68efd02161212eee488fc4130bba15eb1df4d753a417c08d05",
+      "source_status": "ok",
+      "status": "complete"
+    },
+    {
+      "checks": "passed",
+      "counts": {
+        "expected_denials": 36,
+        "games": 26,
+        "hitting_lines": 444,
+        "leagues": 4,
+        "pitching_lines": 99,
+        "source_deferred_actions": 0
+      },
+      "date": "2026-02-09",
+      "source_report_sha256": "911b8427502e58a9638c092977cb75334abb132a42f4ae9bfd68ccc9e501a678",
+      "source_status": "partial",
+      "status": "complete"
+    }
+  ],
+  "deferred_actions": 0,
+  "expected_denials": 36,
+  "future_game_rows": 0,
+  "game_date_bounds": [
+    "2026-01-30",
+    "2026-02-08"
+  ],
+  "last_checks": {
+    "counts": {
+      "expected_denials": 36,
+      "games": 26,
+      "hitting_lines": 444,
+      "leagues": 4,
+      "pitching_lines": 99,
+      "source_deferred_actions": 0
+    },
+    "failures": [],
+    "frozen_snapshots": {
+      "1": "da7f55ec8f5e24e036d0a3f8005c1dbdf3dca39e5953c8e43682629473d9468f",
+      "17": "3b9e09b7fa1cc7dd1b23e3f771972694a75ffa57ec77f09f34de677c9005d8a6",
+      "18": "6808226790e8c14654e012b0195986dab6243f5b4bfecbabc8896934c344b785",
+      "19": "d9593e8b0a0d5fbf22d3ca2fbed71bb302c5753cb715bd4b9ee5ea3ef60661af",
+      "2": "915b1e08e702769c33c2b411ac19d436c75cb46f3a41945231c4a9230b3f16e7",
+      "20": "a9c745955c9af527877f94e4ba44d6fe3895eb37e259634e20b201e8901ce248",
+      "21": "df59871b33c19cf8a49f33b1d2de9fa1533212851c7910494d0994656c9e6dfe",
+      "22": "0c1b79ab0c6602e27f960ef5914d5113e7a37959becda737f2dc9c8a14547be5",
+      "3": "24d34b9591d430ac428b962120914107b6f17cc2895b49175bebff60c6b95ac6",
+      "33": "e0c035f26bbd6e22a412c5f1dfc4d1298ad3b493e379d6eb8fdb01ec2880ded9",
+      "34": "ce1bab7aaff62916c45cfcd722f37f6b26e1268a51d5d187ae3772f2477e7792",
+      "35": "1b9b9f2545a68e6a2bb310af20fa34b3a1e11214d16955e827d4466d25b02473",
+      "36": "5ba8c87b9032ede4cd5e94aa1ee9e47831a1c5392695aae37492532dbe997cfa",
+      "37": "ba0f549b7aac2be419cbb27e24af3b4700e076ad5c491e52c206c2d3ed53c9c1",
+      "38": "55db282274f9c02684feec4f5dc589601db6ae3804bcd7b363c8079c8c5917b2",
+      "4": "b87cf814b2532f011e7f17e013e4551cbc8eb611b2bf2e233be1b0376e71098d",
+      "49": "e40a6af9c9e8fbc7a4181478e1c8b3e2ae9b156f70cf15d33170d182bc7ca8e1",
+      "5": "ed94f262ab35e71f4a68a92e3092116e0ac3dd175c886d89a25b5e7295cff1de",
+      "50": "fb1e22882409deb9f5677f6e0d4deadd9d2004c38fbbd95081330224c15360da",
+      "51": "58781374c1e3fca5f8094a73d986c3ed4b79b981944e33eac5cbfcd88170a364",
+      "52": "2d3bde5d3c055312e12eae6680ba3f2ebd13585f08df7964ca87ddd4d6477755",
+      "53": "71f075b7e5bd7e6cd544bd897f71f375e0ba72d81393e638e0ae8ccf8ba99a1c",
+      "54": "d1093994c11716b963f03ea606bc5f3fa709e85a8b9a304cb00577a53061e301",
+      "6": "19510d7063adf939055e63e182d89e7bcd17bf61f6df7e0233c30b6dcd6f16de"
+    },
+    "ok": true,
+    "source_gaps": [
+      {
+        "date": "2026-02-09",
+        "phase": "day",
+        "source_summary": {
+          "counts": {
+            "boxscores_attempted": 2,
+            "boxscores_identity_validated": 0,
+            "boxscores_parsed": 2,
+            "games_persisted": 0,
+            "games_skipped": 0,
+            "schedule_events_validated": 2,
+            "schedule_quarantines": 0,
+            "stat_lines_written": 0
+          },
+          "domain_as_of": "2026-02-10T04:59:59+00:00",
+          "errors": [
+            {
+              "calendar_scores_validated": true,
+              "conference": "sciac",
+              "date": "2026-02-09",
+              "error": "Unmatched players; game not imported: SCICLU Nadia Collins",
+              "event": "sciac:softball:60423",
+              "identity_validated": false,
+              "independent_totals_validated": false,
+              "kind": "source",
+              "original_error": "Unmatched players; game not imported: SCICLU N. Collins",
+              "original_phase": "roster_identity",
+              "original_url": "https://thesciac.org/boxscore.aspx?id=JcLFfL9RUu0H5ystoOMbjRLaYRCMZ0X8GxB28sscIgqc%2FCAjxhwLLfed1vV%2Bg8%2FXEEDZ45I7z343f5M09msJZQBBwxJeCQs8tYd6trsMICK16TOXQJIg%2FPH%2FQRxGkWGoh7qb6IT%2F%2FZpfn%2FgKFnU9tfPGt4NFMcw%2FO%2BAy7xcXy7e33E7y5NvvaUXHFMaIhPcg&path=softball",
+              "parsed": true,
+              "parsed_rows": {
+                "hitting": 29,
+                "pitching": 3
+              },
+              "phase": "roster_identity",
+              "published_totals": {
+                "California Lutheran University": {
+                  "hitting": {
+                    "ab": 26,
+                    "bb": 1,
+                    "hits": 6,
+                    "rbi": 1,
+                    "runs": 1,
+                    "so": 5
+                  },
+                  "pitching": {
+                    "bb": 2,
+                    "er": 2,
+                    "hits": 8,
+                    "runs": 2,
+                    "so": 0
+                  }
+                },
+                "La Sierra University": {
+                  "hitting": {
+                    "ab": 26,
+                    "bb": 2,
+                    "hits": 8,
+                    "rbi": 2,
+                    "runs": 2,
+                    "so": 0
+                  },
+                  "pitching": {
+                    "bb": 1,
+                    "er": 1,
+                    "hits": 6,
+                    "runs": 1,
+                    "so": 5
+                  }
+                }
+              },
+              "recovered_url": "https://clusports.com/sports/softball/stats/2026/la-sierra/boxscore/12012",
+              "recovery": [
+                {
+                  "date": "2026-02-09",
+                  "game_number": 1,
+                  "opponent": "La Sierra",
+                  "opponent_score": 2,
+                  "schedule_url": "https://clusports.com/sports/softball/schedule/2026?grid=true",
+                  "school": "California Lutheran University",
+                  "school_score": 1
+                }
+              ],
+              "recovery_attempts": [
+                {
+                  "error": "Unmatched players; game not imported: SCICLU N. Collins",
+                  "error_class": "SourceError",
+                  "phase": "roster_identity",
+                  "provenance": [
+                    {
+                      "date": "2026-02-09",
+                      "game_number": 1,
+                      "opponent": "California Lutheran University",
+                      "opponent_score": 1,
+                      "schedule_url": "http://www.lsugoldeneagles.com/sports/softball/schedule/2026?grid=true",
+                      "school": "La Sierra University",
+                      "school_score": 2
+                    }
+                  ],
+                  "url": "http://www.lsugoldeneagles.com/sports/softball/stats/2026/california-lutheran-university/boxscore/5416"
+                },
+                {
+                  "error": "Unmatched players; game not imported: SCICLU Nadia Collins",
+                  "error_class": "SourceError",
+                  "phase": "roster_identity",
+                  "provenance": [
+                    {
+                      "date": "2026-02-09",
+                      "game_number": 1,
+                      "opponent": "La Sierra",
+                      "opponent_score": 2,
+                      "schedule_url": "https://clusports.com/sports/softball/schedule/2026?grid=true",
+                      "school": "California Lutheran University",
+                      "school_score": 1
+                    }
+                  ],
+                  "url": "https://clusports.com/sports/softball/stats/2026/la-sierra/boxscore/12012"
+                }
+              ],
+              "stage": "2026-02-09-scrape_stats-sciac-softball",
+              "status": "error",
+              "url": "https://thesciac.org/boxscore.aspx?id=JcLFfL9RUu0H5ystoOMbjRLaYRCMZ0X8GxB28sscIgqc%2FCAjxhwLLfed1vV%2Bg8%2FXEEDZ45I7z343f5M09msJZQBBwxJeCQs8tYd6trsMICK16TOXQJIg%2FPH%2FQRxGkWGoh7qb6IT%2F%2FZpfn%2FgKFnU9tfPGt4NFMcw%2FO%2BAy7xcXy7e33E7y5NvvaUXHFMaIhPcg&path=softball"
+            },
+            {
+              "calendar_scores_validated": true,
+              "conference": "sciac",
+              "date": "2026-02-09",
+              "error": "Unmatched players; game not imported: SCICLU Nadia Collins",
+              "event": "sciac:softball:60424",
+              "identity_validated": false,
+              "independent_totals_validated": false,
+              "kind": "source",
+              "original_error": "Unmatched players; game not imported: SCICLU N. Collins",
+              "original_phase": "roster_identity",
+              "original_url": "https://thesciac.org/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRSaKxVu7FUJ%2BAT3OaqgXcVg9IXSI9n0D4Akz7%2Fraq%2FuZEeYNbTklRAj1zS3Xjkauk%2FEiK8jIEh5YfMIZ504MbHvB9fWAb70vpRUXU83bRyvvchKOBf3%2B16eW7SP%2FKJkae&path=softball",
+              "parsed": true,
+              "parsed_rows": {
+                "hitting": 28,
+                "pitching": 4
+              },
+              "phase": "roster_identity",
+              "published_totals": {
+                "California Lutheran University": {
+                  "hitting": {
+                    "ab": 37,
+                    "bb": 4,
+                    "hits": 17,
+                    "rbi": 9,
+                    "runs": 11,
+                    "so": 0
+                  },
+                  "pitching": {
+                    "bb": 1,
+                    "er": 2,
+                    "hits": 8,
+                    "runs": 4,
+                    "so": 0
+                  }
+                },
+                "La Sierra University": {
+                  "hitting": {
+                    "ab": 28,
+                    "bb": 1,
+                    "hits": 8,
+                    "rbi": 2,
+                    "runs": 4,
+                    "so": 0
+                  },
+                  "pitching": {
+                    "bb": 4,
+                    "er": 9,
+                    "hits": 17,
+                    "runs": 11,
+                    "so": 0
+                  }
+                }
+              },
+              "recovered_url": "https://clusports.com/sports/softball/stats/2026/la-sierra/boxscore/12013",
+              "recovery": [
+                {
+                  "date": "2026-02-09",
+                  "game_number": 2,
+                  "opponent": "La Sierra",
+                  "opponent_score": 4,
+                  "schedule_url": "https://clusports.com/sports/softball/schedule/2026?grid=true",
+                  "school": "California Lutheran University",
+                  "school_score": 11
+                }
+              ],
+              "recovery_attempts": [
+                {
+                  "error": "Unmatched players; game not imported: SCICLU N. Collins",
+                  "error_class": "SourceError",
+                  "phase": "roster_identity",
+                  "provenance": [
+                    {
+                      "date": "2026-02-09",
+                      "game_number": 2,
+                      "opponent": "California Lutheran University",
+                      "opponent_score": 11,
+                      "schedule_url": "http://www.lsugoldeneagles.com/sports/softball/schedule/2026?grid=true",
+                      "school": "La Sierra University",
+                      "school_score": 4
+                    }
+                  ],
+                  "url": "http://www.lsugoldeneagles.com/sports/softball/stats/2026/california-lutheran-university/boxscore/5417"
+                },
+                {
+                  "error": "Unmatched players; game not imported: SCICLU Nadia Collins",
+                  "error_class": "SourceError",
+                  "phase": "roster_identity",
+                  "provenance": [
+                    {
+                      "date": "2026-02-09",
+                      "game_number": 2,
+                      "opponent": "La Sierra",
+                      "opponent_score": 4,
+                      "schedule_url": "https://clusports.com/sports/softball/schedule/2026?grid=true",
+                      "school": "California Lutheran University",
+                      "school_score": 11
+                    }
+                  ],
+                  "url": "https://clusports.com/sports/softball/stats/2026/la-sierra/boxscore/12013"
+                }
+              ],
+              "stage": "2026-02-09-scrape_stats-sciac-softball",
+              "status": "error",
+              "url": "https://thesciac.org/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRSaKxVu7FUJ%2BAT3OaqgXcVg9IXSI9n0D4Akz7%2Fraq%2FuZEeYNbTklRAj1zS3Xjkauk%2FEiK8jIEh5YfMIZ504MbHvB9fWAb70vpRUXU83bRyvvchKOBf3%2B16eW7SP%2FKJkae&path=softball"
+            }
+          ],
+          "fresh_request_count": 18,
+          "historical_limit": "Live endpoints expose current revisions of historical sources; original publication delays and roster changes are unknown.",
+          "invariants": {
+            "hitting_logs": 0,
+            "pitching_logs": 0,
+            "real_games": 0,
+            "scheduled_games": 0
+          },
+          "report_path": "C:\\Users\\Rylan Wade\\Desktop\\fantasy_D3_baseball\\.local\\simulations\\2026-live-sciac\\artifacts\\run-1\\sources\\summaries\\2026-02-09-2ff81c60834c4a7c82c00c99c79eda29.json",
+          "report_sha256": "911b8427502e58a9638c092977cb75334abb132a42f4ae9bfd68ccc9e501a678",
+          "request_count": 18,
+          "run_id": 1,
+          "schema": 1,
+          "scope": {
+            "allow_partial_sources": true,
+            "allow_unknown_positions": false,
+            "conferences": [
+              "sciac"
+            ],
+            "end_date": "2026-12-31",
+            "season": 2026,
+            "sports": [
+              "baseball",
+              "softball"
+            ],
+            "start_date": "2026-01-01"
+          },
+          "source_date": "2026-02-09",
+          "status": "partial",
+          "steps": [
+            {
+              "attempt": 1,
+              "capture_directory": "\\\\?\\C:\\Users\\Rylan Wade\\Desktop\\fantasy_D3_baseball\\.local\\simulations\\2026-live-sciac\\artifacts\\run-1\\sources\\c\\118a340614bd30ef\\1",
+              "code_revision": "587e26a9dc13b91ae95d7744d14f9fe02f78008f",
+              "command": "scrape_schedule",
+              "command_report": "C:\\Users\\Rylan Wade\\Desktop\\fantasy_D3_baseball\\.local\\simulations\\2026-live-sciac\\artifacts\\run-1\\sources\\2026-02-09-scrape_schedule-sciac-baseball\\attempt-0001\\command.json",
+              "command_report_sha256": "984208d30589ab92fd33215014c63e5b38e808d9489e38065c1b565fef0a4fa2",
+              "counts": {
+                "schedule_events_validated": 0,
+                "schedule_quarantines": 0
+              },
+              "errors": [],
+              "finished_at": "2026-12-05T01:39:56.758002+00:00",
+              "report_path": "C:\\Users\\Rylan Wade\\Desktop\\fantasy_D3_baseball\\.local\\simulations\\2026-live-sciac\\artifacts\\run-1\\sources\\2026-02-09-scrape_schedule-sciac-baseball\\attempt-0001\\outcome.json",
+              "report_sha256": "591f8b38545b1b8c8456eff38fe975c0439a2e0e75d5b1238901ccb5e1aac2c5",
+              "request_count": 2,
+              "requests_path": "C:\\Users\\Rylan Wade\\Desktop\\fantasy_D3_baseball\\.local\\simulations\\2026-live-sciac\\artifacts\\run-1\\sources\\2026-02-09-scrape_schedule-sciac-baseball\\attempt-0001\\requests.jsonl",
+              "requests_sha256": "553dd78858aac3e3ec4d77ff2ffed7989ff35b4a29ec56fa74b451c652b94573",
+              "resumed": false,
+              "scope": {
+                "allow_partial_sources": true,
+                "allow_unknown_positions": false,
+                "conferences": [
+                  "sciac"
+                ],
+                "end_date": "2026-12-31",
+                "season": 2026,
+                "sports": [
+                  "baseball",
+                  "softball"
+                ],
+                "start_date": "2026-01-01"
+              },
+              "source_attempt_count": 2,
+              "stage": "2026-02-09-scrape_schedule-sciac-baseball",
+              "started_at": "2026-12-05T01:39:55.269302+00:00",
+              "status": "ok"
+            },
+            {
+              "attempt": 1,
+              "capture_directory": "\\\\?\\C:\\Users\\Rylan Wade\\Desktop\\fantasy_D3_baseball\\.local\\simulations\\2026-live-sciac\\artifacts\\run-1\\sources\\c\\057c0d7d18ea4390\\1",
+              "code_revision": "587e26a9dc13b91ae95d7744d14f9fe02f78008f",
+              "command": "scrape_stats",
+              "command_report": "C:\\Users\\Rylan Wade\\Desktop\\fantasy_D3_baseball\\.local\\simulations\\2026-live-sciac\\artifacts\\run-1\\sources\\2026-02-09-scrape_stats-sciac-baseball\\attempt-0001\\command.json",
+              "command_report_sha256": "26209baa818fb74ba0fee69ba10eacc31a5e322538e5c9d6fb47e7b147ccded3",
+              "counts": {
+                "boxscores_attempted": 0,
+                "boxscores_identity_validated": 0,
+                "boxscores_parsed": 0,
+                "games_persisted": 0,
+                "games_skipped": 0,
+                "stat_lines_written": 0
+              },
+              "errors": [],
+              "finished_at": "2026-12-05T01:39:58.207161+00:00",
+              "report_path": "C:\\Users\\Rylan Wade\\Desktop\\fantasy_D3_baseball\\.local\\simulations\\2026-live-sciac\\artifacts\\run-1\\sources\\2026-02-09-scrape_stats-sciac-baseball\\attempt-0001\\outcome.json",
+              "report_sha256": "8a1485c3af5d372ed79eab01720c7effbf3d79dfde1da84d17707ed05a571738",
+              "request_count": 2,
+              "requests_path": "C:\\Users\\Rylan Wade\\Desktop\\fantasy_D3_baseball\\.local\\simulations\\2026-live-sciac\\artifacts\\run-1\\sources\\2026-02-09-scrape_stats-sciac-baseball\\attempt-0001\\requests.jsonl",
+              "requests_sha256": "901977a28f4dafcbe07ae2128e4a6f8b2e58ba70aeacf3fe205eac84b12075e0",
+              "resumed": false,
+              "scope": {
+                "allow_partial_sources": true,
+                "allow_unknown_positions": false,
+                "conferences": [
+                  "sciac"
+                ],
+                "end_date": "2026-12-31",
+                "season": 2026,
+                "sports": [
+                  "baseball",
+                  "softball"
+                ],
+                "start_date": "2026-01-01"
+              },
+              "source_attempt_count": 2,
+              "stage": "2026-02-09-scrape_stats-sciac-baseball",
+              "started_at": "2026-12-05T01:39:56.808803+00:00",
+              "status": "ok"
+            },
+            {
+              "attempt": 1,
+              "capture_directory": "\\\\?\\C:\\Users\\Rylan Wade\\Desktop\\fantasy_D3_baseball\\.local\\simulations\\2026-live-sciac\\artifacts\\run-1\\sources\\c\\358aa98de1eed062\\1",
+              "code_revision": "587e26a9dc13b91ae95d7744d14f9fe02f78008f",
+              "command": "scrape_schedule",
+              "command_report": "C:\\Users\\Rylan Wade\\Desktop\\fantasy_D3_baseball\\.local\\simulations\\2026-live-sciac\\artifacts\\run-1\\sources\\2026-02-09-scrape_schedule-sciac-softball\\attempt-0001\\command.json",
+              "command_report_sha256": "bd85b7afda6710aa452b4abdeaca2d9a5ee0fb52deb796f3eb3cec19fd61efd5",
+              "counts": {
+                "schedule_events_validated": 2,
+                "schedule_quarantines": 0
+              },
+              "errors": [],
+              "finished_at": "2026-12-05T01:39:59.951036+00:00",
+              "report_path": "C:\\Users\\Rylan Wade\\Desktop\\fantasy_D3_baseball\\.local\\simulations\\2026-live-sciac\\artifacts\\run-1\\sources\\2026-02-09-scrape_schedule-sciac-softball\\attempt-0001\\outcome.json",
+              "report_sha256": "51859229663bdda75a74530282cb24b96d465169c59faff6a51d767e1c4612da",
+              "request_count": 2,
+              "requests_path": "C:\\Users\\Rylan Wade\\Desktop\\fantasy_D3_baseball\\.local\\simulations\\2026-live-sciac\\artifacts\\run-1\\sources\\2026-02-09-scrape_schedule-sciac-softball\\attempt-0001\\requests.jsonl",
+              "requests_sha256": "f7c6b6efae6ee0acdd3484354a09cdeeb18b9125d1a845f5387b2d2ae4e5d1a6",
+              "resumed": false,
+              "scope": {
+                "allow_partial_sources": true,
+                "allow_unknown_positions": false,
+                "conferences": [
+                  "sciac"
+                ],
+                "end_date": "2026-12-31",
+                "season": 2026,
+                "sports": [
+                  "baseball",
+                  "softball"
+                ],
+                "start_date": "2026-01-01"
+              },
+              "source_attempt_count": 2,
+              "stage": "2026-02-09-scrape_schedule-sciac-softball",
+              "started_at": "2026-12-05T01:39:58.247446+00:00",
+              "status": "ok"
+            },
+            {
+              "attempt": 1,
+              "capture_directory": "\\\\?\\C:\\Users\\Rylan Wade\\Desktop\\fantasy_D3_baseball\\.local\\simulations\\2026-live-sciac\\artifacts\\run-1\\sources\\c\\6f941101aa868a65\\1",
+              "code_revision": "587e26a9dc13b91ae95d7744d14f9fe02f78008f",
+              "command": "scrape_stats",
+              "command_report": "C:\\Users\\Rylan Wade\\Desktop\\fantasy_D3_baseball\\.local\\simulations\\2026-live-sciac\\artifacts\\run-1\\sources\\2026-02-09-scrape_stats-sciac-softball\\attempt-0001\\command.json",
+              "command_report_sha256": "ba15caa0a57446b7e7d5bda7d23d0e3ab13f0d6f490541c5b8fffa758d4ed09d",
+              "counts": {
+                "boxscores_attempted": 2,
+                "boxscores_identity_validated": 0,
+                "boxscores_parsed": 2,
+                "games_persisted": 0,
+                "games_skipped": 0,
+                "stat_lines_written": 0
+              },
+              "errors": [
+                {
+                  "calendar_scores_validated": true,
+                  "conference": "sciac",
+                  "date": "2026-02-09",
+                  "error": "Unmatched players; game not imported: SCICLU Nadia Collins",
+                  "event": "sciac:softball:60423",
+                  "identity_validated": false,
+                  "independent_totals_validated": false,
+                  "kind": "source",
+                  "original_error": "Unmatched players; game not imported: SCICLU N. Collins",
+                  "original_phase": "roster_identity",
+                  "original_url": "https://thesciac.org/boxscore.aspx?id=JcLFfL9RUu0H5ystoOMbjRLaYRCMZ0X8GxB28sscIgqc%2FCAjxhwLLfed1vV%2Bg8%2FXEEDZ45I7z343f5M09msJZQBBwxJeCQs8tYd6trsMICK16TOXQJIg%2FPH%2FQRxGkWGoh7qb6IT%2F%2FZpfn%2FgKFnU9tfPGt4NFMcw%2FO%2BAy7xcXy7e33E7y5NvvaUXHFMaIhPcg&path=softball",
+                  "parsed": true,
+                  "parsed_rows": {
+                    "hitting": 29,
+                    "pitching": 3
+                  },
+                  "phase": "roster_identity",
+                  "published_totals": {
+                    "California Lutheran University": {
+                      "hitting": {
+                        "ab": 26,
+                        "bb": 1,
+                        "hits": 6,
+                        "rbi": 1,
+                        "runs": 1,
+                        "so": 5
+                      },
+                      "pitching": {
+                        "bb": 2,
+                        "er": 2,
+                        "hits": 8,
+                        "runs": 2,
+                        "so": 0
+                      }
+                    },
+                    "La Sierra University": {
+                      "hitting": {
+                        "ab": 26,
+                        "bb": 2,
+                        "hits": 8,
+                        "rbi": 2,
+                        "runs": 2,
+                        "so": 0
+                      },
+                      "pitching": {
+                        "bb": 1,
+                        "er": 1,
+                        "hits": 6,
+                        "runs": 1,
+                        "so": 5
+                      }
+                    }
+                  },
+                  "recovered_url": "https://clusports.com/sports/softball/stats/2026/la-sierra/boxscore/12012",
+                  "recovery": [
+                    {
+                      "date": "2026-02-09",
+                      "game_number": 1,
+                      "opponent": "La Sierra",
+                      "opponent_score": 2,
+                      "schedule_url": "https://clusports.com/sports/softball/schedule/2026?grid=true",
+                      "school": "California Lutheran University",
+                      "school_score": 1
+                    }
+                  ],
+                  "recovery_attempts": [
+                    {
+                      "error": "Unmatched players; game not imported: SCICLU N. Collins",
+                      "error_class": "SourceError",
+                      "phase": "roster_identity",
+                      "provenance": [
+                        {
+                          "date": "2026-02-09",
+                          "game_number": 1,
+                          "opponent": "California Lutheran University",
+                          "opponent_score": 1,
+                          "schedule_url": "http://www.lsugoldeneagles.com/sports/softball/schedule/2026?grid=true",
+                          "school": "La Sierra University",
+                          "school_score": 2
+                        }
+                      ],
+                      "url": "http://www.lsugoldeneagles.com/sports/softball/stats/2026/california-lutheran-university/boxscore/5416"
+                    },
+                    {
+                      "error": "Unmatched players; game not imported: SCICLU Nadia Collins",
+                      "error_class": "SourceError",
+                      "phase": "roster_identity",
+                      "provenance": [
+                        {
+                          "date": "2026-02-09",
+                          "game_number": 1,
+                          "opponent": "La Sierra",
+                          "opponent_score": 2,
+                          "schedule_url": "https://clusports.com/sports/softball/schedule/2026?grid=true",
+                          "school": "California Lutheran University",
+                          "school_score": 1
+                        }
+                      ],
+                      "url": "https://clusports.com/sports/softball/stats/2026/la-sierra/boxscore/12012"
+                    }
+                  ],
+                  "status": "error",
+                  "url": "https://thesciac.org/boxscore.aspx?id=JcLFfL9RUu0H5ystoOMbjRLaYRCMZ0X8GxB28sscIgqc%2FCAjxhwLLfed1vV%2Bg8%2FXEEDZ45I7z343f5M09msJZQBBwxJeCQs8tYd6trsMICK16TOXQJIg%2FPH%2FQRxGkWGoh7qb6IT%2F%2FZpfn%2FgKFnU9tfPGt4NFMcw%2FO%2BAy7xcXy7e33E7y5NvvaUXHFMaIhPcg&path=softball"
+                },
+                {
+                  "calendar_scores_validated": true,
+                  "conference": "sciac",
+                  "date": "2026-02-09",
+                  "error": "Unmatched players; game not imported: SCICLU Nadia Collins",
+                  "event": "sciac:softball:60424",
+                  "identity_validated": false,
+                  "independent_totals_validated": false,
+                  "kind": "source",
+                  "original_error": "Unmatched players; game not imported: SCICLU N. Collins",
+                  "original_phase": "roster_identity",
+                  "original_url": "https://thesciac.org/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRSaKxVu7FUJ%2BAT3OaqgXcVg9IXSI9n0D4Akz7%2Fraq%2FuZEeYNbTklRAj1zS3Xjkauk%2FEiK8jIEh5YfMIZ504MbHvB9fWAb70vpRUXU83bRyvvchKOBf3%2B16eW7SP%2FKJkae&path=softball",
+                  "parsed": true,
+                  "parsed_rows": {
+                    "hitting": 28,
+                    "pitching": 4
+                  },
+                  "phase": "roster_identity",
+                  "published_totals": {
+                    "California Lutheran University": {
+                      "hitting": {
+                        "ab": 37,
+                        "bb": 4,
+                        "hits": 17,
+                        "rbi": 9,
+                        "runs": 11,
+                        "so": 0
+                      },
+                      "pitching": {
+                        "bb": 1,
+                        "er": 2,
+                        "hits": 8,
+                        "runs": 4,
+                        "so": 0
+                      }
+                    },
+                    "La Sierra University": {
+                      "hitting": {
+                        "ab": 28,
+                        "bb": 1,
+                        "hits": 8,
+                        "rbi": 2,
+                        "runs": 4,
+                        "so": 0
+                      },
+                      "pitching": {
+                        "bb": 4,
+                        "er": 9,
+                        "hits": 17,
+                        "runs": 11,
+                        "so": 0
+                      }
+                    }
+                  },
+                  "recovered_url": "https://clusports.com/sports/softball/stats/2026/la-sierra/boxscore/12013",
+                  "recovery": [
+                    {
+                      "date": "2026-02-09",
+                      "game_number": 2,
+                      "opponent": "La Sierra",
+                      "opponent_score": 4,
+                      "schedule_url": "https://clusports.com/sports/softball/schedule/2026?grid=true",
+                      "school": "California Lutheran University",
+                      "school_score": 11
+                    }
+                  ],
+                  "recovery_attempts": [
+                    {
+                      "error": "Unmatched players; game not imported: SCICLU N. Collins",
+                      "error_class": "SourceError",
+                      "phase": "roster_identity",
+                      "provenance": [
+                        {
+                          "date": "2026-02-09",
+                          "game_number": 2,
+                          "opponent": "California Lutheran University",
+                          "opponent_score": 11,
+                          "schedule_url": "http://www.lsugoldeneagles.com/sports/softball/schedule/2026?grid=true",
+                          "school": "La Sierra University",
+                          "school_score": 4
+                        }
+                      ],
+                      "url": "http://www.lsugoldeneagles.com/sports/softball/stats/2026/california-lutheran-university/boxscore/5417"
+                    },
+                    {
+                      "error": "Unmatched players; game not imported: SCICLU Nadia Collins",
+                      "error_class": "SourceError",
+                      "phase": "roster_identity",
+                      "provenance": [
+                        {
+                          "date": "2026-02-09",
+                          "game_number": 2,
+                          "opponent": "La Sierra",
+                          "opponent_score": 4,
+                          "schedule_url": "https://clusports.com/sports/softball/schedule/2026?grid=true",
+                          "school": "California Lutheran University",
+                          "school_score": 11
+                        }
+                      ],
+                      "url": "https://clusports.com/sports/softball/stats/2026/la-sierra/boxscore/12013"
+                    }
+                  ],
+                  "status": "error",
+                  "url": "https://thesciac.org/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRSaKxVu7FUJ%2BAT3OaqgXcVg9IXSI9n0D4Akz7%2Fraq%2FuZEeYNbTklRAj1zS3Xjkauk%2FEiK8jIEh5YfMIZ504MbHvB9fWAb70vpRUXU83bRyvvchKOBf3%2B16eW7SP%2FKJkae&path=softball"
+                }
+              ],
+              "finished_at": "2026-12-05T01:40:17.850048+00:00",
+              "report_path": "C:\\Users\\Rylan Wade\\Desktop\\fantasy_D3_baseball\\.local\\simulations\\2026-live-sciac\\artifacts\\run-1\\sources\\2026-02-09-scrape_stats-sciac-softball\\attempt-0001\\outcome.json",
+              "report_sha256": "acdb8198bae4036a27dc97c4a5c6f5b863a6425de0d9f4df8de8371dcff13486",
+              "request_count": 12,
+              "requests_path": "C:\\Users\\Rylan Wade\\Desktop\\fantasy_D3_baseball\\.local\\simulations\\2026-live-sciac\\artifacts\\run-1\\sources\\2026-02-09-scrape_stats-sciac-softball\\attempt-0001\\requests.jsonl",
+              "requests_sha256": "29557e5b58ecda1d39b0511a524e978ed3229792576c56fec7be71c4d8b55bda",
+              "resumed": false,
+              "scope": {
+                "allow_partial_sources": true,
+                "allow_unknown_positions": false,
+                "conferences": [
+                  "sciac"
+                ],
+                "end_date": "2026-12-31",
+                "season": 2026,
+                "sports": [
+                  "baseball",
+                  "softball"
+                ],
+                "start_date": "2026-01-01"
+              },
+              "source_attempt_count": 12,
+              "stage": "2026-02-09-scrape_stats-sciac-softball",
+              "started_at": "2026-12-05T01:39:59.995450+00:00",
+              "status": "partial"
+            }
+          ]
+        }
+      }
+    ],
+    "standings": [
+      {
+        "league_id": 1,
+        "teams": [
+          {
+            "losses": 0,
+            "name": "Manager 2 baseball",
+            "pct": "0.6",
+            "points_against": "33.0",
+            "points_for": "40.0",
+            "team_id": 2,
+            "ties": 4,
+            "wins": 1
+          },
+          {
+            "losses": 1,
+            "name": "Manager 1 baseball",
+            "pct": "0.4",
+            "points_against": "40.0",
+            "points_for": "33.0",
+            "team_id": 1,
+            "ties": 4,
+            "wins": 0
+          }
+        ]
+      },
+      {
+        "league_id": 2,
+        "teams": [
+          {
+            "losses": 0,
+            "name": "Manager 2 baseball",
+            "pct": "0.6",
+            "points_against": "28.50",
+            "points_for": "34.25",
+            "team_id": 4,
+            "ties": 4,
+            "wins": 1
+          },
+          {
+            "losses": 1,
+            "name": "Manager 1 baseball",
+            "pct": "0.4",
+            "points_against": "34.25",
+            "points_for": "28.50",
+            "team_id": 3,
+            "ties": 4,
+            "wins": 0
+          }
+        ]
+      },
+      {
+        "league_id": 3,
+        "teams": [
+          {
+            "losses": 0,
+            "name": "Manager 1 softball",
+            "pct": "0.6",
+            "points_against": "0",
+            "points_for": "11.5",
+            "team_id": 5,
+            "ties": 4,
+            "wins": 1
+          },
+          {
+            "losses": 1,
+            "name": "Manager 2 softball",
+            "pct": "0.4",
+            "points_against": "11.5",
+            "points_for": "0",
+            "team_id": 6,
+            "ties": 4,
+            "wins": 0
+          }
+        ]
+      },
+      {
+        "league_id": 4,
+        "teams": [
+          {
+            "losses": 0,
+            "name": "Manager 1 softball",
+            "pct": "0.6",
+            "points_against": "0.00",
+            "points_for": "11.50",
+            "team_id": 7,
+            "ties": 4,
+            "wins": 1
+          },
+          {
+            "losses": 1,
+            "name": "Manager 2 softball",
+            "pct": "0.4",
+            "points_against": "11.50",
+            "points_for": "0.00",
+            "team_id": 8,
+            "ties": 4,
+            "wins": 0
+          }
+        ]
+      }
+    ],
+    "status": "passed"
+  },
+  "request_count": 393,
+  "request_ledger_sha256": "c04f103e7f303db4bfd8ebee9491155d8ba6a6c9d32a7eea3e4d7e104e56a39c",
+  "retrieval_bounds": [
+    "2026-12-05T01:19:13.661962+00:00",
+    "2026-12-05T01:40:17.634213+00:00"
+  ],
+  "run": {
+    "current_at": "2026-02-10 04:59:59",
+    "end_date": "2026-12-31",
+    "last_completed_date": "2026-02-09",
+    "start_date": "2026-01-01",
+    "status": "ready"
+  },
+  "schema": 1,
+  "scope": {
+    "allow_partial_sources": true,
+    "allow_unknown_positions": false,
+    "conferences": [
+      "sciac"
+    ],
+    "first_week_date": "2026-01-05",
+    "regular_weeks": 16,
+    "roster_size": 4,
+    "seed": 2026,
+    "sports": [
+      "baseball",
+      "softball"
+    ],
+    "teams_per_league": 2
+  },
+  "source_gaps": [
+    {
+      "date": "2026-01-24",
+      "error": "Calendar game has identical opponents.",
+      "kind": "source",
+      "source_id": 60066,
+      "url": null
+    },
+    {
+      "date": "2026-01-31",
+      "error": "Calendar game has identical opponents.",
+      "kind": "source",
+      "source_id": 60245,
+      "url": null
+    },
+    {
+      "date": "2026-01-31",
+      "error": "Calendar game has identical opponents.",
+      "kind": "source",
+      "source_id": 60278,
+      "url": null
+    },
+    {
+      "date": "2026-01-31",
+      "error": "Calendar game has identical opponents.",
+      "kind": "source",
+      "source_id": 60210,
+      "url": null
+    },
+    {
+      "date": "2026-01-31",
+      "error": "Bethesda University of California batting hits differ from California Institute of Technology pitching totals.",
+      "kind": "source",
+      "source_id": null,
+      "url": "https://thesciac.org/boxscore.aspx?id=MKhNQoMquKAN%2Fqa5uOn0JdXFv2UmBeeee9XeSrQ1yHEjZV%2FQME0YERf4QCRV%2FapYLWqcEZxjgvXPjgDbm9TvesasilUi70HSv5E%2FPRRl7zGZWO5keQofpF9WV0DdN6CQE%2B835lgCN9QqEH0FLXnhDw%3D%3D&path=baseball"
+    },
+    {
+      "date": "2026-01-31",
+      "error": "Calendar game has identical opponents.",
+      "kind": "source",
+      "source_id": 60588,
+      "url": null
+    },
+    {
+      "date": "2026-01-31",
+      "error": "Calendar game has identical opponents.",
+      "kind": "source",
+      "source_id": 60661,
+      "url": null
+    },
+    {
+      "date": "2026-02-01",
+      "error": "Calendar game has identical opponents.",
+      "kind": "source",
+      "source_id": 60331,
+      "url": null
+    },
+    {
+      "date": "2026-02-09",
+      "error": "Unmatched players; game not imported: SCICLU Nadia Collins",
+      "kind": "source",
+      "source_id": null,
+      "url": "https://thesciac.org/boxscore.aspx?id=JcLFfL9RUu0H5ystoOMbjRLaYRCMZ0X8GxB28sscIgqc%2FCAjxhwLLfed1vV%2Bg8%2FXEEDZ45I7z343f5M09msJZQBBwxJeCQs8tYd6trsMICK16TOXQJIg%2FPH%2FQRxGkWGoh7qb6IT%2F%2FZpfn%2FgKFnU9tfPGt4NFMcw%2FO%2BAy7xcXy7e33E7y5NvvaUXHFMaIhPcg&path=softball"
+    },
+    {
+      "date": "2026-02-09",
+      "error": "Unmatched players; game not imported: SCICLU Nadia Collins",
+      "kind": "source",
+      "source_id": null,
+      "url": "https://thesciac.org/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRSaKxVu7FUJ%2BAT3OaqgXcVg9IXSI9n0D4Akz7%2Fraq%2FuZEeYNbTklRAj1zS3Xjkauk%2FEiK8jIEh5YfMIZ504MbHvB9fWAb70vpRUXU83bRyvvchKOBf3%2B16eW7SP%2FKJkae&path=softball"
+    }
+  ]
+}
