@@ -142,11 +142,18 @@ def college_team(request, team_id):
         profile = getattr(player, 'profile', None)
         player.height_display = _height_display(profile.height_inches) if profile else ''
     from .college_schedule import school_games
-    scheduled, imported = school_games(team, season)
+    from .college_stats import school_statistics
+    from .catalog_scope import sample_program_ids
+    excluded = sample_program_ids(season, team.sport)
+    scheduled, imported = school_games(team, season, excluded_team_ids=excluded)
+    statistics = school_statistics(team, season, excluded_team_ids=excluded)
     return render(request, 'competition/college_team.html', {
         'season_form': form, 'school': team, 'school_membership': membership, 'season': season, 'page': page,
         'schedule_page': Paginator(scheduled, 40).get_page(params.get('schedule_page')),
         'imported_page': Paginator(imported, 40).get_page(params.get('imported_page')),
+        'statistics': statistics,
+        'batters': [{'player': player, 'stats': statistics['batters'][player.pk]} for player in page if player.pk in statistics['batters']],
+        'pitchers': [{'player': player, 'stats': statistics['pitchers'][player.pk]} for player in page if player.pk in statistics['pitchers']],
     })
 
 

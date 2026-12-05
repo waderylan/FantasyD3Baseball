@@ -3,6 +3,7 @@ from collections import defaultdict
 
 from django.db.models import Q
 
+from fantasy_baseball import clock
 from league.game_identity import _signature
 from league.models import RealGame, RealTeam, ScheduledGame
 from league.sources import SourceError, canonical_url, normalize_name
@@ -41,12 +42,15 @@ def _team_resolver(teams):
     return resolve
 
 
-def school_games(team, season):
+def school_games(team, season, *, excluded_team_ids=None):
     """Keep published fixtures distinct unless current evidence proves a mirror."""
-    teams = RealTeam.objects.filter(sport=team.sport).exclude(conference__is_sample=True)
+    from .catalog_scope import sample_program_ids
+    excluded = sample_program_ids(season, team.sport) if excluded_team_ids is None else excluded_team_ids
+    teams = RealTeam.objects.filter(sport=team.sport)
     resolve = _team_resolver(teams)
     imported = list(RealGame.objects.filter(Q(home_team=team) | Q(away_team=team), date__year=season,
-        home_team__sport=team.sport, away_team__sport=team.sport).select_related('home_team', 'away_team'))
+        date__lte=clock.localdate(), home_team__sport=team.sport, away_team__sport=team.sport).exclude(
+        Q(home_team_id__in=excluded) | Q(away_team_id__in=excluded)).select_related('home_team', 'away_team'))
     by_url = defaultdict(list)
     for game in imported:
         if game.source_url:
@@ -69,6 +73,8 @@ def school_games(team, season):
             home = None
         if not ((away and away.pk == team.pk) or (home and home.pk == team.pk)):
             continue
+        if (away and away.pk in excluded) or (home and home.pk in excluded):
+            continue
         if away and home and away.pk == home.pk:
             continue
         is_home = bool(home and home.pk == team.pk)
@@ -80,6 +86,8 @@ def school_games(team, season):
         signature = _signature(game, resolve_team=resolve, away=away, home=home) if away and home else None
         if signature and signature in mirrors:
             mirrors[signature]['imported'] |= bool(matching)
+            if matching and not mirrors[signature]['imported_game']:
+                mirrors[signature]['imported_game'] = matching[0]
             continue
         own_score, opponent_score = (game.home_score, game.away_score) if is_home else (game.away_score, game.home_score)
         result = ''
@@ -92,6 +100,7 @@ def school_games(team, season):
                'status': game.get_status_display(), 'game_time': game.game_time,
                'timezone': game.source_timezone, 'own_score': own_score, 'opponent_score': opponent_score,
                'result': result, 'box_score_url': game.box_score_url, 'imported': bool(matching)}
+        row['imported_game'] = matching[0] if matching else None
         rows.append(row)
         if signature:
             mirrors[signature] = row

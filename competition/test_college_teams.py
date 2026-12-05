@@ -56,7 +56,7 @@ class CollegeTeamTests(TestCase):
         for value in ('Transferred College', 'Conference B', 'Sophomore', 'RHP / 1B', '160 lb', 'Pasadena',
                       'Pasadena High School', '5′ 10.5″', f'href="/players/{self.nadia.pk}/"', '#school-schedule'):
             self.assertContains(response, value)
-        self.assertLessEqual(len(queries), 11)
+        self.assertLessEqual(len(queries), 15)
         self.assertFalse(any('competition_rosterentry' in item['sql'].lower() for item in queries))
         for secret in ('Private league secret', 'Private roster secret', 'private-manager-secret'):
             self.assertNotContains(response, secret)
@@ -99,7 +99,7 @@ class CollegeTeamTests(TestCase):
         self.assertEqual(response.context['page'].paginator.count, 46)
         self.assertEqual(len(response.context['page']), 6)
         self.assertContains(response, 'season=2026&amp;page=1')
-        self.assertLessEqual(len(queries), 11)
+        self.assertLessEqual(len(queries), 15)
         response = self.client.get(self.url() + '&page=' + '9' * 5000 + '&schedule_page=' + '9' * 5000)
         self.assertEqual(response.status_code, 200)
         self.assertLessEqual(len(response.context['page']), 40)
