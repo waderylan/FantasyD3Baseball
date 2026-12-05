@@ -44,6 +44,9 @@ def _school_urls(game, side):
             continue
         if schedule not in result:
             result.append(schedule)
+        cards = urlsplit(schedule)._replace(query='').geturl()
+        if cards not in result:
+            result.append(cards)
     return result
 
 
@@ -59,8 +62,69 @@ def _schedule_time(value):
     return None
 
 
+def _card_schedule_rows(soup, *, source_url, season, sport):
+    """Read completed Sidearm cards from explicit dates, decisions and locations."""
+    from league.opponent_discovery import opponent_label
+    from league.presto_calendar import _heading
+    _heading(soup, season=season, sport=sport, kind='schedule')
+    records = {}
+    for row in soup.select('li.sidearm-schedule-game'):
+        result = row.select_one('.sidearm-schedule-game-result')
+        result_text = result.get_text(' ', strip=True) if result else ''
+        match = re.fullmatch(r'([WLT]),\s*(\d+)\s*-\s*(\d+)(?:\s*\([^)]*\)|\s*-?\s*\d+\s+innings?)?', result_text, re.I)
+        if not match:
+            if re.match(r'^[WLT]\s*,', result_text, re.I):
+                raise SourceError('School schedule card has a malformed final score.')
+            # An exhibition note, canceled game or unfinished score does not
+            # establish a W/L/T final and cannot authorize a recovery.
+            continue
+        identity = row.get('data-game-id', '')
+        if not re.fullmatch(r'[A-Za-z0-9_-]{1,100}', identity):
+            raise SourceError('Completed school schedule card has no native game ID.')
+        date_cell = row.select_one('.sidearm-schedule-game-opponent-date')
+        spans = [span for span in date_cell.find_all('span', recursive=False) if not span.get('class')] if date_cell else []
+        if len(spans) != 2:
+            raise SourceError('School schedule card has no explicit date and time fields.')
+        date_text = spans[0].get_text(' ', strip=True)
+        date_match = re.fullmatch(r'([A-Za-z]+)\.?\s+(\d{1,2})(?:,\s*(\d{4}))?\s*\(([A-Za-z]{3})\.?\)', date_text)
+        if not date_match:
+            raise SourceError(f'School schedule card has an unsupported date {date_text!r}.')
+        month_name, day, explicit_year, weekday = date_match.groups()
+        try:
+            month = next(number for number in range(1, 13)
+                         if month_name.lower() in {dt.date(2000, number, 1).strftime('%b').lower(),
+                                                   dt.date(2000, number, 1).strftime('%B').lower()})
+            date = dt.date(int(explicit_year or season), month, int(day))
+        except (StopIteration, ValueError) as exc:
+            raise SourceError('School schedule card has an invalid date.') from exc
+        if date.year != season or date.strftime('%a').lower() != weekday.lower():
+            raise SourceError('School schedule card date conflicts with the requested season or weekday.')
+        locations = [side for side in ('home', 'away', 'neutral')
+                     if 'sidearm-schedule-' + side + '-game' in row.get('class', [])]
+        if len(locations) != 1:
+            raise SourceError('School schedule card has an ambiguous game location.')
+        name = row.select_one('.sidearm-schedule-game-opponent-name')
+        opponent = opponent_label(name.get_text(' ', strip=True)) if name else ''
+        if not opponent or normalize_name(opponent) in {'tba', 'tbd', 'opponent', 'bye'}:
+            raise SourceError('Completed school schedule card has no verified opponent.')
+        school_score, opponent_score = int(match[2]), int(match[3])
+        if match[1].upper() != ('W' if school_score > opponent_score else 'L' if school_score < opponent_score else 'T'):
+            raise SourceError('School schedule decision conflicts with its final score.')
+        urls = list(dict.fromkeys(canonical_url(urljoin(source_url, link['href']))
+                                 for link in row.select('.sidearm-schedule-game-links-boxscore a[href]')))
+        if len(urls) > 1:
+            raise SourceError('School schedule card lists conflicting box scores.')
+        record = {'date': date, 'time': spans[1].get_text(' ', strip=True), 'at': locations[0],
+                  'opponent': opponent, 'school_score': school_score, 'opponent_score': opponent_score,
+                  'box_score_url': urls[0] if urls else ''}
+        if identity in records and records[identity] != record:
+            raise SourceError('Conflicting school schedule cards share one native game ID.')
+        records[identity] = record
+    return list(records.values())
+
+
 def parse_school_schedule(content, *, source_url, season, sport):
-    """Read Sidearm's explicit grid fields without guessing card layouts."""
+    """Read explicit Sidearm grid fields or completed native schedule cards."""
     if sport not in {'baseball', 'softball'}:
         raise SourceError('Recovery sport must be baseball or softball.')
     soup = BeautifulSoup(content, 'html.parser')
@@ -109,8 +173,10 @@ def parse_school_schedule(content, *, source_url, season, sport):
                             'opponent': cells[index['opponent']].get_text(' ', strip=True),
                             'school_score': school_score, 'opponent_score': opponent_score,
                             'box_score_url': urls[0] if urls else ''})
+    if not records and soup.select_one('li.sidearm-schedule-game'):
+        records = _card_schedule_rows(soup, source_url=source_url, season=season, sport=sport)
     if not records:
-        raise SourceError('No completed school schedule grid rows found.')
+        raise SourceError('No completed school schedule rows found.')
     return records
 
 

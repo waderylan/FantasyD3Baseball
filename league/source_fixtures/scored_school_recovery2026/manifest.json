@@ -1,0 +1,298 @@
+{
+  "season": 2026,
+  "captures": {
+    "https://cmsathletics.org/sports/baseball/schedule/2026": {
+      "metadata": "07f88d79022f3f607d9b33c8937aeacdb132bc3e1229a0ff791c3f509dda967e-733cd90958569e6d.source.json",
+      "final_url": "https://cmsathletics.org/sports/baseball/schedule/2026"
+    },
+    "https://sagehens.com/sports/baseball/schedule/2026": {
+      "metadata": "5e4ed21821c16c226fa946b8541678a1ee430a1dc8f577d276ec4ff957bd8ce1-ccfcbde810543115.source.json",
+      "final_url": "https://sagehens.com/sports/baseball/schedule/2026"
+    },
+    "https://cmsathletics.org/sports/softball/schedule/2026": {
+      "metadata": "76ac7f3727a7ed4d50420f4dca68477a3a98a769ae041fcead1323aeab6f84c3-5d949be048a6309e.source.json",
+      "final_url": "https://cmsathletics.org/sports/softball/schedule/2026"
+    },
+    "https://goredlands.com/sports/baseball/schedule/2026": {
+      "metadata": "0c70cd096950d5102a2cc1f5fa6e86012ba6711488ec70e60ab3645259e869ba-73dbc96f438d2a3f.source.json",
+      "final_url": "https://goredlands.com/sports/baseball/schedule/2026"
+    },
+    "https://wcpoets.com/sports/baseball/schedule/2026": {
+      "metadata": "0e318668a7f784eef540285e850290e83b4df170a7c90c1a6bd3c657cb56ae88-88c6b0a2f08615c1.source.json",
+      "final_url": "https://wcpoets.com/sports/baseball/schedule/2026"
+    }
+  },
+  "cases": [
+    {
+      "event": "sciac:baseball:61762",
+      "game": {
+        "source_event_id": "sciac:baseball:61762",
+        "sport": "baseball",
+        "date": "2026-03-14",
+        "away_team_name": "Aurora University",
+        "home_team_name": "Claremont-Mudd-Scripps Colleges",
+        "away_score": 7,
+        "home_score": 19,
+        "game_number": 1,
+        "box_score_url": "",
+        "away_source": {
+          "aliases": [],
+          "logo_url": "",
+          "athletics_url": "http://athletics.aurora.edu/"
+        },
+        "home_source": {
+          "aliases": [
+            "Claremont-Mudd-Scripps",
+            "CMS",
+            "Claremont-M-S"
+          ],
+          "logo_url": "https://thesciac.org/images/logos/CMS.png",
+          "athletics_url": "http://www.cmsathletics.org/"
+        }
+      },
+      "recoverable": true,
+      "limitation": ""
+    },
+    {
+      "event": "sciac:baseball:61772",
+      "game": {
+        "source_event_id": "sciac:baseball:61772",
+        "sport": "baseball",
+        "date": "2026-03-14",
+        "away_team_name": "Westcliff University",
+        "home_team_name": "University of Redlands",
+        "away_score": 8,
+        "home_score": 9,
+        "game_number": 1,
+        "box_score_url": "",
+        "away_source": {
+          "aliases": [],
+          "logo_url": "",
+          "athletics_url": "https://www.westcliffathletics.com/landing/index"
+        },
+        "home_source": {
+          "aliases": [
+            "Redlands"
+          ],
+          "logo_url": "https://thesciac.org/images/logos/Redlands.png",
+          "athletics_url": "https://goredlands.com/"
+        }
+      },
+      "recoverable": true,
+      "limitation": ""
+    },
+    {
+      "event": "sciac:baseball:61764",
+      "game": {
+        "source_event_id": "sciac:baseball:61764",
+        "sport": "baseball",
+        "date": "2026-03-15",
+        "away_team_name": "Carthage College",
+        "home_team_name": "Claremont-Mudd-Scripps Colleges",
+        "away_score": 1,
+        "home_score": 13,
+        "game_number": 1,
+        "box_score_url": "",
+        "away_source": {
+          "aliases": [],
+          "logo_url": "",
+          "athletics_url": "https://athletics.carthage.edu/"
+        },
+        "home_source": {
+          "aliases": [
+            "Claremont-Mudd-Scripps",
+            "CMS",
+            "Claremont-M-S"
+          ],
+          "logo_url": "https://thesciac.org/images/logos/CMS.png",
+          "athletics_url": "http://www.cmsathletics.org/"
+        }
+      },
+      "recoverable": true,
+      "limitation": ""
+    },
+    {
+      "event": "sciac:softball:61781",
+      "game": {
+        "source_event_id": "sciac:softball:61781",
+        "sport": "softball",
+        "date": "2026-03-16",
+        "away_team_name": "Claremont-Mudd-Scripps Colleges",
+        "home_team_name": "Linfield University",
+        "away_score": 3,
+        "home_score": 11,
+        "game_number": 2,
+        "box_score_url": "",
+        "away_source": {
+          "aliases": [
+            "Claremont-Mudd-Scripps",
+            "CMS",
+            "Claremont-M-S"
+          ],
+          "logo_url": "https://thesciac.org/images/logos/CMS.png",
+          "athletics_url": "http://www.cmsathletics.org/"
+        },
+        "home_source": {
+          "aliases": [
+            "Linfield University",
+            "NWCLIN",
+            "Linfield"
+          ],
+          "logo_url": "",
+          "athletics_url": "https://golinfieldwildcats.com/"
+        }
+      },
+      "recoverable": true,
+      "limitation": ""
+    },
+    {
+      "event": "sciac:baseball:61923",
+      "game": {
+        "source_event_id": "sciac:baseball:61923",
+        "sport": "baseball",
+        "date": "2026-05-09",
+        "away_team_name": "Pomona-Pitzer",
+        "home_team_name": "Claremont-Mudd-Scripps Colleges",
+        "away_score": 10,
+        "home_score": 8,
+        "game_number": 1,
+        "box_score_url": "https://thesciac.org/boxscore.aspx?id=7Gx48kkB20iPlOppZhxXH%2FiBXm2FBHCj5DDmRj61ewHTZVxKGikU5o0Sm3n9EPBRt2KeI033HUmfHevOWxx0cOVqj9ROXDLfIj4Uz14nZVgsd1Gx9a%2Bf7FPjXlCWVff9dQRE53O1rgxa0bgzsPVrTN4J%2FsnWdNa3O7oo%2FfjEl70tzvsAKzWulF4CjTpHwN2a&path=baseball",
+        "away_source": {
+          "aliases": [],
+          "logo_url": "",
+          "athletics_url": "http://www.pe.pomona.edu"
+        },
+        "home_source": {
+          "aliases": [
+            "Claremont-Mudd-Scripps",
+            "CMS",
+            "Claremont-M-S"
+          ],
+          "logo_url": "https://thesciac.org/images/logos/CMS.png",
+          "athletics_url": "http://www.cmsathletics.org/"
+        }
+      },
+      "recoverable": true,
+      "limitation": ""
+    },
+    {
+      "event": "sciac:baseball:60371",
+      "game": {
+        "source_event_id": "sciac:baseball:60371",
+        "sport": "baseball",
+        "date": "2026-02-10",
+        "away_team_name": "Whittier College",
+        "home_team_name": "Hope International University (Calif.)",
+        "away_score": 2,
+        "home_score": 6,
+        "game_number": 1,
+        "box_score_url": "",
+        "away_source": {
+          "aliases": [
+            "Whittier"
+          ],
+          "logo_url": "https://thesciac.org/images/logos/Whittier.png",
+          "athletics_url": "http://www.wcpoets.com/"
+        },
+        "home_source": {
+          "aliases": [],
+          "logo_url": "",
+          "athletics_url": "https://hiuroyals.com/"
+        }
+      },
+      "recoverable": false,
+      "limitation": "Official Whittier result has no box score URL."
+    },
+    {
+      "event": "sciac:baseball:61763",
+      "game": {
+        "source_event_id": "sciac:baseball:61763",
+        "sport": "baseball",
+        "date": "2026-03-14",
+        "away_team_name": "Mississippi U for W",
+        "home_team_name": "Claremont-Mudd-Scripps Colleges",
+        "away_score": 8,
+        "home_score": 18,
+        "game_number": 1,
+        "box_score_url": "",
+        "away_source": {
+          "aliases": [],
+          "logo_url": "",
+          "athletics_url": ""
+        },
+        "home_source": {
+          "aliases": [
+            "Claremont-Mudd-Scripps",
+            "CMS",
+            "Claremont-M-S"
+          ],
+          "logo_url": "https://thesciac.org/images/logos/CMS.png",
+          "athletics_url": "http://www.cmsathletics.org/"
+        }
+      },
+      "recoverable": false,
+      "limitation": "Abbreviated unverified conference opponent does not identify the full school name."
+    },
+    {
+      "event": "sciac:baseball:61765",
+      "game": {
+        "source_event_id": "sciac:baseball:61765",
+        "sport": "baseball",
+        "date": "2026-03-15",
+        "away_team_name": "Crown College",
+        "home_team_name": "Claremont-Mudd-Scripps Colleges",
+        "away_score": 0,
+        "home_score": 13,
+        "game_number": 1,
+        "box_score_url": "",
+        "away_source": {
+          "aliases": [],
+          "logo_url": "",
+          "athletics_url": "http://athletics.crown.edu/"
+        },
+        "home_source": {
+          "aliases": [
+            "Claremont-Mudd-Scripps",
+            "CMS",
+            "Claremont-M-S"
+          ],
+          "logo_url": "https://thesciac.org/images/logos/CMS.png",
+          "athletics_url": "http://www.cmsathletics.org/"
+        }
+      },
+      "recoverable": false,
+      "limitation": "CMS publishes Carthage, not Crown, on the requested date."
+    },
+    {
+      "event": "sciac:baseball:61931",
+      "game": {
+        "source_event_id": "sciac:baseball:61931",
+        "sport": "baseball",
+        "date": "2026-05-09",
+        "away_team_name": "Pomona-Pitzer",
+        "home_team_name": "Claremont-Mudd-Scripps Colleges",
+        "away_score": 10,
+        "home_score": 8,
+        "game_number": 2,
+        "box_score_url": "",
+        "away_source": {
+          "aliases": [
+            "Pomona-Pitzer"
+          ],
+          "logo_url": "https://thesciac.org/images/2025/8/29/PP_Outline_FulClr_AllBG_1_.png",
+          "athletics_url": "https://sagehens.com/"
+        },
+        "home_source": {
+          "aliases": [
+            "Claremont-M-S",
+            "Claremont-Mudd-Scripps"
+          ],
+          "logo_url": "",
+          "athletics_url": "http://www.cmsathletics.org/"
+        }
+      },
+      "recoverable": false,
+      "limitation": "Second Pomona-CMS ordinal is absent from both official school schedules; reviewed alias required."
+    }
+  ]
+}
