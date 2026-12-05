@@ -286,3 +286,41 @@ class SourcePipelineTests(TransactionTestCase):
         result = _stage(root, '2026-02-07-scrape_schedule-sciac-baseball', {'season': 2026}, operation)
         self.assertEqual(result['status'], 'ok', result.get('errors'))
         self.assertEqual(result['request_count'], 1)
+
+    def test_progress_reports_begin_and_error_without_exposing_urls_or_changing_stats(self):
+        root = self.workspace / 'progress-test'
+        root.mkdir()
+        def operation(output, captures):
+            progress = json.loads((root / 'progress.json').read_text())
+            self.assertEqual(progress['current_stage'], 'discover-sciac-baseball')
+            self.assertEqual(progress['status'], 'running')
+            self.assertEqual(progress['request_count'], 0)
+            raise SourceError('https://source.example/private?secret=never-display')
+        result = _stage(root, 'discover-sciac-baseball', {'season': 2026}, operation)
+        self.assertEqual(result['status'], 'partial')
+        progress = json.loads((root / 'progress.json').read_text())
+        self.assertEqual(set(progress), {'current_stage', 'status', 'updated_at', 'request_count'})
+        self.assertEqual(progress['status'], 'partial')
+        self.assertNotIn('secret', json.dumps(progress))
+        self.assertEqual((ScheduledGame.objects.count(), RealGame.objects.count(), HittingGameLog.objects.count()), (0, 0, 0))
+
+    def test_progress_updates_request_counts_and_resume_never_uses_progress_as_a_checkpoint(self):
+        self.live_fixture_transport()
+        root = self.workspace / 'progress-live'
+        root.mkdir()
+        scope = {'season': 2026, 'allow_partial_sources': False}
+        def operation(output, captures):
+            fetch_source('https://thesciac.org/calendar.aspx?path=baseball')
+            progress = json.loads((root / 'progress.json').read_text())
+            self.assertEqual(progress['status'], 'running')
+            self.assertEqual(progress['request_count'], 1)
+            return {'status': 'ok', 'errors': [], 'counts': {'programs_ready': 9}}
+        first = _stage(root, 'discover-sciac-baseball', scope, operation)
+        self.assertEqual(json.loads((root / 'progress.json').read_text())['programs_ready'], 9)
+        (root / 'progress.json').write_text('untrusted telemetry is not a checkpoint')
+        resumed = _stage(root, 'discover-sciac-baseball', scope,
+                         lambda *args: self.fail('Completed source stage was executed again'))
+        progress = json.loads((root / 'progress.json').read_text())
+        self.assertEqual(progress['status'], 'resumed')
+        self.assertEqual(progress['request_count'], 1)
+        self.assertEqual(first['report_sha256'], resumed['report_sha256'])

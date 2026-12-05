@@ -150,11 +150,36 @@ def _checkpoint(root, name, scope):
     return directory, {**previous, **reference}
 
 
+def _progress(root, name, status, *, request_count=0, programs_ready=None):
+    """Display-only telemetry; a missing file never changes source decisions."""
+    value = {'current_stage': name, 'status': status,
+             'updated_at': dt.datetime.now(dt.timezone.utc).isoformat(),
+             'request_count': request_count}
+    if programs_ready is not None:
+        value['programs_ready'] = programs_ready
+    try:
+        _write(root / 'progress.json', value)
+    except OSError:
+        # Reports and checkpoints remain authoritative if telemetry is unwritable.
+        pass
+
+
 def _stage(root, name, scope, operation, *, retry_failed=False):
+    _progress(root, name, 'running')
+    try:
+        return _execute_stage(root, name, scope, operation, retry_failed=retry_failed)
+    except Exception:
+        _progress(root, name, 'failed')
+        raise
+
+
+def _execute_stage(root, name, scope, operation, *, retry_failed=False):
     directory, previous = _checkpoint(root, name, scope)
     approval = previous and not previous['scope'].get('allow_partial_sources') and scope['allow_partial_sources']
     if previous and (previous['status'] == 'ok' or not retry_failed or
                      approval and previous['status'] == 'partial' and name.startswith('discover-')):
+        _progress(root, name, 'resumed', request_count=previous.get('request_count', 0),
+                  programs_ready=previous.get('counts', {}).get('programs_ready'))
         return {**previous, 'resumed': True}
     attempt = max([int(path.name.split('-')[1]) for path in directory.glob('attempt-*')
                    if path.is_dir() and path.name.split('-')[1].isdigit()], default=0) + 1
@@ -179,6 +204,7 @@ def _stage(root, name, scope, operation, *, retry_failed=False):
             stream.write(json.dumps(event, cls=DjangoJSONEncoder, sort_keys=True) + '\n')
             stream.flush()
             os.fsync(stream.fileno())
+        _progress(root, name, 'running', request_count=request_count)
 
     outcome = {'stage': name, 'attempt': attempt, 'scope': scope, 'code_revision': _revision(),
                'capture_directory': str(captures),
@@ -197,6 +223,8 @@ def _stage(root, name, scope, operation, *, retry_failed=False):
     _write(path, outcome)
     reference = {'report_path': str(path), 'report_sha256': _sha(path)}
     _write(directory / 'latest.json', reference)
+    _progress(root, name, outcome['status'], request_count=request_count,
+              programs_ready=outcome.get('counts', {}).get('programs_ready'))
     return {**outcome, **reference}
 
 
