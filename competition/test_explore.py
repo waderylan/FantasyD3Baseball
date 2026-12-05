@@ -124,6 +124,33 @@ class ExploreDirectoryTests(TestCase):
         self.assertEqual(hidden['value'], 'Central & North')
         self.assertEqual(soup.select_one('.explore-sports a[aria-current="page"]').get_text(), 'Baseball')
 
+    def test_sport_changes_drop_only_incompatible_dependent_source_filters(self):
+        params = {'season': 2026, 'sport': 'baseball', 'school': self.baseball.pk,
+                  'conference': self.b.slug, 'position': 'P', 'high_school': 'Central'}
+        response = self.client.get('/explore/teams/', params)
+        soup = BeautifulSoup(response.content, 'html.parser')
+        links = {link.get_text(): link['href'] for link in soup.select('.explore-sports a')}
+        softball = parse_qs(urlsplit(links['Softball']).query)
+        self.assertNotIn('school', softball)
+        self.assertNotIn('conference', softball)
+        self.assertEqual(softball['position'], ['P'])
+        self.assertEqual(softball['high_school'], ['Central'])
+        self.assertEqual(self.client.get('/players/?' + urlsplit(links['Softball']).query).status_code, 200)
+        all_sports = parse_qs(urlsplit(links['All sports']).query)
+        self.assertEqual(all_sports['school'], [str(self.baseball.pk)])
+        self.assertEqual(all_sports['conference'], [self.b.slug])
+        self.assertEqual(self.client.get('/players/', {**params, 'sport': 'softball'}).status_code, 400)
+        ConferenceMembership.objects.create(team=self.opponent_team(), conference=self.b, season=2026, sport='softball')
+        response = self.client.get('/explore/teams/', params)
+        soup = BeautifulSoup(response.content, 'html.parser')
+        link = next(link['href'] for link in soup.select('.explore-sports a') if link.get_text() == 'Softball')
+        query = parse_qs(urlsplit(link).query)
+        self.assertEqual(query['conference'], [self.b.slug])
+        self.assertNotIn('school', query)
+
+    def opponent_team(self):
+        return RealTeam.objects.create(name='Other softball college', abbreviation='SOFTOPP', sport='softball')
+
     def test_team_pagination_is_bounded_and_preserves_source_scope(self):
         teams = [RealTeam(name=f'Team {index:02}', abbreviation=f'X{index}', sport='baseball') for index in range(45)]
         RealTeam.objects.bulk_create(teams)
