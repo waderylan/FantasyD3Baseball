@@ -54,6 +54,7 @@ class CollegeTeamStatisticsTests(TestCase):
     def test_stat_totals_exclude_other_year_team_sport_player_season_and_future(self):
         third = RealTeam.objects.create(name='Other opponent', abbreviation='THIRD', sport='baseball')
         cases = [(date(2025, 3, 1), self.baseball, self.opponent, self.nadia),
+                 (date(2026, 3, 6), self.baseball, self.baseball, self.nadia),
                  (date(2026, 3, 3), self.opponent, third, self.nadia),
                  (date(2026, 3, 4), self.baseball, self.softball, self.nadia),
                  (date(2026, 3, 5), self.baseball, self.opponent, self.future),

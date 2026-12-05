@@ -58,6 +58,22 @@ class PlayerProfileTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual([player.pk for player in response.context['page']], [self.nadia.pk])
 
+    def test_game_buttons_exclude_sample_and_invalid_participant_games(self):
+        sample_opponent = RealTeam.objects.create(name='Sample opponent', abbreviation='DEMO-OPP',
+            sport='baseball', conference=self.sample)
+        annual_sample = RealTeam.objects.create(name='Annual sample', abbreviation='ANNUAL-SAMPLE', sport='baseball')
+        ConferenceMembership.objects.create(team=annual_sample, season=2026, sport='softball', conference=self.sample)
+        for day, opponent in enumerate((sample_opponent, annual_sample, self.baseball), start=9):
+            game = RealGame.objects.create(date=date(2026, 2, day), home_team=self.baseball, away_team=opponent)
+            HittingGameLog.objects.create(player=self.nadia, game=game, ab=4, hits=4)
+        response = self.client.get(self.url())
+        self.assertEqual(response.context['batting_totals']['hits'], 2)
+        self.assertEqual([row.game_id for row in response.context['hitting_page']], [self.game.pk])
+        soup = BeautifulSoup(response.content, 'html.parser')
+        link = soup.select_one('.profile-stats tbody th a')
+        self.assertEqual(link['href'], f'/college-games/{self.game.pk}/')
+        self.assertEqual(self.client.get(link['href']).status_code, 200)
+
     def test_profile_requires_signin_and_has_no_shared_cache(self):
         self.client.logout()
         with self.assertNumQueries(0):

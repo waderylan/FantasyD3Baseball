@@ -1,7 +1,7 @@
 """Raw imported school statistics, bounded by sport, season and business time."""
 from decimal import Decimal
 
-from django.db.models import Count, IntegerField, Q, Sum
+from django.db.models import Count, F, IntegerField, Q, Sum
 
 from fantasy_baseball import clock
 from league.models import HittingGameLog, PitchingGameLog
@@ -34,7 +34,7 @@ def school_statistics(team, season, *, excluded_team_ids=None):
              'game__date__lte': clock.localdate(), 'game__home_team__sport': team.sport,
              'game__away_team__sport': team.sport}
     participants = Q(game__home_team=team) | Q(game__away_team=team)
-    samples = Q(game__home_team_id__in=excluded) | Q(game__away_team_id__in=excluded)
+    samples = Q(game__home_team_id__in=excluded) | Q(game__away_team_id__in=excluded) | Q(game__home_team_id=F('game__away_team_id'))
     hitting = HittingGameLog.objects.filter(participants, **scope).exclude(samples)
     pitching = PitchingGameLog.objects.filter(participants, **scope).exclude(samples)
     hitting_games = set(hitting.order_by().values_list('game_id', flat=True).distinct())

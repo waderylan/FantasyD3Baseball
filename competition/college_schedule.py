@@ -1,7 +1,7 @@
 """Read school fixtures without changing publisher identities or source records."""
 from collections import defaultdict
 
-from django.db.models import Q
+from django.db.models import F, Q
 
 from fantasy_baseball import clock
 from league.game_identity import _signature
@@ -50,7 +50,7 @@ def school_games(team, season, *, excluded_team_ids=None):
     resolve = _team_resolver(teams)
     imported = list(RealGame.objects.filter(Q(home_team=team) | Q(away_team=team), date__year=season,
         date__lte=clock.localdate(), home_team__sport=team.sport, away_team__sport=team.sport).exclude(
-        Q(home_team_id__in=excluded) | Q(away_team_id__in=excluded)).select_related('home_team', 'away_team'))
+        Q(home_team_id__in=excluded) | Q(away_team_id__in=excluded) | Q(home_team_id=F('away_team_id'))).select_related('home_team', 'away_team'))
     by_url = defaultdict(list)
     for game in imported:
         if game.source_url:

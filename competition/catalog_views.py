@@ -170,12 +170,15 @@ def player_profile(request, player_id):
             catalog_conference_slug=Subquery(memberships.values('conference__slug')[:1])), pk=player_id)
     profile = getattr(player, 'profile', None)
     # Shared school game logs only. League-specific corrections and ownership stay inside that league.
+    from .catalog_scope import sample_program_ids
+    samples = sample_program_ids(player.season, player.real_team.sport)
     game_scope = Q(game__home_team=player.real_team) | Q(game__away_team=player.real_team)
     sport_scope = Q(game__home_team__sport=player.real_team.sport, game__away_team__sport=player.real_team.sport)
+    excluded_games = Q(game__home_team_id__in=samples) | Q(game__away_team_id__in=samples) | Q(game__home_team_id=F('game__away_team_id'))
     hitting = player.hitting_logs.filter(game_scope, sport_scope, game__date__year=player.season,
-                                         game__date__lte=clock.localdate())
+                                         game__date__lte=clock.localdate()).exclude(excluded_games)
     pitching = player.pitching_logs.filter(game_scope, sport_scope, game__date__year=player.season,
-                                           game__date__lte=clock.localdate())
+                                           game__date__lte=clock.localdate()).exclude(excluded_games)
     batting_totals = _totals(hitting, ('ab', 'runs', 'hits', 'doubles', 'triples', 'hr', 'rbi', 'bb', 'so', 'sb', 'cs', 'hbp'))
     pitching_totals = _totals(pitching, ('outs', 'hits', 'runs', 'er', 'bb', 'so', 'hr', 'win', 'loss', 'save_game'))
     batting_totals['average'] = Decimal(batting_totals['hits']) / batting_totals['ab'] if batting_totals['ab'] else None
