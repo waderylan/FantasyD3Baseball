@@ -23,6 +23,7 @@
 - The initial full discovery scope contains 210 annual programs. Fresh requests and checked source replay produce 208 readable school schedules. NJCU baseball and softball remain unavailable because their school host redirects to Kean; the source host check rejects that substitution.
 - Twelve abbreviated school identities needed verified full-name aliases: TCNJ and five Wisconsin programs, in both sports. [Captured schedule-name regressions](../league/source_fixtures/school_schedule_names2026/manifest.json) preserve all twelve sources and 534 opponent rows.
 - The twenty-two existing conference feeds produce sixteen complete source reports and six partial reports retaining existing source quarantines. Candidate groups are discovery leads; their counts do not establish additional D3 schools or conference memberships.
+- A complete crawl of the expanded 265-program scope parses 263 school schedules and keeps the same two NJCU sources blocked. The twenty-eight conference sources yield twenty-two complete reports and six reports retaining source quarantines. [Measured validation](validation/schedule_expansion2026.json) records the source and candidate-group counts.
 - School schedule discovery supports Sidearm schedules, Presto tables, and Presto event cards. Conference ingestion preserves native fixture IDs, both doubleheader games, source dates, scores, and statuses. Calendar validation checks conflicting native IDs across the complete publication before selecting a daily date window.
 
 ## Import checks and limits
@@ -31,6 +32,21 @@
 - Only unreferenced external duplicate placeholders may be removed. Referenced program IDs and all historical game/ownership/lineup references are retained. Conflicting campuses, sport histories, and multiple referenced candidates stop onboarding.
 - Each applied conference is checked against hashes of private fantasy tables and existing game statistics. Existing player, profile, and schedule rows are also compared before commit. A failed check rolls back that conference's import.
 - Schedule counts describe publisher contexts, including nonfinal games. Roster and calendar verification does not establish a complete imported statistics season. Northwest's conference calendar omits a box-score link for the March 1 Willamette–Trinity (Texas) softball game; that gap remains explicit.
+
+## Native game statistics
+
+- Ten actual native Presto box scores pass calendar-score checks and independent publisher-total validation: six SUNYAC games, two Northwest games, and two CNE games, including baseball and softball doubleheaders. The [native box-score corpus](../league/source_fixtures/presto_box2026/manifest.json) preserves the complete publications and expected totals.
+- The adapter validates canonical/social/visible game context, both opponents, source sport and year, inning coverage, pitching outs, pitching decisions, and team totals. Hit-by-pitch values come from explicit complete play-by-play and are checked against opposing pitching notes. Missing evidence, conflicting context, and impossible totals are rejected before storage.
+- Six selected SUNYAC games passed the actual `scrape_stats` preview/application paths in an isolated catalog clone, importing 77 batting rows and 12 pitching rows. Every private fantasy table remained unchanged. An exact Oswego 2026 source-ID alias resolves Thomas Harrington to the official Thomas J. Harrington record; it does not introduce a general middle-name matching rule.
+- Independent negative tests cover missing innings and HBP evidence, wrong sport/year, incomplete document fragments, impossible pitching outs, unknown athletes, and ambiguous note identities. Atomic-import regressions verify that malformed innings or a missing roster match leave no game or statistic rows behind. These samples establish native parser and import behavior, not complete season coverage.
+- The [Oswego identity corpus](../league/source_fixtures/oswego_name2026/manifest.json) links the school's roster, biography and cumulative statistics to the conference profile through official athlete ID 22156, jersey, season totals, and exact game logs. Six regressions prove both doubleheader imports retain one existing player ID and reject an alias outside its verified scope.
+
+## Application validation
+
+- The full local suite passed 1,090 tests in 600.879 seconds. The six additional Oswego corpus tests also passed. Django system checks and migration drift checks reported no issues.
+- Browser checks passed 104 screen states across the shared interface and connected college records, with both themes and desktop/phone widths. Separate flows verified Explore entity/sport toggles, filter recovery, annual conference membership, league results, real school logos, and keyboard navigation. Anonymous baseball and softball demos were independently tested through their actual entry flow.
+- Source and profile audits report zero errors. Thirty-eight protected fantasy/game/statistics tables and all preexisting rows in seven additional source/audit tables match the verified backup. The published [validation summary](validation/schedule_expansion2026.json) contains aggregate counts; accounts, databases, backups, and operator reports remain local.
+- Deployment and hosted CI remain deferred.
 
 ## Repeatable commands
 

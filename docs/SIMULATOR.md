@@ -6,7 +6,7 @@
 
 ## Create and serve
 
-- For the full configured 2026 scope—11 conferences, both sports, January 1 through December 31—omit `--conference`:
+- For the full configured 2026 scope—14 conferences, both sports, January 1 through December 31—omit `--conference`:
 
 ```text
 uv run python manage.py create_simulation --name season-2026 --season 2026 --sport all --seed 2026 --first-week-date 2026-02-02 --regular-weeks 16

@@ -1,0 +1,98 @@
+{
+  "season": 2026,
+  "conferences": 14,
+  "programs": 265,
+  "players": 8106,
+  "profiles": {
+    "bio": 278,
+    "height_inches": 7529,
+    "high_school": 7531,
+    "hometown": 8050,
+    "players": 8106,
+    "profiles": 8055,
+    "roster_position": 8053,
+    "weight_lbs": 3670
+  },
+  "profile_coverage_by_sport": {
+    "baseball": {
+      "bio": 142,
+      "height_inches": 5079,
+      "high_school": 4857,
+      "hometown": 5224,
+      "players": 5256,
+      "profiles": 5227,
+      "roster_position": 5226,
+      "weight_lbs": 3670
+    },
+    "softball": {
+      "bio": 136,
+      "height_inches": 2450,
+      "high_school": 2674,
+      "hometown": 2826,
+      "players": 2850,
+      "profiles": 2828,
+      "roster_position": 2827,
+      "weight_lbs": 0
+    }
+  },
+  "additions": [
+    {
+      "conference": "cne",
+      "programs": 21,
+      "players": 648,
+      "profiles": 648,
+      "portraits": 640,
+      "scheduled_games": 675
+    },
+    {
+      "conference": "northwest",
+      "programs": 17,
+      "players": 584,
+      "profiles": 584,
+      "portraits": 582,
+      "scheduled_games": 483
+    },
+    {
+      "conference": "sunyac",
+      "programs": 17,
+      "players": 491,
+      "profiles": 491,
+      "portraits": 487,
+      "scheduled_games": 546
+    }
+  ],
+  "school_schedule_sources": {
+    "ok": 263,
+    "error": 2
+  },
+  "conference_schedule_sources": {
+    "ok": 22,
+    "partial": 6
+  },
+  "discovery_candidate_groups": {
+    "ambiguous": 171,
+    "annual_program": 265,
+    "existing_external_program": 358,
+    "unverified_candidate": 634
+  },
+  "catalog_audit_errors": 0,
+  "profile_audit_status": "passed",
+  "protected_tables_checked": 38,
+  "protected_tables_unchanged": true,
+  "existing_source_rows_unchanged": true,
+  "native_presto_boxscore_cases": 10,
+  "native_cli_games_attempted": 6,
+  "native_cli_games_imported": 6,
+  "native_cli_roster_identity_quarantines": 0,
+  "native_cli_imported_stat_rows": 89,
+  "native_cli_imported_hitting_rows": 77,
+  "native_cli_imported_pitching_rows": 12,
+  "backup_sha256": "bcd8920f5c8c9599244e3f2c0a743289b808f300c189a8238a42007f7443f696",
+  "full_suite_tests_passed": 1090,
+  "full_suite_seconds": 600.879,
+  "additional_oswego_identity_tests_passed": 6,
+  "browser_screen_states_passed": 104,
+  "browser_javascript_errors": 0,
+  "deployment_deferred": true,
+  "hosted_ci_deferred": true
+}
