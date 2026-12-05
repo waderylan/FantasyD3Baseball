@@ -1,6 +1,7 @@
 from datetime import date, datetime, timezone
 from decimal import Decimal
 
+from bs4 import BeautifulSoup
 from django.db import connection
 from django.test import TestCase
 from django.test.utils import CaptureQueriesContext
@@ -124,6 +125,31 @@ class PlayerProfileTests(TestCase):
         self.assertContains(response, 'No hitting game logs have been imported')
         self.assertContains(response, 'No pitching game logs have been imported')
         self.assertNotContains(response, '0 lb')
+
+    def test_long_biography_uses_closed_native_disclosure_without_losing_text(self):
+        biography = 'Published school biography. ' * 30 + '<script>example</script>'
+        self.profile.bio = biography
+        self.profile.save(update_fields=['bio'])
+        response = self.client.get(self.url())
+        document = BeautifulSoup(response.content, 'html.parser')
+        disclosure = document.select_one('details.profile-bio-disclosure')
+        self.assertIsNotNone(disclosure)
+        self.assertFalse(disclosure.has_attr('open'))
+        self.assertEqual(disclosure.summary.get_text(strip=True), 'Biography')
+        self.assertEqual(disclosure.p.get_text(), biography)
+        self.assertIsNone(disclosure.find('script'))
+        self.assertIsNone(document.select_one('.profile-stats').find_parent('details'))
+        self.assertContains(response, 'Imported game stats')
+
+    def test_short_biography_remains_visible_without_disclosure(self):
+        self.profile.bio = 'A' * 600
+        self.profile.save(update_fields=['bio'])
+        response = self.client.get(self.url())
+        document = BeautifulSoup(response.content, 'html.parser')
+        self.assertIsNone(document.select_one('details.profile-bio-disclosure'))
+        section = document.select_one('section.profile-bio')
+        self.assertEqual(section.h2.get_text(), 'Biography')
+        self.assertEqual(section.p.get_text(), self.profile.bio)
 
     def test_profile_requires_valid_annual_non_sample_membership(self):
         hidden = Player.objects.exclude(pk__in=[self.nadia.pk, self.alice.pk, self.future.pk])

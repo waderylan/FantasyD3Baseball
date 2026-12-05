@@ -15,7 +15,11 @@
     <div><dt>Weight</dt><dd>{% if profile.weight_lbs %}{{ profile.weight_lbs|floatformat:'-2' }} lb{% else %}Not published{% endif %}</dd></div>
     <div><dt>Hometown</dt><dd>{{ profile.hometown|default:'Not published' }}</dd></div>
   </dl>
+  {% if profile.bio|length > 600 %}
+  <details class="profile-bio profile-bio-disclosure"><summary>Biography</summary><div><p>{{ profile.bio }}</p></div></details>
+  {% else %}
   <section class="profile-bio" aria-labelledby="bio-heading"><h2 id="bio-heading">Biography</h2>{% if profile.bio %}<p>{{ profile.bio }}</p>{% else %}<p class="muted">No biography has been imported for this roster.</p>{% endif %}</section>
+  {% endif %}
   {% with source=profile.source_url|default:player.source_url|safe_image_url %}{% if source %}<p class="profile-source"><a href="{{ source }}" target="_blank" rel="noopener noreferrer">School roster source <span class="sr-only">(opens in a new tab)</span></a></p>{% endif %}{% endwith %}
   <section class="profile-stats" aria-labelledby="stats-heading">
     <h2 id="stats-heading">Imported game stats</h2><p class="muted">{{ player.season }} game logs imported so far. Totals cover these games and may be incomplete.</p>
