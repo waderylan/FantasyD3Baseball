@@ -1,8 +1,8 @@
-{% extends 'competition/research/base.html' %}{% load research_stats %}
+{% extends 'competition/research/base.html' %}{% load research_stats stat_feed_tags %}
 {% block research_title %}{% if mode == 'hot' %}Hot players{% elif mode == 'cold' %}Cold players{% else %}Statistics{% endif %}{% endblock %}
 {% block research_content %}
 <form method="get" class="research-search">{% include 'competition/research/filters.html' %}</form>
-<div class="research-results-heading"><p>{{ page.paginator.count }} qualifying player{{ page.paginator.count|pluralize }}{% if start_date %} · {{ start_date|date:'M j' }}–{{ end_date|date:'M j, Y' }}{% endif %}</p><div class="actions"><a href="?{{ query }}&amp;format=csv">Export CSV</a>{% if save_search_url %}<a href="{{ save_search_url }}">Save search</a>{% endif %}</div></div>
+<div class="research-results-heading"><p>{{ page.paginator.count }} qualifying player{{ page.paginator.count|pluralize }}{% if start_date %} · {{ start_date|date:'M j' }}–{{ end_date|date:'M j, Y' }}{% endif %}</p><div class="actions"><a href="?{{ query }}&amp;format=csv">Export CSV</a>{% save_stat_search_link query as save_search_url %}<a href="{{ save_search_url }}">Save search</a></div></div>
 {% if mode != 'leaders' %}<p class="muted">Change from the preceding period. Both periods meet the selected minimums.</p>{% endif %}
 <form method="get" action="{% url 'competition:player_comparison' %}" data-player-comparison>
   {% for key,value in comparison_filters %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}

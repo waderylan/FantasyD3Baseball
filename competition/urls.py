@@ -65,3 +65,6 @@ from .waiver_urls import urlpatterns as waiver_patterns
 urlpatterns += waiver_patterns
 from .playoff_urls import urlpatterns as playoff_patterns
 urlpatterns += playoff_patterns
+
+from .stat_feed_urls import urlpatterns as stat_feed_patterns
+urlpatterns += stat_feed_patterns

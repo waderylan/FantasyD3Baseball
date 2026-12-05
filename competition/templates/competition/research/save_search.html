@@ -1,0 +1,5 @@
+{% extends 'competition/research/base.html' %}
+{% block research_title %}Save search{% endblock %}
+{% block research_content %}
+<div class="form-panel"><form method="post">{% csrf_token %}{{ save_form.as_p }}{% for key,value in filter_items %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}<div class="actions"><button>Save search</button><a href="{% url 'competition:statistics' %}">Cancel</a></div></form></div>
+{% endblock %}

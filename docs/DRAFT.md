@@ -15,11 +15,11 @@ uv run python manage.py migrate
 uv run python manage.py serve_leagues
 ```
 
-- Open `http://127.0.0.1:8000/`. The command runs one development web server and one league processor. It restarts successfully completed worker batches and stops both processes if either fails. Ctrl+C stops both.
+- Open `http://127.0.0.1:8000/`. The command supervises a development web server, a timed league processor, and a separate statistics-alert processor. It restarts successful worker batches and stops every child if one fails. Ctrl+C stops all three.
 - Use `--port 8001` to choose another local port. `--interval` controls the processor interval; `--iterations` controls each bounded batch.
 - Logs remain under `.local/league-server/`. Restart the command after editing Python code; the supervised server does not use Django's autoreloader.
 - Draft timers must be enabled in **League controls** and configured in the room. The processor handles expired picks, due waiver rounds, and lineup reminders. Viewing a page never makes a pick.
-- A plain `runserver` still serves the room and its live updates. Run `run_league_jobs` separately when using that setup to process timed actions.
+- A plain `runserver` still serves the room and its live updates. Run `run_league_jobs` separately for timed actions and `process_stat_alerts` for personal source updates when using that setup.
 - The launcher makes no source requests and does not deploy or connect to a hosted service.
 
 ## Validation

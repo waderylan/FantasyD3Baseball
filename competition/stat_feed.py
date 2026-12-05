@@ -1,0 +1,242 @@
+"""Private statistical discovery built on shared, source-scoped facts."""
+import hashlib
+import json
+from urllib.parse import urlencode
+
+from django.contrib.auth import get_user_model
+from django.core.exceptions import PermissionDenied, ValidationError
+from django.db import transaction
+from django.db.models import F, Max, Min, Q
+from django.urls import reverse
+from django.utils import timezone
+
+from fantasy_baseball import clock
+from league.models import HittingGameLog, PitchingGameLog
+from league.player_statistics import eligible_players
+from . import research
+from .catalog_scope import sample_program_ids
+from .stat_feed_models import SavedStatSearch, StatFeedAlert, StatFollow
+
+
+def _actor(actor):
+    if actor is None or not actor.is_authenticated or not get_user_model().objects.filter(pk=actor.pk, is_active=True).exists():
+        raise PermissionDenied('Sign in to manage your statistics feed.')
+
+
+def canonical_filters(values):
+    form = research.ResearchForm(values)
+    if not form.is_valid():
+        raise ValidationError([f'{form.fields[key].label or key}: {error}' for key, errors in form.errors.items() for error in errors])
+    result = {}
+    for name, value in form.cleaned_data.items():
+        if value is None or value == '':
+            continue
+        if isinstance(value, (list, tuple)):
+            result[name] = [str(item) for item in value]
+            continue
+        if name == 'conference':
+            value = value.slug
+        elif name == 'school':
+            value = value.pk
+        elif hasattr(value, 'isoformat'):
+            value = value.isoformat()
+        result[name] = str(value)
+    return result, form
+
+
+@transaction.atomic
+def follow_player(player, *, actor, followed=True):
+    _actor(actor)
+    if type(followed) is not bool:
+        raise ValidationError('Choose follow or unfollow.')
+    if not followed:
+        StatFollow.objects.filter(owner=actor, player=player).delete()
+        return None
+    if not eligible_players(player.season, player.real_team.sport).filter(pk=player.pk).exists():
+        raise ValidationError('This player is outside the verified catalog.')
+    existing = StatFollow.objects.filter(owner=actor, player=player).first()
+    if existing:
+        return existing
+    baseline = set()
+    for model in (HittingGameLog, PitchingGameLog):
+        baseline.update(model.objects.filter(player=player, game__date__lte=clock.localdate()).values_list('game_id', flat=True))
+    return StatFollow.objects.create(owner=actor, player=player, baseline_game_ids=sorted(baseline))
+
+
+def save_search(values, *, actor, name, alerts_enabled=True):
+    _actor(actor)
+    name = name.strip() if isinstance(name, str) else ''
+    if not 1 <= len(name) <= 80 or type(alerts_enabled) is not bool:
+        raise ValidationError('Enter a search name of 1–80 characters and choose an alert setting.')
+    filters, form = canonical_filters(values)
+    fingerprint = hashlib.sha256(json.dumps(filters, sort_keys=True).encode()).hexdigest()
+    existing = SavedStatSearch.objects.filter(owner=actor, fingerprint=fingerprint).first()
+    rows = []
+    if existing is None:
+        rows, _, _ = research.ranked_rows(research.source_players(form.cleaned_data), form.cleaned_data)
+    # Rank outside SQLite's writer transaction; a draft pick must not wait for
+    # an account's full-catalog statistical search.
+    with transaction.atomic():
+        _actor(actor)
+        existing = SavedStatSearch.objects.filter(owner=actor, fingerprint=fingerprint).first()
+        if existing:
+            existing.name, existing.alerts_enabled = name, alerts_enabled
+            existing.save(update_fields=['name', 'alerts_enabled'])
+            return existing
+        return SavedStatSearch.objects.create(owner=actor, name=name, filters=filters, fingerprint=fingerprint,
+            alerts_enabled=alerts_enabled, matched_player_ids=[row['player'].pk for row in rows])
+
+
+@transaction.atomic
+def delete_search(search_id, *, actor):
+    _actor(actor)
+    search = SavedStatSearch.objects.filter(pk=search_id, owner=actor).first()
+    if search is None:
+        raise PermissionDenied('Saved search not found.')
+    search.delete()
+
+
+@transaction.atomic
+def mark_alerts_read(*, actor, alert_id=None):
+    _actor(actor)
+    alerts = StatFeedAlert.objects.filter(owner=actor)
+    if alert_id is not None:
+        if type(alert_id) is not int or not alerts.filter(pk=alert_id).exists():
+            raise PermissionDenied('Alert not found.')
+        alerts = alerts.filter(pk=alert_id)
+    return alerts.filter(read_at__isnull=True).update(read_at=clock.now())
+
+
+def _new_games(player, *, since, until, start_date=None, end_date=None):
+    """Use source retrieval time for newness and business dates for visibility."""
+    samples = sample_program_ids(player.season, player.real_team.sport)
+    participants = Q(game__home_team_id=player.real_team_id) | Q(game__away_team_id=player.real_team_id)
+    excluded = Q(game__home_team_id__in=samples) | Q(game__away_team_id__in=samples) | Q(game__home_team_id=F('game__away_team_id'))
+    games = {}
+    for model in (HittingGameLog, PitchingGameLog):
+        rows = model.objects.filter(participants, player=player, entered_at__gte=since, entered_at__lte=until,
+            game__date__year=player.season, game__date__lte=clock.localdate(),
+            game__home_team__sport=player.real_team.sport, game__away_team__sport=player.real_team.sport).exclude(excluded)
+        if start_date is not None:
+            rows = rows.filter(game__date__gte=start_date)
+        if end_date is not None:
+            rows = rows.filter(game__date__lte=end_date)
+        games.update(rows.values_list('game_id', 'game__date'))
+    return games
+
+
+def _future_barrier(player_ids, since, cutoff):
+    barriers = [model.objects.filter(player_id__in=player_ids, entered_at__gte=since,
+        entered_at__lte=cutoff, game__date__gt=clock.localdate()).aggregate(first=Min('entered_at'))['first']
+        for model in (HittingGameLog, PitchingGameLog)]
+    return min([cutoff, *(value for value in barriers if value is not None)])
+
+
+def _process_follow(follow_id, cutoff):
+    follow = StatFollow.objects.select_related('player__real_team', 'owner').filter(pk=follow_id).first()
+    if follow is None or not follow.alerts_enabled or not follow.owner.is_active:
+        return 0
+    player = follow.player
+    games = {}
+    if eligible_players(player.season, player.real_team.sport).filter(pk=player.pk).exists():
+        games = _new_games(player, since=follow.source_since, until=cutoff)
+        games = {pk: date for pk, date in games.items() if pk not in follow.baseline_game_ids}
+    keys = {f'follow:{follow.pk}:game:{pk}' for pk in games}
+    existing = set(StatFeedAlert.objects.filter(owner=follow.owner, event_key__in=keys).values_list('event_key', flat=True))
+    cursor = _future_barrier([player.pk], follow.source_since, cutoff)
+    count = 0
+    with transaction.atomic():
+        current = StatFollow.objects.select_related('owner').filter(pk=follow.pk).first()
+        if current is None or not current.alerts_enabled or not current.owner.is_active or current.source_since != follow.source_since:
+            return 0
+        for game_id, date in games.items():
+            if f'follow:{follow.pk}:game:{game_id}' in existing:
+                continue
+            _, created = StatFeedAlert.objects.get_or_create(owner=follow.owner,
+                event_key=f'follow:{follow.pk}:game:{game_id}', defaults={'kind': 'player_game', 'follow': follow,
+                    'player': player, 'game_id': game_id,
+                    'title': f'{player.first_name} {player.last_name}: new game stats',
+                    'body': f'{player.real_team.name} · {date.strftime("%b %d, %Y")}',
+                    'target_path': reverse('competition:player_analysis', args=[player.pk])})
+            count += int(created)
+        current.source_since = cursor
+        current.last_checked_at = cutoff
+        current.save(update_fields=['source_since', 'last_checked_at'])
+    return count
+
+
+def _process_search(search_id, cutoff, latest_source):
+    search = SavedStatSearch.objects.select_related('owner').filter(pk=search_id).first()
+    if search is None or not search.alerts_enabled or not search.owner.is_active:
+        return 0
+    if latest_source is None or latest_source < search.source_since:
+        search.last_checked_at = cutoff
+        search.save(update_fields=['last_checked_at'])
+        return 0
+    form = research.ResearchForm(search.filters)
+    if not form.is_valid():
+        # Annual membership may have changed after saving. Keep the search for
+        # its owner to review instead of widening its scope or editing facts.
+        search.last_checked_at = cutoff
+        search.save(update_fields=['last_checked_at'])
+        return 0
+    scope = research.source_players(form.cleaned_data)
+    rows, first, last = research.ranked_rows(scope, form.cleaned_data)
+    previous = set(search.matched_player_ids)
+    plans = []
+    for row in rows:
+        player = row['player']
+        if player.pk in previous:
+            continue
+        new_games = _new_games(player, since=search.source_since, until=cutoff, start_date=first, end_date=last)
+        if not new_games:
+            continue
+        game_id = max(new_games, key=lambda pk: (new_games[pk], pk))
+        plans.append((player, game_id, row['value_display']))
+    # A source may arrive while these read-only calculations run. Preserve its
+    # old membership in the baseline so the next batch can evaluate it fully.
+    pending = set()
+    for model in (HittingGameLog, PitchingGameLog):
+        pending.update(model.objects.filter(player__in=scope, entered_at__gt=cutoff).values_list('player_id', flat=True))
+    matched = {row['player'].pk for row in rows}
+    matched = (matched - pending) | (previous & pending)
+    cursor = _future_barrier(scope.values('pk'), search.source_since, cutoff)
+    count = 0
+    with transaction.atomic():
+        current = SavedStatSearch.objects.select_related('owner').filter(pk=search.pk).first()
+        if (current is None or not current.alerts_enabled or not current.owner.is_active
+                or current.source_since != search.source_since or current.fingerprint != search.fingerprint):
+            return 0
+        query = urlencode(search.filters, doseq=True)
+        for player, game_id, value in plans:
+            _, created = StatFeedAlert.objects.get_or_create(owner=search.owner,
+                event_key=f'search:{search.pk}:player:{player.pk}:game:{game_id}', defaults={
+                    'kind': 'search_match', 'search': current, 'player': player, 'game_id': game_id,
+                    'title': f'{player.first_name} {player.last_name} matches {search.name}'[:180],
+                    'body': f'{dict(form.fields["metric"].choices)[form.cleaned_data["metric"]]}: {value}',
+                    'target_path': reverse('competition:statistics') + '?' + query})
+            count += int(created)
+        current.matched_player_ids = sorted(matched)
+        current.source_since = cursor
+        current.last_checked_at = cutoff
+        current.save(update_fields=['matched_player_ids', 'source_since', 'last_checked_at'])
+    return count
+
+
+def process_stat_alerts(*, owner_id=None, limit=25):
+    """Trusted local processor; repeated runs do not duplicate source events."""
+    if type(limit) is not int or not 1 <= limit <= 1000:
+        raise ValidationError('Choose 1–1000 records per batch.')
+    follows = StatFollow.objects.filter(owner__is_active=True, alerts_enabled=True)
+    searches = SavedStatSearch.objects.filter(owner__is_active=True, alerts_enabled=True)
+    if owner_id is not None:
+        follows, searches = follows.filter(owner_id=owner_id), searches.filter(owner_id=owner_id)
+    cutoff = timezone.now()
+    latest = [model.objects.aggregate(latest=Max('entered_at'))['latest'] for model in (HittingGameLog, PitchingGameLog)]
+    latest_source = max((value for value in latest if value is not None), default=None)
+    counts = {'player_alerts': 0, 'search_alerts': 0}
+    for pk in list(follows.order_by('last_checked_at', 'pk').values_list('pk', flat=True)[:limit]):
+        counts['player_alerts'] += _process_follow(pk, cutoff)
+    for pk in list(searches.order_by('last_checked_at', 'pk').values_list('pk', flat=True)[:limit]):
+        counts['search_alerts'] += _process_search(pk, cutoff, latest_source)
+    return counts

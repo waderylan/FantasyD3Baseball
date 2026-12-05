@@ -1,8 +1,8 @@
-{% extends 'competition/research/base.html' %}{% load research_stats %}
+{% extends 'competition/research/base.html' %}{% load research_stats stat_feed_tags %}
 {% block research_title %}{{ player.first_name }} {{ player.last_name }}{% endblock %}
 {% block research_content %}
 <p><a href="{% url 'competition:player_profile' player.pk %}">{{ player.real_team.name }} · {{ player.season }} profile and game logs</a></p>
-<div class="actions"><a href="{% url 'competition:player_comparison' %}?players={{ player.pk }}&amp;season={{ player.season }}&amp;sport={{ player.real_team.sport }}&amp;kind={{ research.kind }}">Compare player</a>{% if follow_player_url %}<form method="post" action="{{ follow_player_url }}">{% csrf_token %}<button class="secondary">{% if is_followed %}Unfollow{% else %}Follow{% endif %}</button></form>{% endif %}</div>
+<div class="actions"><a href="{% url 'competition:player_comparison' %}?players={{ player.pk }}&amp;season={{ player.season }}&amp;sport={{ player.real_team.sport }}&amp;kind={{ research.kind }}">Compare player</a>{% follow_player_control player %}</div>
 <nav class="section-nav" aria-label="Player sections"><a href="#trend-heading">Trends</a><a href="#splits-heading">Splits</a><a href="#player-career">Career</a><a href="{% url 'competition:player_profile' player.pk %}#stats-heading">Game logs</a></nav>
 {% include 'competition/research/chart.html' %}
 {% include 'competition/research/extra_statistics.html' %}

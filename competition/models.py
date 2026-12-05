@@ -304,3 +304,4 @@ from .community_models import Announcement, Notification, NotificationPreference
 from .draft_clock_models import DraftClock  # noqa: E402,F401
 from .waiver_models import WaiverSettings, WaiverAccount, WaiverRound, WaiverClaim  # noqa: E402,F401
 from .playoff_models import PlayoffConfig, PlayoffTournament, PlayoffRound, PlayoffMatch  # noqa: E402,F401
+from .stat_feed_models import SavedStatSearch, StatFeedAlert, StatFollow  # noqa: E402,F401

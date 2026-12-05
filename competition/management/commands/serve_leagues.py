@@ -11,7 +11,7 @@ from django.core.management.base import BaseCommand, CommandError
 
 
 class Command(BaseCommand):
-    help = 'Run the local site and draft/waiver/reminder worker. Ctrl+C stops both.'
+    help = 'Run the local site, timed league worker, and private stat-alert worker. Ctrl+C stops all.'
     requires_system_checks = []
 
     def add_arguments(self, parser):
@@ -51,7 +51,9 @@ class Command(BaseCommand):
             start('server', ['runserver', f'127.0.0.1:{port}', '--noreload'])
             worker_arguments = ['run_league_jobs', '--iterations', str(iterations), '--interval', str(interval)]
             start('worker', worker_arguments)
-            self.stdout.write(f'Fantasy D3: http://127.0.0.1:{port}/\nTimed league actions are running. Ctrl+C stops both processes.\nLogs: {directory}')
+            stats_arguments = ['process_stat_alerts', '--iterations', '3600', '--interval', '30']
+            start('stat-alerts', stats_arguments)
+            self.stdout.write(f'Fantasy D3: http://127.0.0.1:{port}/\nTimed league actions and stat alerts are running. Ctrl+C stops all processes.\nLogs: {directory}')
             self.stdout.flush()
             while True:
                 server, worker = children['server'], children['worker']
@@ -63,6 +65,11 @@ class Command(BaseCommand):
                     # The job command bounds its iterations. Restart only a
                     # successful batch; failures stop both children visibly.
                     start('worker', worker_arguments)
+                stats = children['stat-alerts']
+                if stats.poll() is not None:
+                    if stats.returncode:
+                        raise CommandError(f'Stat-alert worker stopped with exit {stats.returncode}; see {directory / "stat-alerts.log"}.')
+                    start('stat-alerts', stats_arguments)
                 time.sleep(.25)
         except KeyboardInterrupt:
             self.stdout.write('Stopping the local site and league worker.')

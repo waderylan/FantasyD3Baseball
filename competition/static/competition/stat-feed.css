@@ -1,0 +1,12 @@
+/* Personal source research uses shared controls, tokens, and table styles. */
+.stat-feed-section { margin-block: var(--space-8); min-width: 0; }
+.stat-feed-section h2 { margin: 0; }
+.stat-feed-section .heading { margin-block-end: var(--space-4); }
+.stat-feed-section .actions { margin: 0; gap: var(--space-2); flex-wrap: wrap; }
+.stat-feed-section .actions form { margin: 0; }
+.stat-saved-searches, .stat-alerts { list-style: none; padding: 0; }
+.stat-saved-searches li, .stat-alerts li { display: flex; align-items: start; flex-wrap: wrap; gap: var(--space-3); padding-block: var(--space-4); border-block-end: 1px solid var(--border); }
+.stat-saved-searches li > a, .stat-alerts li > div { flex: 1 1 12rem; }
+.stat-saved-searches small, .stat-alerts time { color: var(--muted); font-size: var(--text-sm); }
+.stat-alerts p { margin-block: var(--space-2); }
+.stat-unread { margin-inline-start: var(--space-2); font-size: var(--text-sm); }
