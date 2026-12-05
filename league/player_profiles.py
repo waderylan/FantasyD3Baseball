@@ -152,7 +152,9 @@ def _school_cell_fields(cell, header):
         node = value_cell.select_one(selector)
         if node:
             result[field] = node.get_text(' ', strip=True)
-    parts = re.split(r'\s+/\s+', text)
+    # Match each standalone separator without consuming its surrounding
+    # whitespace: leading, trailing, and adjacent empty cells keep their slots.
+    parts = re.split(r'(?<!\S)/(?!\S)', text)
     if len(parts) > 1:
         for index, component in enumerate(components):
             if component in aliases and index < len(parts):

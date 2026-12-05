@@ -42,6 +42,18 @@ class HighSchoolParserTests(SimpleTestCase):
     def test_unlabeled_missing_combined_part_does_not_become_high_school(self):
         self.assertNotIn('high_school', self.profile(ROSTER.replace(b'Albany, N.Y. / Central', b'Albany, N.Y.')))
 
+    def test_explicit_empty_combined_parts_preserve_remaining_column_positions(self):
+        profile = self.profile(ROSTER.replace(b'Albany, N.Y. / Central', b'/ Central/Career Academy'))
+        self.assertNotIn('hometown', profile)
+        self.assertEqual(profile['high_school'], 'Central/Career Academy')
+        profile = self.profile(ROSTER.replace(b'Albany, N.Y. / Central', b'Albany, N.Y. /'))
+        self.assertEqual(profile['hometown'], 'Albany, N.Y.')
+        self.assertNotIn('high_school', profile)
+        content = ROSTER.replace(b'Hometown / High School</th>', b'Hometown / High School / Previous School</th>')
+        profile = self.profile(content.replace(b'Albany, N.Y. / Central', b'Albany, N.Y. / / State University'))
+        self.assertEqual(profile['hometown'], 'Albany, N.Y.')
+        self.assertNotIn('high_school', profile)
+
     def test_bio_reads_explicit_high_school_without_inference_from_prose_or_previous_college(self):
         content = BIO.replace(b'<dt>Position:</dt>', b'<dt>High School:</dt><dd> Central\n\t High School </dd><dt>Previous School:</dt><dd>State University</dd><dt>Position:</dt>')
         profile = parse_biography_profile(content, source_url=BIO_URL, season=2026, sport='baseball', player_name='Alex Test', source_id='123')
