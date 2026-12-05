@@ -7,7 +7,7 @@ from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
 from league.models import Player, RealTeam
-from league.catalog_sources import ROSTER_POSITION_CORRECTIONS
+from league.catalog_sources import ROSTER_POSITION_CORRECTIONS, roster_source_url
 from league.ingestion import selected_conferences
 from league.sources import SourceError, fetch_source, normalize_name, parse_roster, school_source_hosts, parse_program_logo
 from league.roster_recovery import recover_roster
@@ -102,7 +102,7 @@ class Command(BaseCommand):
             raise CommandError('No configured roster sources. Run setup_catalog --season 2026 first.')
         report = {'season': season, 'sport': options['sport'], 'dry_run': options['dry_run'], 'sources': [], 'failures': 0}
         for team in teams:
-            url = team.roster_url.format(season=season)
+            url = roster_source_url(team.roster_url, season=season, sport=options['sport'])
             item = {'team': team.abbreviation, 'url': url}
             try:
                 corrections = ROSTER_POSITION_CORRECTIONS.get((team.abbreviation, options['sport'], season), {})

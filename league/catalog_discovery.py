@@ -13,6 +13,7 @@ from league.models import ConferenceMembership, RealTeam
 from league.sources import SourceError, canonical_url, fetch_source, normalize_name, parse_roster, school_source_hosts, parse_program_logo
 from league.roster_recovery import recover_roster
 from league.program_onboarding import resolve_program
+from league.catalog_sources import roster_source_url
 
 
 def parse_standings(content, *, source_url, season, sport):
@@ -82,10 +83,10 @@ def discover_roster_source(*, athletics_url, existing_url, season, sport, captur
 
     candidates = []
     if existing_url:
-        candidates.append(existing_url.format(season=season))
+        candidates.append(roster_source_url(existing_url, season=season, sport=sport))
     if athletics_url:
         base = canonical_url(athletics_url)
-        candidates.extend([urllib.parse.urljoin(base, f'/sports/{sport}/roster/{season}'),
+        candidates.extend([roster_source_url(urllib.parse.urljoin(base, f'/sports/{sport}/roster/{season}'), season=season, sport=sport),
                            urllib.parse.urljoin(base, f'/roster.aspx?path={sport}&season={season}')])
     failures = []
     checked = set()

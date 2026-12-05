@@ -6,6 +6,22 @@ URLs containing ``{season}`` are expanded by the catalog commands.
 
 DIRECTORY_URL = 'https://www.ncsasports.org/baseball/division-3-colleges'
 
+
+def roster_source_url(configured_url, *, season, sport):
+    """Expand a configured source, correcting reviewed season-specific routes."""
+    from urllib.parse import urlsplit
+    url = configured_url.format(season=season)
+    parts = urlsplit(url)
+    host = (parts.hostname or '').lower().removeprefix('www.')
+    # These official pages identify 2026 in their actual roster headings. Sage
+    # publishes Presto routes; its default Sidearm-shaped routes return 404.
+    # Keep the correction year-specific; later rosters need fresh validation.
+    if (host == 'sagegators.com' and season == 2026 and sport in {'baseball', 'softball'}
+            and parts.path.rstrip('/') == f'/sports/{sport}/roster/{season}'):
+        code = {'baseball': 'bsb', 'softball': 'sball'}[sport]
+        return f'https://www.sagegators.com/sports/{code}/2025-26/roster'
+    return url
+
 # Same-institution migrations verified by the captured official 2026 roster
 # headers and school source links in roster_audit2026. Redirects outside these
 # explicit groups cannot supply another school's roster or statistics facts.
