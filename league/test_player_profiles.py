@@ -147,6 +147,15 @@ class ProfileParserTests(SimpleTestCase):
                 parse_biography_profile(content + f'<h2>2027 {sport.title()} Roster</h2>'.encode(), source_url=url,
                                          season=2026, sport=sport, player_name=name, source_id=identifier)
 
+    def test_real_2026_sidearm_biography_section_id_without_class(self):
+        url = 'https://hwsathletics.com/sports/baseball/roster/christian-petry/23271'
+        profile = parse_biography_profile(captured('player_profiles2026', url), source_url=url,
+                                         season=2026, sport='baseball', player_name='Christian Petry', source_id='23271')
+        self.assertIn('All-Liberty League second team', profile['bio'])
+        self.assertIn('2026:', profile['bio'])
+        self.assertNotIn('Biography', profile['bio'])
+        self.assertNotIn('Read Full Bio', profile['bio'])
+
     def test_cache_replay_preserves_actual_retrieval_wall_time(self):
         import hashlib
         with tempfile.TemporaryDirectory() as temp:

@@ -231,7 +231,7 @@ def parse_biography_profile(content, *, source_url, season, sport, player_name, 
             pair = value.split('/')
             if len(pair) == 2:
                 raw['height_inches'], raw['weight_lbs'] = pair
-    bio = soup.select_one('.sidearm-roster-player-bio, .player-bio .biography, .bio-wrap .biography, .bio-wrap #bio')
+    bio = soup.select_one('#sidearm-roster-player-bio, .sidearm-roster-player-bio, .player-bio .biography, .bio-wrap .biography, .bio-wrap #bio')
     if bio:
         for node in bio.select('script,style,button,.sidearm-roster-player-bio-button,h1,h2,h3,h4,h5,h6'):
             node.decompose()
