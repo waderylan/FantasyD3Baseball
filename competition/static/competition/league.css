@@ -16,7 +16,7 @@
 .league-page .lineup-form select { min-width: 5.5rem; width: auto; }
 .league-matchup-score { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--space-6); text-align: center; padding: var(--space-8); }
 .league-matchup-score h2 { font-size: var(--text-lg); margin: 0; }
-.league-score { font-size: clamp(var(--text-title), 5vw, 3.5rem); font-weight: 750; font-variant-numeric: tabular-nums; line-height: 1.2; margin-block: var(--space-3); }
+.league-matchup-score .score { font-size: clamp(var(--text-title), 5vw, 3.5rem); font-weight: 750; font-variant-numeric: tabular-nums; line-height: 1.2; margin-block: var(--space-3); }
 .league-versus { color: var(--muted); font-size: var(--text-sm); }
 .league-matchup-lineups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
 .league-section-heading { margin-block-end: var(--space-3); }
@@ -46,3 +46,18 @@
 .league-page .league-position-list { display: flex; gap: var(--space-4); list-style: none; padding: 0; }
 @media (max-width: 900px) { .league-overview-columns, .league-matchup-lineups { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); } }
 @media (max-width: 600px) { .league-matchup-score { padding: var(--space-5) var(--space-3); gap: var(--space-3); } .league-matchup-score h2 { font-size: var(--text-base); } .league-period { align-items: flex-start; } .league-page .league-inline-note { display: block; margin: var(--space-2) 0 0; } }
+
+.league-page .league-player-context { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-3) var(--space-6); color: var(--muted); }
+.league-page .league-staff-action form { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); }
+.league-page .league-staff-action select { width: auto; min-width: 8rem; }
+.league-page .league-settings-section { padding-block: var(--space-5); border-block-start: 1px solid var(--border); }
+.league-page .league-settings-section > summary { font-size: var(--text-lg); }
+.league-page .league-settings-section > form { margin-block-start: var(--space-4); }
+.league-page .league-danger-section { margin-block-start: var(--space-8); }
+
++.league-page .league-excluded-week { padding-block: var(--space-4); border-block-end: 1px solid var(--border); }
++.league-page .league-excluded-week button { margin-block-start: var(--space-3); }
++.league-page .league-draft-timer { margin-block: var(--space-4); }
++.league-page .league-draft-timer h2 { font-size: var(--text-base); }
++.league-page .league-draft-timer p { margin-block: var(--space-2); }
++

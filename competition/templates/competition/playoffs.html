@@ -1,18 +1,19 @@
 {% extends 'competition/base.html' %}
 {% block content %}
+<div class="league-page">
 <h1>Playoffs</h1>
 <p>Completed weeks use frozen lineups and the scoring rules recorded when the bracket was generated. Equal scores require a commissioner decision with a reason.</p>
 {% if tournament %}
   {% if tournament.champion %}<p class="panel"><strong>Champion: {{ tournament.champion.name }}</strong></p>{% endif %}
   <h2>Seeds</h2>
-  <div class="table-wrap"><table><thead><tr><th>Seed</th><th>Team</th><th>W</th><th>L</th><th>T</th><th>Regular-season points</th></tr></thead><tbody>
+  <div class="table-wrap"><table><caption class="sr-only">Frozen playoff seeds</caption><thead><tr><th scope="col">Seed</th><th scope="col">Team</th><th scope="col">W</th><th scope="col">L</th><th scope="col">T</th><th scope="col">Regular-season points</th></tr></thead><tbody>
   {% for seed in tournament.seeding %}<tr><td>{{ seed.seed }}</td><td>{{ seed.name }}</td><td>{{ seed.wins }}</td><td>{{ seed.losses }}</td><td>{{ seed.ties }}</td><td>{{ seed.points_for }}</td></tr>{% endfor %}
   </tbody></table></div>
   <p class="muted">Seeds and regular-season records are retained with this bracket. Playoff results do not enter regular-season standings.</p>
   {% for round in rounds %}
   <section class="panel"><h2>{% if forloop.last %}Championship{% else %}Round {{ round.number }}{% endif %}</h2>
   <p>{{ round.week.start_date }} to {{ round.week.end_date }}</p>
-  <div class="table-wrap"><table><thead><tr><th>Team</th><th>Points</th><th>Opponent</th><th>Points</th><th>Result</th></tr></thead><tbody>
+  <div class="table-wrap"><table><caption class="sr-only">Playoff round matchups</caption><thead><tr><th scope="col">Team</th><th scope="col">Points</th><th scope="col">Opponent</th><th scope="col">Points</th><th scope="col">Result</th></tr></thead><tbody>
   {% for match in round.matches.all %}<tr>
     <td>{{ match.home.name|default:'Awaiting winner' }}</td><td>{{ match.home_points|default_if_none:'—' }}</td>
     <td>{% if match.state == 'bye' %}Bye{% else %}{{ match.away.name|default:'Awaiting winner' }}{% endif %}</td><td>{{ match.away_points|default_if_none:'—' }}</td>
@@ -31,4 +32,5 @@
   {% if config %}<section class="panel"><h2>Generate bracket</h2><p>The regular season must be completed. Leave seeds automatic to use the configured rules. If teams remain tied, choose every qualifying seed; manual choices can reorder tied teams only.</p><form method="post">{% csrf_token %}<input type="hidden" name="action" value="generate">{{ generate_form.as_p }}<button>Freeze seeds and generate bracket</button></form></section>{% endif %}
   {% endif %}
 {% endif %}
+</div>
 {% endblock %}

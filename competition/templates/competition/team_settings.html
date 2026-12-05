@@ -1,2 +1,4 @@
 {% extends 'competition/base.html' %}
-{% block content %}<h1>Team settings</h1>{% if readonly %}<p>Demo settings are read-only. Create your own league to manage a team.</p>{% else %}<div class="panel form-panel"><form method="post">{% csrf_token %}{{ form.as_p }}<button>Save team name</button></form></div>{% endif %}{% endblock %}
+{% block content %}
+<div class="league-page"><h1>Team settings</h1>{% if readonly %}<p>Demo settings are read-only. Create your own league to manage a team.</p>{% else %}<div class="panel form-panel"><form method="post">{% csrf_token %}{{ form.as_p }}<button>Save team name</button></form></div>{% endif %}</div>
+{% endblock %}

@@ -1,14 +1,16 @@
 {% extends 'competition/base.html' %}
 {% block content %}
+<div class="league-page">
 <h1>Data issues</h1>
 <p>Report missing games, roster errors, positions, images, or source problems. Reports stay within this league and the site administrator queue. Shared data corrections require a source review.</p>
 {% if can_report %}<details class="panel" {% if form.errors %}open{% endif %}><summary>Report a data issue</summary><form method="post">{% csrf_token %}<input type="hidden" name="action" value="submit">{{ form.as_p }}<button>Submit report</button></form></details>{% endif %}
 {% for issue in page %}<section class="panel">
 <div class="heading"><h2>{{ issue.get_kind_display }}</h2><span class="badge">{{ issue.get_status_display }}</span></div>
-<p>{{ issue.submitted_by.username }} · {{ issue.created_at|date:'M j, Y H:i' }}</p>
+<p>{{ issue.submitted_by.username }}</p><time class="muted" datetime="{{ issue.created_at|date:'c' }}">{{ issue.created_at|date:'M j, Y H:i' }}</time>
 <p>{{ issue.message|linebreaksbr }}</p><p><a href="{{ issue.source_url }}" rel="noopener noreferrer" target="_blank">Source page</a></p>
 {% if issue.resolution %}<p><strong>Site review:</strong> {{ issue.resolution|linebreaksbr }}</p>{% endif %}
 {% if can_report and issue.status == 'pending' and issue.submitted_by_id == request.user.pk %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="cancel"><input type="hidden" name="issue_id" value="{{ issue.pk }}"><button class="secondary">Cancel report</button></form>{% endif %}
 </section>{% empty %}<p class="empty">No data issues reported.</p>{% endfor %}
 {% include 'competition/pagination.html' %}
+</div>
 {% endblock %}

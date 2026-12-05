@@ -3,5 +3,5 @@
 <div><label for="position">Position</label><select name="position" id="position"><option value="">All positions</option>{% for pos in positions %}<option value="{{ pos }}" {% if request.GET.position == pos %}selected{% endif %}>{{ pos }}</option>{% endfor %}</select></div>
 {% if schools %}<div><label for="school">School</label><select name="school" id="school"><option value="">All schools</option>{% for school in schools %}<option value="{{ school.real_team_id }}" {% if request.GET.school == school.real_team_id|stringformat:'s' %}selected{% endif %}>{{ school.real_team__name }}</option>{% endfor %}</select></div>{% endif %}
 {% if show_available %}<div class="checkbox-filter"><input type="checkbox" id="available" name="available" value="1" {% if request.GET.available %}checked{% endif %}><label for="available">Free agents only</label></div>{% endif %}
-<button>Filter</button>
+<button>Search players</button>
 </form>
