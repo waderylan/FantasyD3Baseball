@@ -1,0 +1,37 @@
+{
+  "season": 2026,
+  "sport": "baseball",
+  "school": "SUNY Oswego",
+  "school_abbreviation": "SUNOSW",
+  "school_source_id": "22156",
+  "roster_name": "Thomas J. Harrington",
+  "conference_name": "Thomas Harrington",
+  "conference_source_id": "thomasharrington3xr0",
+  "jersey": "5",
+  "season_stats": {
+    "games": 32,
+    "ab": 93,
+    "hits": 21,
+    "rbi": 12,
+    "runs": 13,
+    "sb": 8,
+    "average": ".226"
+  },
+  "scope": "Exact official 2026 Oswego baseball source ID only; no general initial or nickname normalization.",
+  "captures": {
+    "https://oswegolakers.com/sports/baseball/roster/thomas-j-harrington/22156": {
+      "metadata": "c3848c870392d0235c8f07af5b7efa0c62aec23d57d203afa40bafa196243465-8061b618882ee388.source.json",
+      "final_url": "https://oswegolakers.com/sports/baseball/roster/thomas-j-harrington/22156"
+    },
+    "https://oswegolakers.com/sports/baseball/stats/2026": {
+      "metadata": "86eca5c6f2b1bf0ebfe6cd7e426cccc9350370613efaac3c09571f545b922945-17bc26ce80c0ee20.source.json",
+      "final_url": "https://oswegolakers.com/sports/baseball/stats/2026"
+    },
+    "https://sunyacsports.com/sports/bsb/2025-26/players/thomasharrington3xr0": {
+      "metadata": "b1623a8a36775f17991889e3196f2cc57f577cfe653f0388317af0c84f3d6695-8ae5c86d62f8dd4b.source.json",
+      "final_url": "https://sunyacsports.com/sports/bsb/2025-26/players/thomasharrington3xr0"
+    }
+  },
+  "roster_fixture": "sunyac2026",
+  "boxscore_fixture": "presto_box2026"
+}
