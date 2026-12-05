@@ -173,8 +173,10 @@ def parse_roster_profiles(content, *, source_url, season, sport, records):
             if combined is not None and combined < len(cells):
                 pair = cells[combined].get_text(' ', strip=True).split('/')
                 if len(pair) == 2:
-                    raw.setdefault('height_inches', pair[0].strip())
-                    raw.setdefault('weight_lbs', pair[1].strip())
+                    if not raw.get('height_inches'):
+                        raw['height_inches'] = pair[0].strip()
+                    if not raw.get('weight_lbs'):
+                        raw['weight_lbs'] = pair[1].strip()
     for record in output:
         raw = raw_by_id.get(id(record))
         if raw:
@@ -184,7 +186,13 @@ def parse_roster_profiles(content, *, source_url, season, sport, records):
 
 def parse_biography_profile(content, *, source_url, season, sport, player_name, source_id):
     """Current measurements and bio require the requested roster year, not an archive link."""
+    if sport not in {'baseball', 'softball'}:
+        raise SourceError('Biography sport must be baseball or softball.')
     soup = BeautifulSoup(content, 'html.parser')
+    roster_heading = any(re.search(r'\b(?:baseball|softball)\s+roster\b', node.get_text(' ', strip=True), re.I)
+                         for node in soup.select('title,h1,h2,table caption'))
+    if roster_heading and not roster_season_matches(soup, season=season, sport=sport):
+        raise SourceError('Biography has a conflicting explicit roster season or sport.')
     # Presto publishes the year as structured canonical and active biography
     # navigation rather than a roster heading. Both must pin the same athlete,
     # sport and academic year as the link on the verified primary roster.
@@ -195,6 +203,9 @@ def parse_biography_profile(content, *, source_url, season, sport, player_name, 
                   and urlsplit(canonical['href']).path == presto_path
                   and urlsplit(urljoin(source_url, bio_tab['href'])).path == presto_path
                   and urlsplit(source_url).path == presto_path)
+    if presto:
+        require_source_host(canonical['href'], school_source_hosts(source_url))
+        require_source_host(urljoin(source_url, bio_tab['href']), school_source_hosts(source_url))
     if not presto and not roster_season_matches(soup, season=season, sport=sport):
         raise SourceError(f'Biography does not identify the requested {season} {sport} roster.')
     names = soup.select('.sidearm-roster-player-heading .sidearm-roster-player-name')

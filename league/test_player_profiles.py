@@ -143,6 +143,9 @@ class ProfileParserTests(SimpleTestCase):
             with self.assertRaises(SourceError):
                 parse_biography_profile(content.replace(b'2025-26', b'2026-27'), source_url=url, season=2026,
                                          sport=sport, player_name=name, source_id=identifier)
+            with self.assertRaises(SourceError):
+                parse_biography_profile(content + f'<h2>2027 {sport.title()} Roster</h2>'.encode(), source_url=url,
+                                         season=2026, sport=sport, player_name=name, source_id=identifier)
 
     def test_cache_replay_preserves_actual_retrieval_wall_time(self):
         import hashlib
