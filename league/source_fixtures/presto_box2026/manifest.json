@@ -1,0 +1,1033 @@
+{
+  "schema": 1,
+  "season": 2026,
+  "cases": [
+    {
+      "conference": "sunyac",
+      "sport": "baseball",
+      "url": "https://sunyacsports.com/sports/bsb/2025-26/boxscores/20260219_ecl7.xml",
+      "expected": {
+        "source_event_id": "sunyac:baseball:presto:ecl7tl2wcpye4c6m",
+        "date": "2026-02-19",
+        "sport": "baseball",
+        "status": "FINAL",
+        "game_number": 1,
+        "source_url": "https://sunyacsports.com/sports/bsb/2025-26/schedule",
+        "game_time": "03:00 PM",
+        "source_timezone": "",
+        "start_time_utc": null,
+        "box_score_url": "https://sunyacsports.com/sports/bsb/2025-26/boxscores/20260219_ecl7.xml",
+        "source_details": {
+          "event_id": "ecl7tl2wcpye4c6m",
+          "publisher": "presto",
+          "result_text": "Final - 7 innings ~ Region",
+          "neutral": true,
+          "conference_game": false
+        },
+        "away_team_name": "Cortland",
+        "away_score": 11,
+        "away_source": {
+          "aliases": [],
+          "athletics_url": "",
+          "logo_url": "https://cdn.prestosports.com/action/cdn/logos/id/kay5xhtehvtz58xg.png"
+        },
+        "home_team_name": "Marietta",
+        "home_score": 1,
+        "home_source": {
+          "aliases": [],
+          "athletics_url": "",
+          "logo_url": "https://cdn.prestosports.com/action/cdn/logos/id/heyil1bqhytp9dhd.png"
+        }
+      },
+      "status": "passed",
+      "teams": {
+        "Marietta": [],
+        "Cortland": []
+      },
+      "published": {
+        "hitting": [
+          {
+            "ab": 30,
+            "runs": 11,
+            "hits": 13,
+            "rbi": 9,
+            "bb": 9,
+            "so": 6
+          },
+          {
+            "ab": 23,
+            "runs": 1,
+            "hits": 2,
+            "rbi": 1,
+            "bb": 3,
+            "so": 8
+          }
+        ],
+        "pitching": [
+          {
+            "outs": 21,
+            "hits": 2,
+            "runs": 1,
+            "er": 1,
+            "bb": 3,
+            "so": 8,
+            "hr": 1
+          },
+          {
+            "outs": 21,
+            "hits": 13,
+            "runs": 11,
+            "er": 9,
+            "bb": 9,
+            "so": 6,
+            "hr": 2
+          }
+        ]
+      },
+      "hitting": 29,
+      "pitching": 7,
+      "hbp": {
+        "Cortland": 2,
+        "Marietta": 0
+      },
+      "capture": "ce75efee1b4e412fc53cd183b4a0f968567dbb92347cbd705495108105c2c991-bf78d2ed04ed1672.source.json"
+    },
+    {
+      "conference": "sunyac",
+      "sport": "baseball",
+      "url": "https://sunyacsports.com/sports/bsb/2025-26/boxscores/20260220_7ri3.xml",
+      "expected": {
+        "source_event_id": "sunyac:baseball:presto:7ri3gtavpn2jjr4a",
+        "date": "2026-02-20",
+        "sport": "baseball",
+        "status": "FINAL",
+        "game_number": 1,
+        "source_url": "https://sunyacsports.com/sports/bsb/2025-26/schedule",
+        "game_time": "11:00 AM",
+        "source_timezone": "",
+        "start_time_utc": null,
+        "box_score_url": "https://sunyacsports.com/sports/bsb/2025-26/boxscores/20260220_7ri3.xml",
+        "source_details": {
+          "event_id": "7ri3gtavpn2jjr4a",
+          "publisher": "presto",
+          "result_text": "Final ~ Region",
+          "neutral": false,
+          "conference_game": false
+        },
+        "away_team_name": "Oswego",
+        "away_score": 7,
+        "away_source": {
+          "aliases": [],
+          "athletics_url": "",
+          "logo_url": "https://cdn.prestosports.com/action/cdn/logos/id/1zj7ddsqq0itf4nm.png"
+        },
+        "home_team_name": "Case Western Reserve",
+        "home_score": 12,
+        "home_source": {
+          "aliases": [],
+          "athletics_url": "",
+          "logo_url": "https://cdn.prestosports.com/action/cdn/logos/id/ute9uxh2otp65vvh.png"
+        }
+      },
+      "status": "passed",
+      "teams": {
+        "Case Western Reserve": [],
+        "Oswego": []
+      },
+      "published": {
+        "hitting": [
+          {
+            "ab": 33,
+            "runs": 7,
+            "hits": 7,
+            "rbi": 5,
+            "bb": 5,
+            "so": 9
+          },
+          {
+            "ab": 39,
+            "runs": 12,
+            "hits": 16,
+            "rbi": 11,
+            "bb": 5,
+            "so": 4
+          }
+        ],
+        "pitching": [
+          {
+            "outs": 24,
+            "hits": 16,
+            "runs": 12,
+            "er": 10,
+            "bb": 5,
+            "so": 4,
+            "hr": 0
+          },
+          {
+            "outs": 27,
+            "hits": 7,
+            "runs": 7,
+            "er": 5,
+            "bb": 5,
+            "so": 9,
+            "hr": 0
+          }
+        ]
+      },
+      "hitting": 25,
+      "pitching": 6,
+      "hbp": {
+        "Oswego": 2,
+        "Case Western Reserve": 1
+      },
+      "capture": "bc7f3413bc41a709e690378fd8167f4e68aedbe7bd1f57079b3f3db8bd57b7a2-a84531f87abae5eb.source.json"
+    },
+    {
+      "conference": "sunyac",
+      "sport": "baseball",
+      "url": "https://sunyacsports.com/sports/bsb/2025-26/boxscores/20260220_1sem.xml",
+      "expected": {
+        "source_event_id": "sunyac:baseball:presto:1semop2xzld4u8e1",
+        "date": "2026-02-20",
+        "sport": "baseball",
+        "status": "FINAL",
+        "game_number": 2,
+        "source_url": "https://sunyacsports.com/sports/bsb/2025-26/schedule",
+        "game_time": "02:00 PM",
+        "source_timezone": "",
+        "start_time_utc": null,
+        "box_score_url": "https://sunyacsports.com/sports/bsb/2025-26/boxscores/20260220_1sem.xml",
+        "source_details": {
+          "event_id": "1semop2xzld4u8e1",
+          "publisher": "presto",
+          "result_text": "Final ~ Region",
+          "neutral": false,
+          "conference_game": false
+        },
+        "away_team_name": "Oswego",
+        "away_score": 1,
+        "away_source": {
+          "aliases": [],
+          "athletics_url": "",
+          "logo_url": "https://cdn.prestosports.com/action/cdn/logos/id/1zj7ddsqq0itf4nm.png"
+        },
+        "home_team_name": "Case Western Reserve",
+        "home_score": 7,
+        "home_source": {
+          "aliases": [],
+          "athletics_url": "",
+          "logo_url": "https://cdn.prestosports.com/action/cdn/logos/id/ute9uxh2otp65vvh.png"
+        }
+      },
+      "status": "passed",
+      "teams": {
+        "Case Western Reserve": [],
+        "Oswego": []
+      },
+      "published": {
+        "hitting": [
+          {
+            "ab": 33,
+            "runs": 1,
+            "hits": 7,
+            "rbi": 0,
+            "bb": 5,
+            "so": 14
+          },
+          {
+            "ab": 31,
+            "runs": 7,
+            "hits": 8,
+            "rbi": 4,
+            "bb": 3,
+            "so": 9
+          }
+        ],
+        "pitching": [
+          {
+            "outs": 24,
+            "hits": 8,
+            "runs": 7,
+            "er": 4,
+            "bb": 3,
+            "so": 9,
+            "hr": 0
+          },
+          {
+            "outs": 27,
+            "hits": 7,
+            "runs": 1,
+            "er": 0,
+            "bb": 5,
+            "so": 14,
+            "hr": 0
+          }
+        ]
+      },
+      "hitting": 30,
+      "pitching": 6,
+      "hbp": {
+        "Oswego": 0,
+        "Case Western Reserve": 1
+      },
+      "capture": "699f18eb53e4780a4bea6e36d6780567c9acdf60e00f67ab229d8e26683761cb-9aaa223e7b2abdc6.source.json"
+    },
+    {
+      "conference": "sunyac",
+      "sport": "softball",
+      "url": "https://sunyacsports.com/sports/sball/2025-26/boxscores/20260228_t8rn.xml",
+      "expected": {
+        "source_event_id": "sunyac:softball:presto:t8rnkwfcb6ni57u8",
+        "date": "2026-02-28",
+        "sport": "softball",
+        "status": "FINAL",
+        "game_number": 1,
+        "source_url": "https://sunyacsports.com/sports/sball/2025-26/schedule",
+        "game_time": "11:00 AM",
+        "source_timezone": "",
+        "start_time_utc": null,
+        "box_score_url": "https://sunyacsports.com/sports/sball/2025-26/boxscores/20260228_t8rn.xml",
+        "source_details": {
+          "event_id": "t8rnkwfcb6ni57u8",
+          "publisher": "presto",
+          "result_text": "Final - 8 innings",
+          "neutral": false,
+          "conference_game": false
+        },
+        "away_team_name": "Randolph-Macon",
+        "away_score": 5,
+        "away_source": {
+          "aliases": [],
+          "athletics_url": "",
+          "logo_url": "https://cdn.prestosports.com/action/cdn/logos/id/lq8wrk34boxo1o3j.png"
+        },
+        "home_team_name": "New Paltz",
+        "home_score": 6,
+        "home_source": {
+          "aliases": [],
+          "athletics_url": "",
+          "logo_url": "https://cdn.prestosports.com/action/cdn/logos/id/4al3z2dlwyiaf0qv.png"
+        }
+      },
+      "status": "passed",
+      "teams": {
+        "New Paltz": [],
+        "Randolph-Macon": []
+      },
+      "published": {
+        "hitting": [
+          {
+            "ab": 30,
+            "runs": 6,
+            "hits": 7,
+            "rbi": 4,
+            "bb": 1,
+            "so": 2
+          },
+          {
+            "ab": 32,
+            "runs": 5,
+            "hits": 9,
+            "rbi": 5,
+            "bb": 4,
+            "so": 5
+          }
+        ],
+        "pitching": [
+          {
+            "outs": 24,
+            "hits": 9,
+            "runs": 5,
+            "er": 5,
+            "bb": 4,
+            "so": 5,
+            "hr": 0
+          },
+          {
+            "outs": 24,
+            "hits": 7,
+            "runs": 6,
+            "er": 1,
+            "bb": 1,
+            "so": 2,
+            "hr": 1
+          }
+        ]
+      },
+      "hitting": 25,
+      "pitching": 3,
+      "hbp": {
+        "New Paltz": 1,
+        "Randolph-Macon": 0
+      },
+      "capture": "4894b8689528c7881ca566ca1d6d2d96eda07eba345e828a8c98648a4332e82b-0174e2ca97c2df2b.source.json"
+    },
+    {
+      "conference": "sunyac",
+      "sport": "softball",
+      "url": "https://sunyacsports.com/sports/sball/2025-26/boxscores/20260308_wjfh.xml",
+      "expected": {
+        "source_event_id": "sunyac:softball:presto:wjfhx75qja5ycg71",
+        "date": "2026-03-08",
+        "sport": "softball",
+        "status": "FINAL",
+        "game_number": 1,
+        "source_url": "https://sunyacsports.com/sports/sball/2025-26/schedule",
+        "game_time": "12:00 PM",
+        "source_timezone": "",
+        "start_time_utc": null,
+        "box_score_url": "https://sunyacsports.com/sports/sball/2025-26/boxscores/20260308_wjfh.xml",
+        "source_details": {
+          "event_id": "wjfhx75qja5ycg71",
+          "publisher": "presto",
+          "result_text": "Final - 6 innings ~ Region",
+          "neutral": false,
+          "conference_game": false
+        },
+        "away_team_name": "Plattsburgh",
+        "away_score": 1,
+        "away_source": {
+          "aliases": [],
+          "athletics_url": "",
+          "logo_url": "https://cdn.prestosports.com/action/cdn/logos/id/ybjybxb9ksqru816.png"
+        },
+        "home_team_name": "Middlebury",
+        "home_score": 9,
+        "home_source": {
+          "aliases": [],
+          "athletics_url": "",
+          "logo_url": "https://cdn.prestosports.com/action/cdn/logos/id/geumxdygaoedmjac.png"
+        }
+      },
+      "status": "passed",
+      "teams": {
+        "Middlebury": [],
+        "Plattsburgh": []
+      },
+      "published": {
+        "hitting": [
+          {
+            "ab": 22,
+            "runs": 1,
+            "hits": 5,
+            "rbi": 1,
+            "bb": 4,
+            "so": 7
+          },
+          {
+            "ab": 27,
+            "runs": 9,
+            "hits": 11,
+            "rbi": 8,
+            "bb": 4,
+            "so": 3
+          }
+        ],
+        "pitching": [
+          {
+            "outs": 16,
+            "hits": 11,
+            "runs": 9,
+            "er": 4,
+            "bb": 4,
+            "so": 3,
+            "hr": 1
+          },
+          {
+            "outs": 18,
+            "hits": 5,
+            "runs": 1,
+            "er": 0,
+            "bb": 4,
+            "so": 7,
+            "hr": 0
+          }
+        ]
+      },
+      "hitting": 23,
+      "pitching": 3,
+      "hbp": {
+        "Plattsburgh": 0,
+        "Middlebury": 0
+      },
+      "capture": "700cebc19e6be35fe6f87421667b8a43513c331653dbbe15adeef1256554ba43-1300494e4344ac3b.source.json"
+    },
+    {
+      "conference": "sunyac",
+      "sport": "softball",
+      "url": "https://sunyacsports.com/sports/sball/2025-26/boxscores/20260308_u5vn.xml",
+      "expected": {
+        "source_event_id": "sunyac:softball:presto:u5vn65w4te7gkng2",
+        "date": "2026-03-08",
+        "sport": "softball",
+        "status": "FINAL",
+        "game_number": 2,
+        "source_url": "https://sunyacsports.com/sports/sball/2025-26/schedule",
+        "game_time": "02:00 PM",
+        "source_timezone": "",
+        "start_time_utc": null,
+        "box_score_url": "https://sunyacsports.com/sports/sball/2025-26/boxscores/20260308_u5vn.xml",
+        "source_details": {
+          "event_id": "u5vn65w4te7gkng2",
+          "publisher": "presto",
+          "result_text": "Final - 6 innings ~ Region",
+          "neutral": false,
+          "conference_game": false
+        },
+        "away_team_name": "Plattsburgh",
+        "away_score": 2,
+        "away_source": {
+          "aliases": [],
+          "athletics_url": "",
+          "logo_url": "https://cdn.prestosports.com/action/cdn/logos/id/ybjybxb9ksqru816.png"
+        },
+        "home_team_name": "Middlebury",
+        "home_score": 11,
+        "home_source": {
+          "aliases": [],
+          "athletics_url": "",
+          "logo_url": "https://cdn.prestosports.com/action/cdn/logos/id/geumxdygaoedmjac.png"
+        }
+      },
+      "status": "passed",
+      "teams": {
+        "Middlebury": [],
+        "Plattsburgh": []
+      },
+      "published": {
+        "hitting": [
+          {
+            "ab": 23,
+            "runs": 2,
+            "hits": 6,
+            "rbi": 2,
+            "bb": 0,
+            "so": 4
+          },
+          {
+            "ab": 25,
+            "runs": 11,
+            "hits": 8,
+            "rbi": 10,
+            "bb": 6,
+            "so": 6
+          }
+        ],
+        "pitching": [
+          {
+            "outs": 16,
+            "hits": 8,
+            "runs": 11,
+            "er": 10,
+            "bb": 6,
+            "so": 6,
+            "hr": 2
+          },
+          {
+            "outs": 18,
+            "hits": 6,
+            "runs": 2,
+            "er": 2,
+            "bb": 0,
+            "so": 4,
+            "hr": 0
+          }
+        ]
+      },
+      "hitting": 25,
+      "pitching": 4,
+      "hbp": {
+        "Plattsburgh": 0,
+        "Middlebury": 0
+      },
+      "capture": "0676fefc115188f4ba84ae587c62e17e4751924cf0c83b5f11b402dda9854cc3-718924f69589646e.source.json"
+    },
+    {
+      "conference": "northwest",
+      "sport": "baseball",
+      "url": "https://wubearcats.com/sports/bsb/2025-26/boxscores/20260221_gl5f.xml",
+      "school_schedule_url": "https://wubearcats.com/sports/bsb/2025-26/schedule",
+      "expected": {
+        "source_event_id": "northwest:baseball:57019",
+        "date": "2026-02-21",
+        "away_team_name": "Willamette University",
+        "home_team_name": "MSOE",
+        "game_time": "12:00 P.M.",
+        "away_score": 8,
+        "home_score": 10,
+        "status": "FINAL",
+        "box_score_url": "https://nwcsports.com/boxscore.aspx?id=JcLFfL9RUu0H5ystoOMbjQFEkvO909dYCPQ8jcuOQ9cpAB8G7WMgIMZ4m3wA1HMK6vud9eBm5RIsoS%2Bs6EVR%2Bo7rVN%2FCyQwya3gAlquX2M6saYWYLC4RR9N%2BEE5reMzBQvwFFksYBJpgDQXZLYjknk1ioE4zmlpnk8p8i8coJcgZU9DjTA31XVaI5aVM6tVP&path=baseball",
+        "game_number": 1,
+        "sport": "baseball",
+        "source_url": "https://nwcsports.com/calendar.aspx?path=baseball",
+        "source_timezone": "",
+        "start_time_utc": "2026-02-21 20:00:00+00:00",
+        "source_details": {
+          "event_id": "57019",
+          "event_status": "O",
+          "result_status": "L",
+          "result_text": "L 8-10",
+          "local_datetime": "2026-02-21T12:00:00",
+          "utc_datetime": "2026-02-21T20:00:00",
+          "location_indicator": "A",
+          "neutral_hometeam": null,
+          "tba": false,
+          "all_day": false
+        },
+        "away_source": {
+          "aliases": [
+            "Willamette",
+            "Willamette University",
+            "NWCWIL"
+          ],
+          "logo_url": "https://nwcsports.com/images/logos/Willamette.png",
+          "athletics_url": "http://wubearcats.com/landing/index"
+        },
+        "home_source": {
+          "aliases": [],
+          "logo_url": "",
+          "athletics_url": ""
+        }
+      },
+      "status": "passed",
+      "teams": {
+        "MSOE": [],
+        "Willamette University": [
+          "Willamette",
+          "Willamette University",
+          "NWCWIL"
+        ]
+      },
+      "published": {
+        "hitting": [
+          {
+            "ab": 46,
+            "runs": 10,
+            "hits": 18,
+            "rbi": 8,
+            "bb": 2,
+            "so": 7
+          },
+          {
+            "ab": 39,
+            "runs": 8,
+            "hits": 15,
+            "rbi": 7,
+            "bb": 5,
+            "so": 8
+          }
+        ],
+        "pitching": [
+          {
+            "outs": 27,
+            "hits": 15,
+            "runs": 8,
+            "er": 8,
+            "bb": 5,
+            "so": 8,
+            "hr": 0
+          },
+          {
+            "outs": 27,
+            "hits": 18,
+            "runs": 10,
+            "er": 5,
+            "bb": 2,
+            "so": 7,
+            "hr": 1
+          }
+        ]
+      },
+      "hitting": 28,
+      "pitching": 6,
+      "hbp": {
+        "MSOE": 0,
+        "Willamette University": 4
+      },
+      "capture": "658ec4ea8d6d1411e00359409ef30f5e7babe1fb78419eac0563d33d55854d6b-64515210c7606c45.source.json"
+    },
+    {
+      "conference": "northwest",
+      "sport": "softball",
+      "url": "https://wubearcats.com/sports/sball/2025-26/boxscores/20260207_twy5.xml",
+      "school_schedule_url": "https://wubearcats.com/sports/sball/2025-26/schedule",
+      "expected": {
+        "source_event_id": "northwest:softball:57336",
+        "date": "2026-02-07",
+        "away_team_name": "Willamette University",
+        "home_team_name": "Bushnell University",
+        "game_time": "12:00 P.M.",
+        "away_score": 1,
+        "home_score": 9,
+        "status": "FINAL",
+        "box_score_url": "https://nwcsports.com/boxscore.aspx?id=JcLFfL9RUu0H5ystoOMbjQFEkvO909dYCPQ8jcuOQ9cpAB8G7WMgIMZ4m3wA1HMK6vud9eBm5RIsoS%2Bs6EVR%2BpQrsGtYBpCasNH6Q6%2BypeMv8l8XE0i%2BH0%2BwK1ieZMblIuTSzkheUAZiTIkd0E6GgI48KVzxVC7IeFAKf39PxqA%3D&path=softball",
+        "game_number": 1,
+        "sport": "softball",
+        "source_url": "https://nwcsports.com/calendar.aspx?path=softball",
+        "source_timezone": "",
+        "start_time_utc": "2026-02-07 20:00:00+00:00",
+        "source_details": {
+          "event_id": "57336",
+          "event_status": "O",
+          "result_status": "L",
+          "result_text": "L 1-9",
+          "local_datetime": "2026-02-07T12:00:00",
+          "utc_datetime": "2026-02-07T20:00:00",
+          "location_indicator": "A",
+          "neutral_hometeam": null,
+          "tba": false,
+          "all_day": false,
+          "display_fixture_key": "v1:b0444b580fd3d20be5a3d82d124fab03928c6b3c76c48b64a33a29644bc75f92"
+        },
+        "away_source": {
+          "aliases": [
+            "Willamette",
+            "Willamette University",
+            "NWCWIL"
+          ],
+          "logo_url": "https://nwcsports.com/images/logos/Willamette.png",
+          "athletics_url": "http://wubearcats.com/landing/index"
+        },
+        "home_source": {
+          "aliases": [],
+          "logo_url": "",
+          "athletics_url": "http://www.gobeacons.com/"
+        }
+      },
+      "status": "passed",
+      "teams": {
+        "Bushnell University": [],
+        "Willamette University": [
+          "Willamette",
+          "Willamette University",
+          "NWCWIL"
+        ]
+      },
+      "published": {
+        "hitting": [
+          {
+            "ab": 19,
+            "runs": 1,
+            "hits": 3,
+            "rbi": 0,
+            "bb": 0,
+            "so": 4
+          },
+          {
+            "ab": 18,
+            "runs": 9,
+            "hits": 10,
+            "rbi": 9,
+            "bb": 3,
+            "so": 4
+          }
+        ],
+        "pitching": [
+          {
+            "outs": 12,
+            "hits": 10,
+            "runs": 9,
+            "er": 9,
+            "bb": 3,
+            "so": 4,
+            "hr": 1
+          },
+          {
+            "outs": 15,
+            "hits": 3,
+            "runs": 1,
+            "er": 0,
+            "bb": 0,
+            "so": 4,
+            "hr": 0
+          }
+        ]
+      },
+      "hitting": 22,
+      "pitching": 3,
+      "hbp": {
+        "Willamette University": 0,
+        "Bushnell University": 1
+      },
+      "capture": "37f8acada6dc012feb582c9ccf8059c24053d246dca126041229be5835090180-69a7c89f48794185.source.json"
+    },
+    {
+      "conference": "cne",
+      "sport": "baseball",
+      "url": "https://ecgulls.com/sports/bsb/2025-26/boxscores/20260220_n5ln.xml",
+      "school_schedule_url": "https://ecgulls.com/sports/bsb/2025-26/schedule",
+      "expected": {
+        "source_event_id": "cne:baseball:72151",
+        "date": "2026-02-20",
+        "away_team_name": "Endicott College",
+        "home_team_name": "Mississippi University for Women",
+        "game_time": "2:00 P.M.",
+        "away_score": 4,
+        "home_score": 6,
+        "status": "FINAL",
+        "box_score_url": "https://cnesports.org/boxscore.aspx?id=JcLFfL9RUu0H5ystoOMbjSUNVivILU8h0OF5jclRyz0gOdmGkJchjj5KinseIg1AGO7jF8GesvfsCxeyD%2FhXL13RmUPmKDlbofKMqFwy7UmEwzyBmqV8fyuNvaBF4XfuwNsNVUcwubIMSLkfvuH03DEELi9Yh7tln10dhvTuiLo%3D&path=baseball",
+        "game_number": 1,
+        "sport": "baseball",
+        "source_url": "https://cnesports.org/calendar.aspx?path=baseball",
+        "source_timezone": "",
+        "start_time_utc": "2026-02-20 19:00:00+00:00",
+        "source_details": {
+          "event_id": "72151",
+          "event_status": "O",
+          "result_status": "L",
+          "result_text": "L 4-6",
+          "local_datetime": "2026-02-20T14:00:00",
+          "utc_datetime": "2026-02-20T19:00:00",
+          "location_indicator": "N",
+          "neutral_hometeam": false,
+          "tba": false,
+          "all_day": false,
+          "display_fixture_key": "v1:9fca87e7f816462029644de8411ede4cc26f23b2fc56e096b8633d622eb70d9a"
+        },
+        "away_source": {
+          "aliases": [
+            "Endicott College",
+            "Endicott"
+          ],
+          "logo_url": "https://cnesports.org/images/logos/g8.png",
+          "athletics_url": "http://ecgulls.com"
+        },
+        "home_source": {
+          "aliases": [],
+          "logo_url": "",
+          "athletics_url": "http://www.owlsathletics.com/landing/index"
+        }
+      },
+      "status": "passed",
+      "teams": {
+        "Mississippi University for Women": [
+          "MUW"
+        ],
+        "Endicott College": [
+          "Endicott College",
+          "Endicott"
+        ]
+      },
+      "published": {
+        "hitting": [
+          {
+            "ab": 33,
+            "runs": 4,
+            "hits": 6,
+            "rbi": 4,
+            "bb": 3,
+            "so": 8
+          },
+          {
+            "ab": 36,
+            "runs": 6,
+            "hits": 11,
+            "rbi": 5,
+            "bb": 1,
+            "so": 14
+          }
+        ],
+        "pitching": [
+          {
+            "outs": 24,
+            "hits": 11,
+            "runs": 6,
+            "er": 4,
+            "bb": 1,
+            "so": 14,
+            "hr": 0
+          },
+          {
+            "outs": 27,
+            "hits": 6,
+            "runs": 4,
+            "er": 4,
+            "bb": 3,
+            "so": 8,
+            "hr": 2
+          }
+        ]
+      },
+      "hitting": 26,
+      "pitching": 5,
+      "hbp": {
+        "Endicott College": 1,
+        "Mississippi University for Women": 2
+      },
+      "capture": "7564643f8233c68baf6ac7c07be5e2b93709460ef2773fbf67b30e99cd46ac2c-65531a6c4c1a5307.source.json"
+    },
+    {
+      "conference": "cne",
+      "sport": "softball",
+      "url": "https://ecgulls.com/sports/sball/2025-26/boxscores/20260311_ppc4.xml",
+      "school_schedule_url": "https://ecgulls.com/sports/sball/2025-26/schedule",
+      "expected": {
+        "source_event_id": "cne:softball:71044",
+        "date": "2026-03-11",
+        "away_team_name": "Endicott College",
+        "home_team_name": "MIT",
+        "game_time": "2:30 P.M.",
+        "away_score": 3,
+        "home_score": 4,
+        "status": "FINAL",
+        "box_score_url": "https://cnesports.org/boxscore.aspx?id=JcLFfL9RUu0H5ystoOMbjSUNVivILU8h0OF5jclRyz0gOdmGkJchjj5KinseIg1AGO7jF8GesvfsCxeyD%2FhXL13RmUPmKDlbofKMqFwy7UlPBiSvO1HKMv0i%2FwbPGzy043ydLso2ZPEFNeqkXUiKGx3M9Ep2C5CqIbHUZ%2BVKrI4%3D&path=softball",
+        "game_number": 1,
+        "sport": "softball",
+        "source_url": "https://cnesports.org/calendar.aspx?path=softball",
+        "source_timezone": "",
+        "start_time_utc": "2026-03-11 18:30:00+00:00",
+        "source_details": {
+          "event_id": "71044",
+          "event_status": "O",
+          "result_status": "L",
+          "result_text": "L 3-4",
+          "local_datetime": "2026-03-11T14:30:00",
+          "utc_datetime": "2026-03-11T18:30:00",
+          "location_indicator": "A",
+          "neutral_hometeam": null,
+          "tba": false,
+          "all_day": false,
+          "display_fixture_key": "v1:b801b8bd968ca9f092524d2eb4e81158756c15a741adf07a4e05252dae846c75"
+        },
+        "away_source": {
+          "aliases": [
+            "Endicott College",
+            "Endicott"
+          ],
+          "logo_url": "https://cnesports.org/images/logos/g8.png",
+          "athletics_url": "http://ecgulls.com"
+        },
+        "home_source": {
+          "aliases": [],
+          "logo_url": "",
+          "athletics_url": "http://www.mitathletics.com"
+        }
+      },
+      "status": "passed",
+      "teams": {
+        "MIT": [],
+        "Endicott College": [
+          "Endicott College",
+          "Endicott"
+        ]
+      },
+      "published": {
+        "hitting": [
+          {
+            "ab": 28,
+            "runs": 3,
+            "hits": 9,
+            "rbi": 2,
+            "bb": 6,
+            "so": 3
+          },
+          {
+            "ab": 28,
+            "runs": 4,
+            "hits": 8,
+            "rbi": 3,
+            "bb": 5,
+            "so": 7
+          }
+        ],
+        "pitching": [
+          {
+            "outs": 19,
+            "hits": 8,
+            "runs": 4,
+            "er": 3,
+            "bb": 5,
+            "so": 7,
+            "hr": 1
+          },
+          {
+            "outs": 21,
+            "hits": 9,
+            "runs": 3,
+            "er": 2,
+            "bb": 6,
+            "so": 3,
+            "hr": 0
+          }
+        ]
+      },
+      "hitting": 26,
+      "pitching": 4,
+      "hbp": {
+        "Endicott College": 0,
+        "MIT": 0
+      },
+      "capture": "68f408d06ed9e6f6077050c555f82af2fa186b64288415f8195b2a842472abde-371a1ca441193ce5.source.json"
+    }
+  ],
+  "captures": {
+    "https://sunyacsports.com/sports/bsb/2025-26/boxscores/20260219_ecl7.xml": {
+      "metadata": "ce75efee1b4e412fc53cd183b4a0f968567dbb92347cbd705495108105c2c991-bf78d2ed04ed1672.source.json",
+      "sha256": "ce75efee1b4e412fc53cd183b4a0f968567dbb92347cbd705495108105c2c991"
+    },
+    "https://sunyacsports.com/sports/bsb/2025-26/boxscores/20260220_7ri3.xml": {
+      "metadata": "bc7f3413bc41a709e690378fd8167f4e68aedbe7bd1f57079b3f3db8bd57b7a2-a84531f87abae5eb.source.json",
+      "sha256": "bc7f3413bc41a709e690378fd8167f4e68aedbe7bd1f57079b3f3db8bd57b7a2"
+    },
+    "https://sunyacsports.com/sports/bsb/2025-26/boxscores/20260220_1sem.xml": {
+      "metadata": "699f18eb53e4780a4bea6e36d6780567c9acdf60e00f67ab229d8e26683761cb-9aaa223e7b2abdc6.source.json",
+      "sha256": "699f18eb53e4780a4bea6e36d6780567c9acdf60e00f67ab229d8e26683761cb"
+    },
+    "https://sunyacsports.com/sports/sball/2025-26/boxscores/20260228_t8rn.xml": {
+      "metadata": "4894b8689528c7881ca566ca1d6d2d96eda07eba345e828a8c98648a4332e82b-0174e2ca97c2df2b.source.json",
+      "sha256": "4894b8689528c7881ca566ca1d6d2d96eda07eba345e828a8c98648a4332e82b"
+    },
+    "https://sunyacsports.com/sports/sball/2025-26/boxscores/20260308_wjfh.xml": {
+      "metadata": "700cebc19e6be35fe6f87421667b8a43513c331653dbbe15adeef1256554ba43-1300494e4344ac3b.source.json",
+      "sha256": "700cebc19e6be35fe6f87421667b8a43513c331653dbbe15adeef1256554ba43"
+    },
+    "https://sunyacsports.com/sports/sball/2025-26/boxscores/20260308_u5vn.xml": {
+      "metadata": "0676fefc115188f4ba84ae587c62e17e4751924cf0c83b5f11b402dda9854cc3-718924f69589646e.source.json",
+      "sha256": "0676fefc115188f4ba84ae587c62e17e4751924cf0c83b5f11b402dda9854cc3"
+    },
+    "https://wubearcats.com/sports/bsb/2025-26/boxscores/20260221_gl5f.xml": {
+      "metadata": "658ec4ea8d6d1411e00359409ef30f5e7babe1fb78419eac0563d33d55854d6b-64515210c7606c45.source.json",
+      "sha256": "658ec4ea8d6d1411e00359409ef30f5e7babe1fb78419eac0563d33d55854d6b"
+    },
+    "https://wubearcats.com/sports/sball/2025-26/boxscores/20260207_twy5.xml": {
+      "metadata": "37f8acada6dc012feb582c9ccf8059c24053d246dca126041229be5835090180-69a7c89f48794185.source.json",
+      "sha256": "37f8acada6dc012feb582c9ccf8059c24053d246dca126041229be5835090180"
+    },
+    "https://ecgulls.com/sports/bsb/2025-26/boxscores/20260220_n5ln.xml": {
+      "metadata": "7564643f8233c68baf6ac7c07be5e2b93709460ef2773fbf67b30e99cd46ac2c-65531a6c4c1a5307.source.json",
+      "sha256": "7564643f8233c68baf6ac7c07be5e2b93709460ef2773fbf67b30e99cd46ac2c"
+    },
+    "https://ecgulls.com/sports/sball/2025-26/boxscores/20260311_ppc4.xml": {
+      "metadata": "68f408d06ed9e6f6077050c555f82af2fa186b64288415f8195b2a842472abde-371a1ca441193ce5.source.json",
+      "sha256": "68f408d06ed9e6f6077050c555f82af2fa186b64288415f8195b2a842472abde"
+    },
+    "https://wubearcats.com/sports/bsb/2025-26/schedule": {
+      "metadata": "edaf4f8e84e5810d7d981adddd6dd450d93f3d0cf58dbc23fd038ec63f45b97f-33916d7e52515def.source.json",
+      "sha256": "edaf4f8e84e5810d7d981adddd6dd450d93f3d0cf58dbc23fd038ec63f45b97f"
+    },
+    "https://wubearcats.com/sports/sball/2025-26/schedule": {
+      "metadata": "ece4c35be50fc24040791729dab03e45ff834154cc78b2ae3a460be8d4dfd687-d55349055667c8df.source.json",
+      "sha256": "ece4c35be50fc24040791729dab03e45ff834154cc78b2ae3a460be8d4dfd687"
+    },
+    "https://ecgulls.com/sports/bsb/2025-26/schedule": {
+      "metadata": "fe8f09d2e378dd7a0f1ea479e8562ecfa313be874d76663f91d99242d0423cd7-81023c6c2101be30.source.json",
+      "sha256": "fe8f09d2e378dd7a0f1ea479e8562ecfa313be874d76663f91d99242d0423cd7"
+    },
+    "https://ecgulls.com/sports/sball/2025-26/schedule": {
+      "metadata": "79ccf82a8efedd10186e22cc154dfb3a2e0c475a664754dedab2040574f7a262-f1c2d23232ff213d.source.json",
+      "sha256": "79ccf82a8efedd10186e22cc154dfb3a2e0c475a664754dedab2040574f7a262"
+    },
+    "https://owlsathletics.com/news/2026/5/5/baseball-4-owls-upset-by-5-westminster-4-2-in-sliac-baseball-quarters.aspx": {
+      "metadata": "4c5118f4d44b9ccdeae38e61dce27ddbeebf46116c01803466d0c0bed9e5aa41-62f5c50e8634aa51.source.json",
+      "sha256": "4c5118f4d44b9ccdeae38e61dce27ddbeebf46116c01803466d0c0bed9e5aa41"
+    }
+  },
+  "alias_proofs": [
+    {
+      "host": "owlsathletics.com",
+      "school": "Mississippi University for Women",
+      "alias": "MUW",
+      "url": "https://owlsathletics.com/news/2026/5/5/baseball-4-owls-upset-by-5-westminster-4-2-in-sliac-baseball-quarters.aspx"
+    }
+  ]
+}

@@ -736,7 +736,7 @@ def match_name(first, last, candidates):
 
 
 def _team_label(label, teams):
-    decorated = re.sub(r'^\s*(?:no\.?|#)\s*\d+\s+', '', label, flags=re.I)
+    decorated = re.sub(r'^\s*(?:no\.?|#)\s*\d+(?:/\d+)*\s+', '', label, flags=re.I)
     cleaned = re.sub(r'\b(?:baseball|softball|batting|hitting|pitching|stats|statistics)\b|\d+', ' ', decorated, flags=re.I)
     cleaned = re.sub(r'[-\u2013\u2014:]|\s+', ' ', cleaned).strip()
     key = normalize_name(cleaned)
@@ -964,13 +964,15 @@ def parse_boxscore(html, *, teams, game_date=None, sport=None):
     if isinstance(html, bytes) and html.startswith(b'%PDF'):
         raise SourceError('PDF-only box scores require a manually verified JSON import; HTML adapter does not guess PDF columns.')
     soup = BeautifulSoup(html, 'html.parser')
-    if sport is not None:
+    from .presto_boxscore import prepare_native_boxscore, validate_native_totals
+    native = prepare_native_boxscore(soup, teams=teams, game_date=game_date, sport=sport)
+    if sport is not None and native is None:
         if sport not in ('baseball', 'softball'):
             raise SourceError('Sport must be baseball or softball.')
         heading_text = ' '.join(tag.get_text(' ', strip=True) for tag in soup.select('title, h1'))
         if not re.search(rf'\b{sport}\b', heading_text, re.I):
             raise SourceError(f'Box score does not identify {sport}.')
-    if game_date is not None:
+    if game_date is not None and native is None:
         title = soup.title.get_text(' ', strip=True) if soup.title else ''
         matches = list(re.finditer(r'\b(\d{1,2})/(\d{1,2})/(\d{4})\b', title))
         for label in soup.select('dt'):
@@ -1093,6 +1095,8 @@ def parse_boxscore(html, *, teams, game_date=None, sport=None):
                 pitching_total = sum(record[field] for record in output['pitching'][defense])
                 if batting_total != pitching_total:
                     raise SourceError(f'{offense} batting {field} differ from {defense} pitching totals.')
+    if native is not None:
+        validate_native_totals(native, output)
     return output
 
 
