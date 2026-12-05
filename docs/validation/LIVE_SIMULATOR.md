@@ -24,6 +24,22 @@
 - Two February 9 Cal Lutheran softball games were rejected because the primary roster omitted Nadia Collins. Official 2026 school statistics identify source ID `8448`, but the linked profile returns 404. The original run retains that source gap; an unavailable position cannot be guessed from an indexed page.
 - Partial-source continuation was explicitly selected after review on January 24. The affected days completed their application checks with incomplete source coverage retained in their reports. This run does not establish complete statistical coverage or a full-season reconciliation.
 
+## Roster omission recovery
+
+- A fresh, separate SCIAC softball instance completed February 8-9 with the staged played-identity discovery policy. The primary rosters supplied 174 athletes; exact school statistics links supplied three omitted identities before any game import. All eight program rosters remained ready.
+- The roster-ready snapshot contains 177 players and zero games, batting lines, pitching lines, draft picks, or fantasy roster entries. Nadia Collins (`8448`) already exists as `UNK`, with no guessed photo or position. Her official statistics identity was fetched before catalog application; the linked profile's HTTP 404 remains in the evidence.
+- Explicit approval retained six anonymous/abbreviated-row completeness observations across La Verne and CMS. They do not establish six missing athletes. Known primary roster names, IDs, and positions were preserved.
+- Daily live commands then imported both previously rejected February 9 boxes: two games, 24 batting lines, and three pitching lines. Both days passed their application checks and game-source checks. The run made 38 HTTP attempts and zero cache reads.
+- The managers completed 16 normal draft picks across two fantasy leagues. Nadia has two batting-game rows and zero draft, roster-history, or lineup references. The same eligibility exclusion holds in both leagues.
+- Independent review matched all 27 imported rows against both captured boxes and separate published totals. It verified the metadata-before-games sequence, retained source limitations, zero future games/stat overrides, and unchanged snapshot hashes.
+- [Sanitized recovery evidence](live-softball-roster-recovery.json) records the exact scope and provenance. The roster-ready database SHA-256 is `2413b12c0ec268775bb0bdc2f350d6b3a8e00e1e8b8c3dcf5647a8d6a3594650`; the completed database SHA-256 is `89de337bcf7cc1f96984def258e27e09c721f62e277e4e21297be560709d7020`.
+
+## Shared catalog application
+
+- Fresh official discovery prepared the same three omitted SCIAC softball identities in the normal catalog: Avia Tuguldur, Violet Burnham, and Nadia Collins. The preview had eight ready programs, no membership removals, and the same six explicit completeness observations. Reviewed metadata application added three `UNK` records without importing any season or game statistics.
+- The normal catalog contains 6,383 real players and 52 unverified positions. Existing identities for all 6,540 previously stored real and demo players retained their primary keys, school, season, names, positions, and source IDs. All 54 protected tables retained identical ordered rows, including accounts, fantasy state, and raw statistics; one privileged audit records the change.
+- Before and after catalog audits passed with zero errors and exit 0. The discovery preview returned exit 1 solely for its six completeness observations; reviewed metadata application returned exit 0. Real-source counts remain 305 games, 6,007 batting lines, and 1,530 pitching lines. The private backup is `.local/catalog-played-2026/before.sqlite3`, SHA-256 `5ff321a51f2c51ae922aa6b188d3cd60f0770e39bc2e652245ba1f80370852de`.
+
 ## Preserved evidence
 
 - [Sanitized checkpoint summary](live-simulator-2026-sciac.json) contains daily checks, source report hashes, counts, game-date bounds, retained gaps, and a request-ledger digest. It contains no account credentials, session cookies, or instance secret.

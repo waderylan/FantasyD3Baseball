@@ -1,10 +1,10 @@
 # SCIAC 2026 rosters
 
 - Official 2026 conference standings identify nine baseball programs and eight softball programs. Caltech has no 2026 softball membership. The captured standings and all 17 school roster responses are in `league/source_fixtures/sciac_rosters2026/`.
-- Complete validated imports contain 520 players, 513 player photo URLs, and 17 primary school logo URLs. Every player has an explicit source position; none uses `UNK`. These counts describe published image URLs, not downloaded image files.
+- Validated primary roster imports contain 520 players, 513 player photo URLs, and 17 primary school logo URLs. Every primary-roster player has an explicit source position; none uses `UNK`. These counts describe published image URLs, not downloaded image files.
 - `sync_rosters` applied both sports to a separate SQLite database. The regression suite repeats both full imports and checks every player field and primary key remains identical. Shared source data and fantasy history in the project database were not used for this proof.
 
-| School | Baseball players | Softball players |
+| School | Baseball primary players | Softball primary players |
 | --- | ---: | ---: |
 | Claremont-Mudd-Scripps | 44 | 23 |
 | Pomona-Pitzer | 38 | 17 |
@@ -15,6 +15,9 @@
 | Whittier | 60 | 20 |
 | Occidental | 40 | 17 |
 | Caltech | 20 | — |
+
+- Metadata-only discovery from exact official 2026 statistics links adds Avia Tuguldur (Claremont-Mudd-Scripps, `22507`), Violet Burnham (Pomona-Pitzer, `10151`), and Nadia Collins (Cal Lutheran, `8448`). The sourced SCIAC catalog therefore contains 523 identities: 346 baseball and 177 softball. These three have no verified 2026 position and remain `UNK` and unavailable for drafting. No cumulative game statistics were imported for them.
+- All eight softball primary rosters remain available when supplemental rows are anonymous or abbreviated. The report retains six completeness observations across La Verne and CMS rather than guessing identities. The [live recovery proof](LIVE_SIMULATOR.md#roster-omission-recovery) verifies the staged metadata, fresh game imports, and unchanged fantasy eligibility.
 
 ## La Verne softball document recovery
 

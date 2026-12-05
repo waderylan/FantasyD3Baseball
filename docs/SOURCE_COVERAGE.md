@@ -6,8 +6,8 @@
 
 - Eleven configured conferences provide twenty-two sport-specific feeds: Liberty, NESCAC, Centennial, NEWMAC, ODAC, WIAC, CCIW, Empire 8, NJAC, Little East, and SCIAC.
 - The catalog contains 210 verified annual memberships: 105 baseball and 105 softball programs.
-- Published roster sources provide 6,336 identities across 208 available programs. Verified played-athlete statistics add 43 season identities, giving 6,379 identities in the combined source evidence. The migrated local catalog also preserves one sourced historical Liberty player absent from the current roster, for 6,380 real player records.
-- Forty-nine players retain `UNK` positions and remain ineligible for drafting. A season identity can support historical game matching without an invented position.
+- Published roster sources provide 6,336 identities across 208 available programs. Verified played-athlete statistics add 46 season identities: 43 from the ten-conference audit and three from SCIAC softball discovery. The combined source evidence covers 6,382 identities. The migrated local catalog also preserves one sourced historical Liberty player absent from the current roster, for 6,383 real player records.
+- Fifty-two players retain `UNK` positions and remain ineligible for drafting. A season identity can support historical game matching without an invented position.
 - NJCU baseball and softball roster sources remain unavailable and are blocked rather than replaced with another school. The ten-conference supplement audit parsed 189 of its 193 program sources; the two Sage and two NJCU statistics routes remain blocked. Its coverage does not include SCIAC supplement discovery.
 - Ninety-three statistics rows across 21 programs lack verified biography links. Those rows are not proof of 93 distinct missing athletes and are not guessed into the catalog.
 - [Roster source evidence](../league/source_fixtures/roster_audit2026/manifest.json) records official membership/roster URLs, capture digests, biography recovery, and unavailable sources. Athlete images use available source URLs with initials as a fallback.
@@ -15,11 +15,12 @@
 ## SCIAC source validation
 
 - Official 2026 standings independently verify nine baseball and eight softball programs. Caltech is baseball-only; no future member is assigned 2026 membership.
-- All seventeen roster sources import 520 players with known positions, 513 photo URLs, and seventeen program logo URLs. La Verne softball uses its pinned, school-hosted 2026 tournament roster PDF because the nominal 2026 page redirects to a future academic-year roster. [Roster and document evidence](validation/SCIAC_ROSTERS_2026.md) records the exact scope and repeatable checks.
+- All seventeen primary roster sources import 520 players with known positions, 513 photo URLs, and seventeen program logo URLs. Three exact official season-stat identity links add omitted softball athletes, giving 523 sourced players: 346 baseball and 177 softball. Those three retain `UNK` positions. La Verne softball uses its pinned, school-hosted 2026 tournament roster PDF because the nominal 2026 page redirects to a future academic-year roster. [Roster and document evidence](validation/SCIAC_ROSTERS_2026.md) records the exact scopes and repeatable checks.
 - Full calendar requests produce 538 validated schedule records: 281 baseball and 257 softball. Seven same-opponent records remain quarantined. These are schedule records, not 538 imported physical games.
 - Twenty-four of twenty-five sampled box scores pass parsing, calendar-score checks, and independent published totals. One La Verne/CMS source remains rejected because an anonymous pitching change prevents safe home-run attribution. Both cumulative sources parse all seventeen programs; that does not establish a complete SCIAC season import.
 - [Captured SCIAC source evidence](../league/source_fixtures/sciac2026/manifest.json) preserves both calendars, independent standings/statistics, sampled boxes and checksums. [Program onboarding checks](validation/PROGRAM_ONBOARDING.md) cover existing school IDs and audited cleanup of empty duplicate placeholders.
 - Fresh local roster and schedule imports preserved every original record outside the reviewed empty school variants. Existing fantasy competitions and raw game statistics stayed unchanged. The separate SCIAC validation scope does not alter the ten-conference full-season measurements below.
+- The [live simulator proof](validation/LIVE_SIMULATOR.md) covers 40 daily checkpoints with actual box-score imports. Its separate metadata-recovery run verifies omitted athletes before games and imports the two previously rejected Cal Lutheran softball boxes. Anonymous and abbreviated supplement rows remain explicit completeness limitations.
 
 ## Ten-conference full-season games and statistics
 

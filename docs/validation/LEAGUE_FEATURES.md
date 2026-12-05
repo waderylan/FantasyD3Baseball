@@ -38,12 +38,14 @@
 - Feature checks posted an announcement, read another manager's resulting notification, listed a player, opened a preselected trade, submitted a private credit bid, processed it through the local worker, and verified the remaining budget.
 - Playoff checks configured a two-team bracket, explicitly resolved equal seeding records, processed a completed equal-score match, and recorded an audited champion decision.
 - Draft checks configured a timer and processed an expired turn through the same local worker. Synthetic timing and deliberately empty historical lineups exercise state transitions; real-stat arithmetic is covered separately by service tests.
-- Coaching checks listed all 97 softball programs, assigned a staff slot to another team through the commissioner form, and dropped that team's actual owned slot. Desktop width 1440 and mobile width 390 passed document overflow checks. Temporary review leagues and accounts were removed; their append-only audit records remain.
+- Coaching checks listed the available softball programs, assigned a staff slot to another team through the commissioner form, and dropped that team's actual owned slot. Desktop width 1440 and mobile width 390 passed document overflow checks. Temporary review leagues and accounts were removed; their append-only audit records remain.
 - Dedicated sample leagues include fictional managers, simulated draft results, sample inboxes, trade listings, cancelled waiver history, and planned playoff brackets. Public demo reads and rejected writes preserve database state.
 
 ## Local checks
 
-The complete isolated suite passed **731 tests in 303.349 seconds** on December 4, 2026, with process exit 0. Independent review passed a 723-test full run and 26 final focused checks. Django checks and migration-drift checks reported no issues; dependency checks and static collection passed. All 27 implementation, operating, validation, and skill documents checked had valid local link targets.
+The isolated full suite passed **849 tests in 530.546 seconds** on December 4, 2026, with process exit 0. Final metadata and compatibility follow-ups passed another 97 focused checks plus eight independent identity/role regressions. Separate reviewers verified 25 metadata/policy cases and every stored stat row in both live simulator proofs. Django checks and migration-drift checks reported no issues; dependency checks and static collection passed. Local documentation links were checked separately.
+
+The [live simulator validation](LIVE_SIMULATOR.md) records a 40-day run with four fantasy leagues, a separate two-day roster-recovery run, and retained source gaps. Those live checks are distinct from unit tests and full-season cumulative reconciliation.
 
 ```text
 uv run python manage.py test competition --settings=fantasy_baseball.test_settings

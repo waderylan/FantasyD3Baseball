@@ -1,0 +1,605 @@
+{
+  "cache_reads": 0,
+  "completed_counts": {
+    "competition_draftpick": 16,
+    "competition_league": 2,
+    "competition_rosterentry": 18,
+    "competition_team": 4,
+    "league_hittinggamelog": 24,
+    "league_pitchinggamelog": 3,
+    "league_player": 177,
+    "league_realgame": 2
+  },
+  "completed_sha256": "89de337bcf7cc1f96984def258e27e09c721f62e277e4e21297be560709d7020",
+  "config": {
+    "allow_partial_sources": true,
+    "allow_unknown_positions": true,
+    "conferences": [
+      "sciac"
+    ],
+    "first_week_date": "2026-02-09",
+    "regular_weeks": 16,
+    "roster_size": 4,
+    "seed": 2026,
+    "sports": [
+      "softball"
+    ],
+    "teams_per_league": 2
+  },
+  "days": [
+    {
+      "checks": "passed",
+      "counts": {
+        "expected_denials": 2,
+        "games": 0,
+        "hitting_lines": 0,
+        "leagues": 2,
+        "pitching_lines": 0,
+        "source_deferred_actions": 0
+      },
+      "date": "2026-02-08",
+      "source_report_sha256": "1cfdaf9873a6936920c6bbc0731f72c32f074ac129f9beccfd71d2ff13f03fe0",
+      "source_status": "ok",
+      "status": "complete"
+    },
+    {
+      "checks": "passed",
+      "counts": {
+        "expected_denials": 2,
+        "games": 2,
+        "hitting_lines": 24,
+        "leagues": 2,
+        "pitching_lines": 3,
+        "source_deferred_actions": 0
+      },
+      "date": "2026-02-09",
+      "source_report_sha256": "6068dab08a468a5f28672b6331d2c514b27c7f5358e21dfb8503310fb718bda4",
+      "source_status": "ok",
+      "status": "complete"
+    }
+  ],
+  "future_games": 0,
+  "http_attempts": 38,
+  "last_checks": {
+    "counts": {
+      "expected_denials": 2,
+      "games": 2,
+      "hitting_lines": 24,
+      "leagues": 2,
+      "pitching_lines": 3,
+      "source_deferred_actions": 0
+    },
+    "failures": [],
+    "frozen_snapshots": {
+      "1": "17c9378e0906f1631aecb1ddeeeb1117e10d994646da43f94385218256314ea7",
+      "17": "d4ead98476abd5b5ab52a6a5224ff36f78b3197bbb44e563fc0e070db4a5e806"
+    },
+    "ok": true,
+    "source_gaps": [
+      {
+        "date": "2026-02-09",
+        "phase": "bootstrap",
+        "source_summary": {
+          "counts": {
+            "photo_urls": 171,
+            "players_validated": 177,
+            "programs_applied": 8,
+            "programs_discovered": 8,
+            "programs_ready": 8,
+            "unknown_positions": 3
+          },
+          "domain_as_of": "2026-02-08T05:00:00+00:00",
+          "errors": [
+            {
+              "category": "completeness_limitation",
+              "kind": "source",
+              "message": "No complete statistics name.",
+              "program": "La Verne",
+              "stage": "discover-v2-sciac-softball"
+            },
+            {
+              "category": "completeness_limitation",
+              "kind": "source",
+              "message": "No complete statistics name.",
+              "program": "La Verne",
+              "stage": "discover-v2-sciac-softball"
+            },
+            {
+              "category": "completeness_limitation",
+              "kind": "source",
+              "message": "No complete statistics name.",
+              "program": "La Verne",
+              "stage": "discover-v2-sciac-softball"
+            },
+            {
+              "category": "completeness_limitation",
+              "kind": "source",
+              "message": "No complete statistics name.",
+              "program": "La Verne",
+              "stage": "discover-v2-sciac-softball"
+            },
+            {
+              "category": "completeness_limitation",
+              "kind": "source",
+              "message": "Statistics name is abbreviated.",
+              "program": "Claremont-Mudd-Scripps",
+              "stage": "discover-v2-sciac-softball"
+            },
+            {
+              "category": "completeness_limitation",
+              "kind": "source",
+              "message": "Statistics name is abbreviated.",
+              "program": "Claremont-Mudd-Scripps",
+              "stage": "discover-v2-sciac-softball"
+            }
+          ],
+          "fresh_request_count": 0,
+          "historical_limit": "Live endpoints expose current revisions of historical sources; original publication delays and roster changes are unknown.",
+          "invariants": {
+            "hitting_logs": 0,
+            "pitching_logs": 0,
+            "real_games": 0,
+            "scheduled_games": 0
+          },
+          "report_sha256": "7dd053f5da830be058c834b5e9147311e2b4859f4c18cf2df6b7a7cb946db974",
+          "request_count": 28,
+          "roster_discovery_policy": 2,
+          "run_id": 1,
+          "schema": 1,
+          "scope": {
+            "allow_partial_sources": true,
+            "allow_unknown_positions": true,
+            "conferences": [
+              "sciac"
+            ],
+            "end_date": "2026-02-09",
+            "season": 2026,
+            "sports": [
+              "softball"
+            ],
+            "start_date": "2026-02-08"
+          },
+          "source_date": null,
+          "status": "partial",
+          "steps": [
+            {
+              "attempt": 1,
+              "code_revision": "b0e195adc4e3f37f15c53683980000bad8afde60",
+              "counts": {
+                "programs_discovered": 8,
+                "programs_ready": 8
+              },
+              "errors": [
+                {
+                  "category": "completeness_limitation",
+                  "kind": "source",
+                  "message": "No complete statistics name.",
+                  "program": "La Verne"
+                },
+                {
+                  "category": "completeness_limitation",
+                  "kind": "source",
+                  "message": "No complete statistics name.",
+                  "program": "La Verne"
+                },
+                {
+                  "category": "completeness_limitation",
+                  "kind": "source",
+                  "message": "No complete statistics name.",
+                  "program": "La Verne"
+                },
+                {
+                  "category": "completeness_limitation",
+                  "kind": "source",
+                  "message": "No complete statistics name.",
+                  "program": "La Verne"
+                },
+                {
+                  "category": "completeness_limitation",
+                  "kind": "source",
+                  "message": "Statistics name is abbreviated.",
+                  "program": "Claremont-Mudd-Scripps"
+                },
+                {
+                  "category": "completeness_limitation",
+                  "kind": "source",
+                  "message": "Statistics name is abbreviated.",
+                  "program": "Claremont-Mudd-Scripps"
+                }
+              ],
+              "finished_at": "2026-12-05T02:01:13.050738+00:00",
+              "report_sha256": "03621b9af103a50501ff821b8fc613d34470b459fd617dcc754ebb898fbcf835",
+              "request_count": 28,
+              "requests_sha256": "5beaa09928051a57f691860651e63065e21dffcde4f2fe2ea592ca859b574138",
+              "resumed": true,
+              "scope": {
+                "allow_partial_sources": false,
+                "allow_unknown_positions": true,
+                "conferences": [
+                  "sciac"
+                ],
+                "end_date": "2026-02-09",
+                "season": 2026,
+                "sports": [
+                  "softball"
+                ],
+                "start_date": "2026-02-08"
+              },
+              "source_attempt_count": 28,
+              "stage": "discover-v2-sciac-softball",
+              "started_at": "2026-12-05T02:00:22.028854+00:00",
+              "status": "partial"
+            },
+            {
+              "attempt": 1,
+              "code_revision": "b0e195adc4e3f37f15c53683980000bad8afde60",
+              "counts": {
+                "photo_urls": 171,
+                "players_validated": 177,
+                "programs_applied": 8,
+                "unknown_positions": 3
+              },
+              "errors": [],
+              "finished_at": "2026-12-05T02:02:11.191158+00:00",
+              "report_sha256": "9dc8a6c261e9f27233e462046dbbf78a9c8c88a70c1c7d69f9572f86266647e5",
+              "request_count": 0,
+              "requests_sha256": null,
+              "resumed": false,
+              "scope": {
+                "allow_partial_sources": true,
+                "allow_unknown_positions": true,
+                "conferences": [
+                  "sciac"
+                ],
+                "end_date": "2026-02-09",
+                "season": 2026,
+                "sports": [
+                  "softball"
+                ],
+                "start_date": "2026-02-08"
+              },
+              "source_attempt_count": 0,
+              "stage": "bootstrap-apply-v2",
+              "started_at": "2026-12-05T02:02:10.579539+00:00",
+              "status": "ok"
+            }
+          ]
+        }
+      }
+    ],
+    "standings": [
+      {
+        "league_id": 1,
+        "teams": [
+          {
+            "losses": 0,
+            "name": "Manager 1 softball",
+            "pct": "0",
+            "points_against": "0",
+            "points_for": "0",
+            "team_id": 1,
+            "ties": 0,
+            "wins": 0
+          },
+          {
+            "losses": 0,
+            "name": "Manager 2 softball",
+            "pct": "0",
+            "points_against": "0",
+            "points_for": "0",
+            "team_id": 2,
+            "ties": 0,
+            "wins": 0
+          }
+        ]
+      },
+      {
+        "league_id": 2,
+        "teams": [
+          {
+            "losses": 0,
+            "name": "Manager 1 softball",
+            "pct": "0",
+            "points_against": "0",
+            "points_for": "0",
+            "team_id": 3,
+            "ties": 0,
+            "wins": 0
+          },
+          {
+            "losses": 0,
+            "name": "Manager 2 softball",
+            "pct": "0",
+            "points_against": "0",
+            "points_for": "0",
+            "team_id": 4,
+            "ties": 0,
+            "wins": 0
+          }
+        ]
+      }
+    ],
+    "status": "passed"
+  },
+  "nadia": {
+    "first_name": "Nadia",
+    "id": 160,
+    "last_name": "Collins",
+    "photo_url": "",
+    "position": "UNK",
+    "season": 2026,
+    "source_id": "8448",
+    "source_url": "https://clusports.com/sports/softball/roster/nadia-collins/8448"
+  },
+  "nadia_history_counts": {
+    "competition_draftpick": 0,
+    "competition_lineup": 0,
+    "competition_rosterentry": 0,
+    "league_hittinggamelog": 2,
+    "league_pitchinggamelog": 0
+  },
+  "programs": [
+    {
+      "metadata": {
+        "added": 0,
+        "alias_candidates": [],
+        "enriched": 0,
+        "limitations": [],
+        "played_identities": 22,
+        "provenance": [],
+        "source_failures": [],
+        "statistics_sha256": "2a23e2bba473977f7513dc7b7d15c19f0f42f5e293bbecd52527815390cd9e36",
+        "statistics_url": "https://goredlands.com/sports/softball/stats/2026",
+        "status": "complete"
+      },
+      "name": "Redlands",
+      "players": 22,
+      "primary_players": 22,
+      "status": "ready"
+    },
+    {
+      "metadata": {
+        "added": 0,
+        "alias_candidates": [],
+        "enriched": 0,
+        "limitations": [],
+        "played_identities": 26,
+        "provenance": [],
+        "source_failures": [],
+        "statistics_sha256": "37077472257210c4eb29d37cf128166ad5579fb83931f13f5097fab5005af4fd",
+        "statistics_url": "https://athletics.chapman.edu/sports/softball/stats/2026",
+        "status": "complete"
+      },
+      "name": "Chapman",
+      "players": 26,
+      "primary_players": 26,
+      "status": "ready"
+    },
+    {
+      "metadata": {
+        "added": 0,
+        "alias_candidates": [],
+        "enriched": 0,
+        "limitations": [
+          {
+            "name": "30",
+            "reason": "No complete statistics name."
+          },
+          {
+            "name": "3",
+            "reason": "No complete statistics name."
+          },
+          {
+            "name": "30",
+            "reason": "No complete statistics name."
+          },
+          {
+            "name": "3",
+            "reason": "No complete statistics name."
+          }
+        ],
+        "played_identities": 21,
+        "provenance": [],
+        "source_failures": [],
+        "statistics_sha256": "206bd6d7ce23d7e885201fbf34a6a7a2440655c3a7fa0f67d9d366cd50e61bda",
+        "statistics_url": "https://leopardathletics.com/sports/softball/stats/2026",
+        "status": "incomplete"
+      },
+      "name": "La Verne",
+      "players": 23,
+      "primary_players": 23,
+      "status": "ready"
+    },
+    {
+      "metadata": {
+        "added": 0,
+        "alias_candidates": [],
+        "enriched": 0,
+        "limitations": [],
+        "played_identities": 20,
+        "provenance": [],
+        "source_failures": [],
+        "statistics_sha256": "3ede68eceb98cab620c9e9882be812e2e693ca9bbf8144e5baa840e946659f4a",
+        "statistics_url": "https://wcpoets.com/sports/softball/stats/2026",
+        "status": "complete"
+      },
+      "name": "Whittier",
+      "players": 20,
+      "primary_players": 20,
+      "status": "ready"
+    },
+    {
+      "metadata": {
+        "added": 1,
+        "alias_candidates": [],
+        "enriched": 0,
+        "limitations": [
+          {
+            "name": "O, Averi",
+            "reason": "Statistics name is abbreviated."
+          },
+          {
+            "name": "O, Averi",
+            "reason": "Statistics name is abbreviated."
+          }
+        ],
+        "played_identities": 22,
+        "provenance": [
+          {
+            "appearances": 20,
+            "biography_url": "https://cmsathletics.org/sports/softball/roster/avia-tuguldur/22507",
+            "position_error": "Cannot fetch https://cmsathletics.org/sports/softball/roster/avia-tuguldur/22507: HTTP Error 404: Not Found",
+            "result": "unknown_position",
+            "source_id": "22507",
+            "statistics_url": "https://cmsathletics.org/sports/softball/stats/2026"
+          }
+        ],
+        "source_failures": [],
+        "statistics_sha256": "ce5818719db3a24dada7839461f4e8889326d1ecfc46aacff7336b7e2745a5ad",
+        "statistics_url": "https://cmsathletics.org/sports/softball/stats/2026",
+        "status": "incomplete"
+      },
+      "name": "Claremont-Mudd-Scripps",
+      "players": 24,
+      "primary_players": 23,
+      "status": "ready"
+    },
+    {
+      "metadata": {
+        "added": 1,
+        "alias_candidates": [],
+        "enriched": 0,
+        "limitations": [],
+        "played_identities": 16,
+        "provenance": [
+          {
+            "appearances": 12,
+            "biography_url": "https://sagehens.com/sports/softball/roster/violet-burnham/10151",
+            "position_error": "Cannot fetch https://sagehens.com/sports/softball/roster/violet-burnham/10151: HTTP Error 404: Not Found",
+            "result": "unknown_position",
+            "source_id": "10151",
+            "statistics_url": "https://sagehens.com/sports/softball/stats/2026"
+          }
+        ],
+        "source_failures": [],
+        "statistics_sha256": "2a990b368f4b4e4e6ffc36ab62a03c4708ed6366686c847133ae2d0b558628d7",
+        "statistics_url": "https://sagehens.com/sports/softball/stats/2026",
+        "status": "complete"
+      },
+      "name": "Pomona-Pitzer",
+      "players": 18,
+      "primary_players": 17,
+      "status": "ready"
+    },
+    {
+      "metadata": {
+        "added": 1,
+        "alias_candidates": [],
+        "enriched": 0,
+        "limitations": [],
+        "played_identities": 27,
+        "provenance": [
+          {
+            "appearances": 4,
+            "biography_url": "https://clusports.com/sports/softball/roster/nadia-collins/8448",
+            "position_error": "Cannot fetch https://clusports.com/sports/softball/roster/nadia-collins/8448: HTTP Error 404: Not Found",
+            "result": "unknown_position",
+            "source_id": "8448",
+            "statistics_url": "https://clusports.com/sports/softball/stats/2026"
+          }
+        ],
+        "source_failures": [],
+        "statistics_sha256": "16acac8f7ae29ae165df0e5ec99649079eae59838366799a569d048329267b9a",
+        "statistics_url": "https://clusports.com/sports/softball/stats/2026",
+        "status": "complete"
+      },
+      "name": "California Lutheran",
+      "players": 27,
+      "primary_players": 26,
+      "status": "ready"
+    },
+    {
+      "metadata": {
+        "added": 0,
+        "alias_candidates": [],
+        "enriched": 0,
+        "limitations": [],
+        "played_identities": 17,
+        "provenance": [],
+        "source_failures": [],
+        "statistics_sha256": "a144354d29b064d394691c559ba648a37502b466cb6964e0cafc7ee1d90ccbe4",
+        "statistics_url": "https://oxyathletics.com/sports/softball/stats/2026",
+        "status": "complete"
+      },
+      "name": "Occidental",
+      "players": 17,
+      "primary_players": 17,
+      "status": "ready"
+    }
+  ],
+  "request_journal_digest": "8573b65cefe831d372c9e4127bc992f039a173b5d7db058b0fa02f7d8a696d33",
+  "retained_completeness_observations": [
+    {
+      "category": "completeness_limitation",
+      "kind": "source",
+      "message": "No complete statistics name.",
+      "program": "La Verne",
+      "stage": "discover-v2-sciac-softball"
+    },
+    {
+      "category": "completeness_limitation",
+      "kind": "source",
+      "message": "No complete statistics name.",
+      "program": "La Verne",
+      "stage": "discover-v2-sciac-softball"
+    },
+    {
+      "category": "completeness_limitation",
+      "kind": "source",
+      "message": "No complete statistics name.",
+      "program": "La Verne",
+      "stage": "discover-v2-sciac-softball"
+    },
+    {
+      "category": "completeness_limitation",
+      "kind": "source",
+      "message": "No complete statistics name.",
+      "program": "La Verne",
+      "stage": "discover-v2-sciac-softball"
+    },
+    {
+      "category": "completeness_limitation",
+      "kind": "source",
+      "message": "Statistics name is abbreviated.",
+      "program": "Claremont-Mudd-Scripps",
+      "stage": "discover-v2-sciac-softball"
+    },
+    {
+      "category": "completeness_limitation",
+      "kind": "source",
+      "message": "Statistics name is abbreviated.",
+      "program": "Claremont-Mudd-Scripps",
+      "stage": "discover-v2-sciac-softball"
+    }
+  ],
+  "roster_discovery_policy": 2,
+  "roster_ready_counts": {
+    "competition_draftpick": 0,
+    "competition_league": 2,
+    "competition_rosterentry": 0,
+    "competition_team": 4,
+    "league_hittinggamelog": 0,
+    "league_pitchinggamelog": 0,
+    "league_player": 177,
+    "league_realgame": 0
+  },
+  "roster_ready_sha256": "2413b12c0ec268775bb0bdc2f350d6b3a8e00e1e8b8c3dcf5647a8d6a3594650",
+  "run": {
+    "current_at": "2026-02-10 04:59:59",
+    "end_date": "2026-02-09",
+    "last_completed_date": "2026-02-09",
+    "start_date": "2026-02-08",
+    "status": "complete"
+  },
+  "schema": 1
+}
