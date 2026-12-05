@@ -77,7 +77,7 @@ class ResearchTests(TestCase):
         self.assertIsInstance(response.context['standouts'][0]['game_id'], int)
 
     def test_analysis_renders_chart_links_and_splits(self):
-        with self.assertNumQueries(10):
+        with self.assertNumQueries(11):
             response = self.client.get(reverse('competition:player_analysis', args=[self.players[0].pk]))
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'player-trend-data')

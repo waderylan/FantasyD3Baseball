@@ -10,6 +10,7 @@
     <a href="{% url 'competition:statistics' %}?{{ hot_nav_query }}&amp;mode=hot"{% if mode == 'hot' or mode == 'cold' %} aria-current="page"{% endif %}>Hot / cold</a>
     <a href="{% url 'competition:weekly_report' %}?{{ weekly_nav_query }}"{% if request.resolver_match.url_name == 'weekly_report' %} aria-current="page"{% endif %}>Weekly report</a>
     <a href="{% url 'competition:player_comparison' %}?{{ stats_nav_query }}"{% if request.resolver_match.url_name == 'player_comparison' %} aria-current="page"{% endif %}>Compare</a>
+    <a href="{% url 'competition:stat_feed' %}"{% if request.resolver_match.url_name == 'stat_feed' %} aria-current="page"{% endif %}>My feed</a>
   </nav>
   {% block research_content %}{% endblock %}
 </div>
