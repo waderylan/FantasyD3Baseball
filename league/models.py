@@ -1,5 +1,6 @@
 from django.db import models
 from django.core.exceptions import ValidationError
+from django.core.validators import MaxValueValidator, MinValueValidator
 from .catalog_keys import ConferenceManager, MembershipManager, PlayerManager, RealTeamManager
 
 
@@ -120,6 +121,34 @@ class Player(models.Model):
     @property
     def is_pitcher(self):
         return self.position in PITCHING_POSITIONS
+
+
+class PlayerProfile(models.Model):
+    """Published roster details for one stable, school-and-season player record."""
+
+    player = models.OneToOneField(Player, on_delete=models.CASCADE, related_name='profile')
+    height_inches = models.DecimalField(max_digits=5, decimal_places=2, null=True, blank=True,
+        validators=[MinValueValidator(36), MaxValueValidator(100)])
+    weight_lbs = models.DecimalField(max_digits=6, decimal_places=2, null=True, blank=True,
+        validators=[MinValueValidator(40), MaxValueValidator(600)])
+    hometown = models.CharField(max_length=200, blank=True)
+    roster_position = models.CharField(max_length=80, blank=True)
+    bio = models.TextField(blank=True)
+    source_url = models.URLField(max_length=500, blank=True)
+    source_sha256 = models.CharField(max_length=64, blank=True)
+    source_fields = models.JSONField(default=dict, blank=True)
+    retrieved_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(condition=models.Q(height_inches__isnull=True) |
+                models.Q(height_inches__gte=36, height_inches__lte=100), name='profile_height_range'),
+            models.CheckConstraint(condition=models.Q(weight_lbs__isnull=True) |
+                models.Q(weight_lbs__gte=40, weight_lbs__lte=600), name='profile_weight_range'),
+        ]
+
+    def __str__(self):
+        return f'{self.player.first_name} {self.player.last_name} ({self.player.season})'
 
 
 class RealGame(models.Model):

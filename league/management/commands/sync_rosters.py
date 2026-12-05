@@ -32,7 +32,8 @@ def store_roster(team, records, *, complete_source=False):
     created = updated = 0
     with transaction.atomic():
         team = RealTeam.objects.select_for_update().get(pk=team.pk)
-        for record in records:
+        for source_record in records:
+            record = {key: value for key, value in source_record.items() if key != 'profile'}
             candidates = Player.objects.filter(real_team=team, season=record['season'])
             player = candidates.filter(source_id=record['source_id']).first() if record['source_id'] else None
             if player is None:
@@ -58,6 +59,9 @@ def store_roster(team, records, *, complete_source=False):
                 player.full_clean()
                 player.save(update_fields=list(record))
                 updated += 1
+            if 'profile' in source_record:
+                from league.profile_storage import store_player_profile
+                store_player_profile(player, source_record['profile'], season=record['season'])
     result = {'created': created, 'updated': updated}
     if complete_source:
         result['unverified_database_players'] = roster_difference(team, records)

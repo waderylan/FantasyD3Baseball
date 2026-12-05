@@ -2,7 +2,7 @@
 from django.contrib import admin
 
 from .models import (Coach, Conference, ConferenceMembership, HittingGameLog,
-                     PitchingGameLog, Player, RealGame, RealTeam, ScheduledGame)
+                     PitchingGameLog, Player, PlayerProfile, RealGame, RealTeam, ScheduledGame)
 
 
 class SourceCatalogAdmin(admin.ModelAdmin):
@@ -60,6 +60,14 @@ class PlayerAdmin(SourceCatalogAdmin):
 class RealGameAdmin(SourceCatalogAdmin):
     list_display = ['__str__', 'date', 'home_team', 'away_team', 'winner']
     list_filter = ['date']
+
+
+@admin.register(PlayerProfile)
+class PlayerProfileAdmin(SourceCatalogAdmin):
+    list_display = ['player', 'height_inches', 'weight_lbs', 'hometown', 'retrieved_at']
+    list_filter = ['player__season', 'player__real_team__sport']
+    search_fields = ['player__first_name', 'player__last_name', 'hometown']
+    readonly_fields = ['source_fields', 'source_sha256', 'retrieved_at']
 
 
 @admin.register(HittingGameLog)
