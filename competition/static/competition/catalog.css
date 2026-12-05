@@ -48,7 +48,6 @@
 @media (max-width: 600px) {
   .explore-navigation { gap: var(--space-3); }
   .explore-navigation .section-nav { width: 100%; }
-  .explore-sports { width: 100%; }
   .college-record-header { align-items: start; }
   .college-record-header .page-heading { flex-basis: 100%; }
   .college-record-header h1 { font-size: var(--text-xl); }
