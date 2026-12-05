@@ -4,6 +4,7 @@ All parsers are pure functions. Import commands validate complete sources before
 writing. Captures include a SHA-256 digest for deterministic offline replay.
 """
 import datetime as dt
+import copy
 import hashlib
 import gzip
 import ipaddress
@@ -282,6 +283,28 @@ def _roster_name(anchor, *, cell=None):
     return first, last
 
 
+def _roster_cell_text(cell):
+    value = copy.copy(cell)
+    for label in value.select('.label'):
+        label.decompose()
+    return value.get_text(' ', strip=True)
+
+
+def _roster_photo(cell, *, source_url):
+    """Read a portrait explicitly attached to an athlete's validated name cell."""
+    image = cell.select_one('.player-image img, .headshot img')
+    value = (image.get('data-src') or image.get('data-original') or image.get('src')) if image else ''
+    if not value:
+        for node in cell.select('.player-image[style], .player-image [style]'):
+            match = re.search(r'''(?:^|;)\s*background-image\s*:\s*url\(\s*(['"]?)(.*?)\1\s*\)''', node.get('style', ''), re.I)
+            if match:
+                value = match[2]
+                break
+    if not value or value.startswith('data:'):
+        return ''
+    return canonical_url(urllib.parse.urljoin(source_url, value))
+
+
 def roster_season_matches(soup, *, season, sport):
     """Read one actual roster heading; spring sports use a range's ending year."""
     if sport not in {'baseball', 'softball'}:
@@ -333,18 +356,20 @@ def parse_roster(html, *, source_url, season, sport='baseball', position_overrid
                     continue
                 raise SourceError('Roster row is missing a player name or position cell.')
             name_cell = cells[name_index]
-            anchor = name_cell.find('a', href=True)
+            anchor = next((link for link in name_cell.find_all('a', href=True)
+                           if link.get_text(' ', strip=True)), None)
             first, last = _roster_name(anchor if anchor else name_cell, cell=name_cell)
             href = urllib.parse.urljoin(source_url, anchor['href']) if anchor else ''
             source_id = urllib.parse.urlsplit(href).path.rstrip('/').split('/')[-1] if href else ''
-            raw_position = cells[position_index].get_text(' ', strip=True)
+            raw_position = _roster_cell_text(cells[position_index])
             if raw_position.lower() in {'manager', 'mgr', 'student manager', 'team manager'}:
                 continue
             raw_position = (position_overrides or {}).get(source_id, raw_position)
             players.append({'first_name': first, 'last_name': last,
                             'position': _roster_position(raw_position, allow_unknown_positions=allow_unknown_positions),
-                            'class_year': _class_year(cells[year_index].get_text(' ', strip=True)) if year_index is not None else '',
-                            'season': season, 'source_id': source_id, 'source_url': href})
+                            'class_year': _class_year(_roster_cell_text(cells[year_index])) if year_index is not None else '',
+                            'season': season, 'source_id': source_id, 'source_url': href,
+                            'photo_url': _roster_photo(name_cell, source_url=source_url)})
     if not players:
         # Sidearm list layouts expose names and position as separate fields.
         for row in soup.select('li.sidearm-roster-player'):
@@ -375,7 +400,7 @@ def parse_roster(html, *, source_url, season, sport='baseball', position_overrid
             if image_url and not image_url.startswith('data:'):
                 photos[urllib.parse.urlsplit(anchor['href']).path.rstrip('/').split('/')[-1]] = canonical_url(urllib.parse.urljoin(source_url, image_url))
     for player in players:
-        player['photo_url'] = photos.get(player['source_id'], '')
+        player['photo_url'] = photos.get(player['source_id'], player.get('photo_url', ''))
     return players
 
 

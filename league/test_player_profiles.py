@@ -75,6 +75,24 @@ class ProfileParserTests(SimpleTestCase):
         self.assertEqual(result['warnings'], [])
         self.assertEqual(profile['source_fields']['height_inches']['raw_value'], '5-11')
 
+    def test_presto_thumbnail_links_do_not_replace_the_named_athlete(self):
+        content = f'''<h1>2026 Baseball Roster</h1><table><thead><tr>
+            <th>Name</th><th>Pos.</th><th>Cl.</th><th>Ht.</th></tr></thead><tbody><tr>
+            <td><a class="player-image" href="{BIO_URL}"><img src="/photos/alex.jpg"></a>
+            <a href="{BIO_URL}">Alex Test</a></td><td><span class="label">Pos.:</span> RHP</td>
+            <td><span class="label">Cl.:</span> So.</td><td><span class="label">Ht.:</span> 5-11</td>
+            </tr></tbody></table>'''.encode()
+        records = parse_roster(content, source_url=URL, season=2026, sport='baseball')
+        self.assertEqual((records[0]['source_id'], records[0]['class_year'], records[0]['position']), ('123', 'SO', 'P'))
+        self.assertEqual(records[0]['photo_url'], 'https://athletics.example.edu/photos/alex.jpg')
+        enriched = enrich_roster_profiles(content, records, source_url=URL, season=2026, sport='baseball')
+        self.assertEqual(enriched['records'][0]['profile']['height_inches'], '71.00')
+        self.assertEqual(enriched['warnings'], [])
+        background = content.replace(b'<img src="/photos/alex.jpg">',
+            b'<span style="background-image:url(\'/photos/alex.jpg?crop=1&amp;width=200\');"></span>')
+        records = parse_roster(background, source_url=URL, season=2026, sport='baseball')
+        self.assertEqual(records[0]['photo_url'], 'https://athletics.example.edu/photos/alex.jpg?crop=1&width=200')
+
     def test_name_id_contradiction_fails_not_attached_to_neighbor(self):
         with self.assertRaisesMessage(SourceError, 'source ID and athlete name disagree'):
             parse_roster_profiles(ROSTER.replace(b'Alex Test</a>', b'Other Person</a>'), source_url=URL,

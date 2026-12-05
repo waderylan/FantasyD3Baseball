@@ -214,7 +214,8 @@ def parse_roster_profiles(content, *, source_url, season, sport, records):
             cells = row.find_all(['td', 'th'], recursive=False)
             if len(cells) <= name_index:
                 continue
-            anchor = cells[name_index].find('a', href=True) or cells[name_index]
+            anchor = next((link for link in cells[name_index].find_all('a', href=True)
+                           if link.get_text(' ', strip=True)), cells[name_index])
             record = _find_record(anchor, output, source_url=source_url, cell=cells[name_index])
             if record is None:
                 continue
