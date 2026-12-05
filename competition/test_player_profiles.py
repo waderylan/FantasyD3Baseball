@@ -37,6 +37,27 @@ class PlayerProfileTests(TestCase):
     def url(self, player=None):
         return f'/players/{(player or self.nadia).pk}/'
 
+    def test_profile_discovery_buttons_keep_the_source_season_and_sport(self):
+        self.profile.high_school = 'Central & North / Academy'
+        self.profile.save(update_fields=['high_school'])
+        PlayerProfile.objects.create(player=self.alice, hometown=self.profile.hometown,
+                                     high_school=self.profile.high_school)
+        PlayerProfile.objects.create(player=self.future, hometown=self.profile.hometown,
+                                     high_school=self.profile.high_school)
+        soup = BeautifulSoup(self.client.get(self.url()).content, 'html.parser')
+        for label, value in [('Hometown', self.profile.hometown), ('High school', self.profile.high_school)]:
+            heading = next(node for node in soup.select('.profile-facts dt') if node.get_text() == label)
+            link = heading.find_next_sibling('dd').find('a')
+            self.assertEqual(link.get_text(), value)
+            response = self.client.get(link['href'])
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual([player.pk for player in response.context['page']], [self.nadia.pk])
+        conference = next(link for link in soup.select('.profile-heading-copy a')
+                          if link.get_text(strip=True) == self.b.name)
+        response = self.client.get(conference['href'])
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual([player.pk for player in response.context['page']], [self.nadia.pk])
+
     def test_profile_requires_signin_and_has_no_shared_cache(self):
         self.client.logout()
         with self.assertNumQueries(0):

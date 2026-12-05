@@ -6,15 +6,15 @@
   <p class="profile-back"><a href="{% url 'competition:player_catalog' %}?season={{ player.season }}&amp;sport={{ player.real_team.sport }}">Back to players</a></p>
   <header class="profile-heading">
     <span class="identity__media profile-portrait" aria-hidden="true"><span class="identity__initials">{{ player|person_initials }}</span>{% with photo=player.photo_url|safe_image_url %}{% if photo %}<img src="{{ photo }}" alt="" width="112" height="136" decoding="async" referrerpolicy="no-referrer">{% endif %}{% endwith %}</span>
-    <div class="profile-heading-copy"><h1 id="profile-title">{{ player.first_name }} {{ player.last_name }}</h1>{% include 'competition/partials/team_identity.html' with team=player.real_team roster_season=player.season %}<p>{{ player.season }} {{ player.real_team.get_sport_display|lower }} roster<br>{{ player.catalog_conference }}</p></div>
+    <div class="profile-heading-copy"><h1 id="profile-title">{{ player.first_name }} {{ player.last_name }}</h1>{% include 'competition/partials/team_identity.html' with team=player.real_team roster_season=player.season %}<p>{{ player.season }} {{ player.real_team.get_sport_display|lower }} roster</p><a href="{% url 'competition:player_catalog' %}?season={{ player.season }}&amp;sport={{ player.real_team.sport }}&amp;conference={{ player.catalog_conference_slug|urlencode }}">{{ player.catalog_conference }}</a></div>
   </header>
   <dl class="profile-facts">
     <div><dt>Position</dt><dd>{% if profile.roster_position %}{{ profile.roster_position }}{% else %}{{ player.get_position_display }}{% endif %}</dd></div>
     <div><dt>Class</dt><dd>{% if player.class_year and player.class_year != 'N/A' %}{{ player.get_class_year_display }}{% else %}Not published{% endif %}</dd></div>
     <div><dt>Height</dt><dd>{{ height_display|default:'Not published' }}</dd></div>
     <div><dt>Weight</dt><dd>{% if profile.weight_lbs %}{{ profile.weight_lbs|floatformat:'-2' }} lb{% else %}Not published{% endif %}</dd></div>
-    <div><dt>Hometown</dt><dd>{{ profile.hometown|default:'Not published' }}</dd></div>
-    <div><dt>High school</dt><dd>{{ profile.high_school|default:'Not published' }}</dd></div>
+    <div><dt>Hometown</dt><dd>{% if profile.hometown %}<a href="{% url 'competition:player_catalog' %}?season={{ player.season }}&amp;sport={{ player.real_team.sport }}&amp;hometown={{ profile.hometown|slice:':100'|urlencode }}">{{ profile.hometown }}</a>{% else %}Not published{% endif %}</dd></div>
+    <div><dt>High school</dt><dd>{% if profile.high_school %}<a href="{% url 'competition:player_catalog' %}?season={{ player.season }}&amp;sport={{ player.real_team.sport }}&amp;high_school={{ profile.high_school|slice:':100'|urlencode }}">{{ profile.high_school }}</a>{% else %}Not published{% endif %}</dd></div>
   </dl>
   {% if profile.bio|length > 600 %}
   <details class="profile-bio profile-bio-disclosure"><summary>Biography</summary><div><p>{{ profile.bio }}</p></div></details>

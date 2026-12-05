@@ -159,7 +159,8 @@ def player_profile(request, player_id):
     memberships = roster_memberships(OuterRef('season')).filter(team_id=OuterRef('real_team_id'))
     player = get_object_or_404(
         Player.objects.filter(Exists(memberships)).select_related('real_team', 'profile').annotate(
-            catalog_conference=Subquery(memberships.values('conference__name')[:1])), pk=player_id)
+            catalog_conference=Subquery(memberships.values('conference__name')[:1]),
+            catalog_conference_slug=Subquery(memberships.values('conference__slug')[:1])), pk=player_id)
     profile = getattr(player, 'profile', None)
     # Shared school game logs only. League-specific corrections and ownership stay inside that league.
     game_scope = Q(game__home_team=player.real_team) | Q(game__away_team=player.real_team)
