@@ -1,11 +1,16 @@
 """Real native Presto games retain source identity, all scoring fields and outs."""
 import datetime as dt
 from decimal import Decimal
+import io
 import json
 from pathlib import Path
+import tempfile
+from unittest.mock import patch
 
 from bs4 import BeautifulSoup
-from django.test import SimpleTestCase
+from django.core.management import call_command
+from django.core.management.base import CommandError
+from django.test import SimpleTestCase, TestCase
 
 from competition.models import default_scoring
 from competition.scoring import hitting_points
@@ -105,3 +110,67 @@ class NativePrestoBoxscoreTests(SimpleTestCase):
         ambiguous = [{'first_name': 'Jack', 'last_name': 'Smith'}, {'first_name': 'John', 'last_name': 'Smith'}]
         with self.assertRaises(SourceError):
             _people('J. Smith', ambiguous)
+
+
+class NativePrestoAtomicImportTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        from league.management.commands.sync_rosters import store_roster
+        from league.models import RealTeam
+        from league.sources import parse_roster
+        call_command('setup_catalog', season=2026, sport='baseball', conference=['sunyac'], stdout=io.StringIO())
+        cls.school = RealTeam.objects.get(abbreviation='SUNCORT', sport='baseball')
+        directory = Path(__file__).parent / 'source_fixtures' / 'sunyac2026'
+        manifest = json.loads((directory / 'manifest.json').read_text(encoding='utf-8'))
+        roster = next(row for row in manifest['rosters'] if row['abbreviation'] == 'SUNCORT' and row['sport'] == 'baseball')
+        content = read_capture(directory / roster['capture'])[0]
+        records = parse_roster(content, source_url=roster['url'], season=2026, sport='baseball')
+        store_roster(cls.school, records)
+
+    def command(self, *, content=None):
+        case = MANIFEST['cases'][0]
+        game = {**case['expected'], 'date': dt.date.fromisoformat(case['expected']['date'])}
+        with tempfile.TemporaryDirectory() as directory:
+            report = Path(directory) / 'report.json'
+            with patch('league.management.commands.scrape_stats.discover_games', return_value=[game]), \
+                    patch('league.management.commands.scrape_stats.fetch_source', return_value=body(case) if content is None else content), \
+                    patch('league.management.commands.scrape_stats.iter_boxscore_recoveries', return_value=[]):
+                try:
+                    call_command('scrape_stats', season=2026, sport='baseball', conference=['sunyac'],
+                        start_date=game['date'].isoformat(), end_date=game['date'].isoformat(),
+                        report=str(report), stdout=io.StringIO(), stderr=io.StringIO())
+                    failed = False
+                except CommandError:
+                    failed = True
+            return failed, json.loads(report.read_text(encoding='utf-8'))
+
+    def test_real_primary_roster_and_native_game_import_are_complete_and_repeatable(self):
+        from league.models import HittingGameLog, PitchingGameLog, RealGame
+        failed, report = self.command()
+        self.assertFalse(failed, report)
+        self.assertEqual((RealGame.objects.count(), HittingGameLog.objects.count(), PitchingGameLog.objects.count()), (1, 15, 2))
+        self.assertEqual(sum(HittingGameLog.objects.values_list('hbp', flat=True)), 2)
+        failed, report = self.command()
+        self.assertFalse(failed, report)
+        self.assertEqual((RealGame.objects.count(), HittingGameLog.objects.count(), PitchingGameLog.objects.count()), (1, 15, 2))
+
+    def test_unmatched_roster_identity_and_invalid_pitching_payload_write_no_game_statistics(self):
+        from league.models import HittingGameLog, PitchingGameLog, Player, RealGame
+        player = Player.objects.get(real_team=self.school, first_name='JJ', last_name='DeLawder')
+        player.first_name = 'Unrelated'
+        player.save(update_fields=['first_name'])
+        failed, report = self.command()
+        self.assertTrue(failed)
+        self.assertIn('Unmatched players', report['games'][0]['error'])
+        self.assertTrue(report['games'][0]['parsed'])
+        self.assertFalse(report['games'][0]['identity_validated'])
+        self.assertEqual((RealGame.objects.count(), HittingGameLog.objects.count(), PitchingGameLog.objects.count()), (0, 0, 0))
+        player.first_name = 'JJ'
+        player.save(update_fields=['first_name'])
+        document = BeautifulSoup(body(MANIFEST['cases'][0]), 'html.parser')
+        table = next(table for table in document.select('table') if table.caption and 'Pitchers' in table.caption.get_text())
+        table.select_one('tbody tr').find_all(['th', 'td'], recursive=False)[1].string = '3.3'
+        failed, report = self.command(content=str(document))
+        self.assertTrue(failed)
+        self.assertFalse(report['games'][0]['parsed'])
+        self.assertEqual((RealGame.objects.count(), HittingGameLog.objects.count(), PitchingGameLog.objects.count()), (0, 0, 0))
