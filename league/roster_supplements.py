@@ -178,6 +178,7 @@ def supplement_records(team, identities, *, season, capture_dir=None, refresh=Fa
     if primary_records is None:
         existing = {player.source_id: player for player in Player.objects.filter(real_team=team, season=season).exclude(source_id='')}
     else:
+        primary_records = list(primary_records)
         existing = {}
         for index, record in enumerate(primary_records):
             if record['season'] != season:
@@ -196,6 +197,12 @@ def supplement_records(team, identities, *, season, capture_dir=None, refresh=Fa
                 or not re.fullmatch(rf'/sports/{team.sport}/roster/[^/]+/{re.escape(identity["source_id"])}/?',
                                     urlsplit(identity['source_url']).path)):
             raise SupplementIdentityError('Played-athlete biography path, sport and source ID disagree.')
+        primary_matches = [record for record in primary_records or [] if not record['source_id']
+                           and normalize_name(record['first_name']) == normalize_name(identity['first_name'])
+                           and normalize_name(record['last_name']) == normalize_name(identity['last_name'])]
+        if len(primary_matches) > 1:
+            raise SupplementIdentityError('Played-athlete name matches multiple primary roster rows without IDs.')
+        primary_position = primary_matches[0] if primary_matches and primary_matches[0]['position'] != 'UNK' else None
         player = existing.get(identity['source_id'])
         if player:
             for name in identity['display_names']:
@@ -240,7 +247,12 @@ def supplement_records(team, identities, *, season, capture_dir=None, refresh=Fa
             if staff or isinstance(exc, SupplementIdentityError):
                 raise
             proof['position_error'] = str(exc)
-            if not allow_unknown_positions:
+            if primary_position:
+                record['position'] = primary_position['position']
+                proof['position_source'] = {'source': 'primary_roster',
+                                            'source_url': primary_position.get('source_url') or team.roster_url.format(season=season),
+                                            'season': season, 'position': primary_position['position']}
+            elif not allow_unknown_positions:
                 raise SourceError(f'{identity["first_name"]} {identity["last_name"]}: position not verified; explicit unknown-position opt-in required. {exc}') from exc
         if player:
             record.update(first_name=player.first_name, last_name=player.last_name)
@@ -259,6 +271,7 @@ def complete_roster_identities(team, primary_records, *, season, capture_dir=Non
     Cumulative statistical values never enter the returned player records.
     Primary roster IDs, names and known positions remain authoritative.
     """
+    primary_records = list(primary_records)
     source = discover_stat_identities(team, season=season, capture_dir=capture_dir, refresh=refresh)
     if source['unresolved_rows']:
         raise SourceError(f'Unresolved played-athlete identities: {source["unresolved_rows"]}')

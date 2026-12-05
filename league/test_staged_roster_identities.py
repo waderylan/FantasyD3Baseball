@@ -80,11 +80,13 @@ class StagedRosterIdentityTests(SimpleTestCase):
             with self.assertRaisesRegex(SupplementIdentityError, 'conflicts with a known primary'):
                 complete_roster_identities(self.team, [*self.primary, primary], season=2026, allow_unknown_positions=True)
             blank = {**primary, 'source_id': ''}
-            result = complete_roster_identities(self.team, [*self.primary, blank], season=2026, allow_unknown_positions=True)
+            result = complete_roster_identities(self.team, [*self.primary, blank], season=2026)
         self.assertEqual(result['added'], 0)
         self.assertEqual(result['enriched'], 1)
         nadia = next(row for row in result['records'] if row['source_id'] == '8448')
         self.assertEqual((nadia['position'], nadia['class_year']), ('OF', 'SR'))
+        proof = next(row for row in result['provenance'] if row['source_id'] == '8448')
+        self.assertEqual(proof['position_source']['source'], 'primary_roster')
 
     def test_known_primary_id_name_and_position_remain_authoritative_without_bio_fetch(self):
         primary = {'first_name': 'Nadiya', 'last_name': 'Collins', 'source_id': '8448', 'source_url': BIO_URL,
