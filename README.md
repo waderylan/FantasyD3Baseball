@@ -36,6 +36,10 @@ uv run python manage.py backup_catalog --output .local/before-update.sqlite3
 
 The backup command uses SQLite's backup API, checks integrity, and refuses to overwrite an existing file. Schema normalization migrations are irreversible; restore a complete backup to roll back.
 
+## Season simulator
+
+Use the [local simulator guide](docs/SIMULATOR.md) to create an isolated 2026 run, discover live rosters, advance daily schedule and box-score imports, and inspect generated managers through the control page.
+
 ## League features
 
 - Separate baseball and softball universes, with season-specific conference membership.
