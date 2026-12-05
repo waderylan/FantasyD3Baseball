@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "season": 2026,
+  "sport": "baseball",
+  "event": "sciac:baseball:60024",
+  "captures": {
+    "https://thesciac.org/services/responsive-calendar.ashx?end=2026-01-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-31": {
+      "metadata": "b7034c3384929f3b72e5dbcdf8d0ceb8c80c31b2aba39b11543a0519ce877a9b-8e17dbdb7cdbaaaa.source.json",
+      "final_url": "https://thesciac.org/services/responsive-calendar.ashx?end=2026-01-31+23%3A59%3A59&school_id=0&sport_id=1&start=2026-01-31"
+    },
+    "https://thesciac.org/boxscore.aspx?id=MKhNQoMquKAN%2Fqa5uOn0JdXFv2UmBeeee9XeSrQ1yHEjZV%2FQME0YERf4QCRV%2FapYLWqcEZxjgvXPjgDbm9TvesasilUi70HSv5E%2FPRRl7zGZWO5keQofpF9WV0DdN6CQE%2B835lgCN9QqEH0FLXnhDw%3D%3D&path=baseball": {
+      "metadata": "a6223e337a911a825d16008da2d455bcf63a8a811895c06837a8e00c5cfaa05f-5849b49f7474780e.source.json",
+      "final_url": "https://thesciac.org/boxscore.aspx?id=MKhNQoMquKAN%2Fqa5uOn0JdXFv2UmBeeee9XeSrQ1yHEjZV%2FQME0YERf4QCRV%2FapYLWqcEZxjgvXPjgDbm9TvesasilUi70HSv5E%2FPRRl7zGZWO5keQofpF9WV0DdN6CQE%2B835lgCN9QqEH0FLXnhDw%3D%3D&path=baseball"
+    },
+    "https://gocaltech.com/sports/baseball/stats/2026/bethesda/boxscore/6083": {
+      "metadata": "7e3f2d64804e524e8ed9417e1f3073e17ac2534886c12b075031426c0987b942-edfc35e51c4eb04e.source.json",
+      "final_url": "https://gocaltech.com/sports/baseball/stats/2026/bethesda/boxscore/6083"
+    },
+    "http://gocaltech.com/sports/baseball/stats/2026/bethesda/boxscore/6083": {
+      "metadata": "7e3f2d64804e524e8ed9417e1f3073e17ac2534886c12b075031426c0987b942-edfc35e51c4eb04e.source.json",
+      "final_url": "https://gocaltech.com/sports/baseball/stats/2026/bethesda/boxscore/6083"
+    },
+    "http://gocaltech.com/sports/baseball/schedule/2026?grid=true": {
+      "metadata": "8a4420c155bb80a2b094360b530080766c63b48ae24c3ac90d7a7e52075bf674-81703754bf11a147.source.json",
+      "final_url": "https://gocaltech.com/sports/baseball/schedule/2026?grid=true"
+    }
+  },
+  "boxscores": [
+    {
+      "url": "https://thesciac.org/boxscore.aspx?id=MKhNQoMquKAN%2Fqa5uOn0JdXFv2UmBeeee9XeSrQ1yHEjZV%2FQME0YERf4QCRV%2FapYLWqcEZxjgvXPjgDbm9TvesasilUi70HSv5E%2FPRRl7zGZWO5keQofpF9WV0DdN6CQE%2B835lgCN9QqEH0FLXnhDw%3D%3D&path=baseball",
+      "capture": "a6223e337a911a825d16008da2d455bcf63a8a811895c06837a8e00c5cfaa05f-5849b49f7474780e.source.json"
+    },
+    {
+      "url": "https://gocaltech.com/sports/baseball/stats/2026/bethesda/boxscore/6083",
+      "capture": "7e3f2d64804e524e8ed9417e1f3073e17ac2534886c12b075031426c0987b942-edfc35e51c4eb04e.source.json"
+    },
+    {
+      "url": "http://gocaltech.com/sports/baseball/stats/2026/bethesda/boxscore/6083",
+      "capture": "7e3f2d64804e524e8ed9417e1f3073e17ac2534886c12b075031426c0987b942-edfc35e51c4eb04e.source.json"
+    }
+  ],
+  "calendar_capture": "b7034c3384929f3b72e5dbcdf8d0ceb8c80c31b2aba39b11543a0519ce877a9b-8e17dbdb7cdbaaaa.source.json",
+  "game": {
+    "source_event_id": "sciac:baseball:60024",
+    "date": "2026-01-31",
+    "away_team_name": "California Institute of Technology",
+    "home_team_name": "Bethesda University of California",
+    "game_time": "2:00 P.M.",
+    "away_score": 13,
+    "home_score": 4,
+    "status": "FINAL",
+    "box_score_url": "https://thesciac.org/boxscore.aspx?id=MKhNQoMquKAN%2Fqa5uOn0JdXFv2UmBeeee9XeSrQ1yHEjZV%2FQME0YERf4QCRV%2FapYLWqcEZxjgvXPjgDbm9TvesasilUi70HSv5E%2FPRRl7zGZWO5keQofpF9WV0DdN6CQE%2B835lgCN9QqEH0FLXnhDw%3D%3D&path=baseball",
+    "game_number": 2,
+    "sport": "baseball",
+    "source_url": "https://thesciac.org/calendar.aspx?path=baseball",
+    "source_timezone": "PT",
+    "start_time_utc": "2026-01-31 22:00:00+00:00",
+    "source_details": {
+      "event_id": "60024",
+      "event_status": "O",
+      "result_status": "W",
+      "result_text": "W 13-4 (7 innings)",
+      "local_datetime": "2026-01-31T14:00:00",
+      "utc_datetime": "2026-01-31T22:00:00",
+      "location_indicator": "A",
+      "neutral_hometeam": null,
+      "tba": false,
+      "all_day": false,
+      "display_fixture_key": "v1:2e1557d23d3c87ed00226f2052119b2c3852673759a10a9ab81c6a5fab3b0b92"
+    },
+    "away_source": {
+      "aliases": [
+        "Caltech"
+      ],
+      "logo_url": "https://thesciac.org/images/logos/Caltech.png",
+      "athletics_url": "http://gocaltech.com"
+    },
+    "home_source": {
+      "aliases": [
+        "Bethesda University",
+        "Bethesda University of California"
+      ],
+      "logo_url": "",
+      "athletics_url": "https://bethesdaathletics.com/landing/index"
+    }
+  },
+  "school_schedule_capture": "8a4420c155bb80a2b094360b530080766c63b48ae24c3ac90d7a7e52075bf674-81703754bf11a147.source.json",
+  "school_schedule_provenance": {
+    "schedule_url": "http://gocaltech.com/sports/baseball/schedule/2026?grid=true",
+    "school": "California Institute of Technology",
+    "date": "2026-01-31",
+    "opponent": "Bethesda",
+    "game_number": 2,
+    "school_score": 13,
+    "opponent_score": 4
+  },
+  "expected": {
+    "bethesda_hitting_hits": 6,
+    "bethesda_hitting_ab": 25,
+    "caltech_pitching_hits": 8,
+    "caltech_pitching_ab": 28,
+    "caltech_pitcher_hits": [
+      7,
+      1
+    ],
+    "caltech_score": 13,
+    "bethesda_score": 4
+  },
+  "actual_import_outcome": {
+    "status": "error",
+    "phase": "parse",
+    "error": "Bethesda University of California batting hits differ from California Institute of Technology pitching totals.",
+    "parsed": false,
+    "identity_validated": false
+  }
+}
