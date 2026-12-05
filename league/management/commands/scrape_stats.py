@@ -70,6 +70,8 @@ class Command(BaseCommand):
         parser.add_argument('--limit', type=int, help='Process at most this many finished games per conference.')
         parser.add_argument('--url', help='Process only this exact box score URL found in the selected calendar window.')
         parser.add_argument('--retry-report', help='Retry only failed game events from a previous statistics report; calendar snapshots remain complete.')
+        parser.add_argument('--include-known-opponents', action='store_true',
+                            help='Include player rows from every verified non-sample annual program in this sport and season.')
 
     def handle(self, *args, **options):
         try:
@@ -82,6 +84,13 @@ class Command(BaseCommand):
             if options['limit'] is not None and options['limit'] < 1:
                 raise SourceError('Limit must be positive.')
             conferences = selected_conferences(options['conference'])
+            if any(conference.is_sample for conference in conferences):
+                raise SourceError('Sample conferences cannot import official statistics.')
+            annual_programs = ConferenceMembership.objects.filter(season=season, sport=options['sport'],
+                team__sport=options['sport'], conference__is_sample=False).exclude(team__conference__is_sample=True)
+            if not options['include_known_opponents']:
+                annual_programs = annual_programs.filter(conference__in=conferences)
+            imported_teams = set(annual_programs.values_list('team_id', flat=True))
             retry_events = None
             retry_hash = None
             if options['retry_report']:
@@ -118,7 +127,9 @@ class Command(BaseCommand):
         except (SourceError, ValueError, OSError, TypeError) as exc:
             raise CommandError(str(exc)) from exc
         report = {'season': season, 'sport': options['sport'], 'dry_run': options['dry_run'],
-                  'games': [], 'discovery': [], 'failures': 0}
+                  'games': [], 'discovery': [], 'failures': 0,
+                  'player_scope': {'include_known_opponents': options['include_known_opponents'],
+                                   'team_ids': sorted(imported_teams)}}
         if retry_events is not None:
             report['retry'] = {'report_sha256': retry_hash, 'selected_events': sorted(retry_events)}
         for conference in conferences:
@@ -155,8 +166,6 @@ class Command(BaseCommand):
                         'error': 'Previously failed event is absent from the current finished calendar window.'})
                     report['failures'] += 1
                 finished = [game for game in finished if game['source_event_id'] in selected_events]
-            imported_teams = set(ConferenceMembership.objects.filter(conference=conference, season=season,
-                                                                     sport=options['sport']).values_list('team_id', flat=True))
             for game in finished:
                 item = {'conference': conference.slug, 'event': game['source_event_id'],
                         'url': game['box_score_url'], 'date': game['date'].isoformat()}

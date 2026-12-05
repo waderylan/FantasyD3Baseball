@@ -58,6 +58,7 @@ uv run python manage.py backtest_season --season 2026 --sport baseball --confere
 ```
 
 - `scrape_stats --force` replaces existing logs after validation; use it only for the requested source correction scope. `--url` selects a box score already discovered in the selected calendar window. `--limit` is useful for a smoke check and does not prove full coverage. Full season cumulative audits require the full season to be imported; a date-window update alone cannot satisfy that audit on an empty database.
+- Statistics imports share the annual player pool of all explicitly selected conferences. A single-conference run keeps that conference's scope by default. Add `--include-known-opponents` to include opponent rows from every verified non-sample annual program in the selected sport and season, even when only one feed is selected. This option does not discover programs or create annual memberships; inspect `player_scope` and `omitted_teams` in the report.
 
 - Program coaching-staff slots are created automatically during verified catalog setup and discovery. To fill missing slots in an existing verified scope, rerun the idempotent local command. It preserves named historical coaches and performs no HTTP requests:
 
