@@ -1,7 +1,7 @@
 """Include before the member URL patterns, inside the competition namespace."""
 from django.urls import path
 
-from . import catalog_views, discovery_views, landing_views
+from . import catalog_views, discovery_views, game_catalog_views, landing_views
 
 
 urlpatterns = [
@@ -10,6 +10,7 @@ urlpatterns = [
     path('players/', catalog_views.player_catalog, name='player_catalog'),
     path('players/<int:player_id>/', catalog_views.player_profile, name='player_profile'),
     path('schools/<int:team_id>/', catalog_views.college_team, name='college_team'),
+    path('college-games/<int:game_id>/', game_catalog_views.college_game, name='college_game'),
     path('public-leagues/', discovery_views.public_leagues, name='public_leagues'),
     path('public-leagues/<int:league_id>/join/', discovery_views.public_join, name='public_join'),
 ]
