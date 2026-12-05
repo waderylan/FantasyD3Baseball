@@ -52,3 +52,53 @@ class ProfilePreviewValidationTests(TestCase):
                 self.assertEqual(result['profiles_written'], 0)
                 self.assertFalse(PlayerProfile.objects.exists())
                 self.assertEqual(Player.objects.count(), 1)
+
+    def test_unreviewed_wrong_year_html_does_not_become_a_document_fallback(self):
+        content, _ = self.prepared()
+        with tempfile.TemporaryDirectory() as directory:
+            report = Path(directory) / 'preview.json'
+            with patch('league.management.commands.sync_player_profiles.fetch_source', return_value=content.replace(b'2026', b'2027')), \
+                 patch('league.profile_documents.enrich_document_profiles', return_value=None) as fallback:
+                with self.assertRaises(CommandError):
+                    call_command('sync_player_profiles', season=2026, sport='baseball',
+                        conference=['official'], report=str(report), stdout=io.StringIO(), stderr=io.StringIO())
+            self.assertEqual(fallback.call_args.kwargs['season'], 2026)
+            self.assertEqual(fallback.call_args.kwargs['athletics_url'], self.team.roster_url)
+            self.assertEqual(json.loads(report.read_text(encoding='utf-8'))['sources'][0]['status'], 'error')
+            self.assertFalse(PlayerProfile.objects.exists())
+
+    def test_reviewed_document_facts_use_normal_preview_and_storage_validation(self):
+        content, prepared = self.prepared()
+        source_url = 'https://school.example/documents/2026/roster.pdf'
+        prepared['source_url'] = source_url
+        profile = prepared['records'][0]['profile']
+        profile['source_url'] = source_url
+        for evidence in profile['source_fields'].values():
+            evidence['source_url'] = source_url
+        with tempfile.TemporaryDirectory() as directory:
+            report = Path(directory) / 'apply.json'
+            with patch('league.management.commands.sync_player_profiles.fetch_source', return_value=content.replace(b'2026', b'2027')), \
+                 patch('league.profile_documents.enrich_document_profiles', return_value=prepared):
+                call_command('sync_player_profiles', season=2026, sport='baseball', conference=['official'],
+                    report=str(report), apply=True, stdout=io.StringIO(), stderr=io.StringIO())
+            result = json.loads(report.read_text(encoding='utf-8'))
+            self.assertEqual(result['sources'][0]['source_url'], source_url)
+            self.assertEqual(result['profiles_written'], 1)
+            self.assertEqual(self.player.profile.hometown, 'Albany, N.Y.')
+            self.assertEqual(self.player.profile.source_url, source_url)
+
+    def test_document_fallback_cannot_hide_same_season_identity_or_staff_conflicts(self):
+        content, prepared = self.prepared()
+        conflicts = (content.replace(b'Alex Smith</a>', b'Another Athlete</a>'),
+            content.replace(b'<td>RHP</td>', b'<td>Student manager</td>'))
+        for conflict in conflicts:
+            with self.subTest(content=conflict), tempfile.TemporaryDirectory() as directory:
+                report = Path(directory) / 'preview.json'
+                with patch('league.management.commands.sync_player_profiles.fetch_source', return_value=conflict), \
+                     patch('league.profile_documents.enrich_document_profiles', return_value=prepared) as fallback:
+                    with self.assertRaises(CommandError):
+                        call_command('sync_player_profiles', season=2026, sport='baseball',
+                            conference=['official'], report=str(report), stdout=io.StringIO(), stderr=io.StringIO())
+                fallback.assert_not_called()
+                self.assertEqual(json.loads(report.read_text(encoding='utf-8'))['sources'][0]['status'], 'error')
+                self.assertFalse(PlayerProfile.objects.exists())

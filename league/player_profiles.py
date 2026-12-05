@@ -20,6 +20,10 @@ _EMPTY = {'', '-', '--', '—', '–', 'n/a', 'na', 'none', 'not available'}
 _STAFF = re.compile(r'\b(?:assistant|asst|coach|manager|mgr|staff)\b', re.I)
 
 
+class ProfileSeasonMismatch(SourceError):
+    """Roster metadata cannot come from the source's displayed season."""
+
+
 def _text(value):
     return ' '.join(str(value or '').replace('\xa0', ' ').split())
 
@@ -124,7 +128,7 @@ def parse_roster_profiles(content, *, source_url, season, sport, records):
     """Attach explicit optional fields to already validated roster identities."""
     soup = BeautifulSoup(content, 'html.parser')
     if not roster_season_matches(soup, season=season, sport=sport):
-        raise SourceError(f'The profile source does not identify a {season} {sport} roster.')
+        raise ProfileSeasonMismatch(f'The profile source does not identify a {season} {sport} roster.')
     output = copy.deepcopy(records)
     raw_by_id = {}
     for card in soup.select('li.sidearm-roster-player'):

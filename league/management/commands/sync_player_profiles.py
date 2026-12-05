@@ -9,7 +9,7 @@ from django.db.models import F
 
 from league.ingestion import selected_conferences
 from league.models import Player, RealTeam
-from league.player_profiles import PROFILE_FIELDS, enrich_roster_profiles
+from league.player_profiles import PROFILE_FIELDS, ProfileSeasonMismatch, enrich_roster_profiles
 from league.profile_storage import validate_player_profile
 from league.sources import SourceError, fetch_source, school_source_hosts
 
@@ -83,11 +83,25 @@ class Command(BaseCommand):
                     raise SourceError('No configured official roster URL.')
                 from league.catalog_sources import roster_source_url
                 url = roster_source_url(team.roster_url, season=season, sport=team.sport)
-                content = fetch_source(url, capture_dir=options['capture_dir'], refresh=options['refresh'],
-                                       expected_hosts=school_source_hosts(url))
-                enriched = enrich_roster_profiles(content, records, source_url=url, season=season, sport=team.sport,
-                    include_bios=options['include_bios'], bio_limit=options['bio_limit'],
-                    capture_dir=options['capture_dir'], refresh=options['refresh'])
+                content = None
+                try:
+                    content = fetch_source(url, capture_dir=options['capture_dir'], refresh=options['refresh'],
+                                           expected_hosts=school_source_hosts(url))
+                    enriched = enrich_roster_profiles(content, records, source_url=url, season=season, sport=team.sport,
+                        include_bios=options['include_bios'], bio_limit=options['bio_limit'],
+                        capture_dir=options['capture_dir'], refresh=options['refresh'])
+                except SourceError as exc:
+                    # A reviewed document may replace unavailable or wrong-year
+                    # HTML, never a contradiction in a valid season roster.
+                    if content is not None and not isinstance(exc, ProfileSeasonMismatch):
+                        raise
+                    from league.profile_documents import enrich_document_profiles
+                    enriched = enrich_document_profiles(records, athletics_url=team.roster_url,
+                        season=season, sport=team.sport, capture_dir=options['capture_dir'],
+                        refresh=options['refresh'])
+                    if enriched is None:
+                        raise
+                    url = enriched.get('source_url', url)
                 prepared = [record for record in enriched['records'] if record.get('profile', {}).get('source_fields')]
                 # Preview and apply share evidence validation. A preview must not
                 # mark metadata ready that the storage boundary would reject.
