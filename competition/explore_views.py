@@ -40,10 +40,16 @@ def _memberships(data):
 
 
 def _search(memberships, query):
-    for word in query.split():
-        memberships = memberships.filter(Q(team__name__icontains=word) |
-            Q(team__abbreviation__icontains=word) | Q(conference__name__icontains=word))
-    return memberships
+    words = query.split()
+    if not words:
+        return memberships
+    conditions = Q()
+    for field in ('team__name', 'team__abbreviation', 'conference__name'):
+        field_match = Q()
+        for word in words:
+            field_match &= Q(**{field + '__icontains': word})
+        conditions |= field_match
+    return memberships.filter(conditions)
 
 
 def _source_url(route, season, sport='', **filters):
