@@ -98,6 +98,13 @@ class SimulationControlTests(TestCase):
         self.assertEqual(response['Content-Disposition'], 'attachment; filename="simulation-2026-01-01.json"')
         self.assertEqual(self.client.get('/simulation/days/9999/report/').status_code, 404)
 
+    def test_completed_days_keep_source_gaps_visible(self):
+        Day.objects.create(run=self.run, date=dt.date(2026, 1, 1), status='complete',
+            source_summary={'status': 'partial', 'errors': [{'kind': 'source', 'error': 'Unmatched player'}]})
+        response = self.client.get('/simulation/')
+        self.assertContains(response, 'Some source data is missing.')
+        self.assertContains(response, 'Source data incomplete')
+
     def test_post_only_queues_bootstrap_without_calling_the_source_worker(self):
         with patch('simulation.engine.queue_bootstrap') as queued, patch('simulation.engine.bootstrap_run',
                 side_effect=AssertionError('Web request ran source HTTP')):

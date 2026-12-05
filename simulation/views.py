@@ -100,6 +100,8 @@ def context(run, *, setup_form=None):
             'games': RealGame.objects.filter(date__year=run.season).count(),
             'hitting': HittingGameLog.objects.filter(game__date__year=run.season).count(),
             'pitching': PitchingGameLog.objects.filter(game__date__year=run.season).count()},
+        'has_source_gaps': run.source_summary.get('status') == 'partial' or run.days.filter(
+            source_summary__status='partial').exists(),
         'days_paginator': days,
         'leagues': League.objects.prefetch_related('teams').order_by('sport', 'pk'),
         'actors': get_user_model().objects.filter(is_active=True).filter(
