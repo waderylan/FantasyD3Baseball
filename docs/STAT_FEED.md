@@ -15,7 +15,8 @@ uv run python manage.py serve_leagues
 
 - The launcher supervises the local web server, timed league processor, and a separate statistics-alert processor. Catalog-wide search calculations do not run in the draft worker.
 - Search ranking runs outside the short write transaction which commits alert events and compares its saved cursor. A changed or deleted search invalidates the prepared plan.
-- Source newness uses real import timestamps. Game visibility uses the application clock and verified sport/season/program boundaries. Missing or malformed source data does not become a fabricated zero or an alert.
+- Source newness uses committed game identities. A final source watermark check rejects a plan when an import commits while it is being calculated; imports with an earlier retrieval timestamp remain eligible on the next batch. Future games remain pending until the application date reaches them. Verified sport/season/program boundaries still apply.
+- Alerts cover newly imported games. Correcting an existing game's statistics updates research totals without producing another new-game alert. Missing or malformed source data does not become a fabricated zero or an alert.
 - Source imports still run through the existing catalog-maintenance commands. This processor uses only stored source facts and has no email, SMS, push, deployment, or hosted scheduling dependency.
 - Run a single alert batch independently with `uv run python manage.py process_stat_alerts`. Optional arguments are `--owner ID`, `--limit 25`, `--iterations 1`, and `--interval 30`.
 

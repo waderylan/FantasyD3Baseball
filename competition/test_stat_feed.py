@@ -1,10 +1,13 @@
 """Private statistical discovery, source-event alerts, and league boundaries."""
 import datetime as dt
 from io import StringIO
+from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.management import call_command
+from django.core.management.base import CommandError
+from django.db import connection
 from django.test import Client, TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
@@ -99,6 +102,14 @@ class StatFeedTests(TestCase):
         self.assertEqual(SavedStatSearch.objects.count(), 1)
         self.assertEqual(second.name, 'Renamed')
 
+    def test_saved_search_preserves_repeated_column_filters(self):
+        search = stat_feed.save_search({**self.filters, 'columns': ['average', 'slugging']},
+            actor=self.reader, name='Selected columns')
+        self.assertEqual(search.filters['columns'], ['average', 'slugging'])
+        response = self.client.get(self.url('stat_feed'), {'season': 2026})
+        self.assertContains(response, 'columns=average')
+        self.assertContains(response, 'columns=slugging')
+
     def test_only_new_followed_source_games_create_alerts_and_repeat_is_safe(self):
         stat_feed.follow_player(self.player, actor=self.reader)
         self.assertEqual(stat_feed.process_stat_alerts()['player_alerts'], 0)
@@ -110,6 +121,84 @@ class StatFeedTests(TestCase):
         self.assertEqual(alert.player_id, self.player.pk)
         self.assertEqual(alert.kind, 'player_game')
         self.assertEqual(StatFeedAlert.objects.filter(owner=self.other).count(), 0)
+
+    def test_equal_source_timestamps_do_not_lose_a_new_game_or_alert_existing_games(self):
+        follow = stat_feed.follow_player(self.player, actor=self.reader)
+        search = stat_feed.save_search(self.filters, actor=self.reader, name='Same tick')
+        # Windows wall-clock reads can share a timestamp across separate writes.
+        follow.source_since = search.source_since
+        follow.save(update_fields=['source_since'])
+        game = self.new_game()
+        HittingGameLog.objects.filter(game=game).update(entered_at=search.source_since)
+        result = stat_feed.process_stat_alerts()
+        self.assertEqual(result, {'player_alerts': 1, 'search_alerts': 1})
+        self.assertEqual(StatFeedAlert.objects.filter(game=self.game).count(), 0)
+        self.assertEqual(stat_feed.process_stat_alerts(), {'player_alerts': 0, 'search_alerts': 0})
+
+    def test_follow_retries_a_late_committing_import_with_an_older_timestamp(self):
+        follow = stat_feed.follow_player(self.player, actor=self.reader)
+        original = stat_feed._new_games
+        def late_import(*args, **kwargs):
+            games = original(*args, **kwargs)
+            game = self.new_game()
+            HittingGameLog.objects.filter(game=game).update(entered_at=follow.source_since - dt.timedelta(seconds=1))
+            return games
+        with patch.object(stat_feed, '_new_games', side_effect=late_import):
+            self.assertEqual(stat_feed.process_stat_alerts()['player_alerts'], 0)
+        self.assertEqual(stat_feed.process_stat_alerts()['player_alerts'], 1)
+        self.assertEqual(stat_feed.process_stat_alerts()['player_alerts'], 0)
+
+    def test_search_retries_an_import_committed_after_its_read_plan(self):
+        search = stat_feed.save_search(self.filters, actor=self.reader, name='Late source')
+        self.new_game(player=self.second, hits=0)
+        original = stat_feed.research.ranked_rows
+        def late_import(*args, **kwargs):
+            result = original(*args, **kwargs)
+            game = self.new_game(date=dt.date(2026, 3, 3))
+            HittingGameLog.objects.filter(game=game).update(entered_at=search.source_since - dt.timedelta(seconds=1))
+            return result
+        with patch.object(stat_feed.research, 'ranked_rows', side_effect=late_import):
+            self.assertEqual(stat_feed.process_stat_alerts()['search_alerts'], 0)
+        search.refresh_from_db()
+        self.assertEqual(search.matched_player_ids, [])
+        self.assertEqual(stat_feed.process_stat_alerts()['search_alerts'], 1)
+        self.assertEqual(stat_feed.process_stat_alerts()['search_alerts'], 0)
+
+    def test_future_source_games_are_not_lost_when_business_date_advances(self):
+        with patch.object(clock, 'localdate', return_value=dt.date(2026, 3, 1)):
+            search = stat_feed.save_search(self.filters, actor=self.reader, name='Future source')
+            self.new_game()
+            self.new_game(date=dt.date(2027, 3, 1))
+            self.assertEqual(stat_feed.process_stat_alerts()['search_alerts'], 0)
+            search.refresh_from_db()
+            self.assertEqual(len(search.source_state['pending']['hitting']), 1)
+        with patch.object(clock, 'localdate', return_value=dt.date(2026, 3, 2)):
+            self.assertEqual(stat_feed.process_stat_alerts()['search_alerts'], 1)
+            search.refresh_from_db()
+            self.assertEqual(search.source_state['pending']['hitting'], [])
+
+    def test_feed_research_navigation_preserves_selected_sport_and_season(self):
+        response = self.client.get(self.url('stat_feed'), {'season': 2025, 'sport': 'softball'})
+        self.assertEqual(response.context['stats_nav_query'], 'season=2025&sport=softball')
+        response = self.client.get(self.url('stat_feed'), {'season': 2026})
+        self.assertEqual(response.context['stats_nav_query'], 'season=2026&sport=baseball')
+
+    def test_catalog_ranking_runs_outside_the_alert_write_transaction(self):
+        original = stat_feed.research.ranked_rows
+        initial_savepoints = list(connection.savepoint_ids)
+        def check_transaction(*args, **kwargs):
+            self.assertEqual(connection.savepoint_ids, initial_savepoints)
+            return original(*args, **kwargs)
+        with patch.object(stat_feed.research, 'ranked_rows', side_effect=check_transaction):
+            stat_feed.save_search(self.filters, actor=self.reader, name='Short writes')
+            self.new_game()
+            self.assertEqual(stat_feed.process_stat_alerts()['search_alerts'], 1)
+
+    def test_existing_source_corrections_update_research_without_new_game_alerts(self):
+        stat_feed.follow_player(self.player, actor=self.reader)
+        stat_feed.save_search(self.filters, actor=self.reader, name='New games only')
+        HittingGameLog.objects.filter(player=self.player).update(hits=4)
+        self.assertEqual(stat_feed.process_stat_alerts(), {'player_alerts': 0, 'search_alerts': 0})
 
     def test_future_wrong_side_and_sample_opponent_stats_never_emit_alerts(self):
         stat_feed.follow_player(self.player, actor=self.reader)
@@ -186,5 +275,5 @@ class StatFeedTests(TestCase):
     def test_local_processor_command_has_bounded_options(self):
         call_command('process_stat_alerts', stdout=StringIO())
         for values in ({'limit': 0}, {'iterations': 0}, {'interval': float('nan')}, {'owner': -1}):
-            with self.subTest(values=values), self.assertRaises(Exception):
+            with self.subTest(values=values), self.assertRaises(CommandError):
                 call_command('process_stat_alerts', stdout=StringIO(), **values)

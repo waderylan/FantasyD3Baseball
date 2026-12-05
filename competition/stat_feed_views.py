@@ -8,6 +8,7 @@ from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.paginator import Paginator
 from django.db.models import Q
 from django.http import Http404
+from django.http import QueryDict
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils.http import url_has_allowed_host_and_scheme
@@ -21,6 +22,7 @@ from . import operations, scoring, services, stat_feed
 from .models import DraftQueueItem, League, RosterEntry
 from .stat_feed_models import SavedStatSearch, StatFeedAlert, StatFollow
 from .waivers import pending_round
+from .research_views import _navigation
 
 
 def _real_leagues(actor):
@@ -106,7 +108,11 @@ def feed(request):
     for search in searches:
         search.open_url = reverse('competition:statistics') + '?' + urlencode(search.filters, doseq=True)
     query = request.GET.copy(); query.pop('page', None)
+    navigation = QueryDict('', mutable=True)
+    navigation['season'] = str(form.cleaned_data.get('season', clock.current_year()))
+    navigation['sport'] = form.cleaned_data.get('sport') or (selected_league.sport if selected_league else 'baseball')
     return render(request, 'competition/research/feed.html', {'feed_form': form, 'rows': rows, 'page': page,
+        **_navigation(navigation),
         'query': query.urlencode(), 'searches': searches,
         'alerts': StatFeedAlert.objects.filter(owner=request.user)[:30],
         'unread_count': StatFeedAlert.objects.filter(owner=request.user, read_at__isnull=True).count(),

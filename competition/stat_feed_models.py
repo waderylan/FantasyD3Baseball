@@ -28,6 +28,7 @@ class SavedStatSearch(models.Model):
     fingerprint = models.CharField(max_length=64, editable=False)
     alerts_enabled = models.BooleanField(default=True)
     matched_player_ids = models.JSONField(default=list, editable=False)
+    source_state = models.JSONField(default=dict, editable=False)
     source_since = models.DateTimeField(default=timezone.now, editable=False)
     last_checked_at = models.DateTimeField(null=True, editable=False)
     created_at = models.DateTimeField(default=clock.now)
