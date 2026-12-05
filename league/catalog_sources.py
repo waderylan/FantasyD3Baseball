@@ -20,7 +20,7 @@ def roster_source_url(configured_url, *, season, sport):
             and parts.path.rstrip('/') == f'/sports/{sport}/roster/{season}'):
         code = {'baseball': 'bsb', 'softball': 'sball'}[sport]
         return f'https://www.sagegators.com/sports/{code}/2025-26/roster'
-    return url
+    return cne_roster_source_url(url, season=season, sport=sport)
 
 # Same-institution migrations verified by the captured official 2026 roster
 # headers and school source links in roster_audit2026. Redirects outside these
@@ -33,6 +33,7 @@ SCHOOL_REDIRECT_HOSTS = [
 
 from .catalog_expansion import EXPANDED_CONFERENCES, EXPANSION_TEAM_ALIASES
 from .catalog_sciac import SCIAC_CONFERENCES, SCIAC_TEAM_ALIASES, SCIAC_SOURCE_HOST_ALIASES
+from .catalog_cne import CNE_CONFERENCES, CNE_TEAM_ALIASES, CNE_SOURCE_HOST_ALIASES, cne_roster_source_url
 
 # Exact school display variants, scoped to the athletics host supplied by the
 # official conference feed. They cannot match an unrelated matchup opponent.
@@ -106,6 +107,8 @@ SOURCE_HOST_ALIASES = {
 }
 
 SOURCE_HOST_ALIASES.update(SCIAC_SOURCE_HOST_ALIASES)
+for _host, _aliases in CNE_SOURCE_HOST_ALIASES.items():
+    SOURCE_HOST_ALIASES[_host] = list(dict.fromkeys([*SOURCE_HOST_ALIASES.get(_host, []), *_aliases]))
 
 # The official Charlotte schedule identifies the North Carolina campus.
 # https://charlotte.jwuathletics.com/sports/softball/schedule/2026
@@ -302,6 +305,7 @@ CONFERENCES = {
 
 CONFERENCES.update(EXPANDED_CONFERENCES)
 CONFERENCES.update(SCIAC_CONFERENCES)
+CONFERENCES.update(CNE_CONFERENCES)
 
 # Verified separately against each official 2026 softball standings page.
 SOFTBALL_ABBREVIATIONS = {
@@ -347,4 +351,5 @@ def school_aliases(name, abbreviation):
     }
     return list(dict.fromkeys([abbreviation, short, *special.get(abbreviation, []),
                               *EXPANSION_TEAM_ALIASES.get(abbreviation, []),
-                              *SCIAC_TEAM_ALIASES.get(abbreviation, [])]))
+                              *SCIAC_TEAM_ALIASES.get(abbreviation, []),
+                              *CNE_TEAM_ALIASES.get(abbreviation, [])]))
