@@ -138,12 +138,41 @@ def _clear_reviewed_hometown_delimiter(stored, incoming):
     stored.source_fields = {field: source for field, source in stored.source_fields.items() if field != 'hometown'}
 
 
+def _remove_empty_hometown_placeholder(player, profile):
+    """Delete only a delimiter-only profile disproved by identical roster bytes."""
+    if profile.get('source_fields', {}) != {}:
+        return
+    stored = PlayerProfile.objects.select_for_update().filter(player=player).first()
+    if stored is None or stored.hometown.strip() != '/':
+        return
+    if any(getattr(stored, field) not in (None, '') for field in PROFILE_FIELDS if field != 'hometown'):
+        return
+    if not isinstance(stored.source_fields, dict) or set(stored.source_fields) != {'hometown'}:
+        return
+    evidence = stored.source_fields['hometown']
+    if (not isinstance(evidence, dict) or evidence.get('raw_value') != stored.hometown
+            or type(evidence.get('season')) is not int or evidence['season'] != player.season):
+        return
+    # Empty snapshots have no per-field proof. Their top-level source must
+    # still be a verified school response, with the same URL and exact bytes.
+    try:
+        hosts = school_source_hosts(player.real_team.roster_url)
+        if not hosts:
+            return
+        url, digest = _source(profile.get('source_url', ''), profile.get('source_sha256', ''), hosts)
+    except SourceError:
+        return
+    if evidence.get('source_url') == url and evidence.get('source_sha256') == digest:
+        stored.delete()
+
+
 @transaction.atomic
 def store_player_profile(player, profile, *, season=None):
     """Upsert validated metadata and preserve previously sourced absent fields."""
     player = Player.objects.select_related('real_team').select_for_update().get(pk=player.pk)
     values = validate_player_profile(player, profile, season=season)
     if values is None:
+        _remove_empty_hometown_placeholder(player, profile)
         return None
     stored = PlayerProfile.objects.filter(player=player).first() or PlayerProfile(player=player)
     _clear_reviewed_hometown_delimiter(stored, values)
