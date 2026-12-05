@@ -55,9 +55,8 @@
 .league-page .league-settings-section > form { margin-block-start: var(--space-4); }
 .league-page .league-danger-section { margin-block-start: var(--space-8); }
 
-+.league-page .league-excluded-week { padding-block: var(--space-4); border-block-end: 1px solid var(--border); }
-+.league-page .league-excluded-week button { margin-block-start: var(--space-3); }
-+.league-page .league-draft-timer { margin-block: var(--space-4); }
-+.league-page .league-draft-timer h2 { font-size: var(--text-base); }
-+.league-page .league-draft-timer p { margin-block: var(--space-2); }
-+
+.league-page .league-excluded-week { padding-block: var(--space-4); border-block-end: 1px solid var(--border); }
+.league-page .league-excluded-week button { margin-block-start: var(--space-3); }
+.league-page .league-draft-timer { margin-block: var(--space-4); }
+.league-page .league-draft-timer h2 { font-size: var(--text-base); }
+.league-page .league-draft-timer p { margin-block: var(--space-2); }
