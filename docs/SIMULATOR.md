@@ -28,14 +28,14 @@ uv run python manage.py serve_simulation --name sciac-smoke-2026 --port 8775
 
 1. Review **Setup** before starting. Dates, conferences, sports, seed, managers per league, roster size, and scoring weeks lock once discovery begins. The first scoring date must be a Monday after the draft/start date.
 2. Select **Discover rosters and prepare leagues**. Fresh official standings establish annual membership; verified school sources supply rosters. Game/stat tables stay empty during this step. Accounts, private/public leagues, and drafts are prepared afterward.
-3. Watch the current source stage, completed retrieval count, and ready-program count. Strict discovery stages all selected sources before applying rosters, so the player count may remain zero while discovery runs.
+3. Watch the current source stage and completed retrieval count. Strict discovery stages all selected sources before applying rosters, so the player count may remain zero while discovery runs.
 4. Select **Run Jan 1** (the button shows the next date), or choose a last date and select **Run dates**. The worker advances one day at a time, records manager actions, runs league jobs, imports that day's sources, and checks the result.
 5. Select **Pause** to stop between engine phases. An in-flight source phase finishes first. **Resume** continues the stored phase; completed source stages are reused, and failed source stages retry through fresh HTTP.
 6. Open a date under **Daily results** to inspect source outcomes, manager actions, and checks. **Download report** saves the day summary. **View as** opens the normal site as a generated manager; actions there change this isolated run.
 
 ## Handle incomplete sources
 
-- Default behavior pauses for source review. Inspect the source report before choosing **Continue with available sources**. That explicit approval applies only independently validated rosters and retains every missing-program or rejected-game warning.
+- Default behavior pauses for source review. Inspect the source report before choosing **Continue with available sources**. That explicit approval continues with independently validated source data and retains every missing-program or rejected-game warning.
 - To approve partial coverage at creation, add `--allow-partial-sources`. It does not permit application errors or broken invariants to pass.
 - For officially published players with unlisted positions, choose **Keep players with unlisted positions** during Setup, or create with `--allow-unknown-positions`. Those players remain unavailable for drafting. Wrong-year and wrong-school sources still fail validation.
 - Failed application or invariant checks stop the run. Read the error and worker log, correct the issue, then use **Resume**. A zero-usable-roster bootstrap cannot continue.
