@@ -212,6 +212,15 @@ class HittingGameLog(models.Model):
     sb = models.PositiveIntegerField(default=0, verbose_name='SB')
     cs = models.PositiveIntegerField(default=0, verbose_name='CS')
     hbp = models.PositiveIntegerField(default=0, verbose_name='HBP')
+    # Optional published statistics: NULL means the source did not establish it.
+    sac_flies = models.PositiveIntegerField(null=True, blank=True, verbose_name='SF')
+    sac_bunts = models.PositiveIntegerField(null=True, blank=True, verbose_name='SH')
+    strikeouts_looking = models.PositiveIntegerField(null=True, blank=True, verbose_name='KL')
+    grounded_into_double_plays = models.PositiveIntegerField(null=True, blank=True, verbose_name='GDP')
+    putouts = models.PositiveIntegerField(null=True, blank=True, verbose_name='PO')
+    assists = models.PositiveIntegerField(null=True, blank=True, verbose_name='A')
+    errors = models.PositiveIntegerField(null=True, blank=True, verbose_name='E')
+    plate_appearances = models.PositiveIntegerField(null=True, blank=True, verbose_name='PA')
     entered_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -244,6 +253,15 @@ class PitchingGameLog(models.Model):
     win = models.BooleanField(default=False, verbose_name='W')
     loss = models.BooleanField(default=False, verbose_name='L')
     save_game = models.BooleanField(default=False, verbose_name='SV')
+    batters_faced = models.PositiveIntegerField(null=True, blank=True, verbose_name='BF')
+    hit_batters = models.PositiveIntegerField(null=True, blank=True, verbose_name='HBP')
+    intentional_walks = models.PositiveIntegerField(null=True, blank=True, verbose_name='IBB')
+    wild_pitches = models.PositiveIntegerField(null=True, blank=True, verbose_name='WP')
+    balks = models.PositiveIntegerField(null=True, blank=True, verbose_name='BK')
+    groundouts = models.PositiveIntegerField(null=True, blank=True, verbose_name='GO')
+    flyouts = models.PositiveIntegerField(null=True, blank=True, verbose_name='FO')
+    pitches = models.PositiveIntegerField(null=True, blank=True, verbose_name='NP')
+    strikes = models.PositiveIntegerField(null=True, blank=True, verbose_name='Strikes')
     entered_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
