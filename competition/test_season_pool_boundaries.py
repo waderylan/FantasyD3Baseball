@@ -66,17 +66,17 @@ class SeasonPoolBoundaryTests(TestCase):
 
 
 class VerifiedProgramPoolTests(TestCase):
-    def test_all_193_verified_2026_programs_keep_their_pool_without_becoming_2027_members(self):
+    def test_all_210_verified_2026_programs_keep_their_pool_without_becoming_2027_members(self):
         call_command('setup_catalog', season=2026, sport='all', stdout=io.StringIO())
         programs = list(RealTeam.objects.filter(conference_memberships__season=2026).distinct())
-        self.assertEqual(len(programs), 193)
+        self.assertEqual(len(programs), 210)
         owner = get_user_model().objects.create_user('verified-pools')
         for program in programs:
             for season in (2026, 2027):
                 Player.objects.create(real_team=program, first_name='Fixture', last_name=str(season),
                                       season=season, source_id=f'fixture-{season}', position='IF')
             Coach.objects.create(real_team=program, first_name='Fixture', last_name='Coach')
-        for sport, expected in [('baseball', 96), ('softball', 97)]:
+        for sport, expected in [('baseball', 105), ('softball', 105)]:
             for season in (2026, 2027):
                 league = League.objects.create(name=f'{season} {sport}', commissioner=owner, season=season, sport=sport)
                 league.conferences.set(Conference.objects.filter(is_sample=False))

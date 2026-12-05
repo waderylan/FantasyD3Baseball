@@ -45,15 +45,15 @@ class ProgramCoachingSlotsTests(TestCase):
         with self.assertRaises(ValidationError):
             Coach(kind='person', real_team=self.program).full_clean()
 
-    def test_setup_populates_all_193_baseball_and_softball_programs_without_http(self):
+    def test_setup_populates_all_210_baseball_and_softball_programs_without_http(self):
         # The explicit local fixture conference is outside the bundled setup scope.
         ConferenceMembership.objects.filter(conference=self.conference).delete()
         with patch('league.sources._public_url', side_effect=AssertionError('Unexpected HTTP')):
             call_command('setup_catalog', season=2026, sport='all', stdout=io.StringIO())
             ids = set(Coach.objects.filter(kind='program').values_list('pk', flat=True))
-            self.assertEqual(len(ids), 193)
-            self.assertEqual(Coach.objects.filter(kind='program', real_team__sport='baseball').count(), 96)
-            self.assertEqual(Coach.objects.filter(kind='program', real_team__sport='softball').count(), 97)
+            self.assertEqual(len(ids), 210)
+            self.assertEqual(Coach.objects.filter(kind='program', real_team__sport='baseball').count(), 105)
+            self.assertEqual(Coach.objects.filter(kind='program', real_team__sport='softball').count(), 105)
             call_command('setup_catalog', season=2026, sport='all', stdout=io.StringIO())
             call_command('sync_program_coaches', season=2026, sport='all', stdout=io.StringIO())
         self.assertEqual(set(Coach.objects.filter(kind='program').values_list('pk', flat=True)), ids)
