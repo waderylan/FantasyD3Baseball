@@ -6,7 +6,7 @@
 <div class="table-wrap"><table><caption class="sr-only">School coaching staff availability and season points</caption>
 <thead><tr><th scope="col">School</th><th scope="col">Fantasy team</th><th scope="col" class="number">Season points</th><th scope="col"></th></tr></thead>
 <tbody>{% for row in rows %}<tr>
-<td>{% include 'competition/partials/team_identity.html' with team=row.coach.real_team %}{% if row.coach.kind == 'person' %}<div class="muted">{{ row.coach.display_name }}</div>{% endif %}{% if not row.in_pool %} <span class="badge">Outside current pool</span>{% endif %}</td>
+<td>{% include 'competition/partials/team_identity.html' with team=row.coach.real_team roster_season=league.season %}{% if row.coach.kind == 'person' %}<div class="muted">{{ row.coach.display_name }}</div>{% endif %}{% if not row.in_pool %} <span class="badge">Outside current pool</span>{% endif %}</td>
 <td>{{ row.team.name|default:'Free agent' }}</td><td class="number">{{ row.points|floatformat:2 }}</td>
 <td class="league-staff-action">{% if not row.team and league.status == 'active' and not demo_mode %}{% if my_team or is_commissioner %}
 <form method="post" action="{% url 'competition:coach_action' league.id row.coach.id 'add' %}">{% csrf_token %}

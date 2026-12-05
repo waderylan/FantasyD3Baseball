@@ -32,6 +32,7 @@ class PlayerCatalogForm(forms.Form):
     position = forms.ChoiceField(required=False, choices=[('', 'All positions'), *POSITION_CHOICES])
     class_year = forms.ChoiceField(label='Class', required=False, choices=[('', 'All classes'), *CLASS_YEAR_CHOICES])
     hometown = forms.CharField(label='Hometown', max_length=100, required=False)
+    high_school = forms.CharField(label='High school', max_length=100, required=False)
     biography = forms.CharField(label='Biography contains', max_length=100, required=False)
     min_height = forms.DecimalField(label='Minimum height (in)', min_value=36, max_value=100, decimal_places=2, max_digits=5, required=False)
     max_height = forms.DecimalField(label='Maximum height (in)', min_value=36, max_value=100, decimal_places=2, max_digits=5, required=False)
@@ -88,6 +89,8 @@ def player_catalog(request):
             players = players.filter(class_year=data['class_year'])
         if data['hometown']:
             players = players.filter(profile__hometown__icontains=data['hometown'])
+        if data['high_school']:
+            players = players.filter(profile__high_school__icontains=data['high_school'])
         if data['biography']:
             players = players.filter(profile__bio__icontains=data['biography'])
         for key, lookup in (('min_height', 'height_inches__gte'), ('max_height', 'height_inches__lte'),
@@ -112,6 +115,39 @@ def _height_display(value):
 
 def _totals(logs, fields):
     return logs.aggregate(games=Count('pk'), **{field: Sum(field, default=0, output_field=IntegerField()) for field in fields})
+
+
+class CollegeTeamSeasonForm(forms.Form):
+    season = forms.IntegerField(label='Season', min_value=2000, max_value=2100,
+                                widget=forms.NumberInput(attrs={'min': 2000, 'max': 2100}))
+
+
+@never_cache
+@login_required
+@require_safe
+def college_team(request, team_id):
+    if getattr(request, 'demo_mode', False):
+        return redirect('competition:players', league_id=request.demo_league_id)
+    params = request.GET.copy()
+    params.setdefault('season', str(clock.current_year()))
+    form = CollegeTeamSeasonForm(params)
+    if not form.is_valid():
+        return render(request, 'competition/college_team.html', {'season_form': form}, status=400)
+    season = form.cleaned_data['season']
+    membership = get_object_or_404(roster_memberships(season).select_related('team', 'conference'), team_id=team_id)
+    team = membership.team
+    players = Player.objects.filter(real_team=team, season=season).select_related('real_team', 'profile').order_by('last_name', 'first_name', 'pk')
+    page = Paginator(players, 40).get_page(params.get('page'))
+    for player in page:
+        profile = getattr(player, 'profile', None)
+        player.height_display = _height_display(profile.height_inches) if profile else ''
+    from .college_schedule import school_games
+    scheduled, imported = school_games(team, season)
+    return render(request, 'competition/college_team.html', {
+        'season_form': form, 'school': team, 'school_membership': membership, 'season': season, 'page': page,
+        'schedule_page': Paginator(scheduled, 40).get_page(params.get('schedule_page')),
+        'imported_page': Paginator(imported, 40).get_page(params.get('imported_page')),
+    })
 
 
 @never_cache

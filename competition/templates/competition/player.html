@@ -2,7 +2,7 @@
 {% block content %}
 <div class="league-page">
 <div class="heading"><h1>{% include 'competition/partials/player_identity.html' with player=player large=True %}</h1></div>
-<div class="league-player-context">{% include 'competition/partials/team_identity.html' with team=player.real_team %}<span>{{ player.get_position_display }}</span>{% if player.class_year %}<span>{{ player.class_year }}</span>{% endif %}</div>
+<div class="league-player-context">{% include 'competition/partials/team_identity.html' with team=player.real_team roster_season=player.season %}<span>{{ player.get_position_display }}</span>{% if player.class_year %}<span>{{ player.class_year }}</span>{% endif %}</div>
 {% if not demo_mode %}<p><a href="{% url 'competition:player_profile' player.id %}">College profile and roster details</a></p>{% endif %}
 <dl class="league-facts"><div><dt>Season points</dt><dd>{{ points|floatformat:2 }}</dd></div><div><dt>Fantasy team</dt><dd>{% if ownership %}<a href="{% url 'competition:roster' league.id ownership.team_id %}">{{ ownership.team.name }}</a>{% else %}Free agent{% endif %}</dd></div></dl>
 {% if not ownership and my_team and league.status == 'active' and not demo_mode %}<form method="post" action="{% url 'competition:player_action' league.id player.id 'add' %}">{% csrf_token %}<button>Add to roster</button></form>{% endif %}
