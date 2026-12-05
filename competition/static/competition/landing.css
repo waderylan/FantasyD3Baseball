@@ -24,7 +24,7 @@
 .coverage-page .coverage-filters, .public-leagues-page .coverage-filters { margin-block: var(--space-6); }
 .coverage-filters > div { min-width: 0; }
 .coverage-filters input, .coverage-filters select { width: 100%; max-width: none; }
-.coverage-filters .conference-filter, .league-directory-filters .league-search { flex: 2; }
+.coverage-filters .conference-filter, .league-directory-filters .league-search { flex: 2 1 15rem; }
 .filter-reset { display: inline-flex; align-items: center; min-height: var(--control-height); }
 .coverage-subtitle { margin-top: var(--space-8); }
 .coverage-numbers { padding-bottom: var(--space-4); }
