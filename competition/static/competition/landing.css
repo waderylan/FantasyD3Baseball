@@ -29,7 +29,7 @@
 .coverage-subtitle { margin-top: var(--space-8); }
 .coverage-numbers { padding-bottom: var(--space-4); }
 .coverage-table { font-size: var(--text-sm); }
-.coverage-table tbody th { background: var(--surface); color: var(--text); font-weight: 600; }
+.coverage-table tbody th { background: transparent; color: var(--text); font-weight: 600; }
 .coverage-method { margin-top: var(--space-6); max-width: 80ch; }
 .coverage-method > summary { min-height: var(--control-height); padding-block: var(--space-2); }
 .coverage-method > div { padding-block: var(--space-3); color: var(--muted); font-size: var(--text-sm); }
