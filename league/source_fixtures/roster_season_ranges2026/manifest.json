@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "case": {
+    "requested_url": "https://leopardathletics.com/sports/softball/roster/2026",
+    "metadata": "e9a6826e2e08e7f6378233311eb31e47858da3c5e50b45d405be8f39057e4a96-f70439132847316f.source.json",
+    "expected_year": 2027,
+    "rejected_year": 2026,
+    "published_title": "2026-27 Softball Roster - University of La Verne",
+    "published_roster_heading": "2026-2027 La Verne Softball Roster"
+  },
+  "frozen_heading_review": {
+    "season": 2026,
+    "checked": 191,
+    "accepted": 191,
+    "rejected": []
+  }
+}

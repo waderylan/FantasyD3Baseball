@@ -262,12 +262,41 @@ def _roster_name(anchor, *, cell=None):
     return first, last
 
 
+def roster_season_matches(soup, *, season, sport):
+    """Read one actual roster heading; spring sports use a range's ending year."""
+    if sport not in {'baseball', 'softball'}:
+        return False
+    strong, secondary = [], []
+    for tag in soup.select('title,h1,h2,table caption'):
+        text = ' '.join(tag.get_text(' ', strip=True).split())
+        label = re.split(r'\s+[|\-\u2013\u2014]\s+', text, maxsplit=1)[0]
+        if not (re.search(rf'\b{sport}\s+roster(?:\s*\(PDF\))?$', label, re.I)
+                or re.search(rf'\broster\s*\(?{sport}\)?$', label, re.I)):
+            continue
+        other = 'softball' if sport == 'baseball' else 'baseball'
+        if re.search(rf'\b{other}\b', label, re.I):
+            continue
+        matches = list(re.finditer(r'\b((?:19|20|21)\d{2})(?:\s*[-\u2013\u2014/]\s*(\d{4}|\d{2}))?\b', label))
+        if len(matches) != 1:
+            continue
+        start, end = matches[0].groups()
+        year = int(start)
+        if end:
+            ending = int(end) if len(end) == 4 else year // 100 * 100 + int(end)
+            if len(end) == 2 and ending <= year:
+                ending += 100
+            if ending != year + 1:
+                return False
+            year = ending
+        (strong if tag.name in {'title', 'h1'} else secondary).append(year)
+    return set(strong or secondary) == {season}
+
+
 def parse_roster(html, *, source_url, season, sport='baseball', position_overrides=None, allow_unknown_positions=False):
     soup = BeautifulSoup(html, 'html.parser')
-    headings = ' '.join(tag.get_text(' ', strip=True) for tag in soup.select('title, h1, h2, table caption'))
     if sport not in ('baseball', 'softball'):
         raise SourceError('Sport must be baseball or softball.')
-    if not re.search(rf'\b{season}\b.*{sport}.*roster|\b{season}\b.*roster.*{sport}', headings, re.I):
+    if not roster_season_matches(soup, season=season, sport=sport):
         raise SourceError(f'The page does not identify a {season} {sport} roster.')
     players = []
     for table in soup.find_all('table'):

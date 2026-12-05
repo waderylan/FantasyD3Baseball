@@ -13,7 +13,8 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 from league.sources import (SourceError, _public_url, canonical_url, capture_source,
-                            fetch_source, normalize_name, parse_position, parse_roster, require_source_host, school_source_hosts)
+                            fetch_source, normalize_name, parse_position, parse_roster, require_source_host, school_source_hosts,
+                            roster_season_matches)
 
 
 STAFF_ROLES = {'student assistant', 'student assistant coach', 'team manager',
@@ -42,7 +43,7 @@ def biography_position(content, *, source_url, season, sport, player_name):
             if field and field.get_text(strip=True):
                 historical.append(field.get_text(' ', strip=True))
     values = historical
-    if not values and re.search(rf'\b{season}\b.*{sport}.*roster', _headings(soup), re.I):
+    if not values and roster_season_matches(soup, season=season, sport=sport):
         values = []
         for label in soup.select('.sidearm-roster-player-fields .sidearm-roster-player-field-label'):
             if label.get_text(strip=True).lower().rstrip(':') in {'position', 'pos.'}:
@@ -68,8 +69,7 @@ def parse_roster_with_biographies(content, *, source_url, season, sport='basebal
                             position_overrides=position_overrides)
     except SourceError as original:
         soup = BeautifulSoup(content, 'html.parser')
-        if not re.search(rf'\b{season}\b.*{sport}.*roster|\b{season}\b.*roster.*{sport}',
-                         _headings(soup), re.I):
+        if not roster_season_matches(soup, season=season, sport=sport):
             raise original
         changed = False
         errors = []
