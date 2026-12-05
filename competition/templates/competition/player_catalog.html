@@ -10,7 +10,7 @@
     <div class="catalog-search-row">
       <div class="catalog-search">{{ form.q.label_tag }}{{ form.q }}{{ form.q.errors }}</div>
       <div class="catalog-season-field">{{ form.season.label_tag }}{{ form.season }}{{ form.season.errors }}</div>
-      <div class="catalog-search-actions"><button type="submit">Search players</button><a class="filter-reset" href="{% url 'competition:player_catalog' %}">Clear filters</a></div>
+      <div class="catalog-search-actions"><button type="submit">Search players</button><a class="filter-reset" href="{{ clear_url }}">Clear filters</a></div>
     </div>
     <details class="catalog-advanced"{% if form.conference.value or form.school.value or form.position.value or form.class_year.value or form.hometown.value or form.high_school.value or form.biography.value or form.min_height.value or form.max_height.value or form.min_weight.value or form.max_weight.value or form.errors %} open{% endif %}>
       <summary>Filters{% if form.conference.value or form.school.value or form.position.value or form.class_year.value or form.hometown.value or form.high_school.value or form.biography.value or form.min_height.value or form.max_height.value or form.min_weight.value or form.max_weight.value %} applied{% endif %}</summary>
@@ -31,7 +31,7 @@
   <div class="coverage-table-wrap"><table class="coverage-table catalog-table">
     <caption class="sr-only">College player rosters</caption><thead><tr><th scope="col">Player</th><th scope="col">Position</th><th scope="col">School</th><th scope="col">Sport</th><th scope="col">Conference</th><th scope="col" class="number">Year</th></tr></thead>
     <tbody>{% for player in page %}<tr><th scope="row">{% url 'competition:player_profile' player.id as player_url %}{% include 'competition/partials/player_identity.html' with player=player player_url=player_url %}</th><td>{{ player.get_position_display }}</td><td>{% include 'competition/partials/team_identity.html' with team=player.real_team roster_season=player.season %}</td><td>{{ player.real_team.get_sport_display }}</td><td><a href="{% url 'competition:explore_conference' player.catalog_conference_slug %}?season={{ player.season }}&amp;sport={{ player.real_team.sport }}">{{ player.catalog_conference }}</a></td><td class="number">{{ player.season }}</td></tr>
-    {% empty %}<tr><td colspan="6"><div class="catalog-empty"><strong>No players match these filters.</strong><p>Try another name or clear the filters.</p><a href="{% url 'competition:player_catalog' %}">Clear filters</a></div></td></tr>{% endfor %}</tbody>
+    {% empty %}<tr><td colspan="6"><div class="catalog-empty"><strong>No players match these filters.</strong><p>Try another name or clear the filters.</p><a href="{{ clear_url }}">Clear filters</a></div></td></tr>{% endfor %}</tbody>
   </table></div>
   {% if page.has_other_pages %}<nav class="public-pagination" aria-label="Player pages"><span>{% if page.has_previous %}<a href="?{{ query }}&amp;page={{ page.previous_page_number }}">Previous</a>{% endif %}</span><span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span><span>{% if page.has_next %}<a href="?{{ query }}&amp;page={{ page.next_page_number }}">Next</a>{% endif %}</span></nav>{% endif %}
   <p class="catalog-note">Position pending means the school has not published a verified position. Those players are unavailable for drafting. Fantasy availability and scoring appear inside each league.</p>

@@ -64,6 +64,19 @@ class ExploreDirectoryTests(TestCase):
         response = self.client.get('/explore/teams/', {'season': 2026, 'q': 'Empty program'})
         self.assertEqual([(member.team_id, member.roster_count) for member in response.context['page']], [(team.pk, 0)])
 
+    def test_clear_filters_keeps_valid_source_context_and_recovers_invalid_selections(self):
+        for path in ('/players/', '/explore/teams/', '/explore/conferences/'):
+            with self.subTest(path=path):
+                response = self.client.get(path, {'season': '2026', 'sport': 'softball', 'q': 'no matching name'})
+                soup = BeautifulSoup(response.content, 'html.parser')
+                clear = next(link for link in soup.select('a[href]') if link.get_text(strip=True) == 'Clear filters')
+                self.assertEqual(parse_qs(urlsplit(clear['href']).query), {'season': ['2026'], 'sport': ['softball']})
+                response = self.client.get(path, {'season': 'invalid', 'sport': 'invalid'})
+                self.assertEqual(response.status_code, 400)
+                soup = BeautifulSoup(response.content, 'html.parser')
+                clear = next(link for link in soup.select('a[href]') if link.get_text(strip=True) == 'Clear filters')
+                self.assertEqual(self.client.get(path + clear['href']).status_code, 200)
+
     def test_conference_directory_counts_programs_and_season_players(self):
         response = self.client.get('/explore/conferences/?season=2026')
         rows = {row['conference'].pk: row for row in response.context['page']}

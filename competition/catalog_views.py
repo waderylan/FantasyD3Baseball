@@ -5,6 +5,7 @@ from django.core.paginator import Paginator
 from decimal import Decimal
 
 from django.db.models import Count, Exists, F, IntegerField, OuterRef, Q, Subquery, Sum
+from django.http import QueryDict
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_safe
@@ -102,8 +103,11 @@ def player_catalog(request):
             players = players.filter(Q(first_name__icontains=word) | Q(last_name__icontains=word))
     page = Paginator(players.order_by('last_name', 'first_name', 'real_team__name', 'pk'), 40).get_page(params.get('page'))
     params.pop('page', None)
+    clear = QueryDict(mutable=True)
+    clear.update({'season': form.cleaned_data.get('season') or clock.current_year(),
+                  'sport': form.cleaned_data.get('sport') or ''})
     return render(request, 'competition/player_catalog.html',
-        {'form': form, 'page': page, 'query': params.urlencode()}, status=200 if form.is_valid() else 400)
+        {'form': form, 'page': page, 'query': params.urlencode(), 'clear_url': '?' + clear.urlencode()}, status=200 if form.is_valid() else 400)
 
 
 def _height_display(value):

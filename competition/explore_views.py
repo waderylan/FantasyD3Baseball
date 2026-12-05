@@ -68,11 +68,13 @@ def _decorate(member, season):
 
 
 def _context(form, params):
+    valid = form.is_valid()
     query = params.copy()
     query.pop('page', None)
     clear = QueryDict(mutable=True)
-    clear.update({'season': params.get('season', ''), 'sport': params.get('sport', '')})
-    return {'form': form, 'valid': form.is_valid(), 'query': query.urlencode(),
+    clear.update({'season': form.cleaned_data.get('season') or clock.current_year(),
+                  'sport': form.cleaned_data.get('sport') or ''})
+    return {'form': form, 'valid': valid, 'query': query.urlencode(),
         'retained_filters': [(key, value) for key in RETAINED_FILTERS for value in params.getlist(key)],
         'clear_url': '?' + clear.urlencode()}
 
