@@ -15,7 +15,7 @@ from league.sources import (SourceError, _roster_name, canonical_url, fetch_sour
                             school_source_hosts)
 
 
-PROFILE_FIELDS = ('height_inches', 'weight_lbs', 'hometown', 'roster_position', 'bio')
+PROFILE_FIELDS = ('height_inches', 'weight_lbs', 'hometown', 'high_school', 'roster_position', 'bio')
 _EMPTY = {'', '-', '--', '—', '–', 'n/a', 'na', 'none', 'not available'}
 _STAFF = re.compile(r'\b(?:assistant|asst|coach|manager|mgr|staff)\b', re.I)
 
@@ -87,8 +87,8 @@ def _profile(raw, *, content, source_url, season):
                 raise SourceError('A roster profile identifies a staff role instead of an athlete.')
             if len(value) > 80:
                 raise SourceError('Published roster position is too long.')
-        elif field == 'hometown' and len(value) > 200:
-            raise SourceError('Published hometown is too long.')
+        elif field in {'hometown', 'high_school'} and len(value) > 200:
+            raise SourceError(f'Published {field.replace("_", " ")} is too long.')
         elif field == 'bio' and len(value) > 100_000:
             raise SourceError('Published biography is too long.')
         if value is not None:

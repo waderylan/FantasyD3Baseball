@@ -142,6 +142,7 @@ class PlayerProfile(models.Model):
     weight_lbs = models.DecimalField(max_digits=6, decimal_places=2, null=True, blank=True,
         validators=[MinValueValidator(40), MaxValueValidator(600)])
     hometown = models.CharField(max_length=200, blank=True)
+    high_school = models.CharField(max_length=200, blank=True)
     roster_position = models.CharField(max_length=80, blank=True)
     bio = models.TextField(blank=True)
     source_url = models.URLField(max_length=500, blank=True)

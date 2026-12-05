@@ -11,9 +11,9 @@ from league.models import Player, PlayerProfile
 from league.sources import SourceError, canonical_url, require_source_host, school_source_hosts
 
 
-PROFILE_FIELDS = ('height_inches', 'weight_lbs', 'hometown', 'roster_position', 'bio')
+PROFILE_FIELDS = ('height_inches', 'weight_lbs', 'hometown', 'high_school', 'roster_position', 'bio')
 _RANGES = {'height_inches': (36, 100), 'weight_lbs': (40, 600)}
-_LENGTHS = {'hometown': 200, 'roster_position': 80, 'bio': 100_000}
+_LENGTHS = {'hometown': 200, 'high_school': 200, 'roster_position': 80, 'bio': 100_000}
 
 
 def _source(url, digest, hosts, *, player=None, field=None, evidence=None):

@@ -26,7 +26,7 @@ class Command(BaseCommand):
             (ConferenceMembership.objects.filter(conference__is_sample=False).order_by('pk'), ('conference', 'team', 'season', 'sport', 'source_url')),
             (Player.objects.exclude(real_team__conference__is_sample=True).order_by('pk'), ('first_name', 'last_name', 'position', 'class_year', 'real_team', 'season', 'source_id', 'source_url', 'photo_url')),
             (PlayerProfile.objects.exclude(player__real_team__conference__is_sample=True).filter(Exists(annual_profiles)).order_by('pk'),
-                ('player', 'height_inches', 'weight_lbs', 'hometown', 'roster_position', 'bio',
+                ('player', 'height_inches', 'weight_lbs', 'hometown', 'high_school', 'roster_position', 'bio',
                  'source_url', 'source_sha256', 'source_fields', 'retrieved_at')),
         ]
         for queryset, desired in selections:

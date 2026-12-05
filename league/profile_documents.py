@@ -10,7 +10,7 @@ from league.roster_documents import DOCUMENTS, parse_roster_document
 from league.sources import SourceError, canonical_url, fetch_source, normalize_name, read_capture, school_source_hosts
 
 
-PROFILE_FIELDS = ('height_inches', 'weight_lbs', 'hometown', 'roster_position', 'bio')
+PROFILE_FIELDS = ('height_inches', 'weight_lbs', 'hometown', 'high_school', 'roster_position', 'bio')
 _ROW = re.compile(r'(\d{1,3}) (.+?) (?:Fy\.|Fr\.|So\.|Jr\.|Sr\.|Gr\.) ([A-Z0-9/]+) [LRBS]/[LRBS] (.+)')
 
 
