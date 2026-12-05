@@ -1,0 +1,7 @@
+{% extends 'competition/public_base.html' %}{% load static explore_navigation %}
+{% block title %}{% if conference %}{{ conference.name }}{% else %}Conference{% endif %} | Fantasy D3{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'competition/catalog.css' %}">{% endblock %}
+{% block content %}<section class="wrap player-catalog" aria-labelledby="conference-title"><p><a href="{% url 'competition:explore_conferences' %}?{{ query }}">All conferences</a></p><div class="page-heading"><div><h1 id="conference-title">{{ conference.name|default:'Conference' }}</h1>{% if conference %}<p class="page-subtitle">{{ season }} · {{ coverage.programs }} program{{ coverage.programs|pluralize }} · {{ coverage.players|floatformat:'0g' }} imported players</p>{% endif %}</div></div>{% explore_controls %}
+{% include 'competition/partials/explore_search.html' with search_label='Search teams' %}
+{% if conference %}<p><a href="{{ players_url }}">Players in this conference</a></p>{% include 'competition/partials/explore_team_rows.html' %}{% include 'competition/partials/explore_pagination.html' %}<p class="catalog-note">Programs follow the selected season and sport. Player counts reflect imported rosters.</p>{% endif %}
+</section>{% endblock %}

@@ -1,0 +1,4 @@
+<form method="get" class="catalog-filters" aria-label="{{ search_label }}">
+  {{ form.sport }}{{ form.sport.errors }}{% for key,value in retained_filters %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
+  <div class="catalog-search-row explore-search-row"><div class="catalog-search">{{ form.q.label_tag }}{{ form.q }}{{ form.q.errors }}</div><div class="catalog-season-field">{{ form.season.label_tag }}{{ form.season }}{{ form.season.errors }}</div><div class="catalog-search-actions"><button type="submit">{{ search_label }}</button><a href="{{ clear_url }}">Clear filters</a></div></div>
+</form>
