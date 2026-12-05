@@ -47,7 +47,8 @@ def read_game(game, options, *, phase=None, content_sink=None):
     parsed = parse_boxscore(content, teams=aliases, game_date=game['date'], sport=options['sport'])
     mark('calendar_scores')
     validate_game_totals(parsed, game)
-    if (game.get('source_details') or {}).get('reviewed_fixture_replacement'):
+    if any((game.get('source_details') or {}).get(key) for key in
+           ('reviewed_fixture_replacement', 'reviewed_fixture_correction')):
         from league.published_totals import compare_published_totals
         compare_published_totals(content, parsed)
     return parsed

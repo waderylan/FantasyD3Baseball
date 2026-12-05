@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "url": "https://colbyathletics.com/sports/softball/schedule/2026?grid=true",
+  "fetched_at": "2026-12-04T20:22:52.695980+00:00",
+  "sha256": "777426ec184866a8aec5e936ce5c17aa6c688e2551c17411c1004b9a927c142a",
+  "file": "777426ec184866a8aec5e936ce5c17aa6c688e2551c17411c1004b9a927c142a.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "metadata_file": "777426ec184866a8aec5e936ce5c17aa6c688e2551c17411c1004b9a927c142a.source.json",
+  "requested_url": "https://colbyathletics.com/sports/softball/schedule/2026?grid=true",
+  "transport": "http",
+  "merge_origin": {
+    "directory": "C:\\Users\\Rylan Wade\\Desktop\\fantasy_d3_source_audit\\.local\\full-2026-captures-a",
+    "index": "url-51ed584c193e162304896c3beec1c5939a863332015fc23bd104df6b193f5dbb.index.json",
+    "requested_url": "https://colbyathletics.com/sports/softball/schedule/2026?grid=true",
+    "final_url": "https://colbyathletics.com/sports/softball/schedule/2026?grid=true",
+    "sha256": "777426ec184866a8aec5e936ce5c17aa6c688e2551c17411c1004b9a927c142a",
+    "fetched_at": "2026-12-04T20:22:52.695980+00:00",
+    "transport": "http"
+  }
+}

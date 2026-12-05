@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "url": "https://mitathletics.com/sports/softball/schedule/2026?grid=true",
+  "fetched_at": "2026-12-04T20:23:08.230722+00:00",
+  "sha256": "2a97e7031bf085a05b17b533e5ec3e08de091cb82b0371ebaff338877a7bf58e",
+  "file": "2a97e7031bf085a05b17b533e5ec3e08de091cb82b0371ebaff338877a7bf58e.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "metadata_file": "2a97e7031bf085a05b17b533e5ec3e08de091cb82b0371ebaff338877a7bf58e.source.json",
+  "requested_url": "https://mitathletics.com/sports/softball/schedule/2026?grid=true",
+  "transport": "http",
+  "merge_origin": {
+    "directory": "C:\\Users\\Rylan Wade\\Desktop\\fantasy_d3_source_audit\\.local\\full-2026-captures-a",
+    "index": "url-5a20df94c534dd3bae386d9209e461feecfb798af1b56dc5f81e5771609c592a.index.json",
+    "requested_url": "https://mitathletics.com/sports/softball/schedule/2026?grid=true",
+    "final_url": "https://mitathletics.com/sports/softball/schedule/2026?grid=true",
+    "sha256": "2a97e7031bf085a05b17b533e5ec3e08de091cb82b0371ebaff338877a7bf58e",
+    "fetched_at": "2026-12-04T20:23:08.230722+00:00",
+    "transport": "http"
+  }
+}

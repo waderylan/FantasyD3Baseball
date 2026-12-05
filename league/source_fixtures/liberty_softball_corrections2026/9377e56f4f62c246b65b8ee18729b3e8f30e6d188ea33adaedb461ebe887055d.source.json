@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "url": "https://saintsathletics.com/sports/softball/schedule/2026?grid=true",
+  "fetched_at": "2026-12-04T20:23:05.478471+00:00",
+  "sha256": "9377e56f4f62c246b65b8ee18729b3e8f30e6d188ea33adaedb461ebe887055d",
+  "file": "9377e56f4f62c246b65b8ee18729b3e8f30e6d188ea33adaedb461ebe887055d.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "metadata_file": "9377e56f4f62c246b65b8ee18729b3e8f30e6d188ea33adaedb461ebe887055d.source.json",
+  "requested_url": "https://saintsathletics.com/sports/softball/schedule/2026?grid=true",
+  "transport": "http",
+  "merge_origin": {
+    "directory": "C:\\Users\\Rylan Wade\\Desktop\\fantasy_d3_source_audit\\.local\\full-2026-captures-a",
+    "index": "url-b4d5b8ce3653e5393755fd81eb3a4340f1b43f5c8bf73d456839b0797b24ccd5.index.json",
+    "requested_url": "https://saintsathletics.com/sports/softball/schedule/2026?grid=true",
+    "final_url": "https://saintsathletics.com/sports/softball/schedule/2026?grid=true",
+    "sha256": "9377e56f4f62c246b65b8ee18729b3e8f30e6d188ea33adaedb461ebe887055d",
+    "fetched_at": "2026-12-04T20:23:05.478471+00:00",
+    "transport": "http"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "url": "https://rpiathletics.com/sports/softball/schedule/2026?grid=true",
+  "fetched_at": "2026-12-04T19:02:47.172977+00:00",
+  "sha256": "bb97fdaeabd00e8302f8da5e7781fe4f3363575db789f47791f95d7818a299c2",
+  "file": "bb97fdaeabd00e8302f8da5e7781fe4f3363575db789f47791f95d7818a299c2.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "metadata_file": "bb97fdaeabd00e8302f8da5e7781fe4f3363575db789f47791f95d7818a299c2.source.json",
+  "requested_url": "https://rpiathletics.com/sports/softball/schedule/2026?grid=true",
+  "transport": "http",
+  "merge_origin": {
+    "directory": "C:\\Users\\Rylan Wade\\Desktop\\fantasy_d3_source_audit\\.local\\full-2026-captures-a",
+    "index": "url-c4d2e3e8f3226d4d26e255f17f189b1af1b48b68c305a9c9f75a78ab063680fe.index.json",
+    "requested_url": "https://rpiathletics.com/sports/softball/schedule/2026?grid=true",
+    "final_url": "https://rpiathletics.com/sports/softball/schedule/2026?grid=true",
+    "sha256": "bb97fdaeabd00e8302f8da5e7781fe4f3363575db789f47791f95d7818a299c2",
+    "fetched_at": "2026-12-04T19:02:47.172977+00:00",
+    "transport": "http"
+  }
+}

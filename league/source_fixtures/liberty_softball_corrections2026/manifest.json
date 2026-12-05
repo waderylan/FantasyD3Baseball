@@ -1,0 +1,792 @@
+{
+  "schema": 1,
+  "season": 2026,
+  "sport": "softball",
+  "conference": "liberty",
+  "captures": {
+    "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPG1%2BkKGu3tdF61xWXq2aK8iJj%2BqipGJF5yQ6pOV4QY%2FzTyW7rGwOrfTG3j2vTOIqDVQNjySThoAyqHdM9RkDGIUFjj%2B9GaW6A%2FD30ONF%2FDmWAGH7pgyPcI4P%2BsI%2F4vh5a&path=softball": {
+      "metadata": "13baf2b470581e712060971515e70eb90c854c4fee959ce50a6d4bb035597bed.source.json"
+    },
+    "https://rpiathletics.com/sports/softball/stats/2026/john-jay-college/boxscore/20815": {
+      "metadata": "8ac6295b5118d895d8ac9f6dfaebfccf268c1dd9e13cdca87d0a8db41a8c5d0a.source.json"
+    },
+    "https://rpiathletics.com/sports/softball/schedule/2026?grid=true": {
+      "metadata": "bb97fdaeabd00e8302f8da5e7781fe4f3363575db789f47791f95d7818a299c2.source.json"
+    },
+    "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUP%2FRdIPt2SZdkAkpoeTctyA0iBLe2rHTwnNdBHU3KCrZ5%2BHL5wV%2FDwG0Kwf93%2FNQ4NXLsuMWQQAJzSbOn1kSMFYiXClb25CA0fMqKu8FQPtW7A%2BRITwMCqcATdVkFHx5m4&path=softball": {
+      "metadata": "e0ff017d6d3f90277934d2ab60ed387bdafd894fc6b56456aa06914474a17939.source.json"
+    },
+    "https://ritathletics.com/sports/softball/stats/2026/westfield-state/boxscore/15113": {
+      "metadata": "650da3afb815713012538f40d7c1202bdb81ce37166e3f640500ed6143db5eba.source.json"
+    },
+    "https://ritathletics.com/sports/softball/schedule/2026?grid=true": {
+      "metadata": "7ccc7625fa0f304b755c7fcd6fcd355a1931b79cfee5f6513a263c4e4076e4b3.source.json"
+    },
+    "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPuUnsarsKpG7C5eyWvvOCaIqWL%2FgmUFKaJCCL4mCHwTFaeO%2Fx7BdCi5vSUAgLkSAl1tmxpPSHlNedvGnBQP%2BJvp4X64JcbVWp4ArOQH9t%2F3zvt75asLrSYlGQ2dyzevZA&path=softball": {
+      "metadata": "8416a767746f05c98804453e4b6c3a2c1218ffea7ca50e0da9e987be59bed150.source.json"
+    },
+    "https://athletics.ithaca.edu/sports/softball/stats/2026/eastern-connecticut-state/boxscore/22903": {
+      "metadata": "61578a5affe7471aba95b067c8c34e938c88e9b66222f2ec5877b7c422636eec.source.json"
+    },
+    "https://athletics.ithaca.edu/sports/softball/schedule/2026?grid=true": {
+      "metadata": "087cb4cfbf8e650efeddf895519081ccf003c2b971bbb7ab7f64be77e251a552.source.json"
+    },
+    "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPg4pR206sm9RaanSktb913%2B70qe2oqRUWXP%2FG7p0jDCHDRhnU1%2B1kfFjyAWa%2FLFTAIp%2BngSvvPyCzAgQ3Bmj4jl3xt3zJT4ErmUkONiqCe3oQqknozscJoiYM5sbeBI8I&path=softball": {
+      "metadata": "cfab711e3ac8e9c280b67e5817e5fa602afbca5aeca2c3465297effad7392fdc.source.json"
+    },
+    "https://saintsathletics.com/sports/softball/stats/2026/buffalo-state/boxscore/32233": {
+      "metadata": "6bac061729e562a24ac859d39b08910432e54d825ac7569b1d802a4e6cea8fd6.source.json"
+    },
+    "https://saintsathletics.com/sports/softball/schedule/2026?grid=true": {
+      "metadata": "9377e56f4f62c246b65b8ee18729b3e8f30e6d188ea33adaedb461ebe887055d.source.json"
+    },
+    "https://buffalostateathletics.com/sports/softball/schedule/2026?grid=true": {
+      "metadata": "af6b6899d65e76bf6c4afbf2b2192e1150aa54629c72c6870765afdfb306cc48.source.json"
+    },
+    "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPg4pR206sm9RaanSktb913%2B70qe2oqRUWXP%2FG7p0jDCHDRhnU1%2B1kfFjyAWa%2FLFTAG91rNb3%2BTsRbt8UjC6v1TYY%2BJfxh9PCg2VAN7xDpuFwckWbnerlNdb0fA4S7DBBX&path=softball": {
+      "metadata": "8db8dbe86c0d51bd1f6fd8c39788b51b764a7d6263f16b5b1a198b29e1727b72.source.json"
+    },
+    "https://saintsathletics.com/sports/softball/stats/2026/massachusetts-institute-of-technology/boxscore/32234": {
+      "metadata": "b531bb52bb54b7fe98ec18cca7b3e65dbeba977df4e584c6b8a05b5378f87baf.source.json"
+    },
+    "https://mitathletics.com/sports/softball/schedule/2026?grid=true": {
+      "metadata": "2a97e7031bf085a05b17b533e5ec3e08de091cb82b0371ebaff338877a7bf58e.source.json"
+    },
+    "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPg4pR206sm9RaanSktb913%2B70qe2oqRUWXP%2FG7p0jDCHDRhnU1%2B1kfFjyAWa%2FLFTAR2xILuDP1BmF%2F1XSwhW%2BYviEHPhcyOCR3IDfghxuoF%2F2fvKrg6sipy8mEbPFFAVC&path=softball": {
+      "metadata": "433161d41e64078b49a0794b202d665d3b00c50d19288d431e9c4f7e89889ec6.source.json"
+    },
+    "https://saintsathletics.com/sports/softball/stats/2026/colby-college/boxscore/32235": {
+      "metadata": "b4550a1bb93c5c251401e1fb8d55adfc2f4a0bec11bc813208d9b3731cebc97a.source.json"
+    },
+    "https://colbyathletics.com/sports/softball/schedule/2026?grid=true": {
+      "metadata": "777426ec184866a8aec5e936ce5c17aa6c688e2551c17411c1004b9a927c142a.source.json"
+    },
+    "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPg4pR206sm9RaanSktb913%2B70qe2oqRUWXP%2FG7p0jDCHDRhnU1%2B1kfFjyAWa%2FLFTAIZ3EWffX1N6AFhACcMojXmP2Opan5z4whMDlRYJEYTY3q%2BTloQUsr9LyA2EsPobD&path=softball": {
+      "metadata": "3a0f880ac1a3e2d21eb3a424465eabe7862523814104e6b360fd42765c2faed9.source.json"
+    },
+    "https://saintsathletics.com/sports/softball/stats/2026/carleton-college/boxscore/32236": {
+      "metadata": "3e1e4dcc4ba3c3fcacd1c99d0a70d02da00d2fb839faae66d54f4c2f6a709441.source.json"
+    },
+    "https://athletics.carleton.edu/sports/softball/schedule/2026?grid=true": {
+      "metadata": "3520b6b5ca76c63e2d0e121bb65164675578b4a010ed41e07ab76cfd84d4fdf9.source.json"
+    },
+    "https://libertyleagueathletics.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=10&start=2026-01-01": {
+      "metadata": "e7819dc32e899b7d9588184f267f60f4ad20ed17addad843ead4f0fe94b63c28.source.json"
+    }
+  },
+  "corrections": [
+    {
+      "season": 2026,
+      "sport": "softball",
+      "conference": "liberty",
+      "event": "liberty:softball:68669",
+      "legacy_facts": {
+        "date": "2026-03-02",
+        "sport": "softball",
+        "source_event_id": "liberty:softball:68669",
+        "source_url": "https://libertyleagueathletics.com/calendar.aspx?path=softball",
+        "away_team_name": "Allegheny",
+        "home_team_name": "Rensselaer Polytechnic Institute",
+        "away_score": 0,
+        "home_score": 9,
+        "game_time": "2:00 P.M.",
+        "start_time_utc": "2026-03-02T19:00:00Z",
+        "status": "FINAL",
+        "box_score_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPG1%2BkKGu3tdF61xWXq2aK8iJj%2BqipGJF5yQ6pOV4QY%2FzTyW7rGwOrfTG3j2vTOIqDVQNjySThoAyqHdM9RkDGIUFjj%2B9GaW6A%2FD30ONF%2FDmWAGH7pgyPcI4P%2BsI%2F4vh5a&path=softball",
+        "away_source_host": "http://www.alleghenysports.com/",
+        "home_source_host": "http://www.rpiathletics.com"
+      },
+      "original_context": {
+        "source_event_id": "liberty:softball:68669",
+        "date": "2026-03-02",
+        "away_team_name": "Allegheny",
+        "home_team_name": "Rensselaer Polytechnic Institute",
+        "game_time": "2:00 P.M.",
+        "away_score": 0,
+        "home_score": 9,
+        "status": "FINAL",
+        "box_score_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPG1%2BkKGu3tdF61xWXq2aK8iJj%2BqipGJF5yQ6pOV4QY%2FzTyW7rGwOrfTG3j2vTOIqDVQNjySThoAyqHdM9RkDGIUFjj%2B9GaW6A%2FD30ONF%2FDmWAGH7pgyPcI4P%2BsI%2F4vh5a&path=softball",
+        "game_number": 1,
+        "sport": "softball",
+        "source_url": "https://libertyleagueathletics.com/calendar.aspx?path=softball",
+        "source_timezone": "ET",
+        "start_time_utc": "2026-03-02T19:00:00Z",
+        "source_details": {
+          "event_id": "68669",
+          "event_status": "O",
+          "result_status": "W",
+          "result_text": "W 9-0 (5 innings)",
+          "local_datetime": "2026-03-02T14:00:00",
+          "utc_datetime": "2026-03-02T19:00:00",
+          "location_indicator": "N",
+          "neutral_hometeam": null,
+          "tba": false,
+          "all_day": false,
+          "display_fixture_key": "v1:6b7f6645b7a36c9ae1f3ed7a3f13b10e0a78b8bd8e6d6037f29d8982e7158799"
+        },
+        "away_source": {
+          "aliases": [],
+          "logo_url": "",
+          "athletics_url": "http://www.alleghenysports.com/"
+        },
+        "home_source": {
+          "aliases": [
+            "RPI",
+            "Rensselaer",
+            "Rensselaer Polytechnic Institute"
+          ],
+          "logo_url": "https://libertyleagueathletics.com/images/logos/q16.png",
+          "athletics_url": "http://www.rpiathletics.com"
+        }
+      },
+      "updates": {
+        "away_team_name": "John Jay College",
+        "away_source": {
+          "aliases": [],
+          "logo_url": "",
+          "athletics_url": ""
+        }
+      },
+      "primary_sha256": "13baf2b470581e712060971515e70eb90c854c4fee959ce50a6d4bb035597bed",
+      "native_evidence": [
+        {
+          "schedule_url": "https://rpiathletics.com/sports/softball/schedule/2026?grid=true",
+          "schedule_sha256": "bb97fdaeabd00e8302f8da5e7781fe4f3363575db789f47791f95d7818a299c2",
+          "box_score_url": "https://rpiathletics.com/sports/softball/stats/2026/john-jay-college/boxscore/20815",
+          "box_sha256": "8ac6295b5118d895d8ac9f6dfaebfccf268c1dd9e13cdca87d0a8db41a8c5d0a",
+          "schedule_row": {
+            "date": "2026-03-02",
+            "time": "2:30 PM",
+            "at": "neutral",
+            "opponent": "John Jay College",
+            "school_score": 9,
+            "opponent_score": 0,
+            "box_score_url": "https://rpiathletics.com/sports/softball/stats/2026/john-jay-college/boxscore/20815"
+          }
+        }
+      ],
+      "reason": "Official school schedule and independently validated native box identify the corrected opponent; conference event retains its original date, score, time and box URL."
+    },
+    {
+      "season": 2026,
+      "sport": "softball",
+      "conference": "liberty",
+      "event": "liberty:softball:68429",
+      "legacy_facts": {
+        "date": "2026-03-12",
+        "sport": "softball",
+        "source_event_id": "liberty:softball:68429",
+        "source_url": "https://libertyleagueathletics.com/calendar.aspx?path=softball",
+        "away_team_name": "LaRoche",
+        "home_team_name": "Rochester Institute of Technology",
+        "away_score": 7,
+        "home_score": 3,
+        "game_time": "9:00 A.M.",
+        "start_time_utc": "2026-03-12T13:00:00Z",
+        "status": "FINAL",
+        "box_score_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUP%2FRdIPt2SZdkAkpoeTctyA0iBLe2rHTwnNdBHU3KCrZ5%2BHL5wV%2FDwG0Kwf93%2FNQ4NXLsuMWQQAJzSbOn1kSMFYiXClb25CA0fMqKu8FQPtW7A%2BRITwMCqcATdVkFHx5m4&path=softball",
+        "away_source_host": "http://www.larochesports.com/",
+        "home_source_host": "http://ritathletics.com/"
+      },
+      "original_context": {
+        "source_event_id": "liberty:softball:68429",
+        "date": "2026-03-12",
+        "away_team_name": "LaRoche",
+        "home_team_name": "Rochester Institute of Technology",
+        "game_time": "9:00 A.M.",
+        "away_score": 7,
+        "home_score": 3,
+        "status": "FINAL",
+        "box_score_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUP%2FRdIPt2SZdkAkpoeTctyA0iBLe2rHTwnNdBHU3KCrZ5%2BHL5wV%2FDwG0Kwf93%2FNQ4NXLsuMWQQAJzSbOn1kSMFYiXClb25CA0fMqKu8FQPtW7A%2BRITwMCqcATdVkFHx5m4&path=softball",
+        "game_number": 1,
+        "sport": "softball",
+        "source_url": "https://libertyleagueathletics.com/calendar.aspx?path=softball",
+        "source_timezone": "ET",
+        "start_time_utc": "2026-03-12T13:00:00Z",
+        "source_details": {
+          "event_id": "68429",
+          "event_status": "O",
+          "result_status": "L",
+          "result_text": "L 3-7",
+          "local_datetime": "2026-03-12T09:00:00",
+          "utc_datetime": "2026-03-12T13:00:00",
+          "location_indicator": "N",
+          "neutral_hometeam": true,
+          "tba": false,
+          "all_day": false,
+          "display_fixture_key": "v1:b5f8a775085a38878681820c91c93ec07536d9e0743a98bb5f51d48a0b869a91"
+        },
+        "away_source": {
+          "aliases": [],
+          "logo_url": "",
+          "athletics_url": "http://www.larochesports.com/"
+        },
+        "home_source": {
+          "aliases": [
+            "RIT"
+          ],
+          "logo_url": "https://libertyleagueathletics.com/images/logos/q20.png",
+          "athletics_url": "http://ritathletics.com/"
+        }
+      },
+      "updates": {
+        "away_team_name": "Westfield State",
+        "away_source": {
+          "aliases": [],
+          "logo_url": "",
+          "athletics_url": ""
+        }
+      },
+      "primary_sha256": "e0ff017d6d3f90277934d2ab60ed387bdafd894fc6b56456aa06914474a17939",
+      "native_evidence": [
+        {
+          "schedule_url": "https://ritathletics.com/sports/softball/schedule/2026?grid=true",
+          "schedule_sha256": "7ccc7625fa0f304b755c7fcd6fcd355a1931b79cfee5f6513a263c4e4076e4b3",
+          "box_score_url": "https://ritathletics.com/sports/softball/stats/2026/westfield-state/boxscore/15113",
+          "box_sha256": "650da3afb815713012538f40d7c1202bdb81ce37166e3f640500ed6143db5eba",
+          "schedule_row": {
+            "date": "2026-03-12",
+            "time": "9:00 a.m",
+            "at": "neutral",
+            "opponent": "Westfield State",
+            "school_score": 3,
+            "opponent_score": 7,
+            "box_score_url": "https://ritathletics.com/sports/softball/stats/2026/westfield-state/boxscore/15113"
+          }
+        }
+      ],
+      "reason": "Official school schedule and independently validated native box identify the corrected opponent; conference event retains its original date, score, time and box URL."
+    },
+    {
+      "season": 2026,
+      "sport": "softball",
+      "conference": "liberty",
+      "event": "liberty:softball:68284",
+      "legacy_facts": {
+        "date": "2026-03-20",
+        "sport": "softball",
+        "source_event_id": "liberty:softball:68284",
+        "source_url": "https://libertyleagueathletics.com/calendar.aspx?path=softball",
+        "away_team_name": "Macalester",
+        "home_team_name": "Ithaca College",
+        "away_score": 3,
+        "home_score": 0,
+        "game_time": "9:00 A.M.",
+        "start_time_utc": "2026-03-20T13:00:00Z",
+        "status": "FINAL",
+        "box_score_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPuUnsarsKpG7C5eyWvvOCaIqWL%2FgmUFKaJCCL4mCHwTFaeO%2Fx7BdCi5vSUAgLkSAl1tmxpPSHlNedvGnBQP%2BJvp4X64JcbVWp4ArOQH9t%2F3zvt75asLrSYlGQ2dyzevZA&path=softball",
+        "away_source_host": "http://athletics.macalester.edu",
+        "home_source_host": "http://bombers.ithaca.edu/"
+      },
+      "original_context": {
+        "source_event_id": "liberty:softball:68284",
+        "date": "2026-03-20",
+        "away_team_name": "Macalester",
+        "home_team_name": "Ithaca College",
+        "game_time": "9:00 A.M.",
+        "away_score": 3,
+        "home_score": 0,
+        "status": "FINAL",
+        "box_score_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPuUnsarsKpG7C5eyWvvOCaIqWL%2FgmUFKaJCCL4mCHwTFaeO%2Fx7BdCi5vSUAgLkSAl1tmxpPSHlNedvGnBQP%2BJvp4X64JcbVWp4ArOQH9t%2F3zvt75asLrSYlGQ2dyzevZA&path=softball",
+        "game_number": 1,
+        "sport": "softball",
+        "source_url": "https://libertyleagueathletics.com/calendar.aspx?path=softball",
+        "source_timezone": "ET",
+        "start_time_utc": "2026-03-20T13:00:00Z",
+        "source_details": {
+          "event_id": "68284",
+          "event_status": "O",
+          "result_status": "L",
+          "result_text": "L 0-3",
+          "local_datetime": "2026-03-20T09:00:00",
+          "utc_datetime": "2026-03-20T13:00:00",
+          "location_indicator": "N",
+          "neutral_hometeam": true,
+          "tba": false,
+          "all_day": false,
+          "display_fixture_key": "v1:3acd0655aa76b084d06901f7a59839fa88be439cad5961cc68c4e82e4097ea36"
+        },
+        "away_source": {
+          "aliases": [],
+          "logo_url": "",
+          "athletics_url": "http://athletics.macalester.edu"
+        },
+        "home_source": {
+          "aliases": [
+            "Ithaca",
+            "ITHACA",
+            "ITH"
+          ],
+          "logo_url": "https://libertyleagueathletics.com/images/logos/Ithaca_.png",
+          "athletics_url": "http://bombers.ithaca.edu/"
+        }
+      },
+      "updates": {
+        "away_team_name": "Eastern Connecticut State University",
+        "away_source": {
+          "aliases": [],
+          "logo_url": "",
+          "athletics_url": "https://gowarriorathletics.com"
+        }
+      },
+      "primary_sha256": "8416a767746f05c98804453e4b6c3a2c1218ffea7ca50e0da9e987be59bed150",
+      "native_evidence": [
+        {
+          "schedule_url": "https://athletics.ithaca.edu/sports/softball/schedule/2026?grid=true",
+          "schedule_sha256": "087cb4cfbf8e650efeddf895519081ccf003c2b971bbb7ab7f64be77e251a552",
+          "box_score_url": "https://athletics.ithaca.edu/sports/softball/stats/2026/eastern-connecticut-state/boxscore/22903",
+          "box_sha256": "61578a5affe7471aba95b067c8c34e938c88e9b66222f2ec5877b7c422636eec",
+          "schedule_row": {
+            "date": "2026-03-20",
+            "time": "9:00 AM",
+            "at": "neutral",
+            "opponent": "Eastern Connecticut State",
+            "school_score": 0,
+            "opponent_score": 3,
+            "box_score_url": "https://athletics.ithaca.edu/sports/softball/stats/2026/eastern-connecticut-state/boxscore/22903"
+          }
+        }
+      ],
+      "reason": "Official school schedule and independently validated native box identify the corrected opponent; conference event retains its original date, score, time and box URL."
+    },
+    {
+      "season": 2026,
+      "sport": "softball",
+      "conference": "liberty",
+      "event": "liberty:softball:68480",
+      "legacy_facts": {
+        "date": "2026-03-25",
+        "sport": "softball",
+        "source_event_id": "liberty:softball:68480",
+        "source_url": "https://libertyleagueathletics.com/calendar.aspx?path=softball",
+        "away_team_name": "MIT",
+        "home_team_name": "St. Lawrence University",
+        "away_score": 12,
+        "home_score": 4,
+        "game_time": "10:00 A.M.",
+        "start_time_utc": "2026-03-25T14:00:00Z",
+        "status": "FINAL",
+        "box_score_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPg4pR206sm9RaanSktb913%2B70qe2oqRUWXP%2FG7p0jDCHDRhnU1%2B1kfFjyAWa%2FLFTAIp%2BngSvvPyCzAgQ3Bmj4jl3xt3zJT4ErmUkONiqCe3oQqknozscJoiYM5sbeBI8I&path=softball",
+        "away_source_host": "http://www.mitathletics.com",
+        "home_source_host": "http://saintsathletics.com/"
+      },
+      "original_context": {
+        "source_event_id": "liberty:softball:68480",
+        "date": "2026-03-25",
+        "away_team_name": "MIT",
+        "home_team_name": "St. Lawrence University",
+        "game_time": "10:00 A.M.",
+        "away_score": 12,
+        "home_score": 4,
+        "status": "FINAL",
+        "box_score_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPg4pR206sm9RaanSktb913%2B70qe2oqRUWXP%2FG7p0jDCHDRhnU1%2B1kfFjyAWa%2FLFTAIp%2BngSvvPyCzAgQ3Bmj4jl3xt3zJT4ErmUkONiqCe3oQqknozscJoiYM5sbeBI8I&path=softball",
+        "game_number": 1,
+        "sport": "softball",
+        "source_url": "https://libertyleagueathletics.com/calendar.aspx?path=softball",
+        "source_timezone": "ET",
+        "start_time_utc": "2026-03-25T14:00:00Z",
+        "source_details": {
+          "event_id": "68480",
+          "event_status": "O",
+          "result_status": "L",
+          "result_text": "L 4-12 (5 Innings)",
+          "local_datetime": "2026-03-25T10:00:00",
+          "utc_datetime": "2026-03-25T14:00:00",
+          "location_indicator": "N",
+          "neutral_hometeam": null,
+          "tba": false,
+          "all_day": false,
+          "display_fixture_key": "v1:dad7401cf210b47585c733a57a8a79c08220ff6db6ff13025dcd2730de686258"
+        },
+        "away_source": {
+          "aliases": [],
+          "logo_url": "",
+          "athletics_url": "http://www.mitathletics.com"
+        },
+        "home_source": {
+          "aliases": [
+            "St. Lawrence",
+            "STLWRNC",
+            "SLU"
+          ],
+          "logo_url": "https://libertyleagueathletics.com/images/logos/St_Lawrence_NY.png",
+          "athletics_url": "http://saintsathletics.com/"
+        }
+      },
+      "updates": {
+        "away_team_name": "Buffalo State University",
+        "away_source": {
+          "aliases": [
+            "Buffalo State",
+            "BFS",
+            "Buffalo State University",
+            "SUNBUFF",
+            "Buffalo St."
+          ],
+          "logo_url": "https://libertyleagueathletics.com/images/logos/Untitled-1 (2).png",
+          "athletics_url": "http://www.buffalostateathletics.com"
+        }
+      },
+      "primary_sha256": "cfab711e3ac8e9c280b67e5817e5fa602afbca5aeca2c3465297effad7392fdc",
+      "native_evidence": [
+        {
+          "schedule_url": "https://saintsathletics.com/sports/softball/schedule/2026?grid=true",
+          "schedule_sha256": "9377e56f4f62c246b65b8ee18729b3e8f30e6d188ea33adaedb461ebe887055d",
+          "box_score_url": "https://saintsathletics.com/sports/softball/stats/2026/buffalo-state/boxscore/32233",
+          "box_sha256": "6bac061729e562a24ac859d39b08910432e54d825ac7569b1d802a4e6cea8fd6",
+          "schedule_row": {
+            "date": "2026-03-25",
+            "time": "10 a.m.",
+            "at": "neutral",
+            "opponent": "Buffalo State",
+            "school_score": 4,
+            "opponent_score": 12,
+            "box_score_url": "https://saintsathletics.com/sports/softball/stats/2026/buffalo-state/boxscore/32233"
+          }
+        },
+        {
+          "schedule_url": "https://buffalostateathletics.com/sports/softball/schedule/2026?grid=true",
+          "schedule_sha256": "af6b6899d65e76bf6c4afbf2b2192e1150aa54629c72c6870765afdfb306cc48",
+          "schedule_row": {
+            "date": "2026-03-25",
+            "time": "10 AM",
+            "at": "neutral",
+            "opponent": "St. Lawrence University",
+            "school_score": 12,
+            "opponent_score": 4,
+            "box_score_url": "https://buffalostateathletics.com/sports/softball/stats/2026/st-lawrence-university/boxscore/11775"
+          }
+        }
+      ],
+      "reason": "Official school schedule and independently validated native box identify the corrected opponent; conference event retains its original date, score, time and box URL."
+    },
+    {
+      "season": 2026,
+      "sport": "softball",
+      "conference": "liberty",
+      "event": "liberty:softball:68481",
+      "legacy_facts": {
+        "date": "2026-03-25",
+        "sport": "softball",
+        "source_event_id": "liberty:softball:68481",
+        "source_url": "https://libertyleagueathletics.com/calendar.aspx?path=softball",
+        "away_team_name": "Buffalo State University",
+        "home_team_name": "St. Lawrence University",
+        "away_score": 7,
+        "home_score": 1,
+        "game_time": "12:30 P.M.",
+        "start_time_utc": "2026-03-25T16:30:00Z",
+        "status": "FINAL",
+        "box_score_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPg4pR206sm9RaanSktb913%2B70qe2oqRUWXP%2FG7p0jDCHDRhnU1%2B1kfFjyAWa%2FLFTAG91rNb3%2BTsRbt8UjC6v1TYY%2BJfxh9PCg2VAN7xDpuFwckWbnerlNdb0fA4S7DBBX&path=softball",
+        "away_source_host": "http://www.buffalostateathletics.com",
+        "home_source_host": "http://saintsathletics.com/"
+      },
+      "original_context": {
+        "source_event_id": "liberty:softball:68481",
+        "date": "2026-03-25",
+        "away_team_name": "Buffalo State University",
+        "home_team_name": "St. Lawrence University",
+        "game_time": "12:30 P.M.",
+        "away_score": 7,
+        "home_score": 1,
+        "status": "FINAL",
+        "box_score_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPg4pR206sm9RaanSktb913%2B70qe2oqRUWXP%2FG7p0jDCHDRhnU1%2B1kfFjyAWa%2FLFTAG91rNb3%2BTsRbt8UjC6v1TYY%2BJfxh9PCg2VAN7xDpuFwckWbnerlNdb0fA4S7DBBX&path=softball",
+        "game_number": 1,
+        "sport": "softball",
+        "source_url": "https://libertyleagueathletics.com/calendar.aspx?path=softball",
+        "source_timezone": "ET",
+        "start_time_utc": "2026-03-25T16:30:00Z",
+        "source_details": {
+          "event_id": "68481",
+          "event_status": "O",
+          "result_status": "L",
+          "result_text": "L 1-7 (7 Innings)",
+          "local_datetime": "2026-03-25T12:30:00",
+          "utc_datetime": "2026-03-25T16:30:00",
+          "location_indicator": "N",
+          "neutral_hometeam": null,
+          "tba": false,
+          "all_day": false,
+          "display_fixture_key": "v1:407a2ad3a1a98fcdc13be4e458a0b8ef30d9812bf283da2f82359d72ba3b0e47"
+        },
+        "away_source": {
+          "aliases": [
+            "Buffalo State",
+            "BFS",
+            "Buffalo State University",
+            "SUNBUFF",
+            "Buffalo St."
+          ],
+          "logo_url": "https://libertyleagueathletics.com/images/logos/Untitled-1 (2).png",
+          "athletics_url": "http://www.buffalostateathletics.com"
+        },
+        "home_source": {
+          "aliases": [
+            "St. Lawrence",
+            "STLWRNC",
+            "SLU"
+          ],
+          "logo_url": "https://libertyleagueathletics.com/images/logos/St_Lawrence_NY.png",
+          "athletics_url": "http://saintsathletics.com/"
+        }
+      },
+      "updates": {
+        "away_team_name": "MIT",
+        "away_source": {
+          "aliases": [],
+          "logo_url": "",
+          "athletics_url": "http://www.mitathletics.com"
+        }
+      },
+      "primary_sha256": "8db8dbe86c0d51bd1f6fd8c39788b51b764a7d6263f16b5b1a198b29e1727b72",
+      "native_evidence": [
+        {
+          "schedule_url": "https://saintsathletics.com/sports/softball/schedule/2026?grid=true",
+          "schedule_sha256": "9377e56f4f62c246b65b8ee18729b3e8f30e6d188ea33adaedb461ebe887055d",
+          "box_score_url": "https://saintsathletics.com/sports/softball/stats/2026/massachusetts-institute-of-technology/boxscore/32234",
+          "box_sha256": "b531bb52bb54b7fe98ec18cca7b3e65dbeba977df4e584c6b8a05b5378f87baf",
+          "schedule_row": {
+            "date": "2026-03-25",
+            "time": "12:30 p.m.",
+            "at": "neutral",
+            "opponent": "Massachusetts Institute of Technology",
+            "school_score": 1,
+            "opponent_score": 7,
+            "box_score_url": "https://saintsathletics.com/sports/softball/stats/2026/massachusetts-institute-of-technology/boxscore/32234"
+          }
+        },
+        {
+          "schedule_url": "https://mitathletics.com/sports/softball/schedule/2026?grid=true",
+          "schedule_sha256": "2a97e7031bf085a05b17b533e5ec3e08de091cb82b0371ebaff338877a7bf58e",
+          "schedule_row": {
+            "date": "2026-03-25",
+            "time": "12:30 PM",
+            "at": "neutral",
+            "opponent": "St. Lawrence University",
+            "school_score": 7,
+            "opponent_score": 1,
+            "box_score_url": "https://mitathletics.com/sports/softball/stats/2026/st-lawrence-university/boxscore/12758"
+          }
+        }
+      ],
+      "reason": "Official school schedule and independently validated native box identify the corrected opponent; conference event retains its original date, score, time and box URL."
+    },
+    {
+      "season": 2026,
+      "sport": "softball",
+      "conference": "liberty",
+      "event": "liberty:softball:68482",
+      "legacy_facts": {
+        "date": "2026-03-26",
+        "sport": "softball",
+        "source_event_id": "liberty:softball:68482",
+        "source_url": "https://libertyleagueathletics.com/calendar.aspx?path=softball",
+        "away_team_name": "Carleton",
+        "home_team_name": "St. Lawrence University",
+        "away_score": 1,
+        "home_score": 3,
+        "game_time": "10:00 A.M.",
+        "start_time_utc": "2026-03-26T14:00:00Z",
+        "status": "FINAL",
+        "box_score_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPg4pR206sm9RaanSktb913%2B70qe2oqRUWXP%2FG7p0jDCHDRhnU1%2B1kfFjyAWa%2FLFTAR2xILuDP1BmF%2F1XSwhW%2BYviEHPhcyOCR3IDfghxuoF%2F2fvKrg6sipy8mEbPFFAVC&path=softball",
+        "away_source_host": "https://athletics.carleton.edu",
+        "home_source_host": "http://saintsathletics.com/"
+      },
+      "original_context": {
+        "source_event_id": "liberty:softball:68482",
+        "date": "2026-03-26",
+        "away_team_name": "Carleton",
+        "home_team_name": "St. Lawrence University",
+        "game_time": "10:00 A.M.",
+        "away_score": 1,
+        "home_score": 3,
+        "status": "FINAL",
+        "box_score_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPg4pR206sm9RaanSktb913%2B70qe2oqRUWXP%2FG7p0jDCHDRhnU1%2B1kfFjyAWa%2FLFTAR2xILuDP1BmF%2F1XSwhW%2BYviEHPhcyOCR3IDfghxuoF%2F2fvKrg6sipy8mEbPFFAVC&path=softball",
+        "game_number": 1,
+        "sport": "softball",
+        "source_url": "https://libertyleagueathletics.com/calendar.aspx?path=softball",
+        "source_timezone": "ET",
+        "start_time_utc": "2026-03-26T14:00:00Z",
+        "source_details": {
+          "event_id": "68482",
+          "event_status": "O",
+          "result_status": "W",
+          "result_text": "W 3-1 (7 Innings)",
+          "local_datetime": "2026-03-26T10:00:00",
+          "utc_datetime": "2026-03-26T14:00:00",
+          "location_indicator": "N",
+          "neutral_hometeam": null,
+          "tba": false,
+          "all_day": false,
+          "display_fixture_key": "v1:c8a4368f5c21b9811db69361457e15705a5b75c7bdf0949bd9e72635bef1b9a0"
+        },
+        "away_source": {
+          "aliases": [],
+          "logo_url": "",
+          "athletics_url": "https://athletics.carleton.edu"
+        },
+        "home_source": {
+          "aliases": [
+            "St. Lawrence",
+            "STLWRNC",
+            "SLU"
+          ],
+          "logo_url": "https://libertyleagueathletics.com/images/logos/St_Lawrence_NY.png",
+          "athletics_url": "http://saintsathletics.com/"
+        }
+      },
+      "updates": {
+        "away_team_name": "Colby",
+        "away_source": {
+          "aliases": [
+            "Colby Mules",
+            "Colby"
+          ],
+          "logo_url": "",
+          "athletics_url": "http://gocolbymules.com/"
+        }
+      },
+      "primary_sha256": "433161d41e64078b49a0794b202d665d3b00c50d19288d431e9c4f7e89889ec6",
+      "native_evidence": [
+        {
+          "schedule_url": "https://saintsathletics.com/sports/softball/schedule/2026?grid=true",
+          "schedule_sha256": "9377e56f4f62c246b65b8ee18729b3e8f30e6d188ea33adaedb461ebe887055d",
+          "box_score_url": "https://saintsathletics.com/sports/softball/stats/2026/colby-college/boxscore/32235",
+          "box_sha256": "b4550a1bb93c5c251401e1fb8d55adfc2f4a0bec11bc813208d9b3731cebc97a",
+          "schedule_row": {
+            "date": "2026-03-26",
+            "time": "10 a.m.",
+            "at": "neutral",
+            "opponent": "Colby College",
+            "school_score": 3,
+            "opponent_score": 1,
+            "box_score_url": "https://saintsathletics.com/sports/softball/stats/2026/colby-college/boxscore/32235"
+          }
+        },
+        {
+          "schedule_url": "https://colbyathletics.com/sports/softball/schedule/2026?grid=true",
+          "schedule_sha256": "777426ec184866a8aec5e936ce5c17aa6c688e2551c17411c1004b9a927c142a",
+          "schedule_row": {
+            "date": "2026-03-26",
+            "time": "10:00 AM",
+            "at": "neutral",
+            "opponent": "St. Lawrence University",
+            "school_score": 1,
+            "opponent_score": 3,
+            "box_score_url": "https://colbyathletics.com/sports/softball/stats/2026/st-lawrence-university/boxscore/20179"
+          }
+        }
+      ],
+      "reason": "Official school schedule and independently validated native box identify the corrected opponent; conference event retains its original date, score, time and box URL."
+    },
+    {
+      "season": 2026,
+      "sport": "softball",
+      "conference": "liberty",
+      "event": "liberty:softball:68483",
+      "legacy_facts": {
+        "date": "2026-03-26",
+        "sport": "softball",
+        "source_event_id": "liberty:softball:68483",
+        "source_url": "https://libertyleagueathletics.com/calendar.aspx?path=softball",
+        "away_team_name": "Colby",
+        "home_team_name": "St. Lawrence University",
+        "away_score": 4,
+        "home_score": 6,
+        "game_time": "12:30 P.M.",
+        "start_time_utc": "2026-03-26T16:30:00Z",
+        "status": "FINAL",
+        "box_score_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPg4pR206sm9RaanSktb913%2B70qe2oqRUWXP%2FG7p0jDCHDRhnU1%2B1kfFjyAWa%2FLFTAIZ3EWffX1N6AFhACcMojXmP2Opan5z4whMDlRYJEYTY3q%2BTloQUsr9LyA2EsPobD&path=softball",
+        "away_source_host": "http://gocolbymules.com/",
+        "home_source_host": "http://saintsathletics.com/"
+      },
+      "original_context": {
+        "source_event_id": "liberty:softball:68483",
+        "date": "2026-03-26",
+        "away_team_name": "Colby",
+        "home_team_name": "St. Lawrence University",
+        "game_time": "12:30 P.M.",
+        "away_score": 4,
+        "home_score": 6,
+        "status": "FINAL",
+        "box_score_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPg4pR206sm9RaanSktb913%2B70qe2oqRUWXP%2FG7p0jDCHDRhnU1%2B1kfFjyAWa%2FLFTAIZ3EWffX1N6AFhACcMojXmP2Opan5z4whMDlRYJEYTY3q%2BTloQUsr9LyA2EsPobD&path=softball",
+        "game_number": 1,
+        "sport": "softball",
+        "source_url": "https://libertyleagueathletics.com/calendar.aspx?path=softball",
+        "source_timezone": "ET",
+        "start_time_utc": "2026-03-26T16:30:00Z",
+        "source_details": {
+          "event_id": "68483",
+          "event_status": "O",
+          "result_status": "W",
+          "result_text": "W 6-4 (7 Innings)",
+          "local_datetime": "2026-03-26T12:30:00",
+          "utc_datetime": "2026-03-26T16:30:00",
+          "location_indicator": "N",
+          "neutral_hometeam": null,
+          "tba": false,
+          "all_day": false,
+          "display_fixture_key": "v1:bb7d313b8b6e1a36d062ba6a95c7dc256399fe4a18c153decb801c9d28f46072"
+        },
+        "away_source": {
+          "aliases": [
+            "Colby Mules",
+            "Colby"
+          ],
+          "logo_url": "",
+          "athletics_url": "http://gocolbymules.com/"
+        },
+        "home_source": {
+          "aliases": [
+            "St. Lawrence",
+            "STLWRNC",
+            "SLU"
+          ],
+          "logo_url": "https://libertyleagueathletics.com/images/logos/St_Lawrence_NY.png",
+          "athletics_url": "http://saintsathletics.com/"
+        }
+      },
+      "updates": {
+        "away_team_name": "Carleton",
+        "away_source": {
+          "aliases": [],
+          "logo_url": "",
+          "athletics_url": "https://athletics.carleton.edu"
+        }
+      },
+      "primary_sha256": "3a0f880ac1a3e2d21eb3a424465eabe7862523814104e6b360fd42765c2faed9",
+      "native_evidence": [
+        {
+          "schedule_url": "https://saintsathletics.com/sports/softball/schedule/2026?grid=true",
+          "schedule_sha256": "9377e56f4f62c246b65b8ee18729b3e8f30e6d188ea33adaedb461ebe887055d",
+          "box_score_url": "https://saintsathletics.com/sports/softball/stats/2026/carleton-college/boxscore/32236",
+          "box_sha256": "3e1e4dcc4ba3c3fcacd1c99d0a70d02da00d2fb839faae66d54f4c2f6a709441",
+          "schedule_row": {
+            "date": "2026-03-26",
+            "time": "12:30 p.m.",
+            "at": "neutral",
+            "opponent": "Carleton College",
+            "school_score": 6,
+            "opponent_score": 4,
+            "box_score_url": "https://saintsathletics.com/sports/softball/stats/2026/carleton-college/boxscore/32236"
+          }
+        },
+        {
+          "schedule_url": "https://athletics.carleton.edu/sports/softball/schedule/2026?grid=true",
+          "schedule_sha256": "3520b6b5ca76c63e2d0e121bb65164675578b4a010ed41e07ab76cfd84d4fdf9",
+          "schedule_row": {
+            "date": "2026-03-26",
+            "time": "12:30 PM ET / 11:30 AM CT",
+            "at": "neutral",
+            "opponent": "St. Lawrence University",
+            "school_score": 4,
+            "opponent_score": 6,
+            "box_score_url": "https://athletics.carleton.edu/sports/softball/stats/2026/st-lawrence-university/boxscore/10480"
+          }
+        }
+      ],
+      "reason": "Official school schedule and independently validated native box identify the corrected opponent; conference event retains its original date, score, time and box URL."
+    }
+  ],
+  "calendar_url": "https://libertyleagueathletics.com/services/responsive-calendar.ashx?end=2026-12-31+23%3A59%3A59&school_id=0&sport_id=10&start=2026-01-01"
+}

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPuUnsarsKpG7C5eyWvvOCaIqWL%2FgmUFKaJCCL4mCHwTFaeO%2Fx7BdCi5vSUAgLkSAl1tmxpPSHlNedvGnBQP%2BJvp4X64JcbVWp4ArOQH9t%2F3zvt75asLrSYlGQ2dyzevZA&path=softball",
+  "fetched_at": "2026-12-04T20:22:29.329453+00:00",
+  "sha256": "8416a767746f05c98804453e4b6c3a2c1218ffea7ca50e0da9e987be59bed150",
+  "file": "8416a767746f05c98804453e4b6c3a2c1218ffea7ca50e0da9e987be59bed150.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "metadata_file": "8416a767746f05c98804453e4b6c3a2c1218ffea7ca50e0da9e987be59bed150.source.json",
+  "requested_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPuUnsarsKpG7C5eyWvvOCaIqWL%2FgmUFKaJCCL4mCHwTFaeO%2Fx7BdCi5vSUAgLkSAl1tmxpPSHlNedvGnBQP%2BJvp4X64JcbVWp4ArOQH9t%2F3zvt75asLrSYlGQ2dyzevZA&path=softball",
+  "transport": "http",
+  "merge_origin": {
+    "directory": "C:\\Users\\Rylan Wade\\Desktop\\fantasy_d3_source_audit\\.local\\full-2026-captures-a",
+    "index": "url-d423805dafe2e18eefc8aca07d101da38801070659156d19b7b886c5e68a6d01.index.json",
+    "requested_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPuUnsarsKpG7C5eyWvvOCaIqWL%2FgmUFKaJCCL4mCHwTFaeO%2Fx7BdCi5vSUAgLkSAl1tmxpPSHlNedvGnBQP%2BJvp4X64JcbVWp4ArOQH9t%2F3zvt75asLrSYlGQ2dyzevZA&path=softball",
+    "final_url": "https://libertyleagueathletics.com/boxscore.aspx?id=7ltyipP022aUJKmSgYVs3wXi7up73ghniwD5ElWyd07J7BNseBaMQePf0fY%2F3yUPuUnsarsKpG7C5eyWvvOCaIqWL%2FgmUFKaJCCL4mCHwTFaeO%2Fx7BdCi5vSUAgLkSAl1tmxpPSHlNedvGnBQP%2BJvp4X64JcbVWp4ArOQH9t%2F3zvt75asLrSYlGQ2dyzevZA&path=softball",
+    "sha256": "8416a767746f05c98804453e4b6c3a2c1218ffea7ca50e0da9e987be59bed150",
+    "fetched_at": "2026-12-04T20:22:29.329453+00:00",
+    "transport": "http"
+  }
+}

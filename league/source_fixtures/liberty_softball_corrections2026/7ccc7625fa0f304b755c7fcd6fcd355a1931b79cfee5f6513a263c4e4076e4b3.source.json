@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "url": "https://ritathletics.com/sports/softball/schedule/2026?grid=true",
+  "fetched_at": "2026-12-04T20:21:47.328590+00:00",
+  "sha256": "7ccc7625fa0f304b755c7fcd6fcd355a1931b79cfee5f6513a263c4e4076e4b3",
+  "file": "7ccc7625fa0f304b755c7fcd6fcd355a1931b79cfee5f6513a263c4e4076e4b3.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "metadata_file": "7ccc7625fa0f304b755c7fcd6fcd355a1931b79cfee5f6513a263c4e4076e4b3.source.json",
+  "requested_url": "https://ritathletics.com/sports/softball/schedule/2026?grid=true",
+  "transport": "http",
+  "merge_origin": {
+    "directory": "C:\\Users\\Rylan Wade\\Desktop\\fantasy_d3_source_audit\\.local\\full-2026-captures-a",
+    "index": "url-0f6d6acd749837ba8eafb68dd9b1f51c41eef74e0b98d354cec4b45213950ec9.index.json",
+    "requested_url": "https://ritathletics.com/sports/softball/schedule/2026?grid=true",
+    "final_url": "https://ritathletics.com/sports/softball/schedule/2026?grid=true",
+    "sha256": "7ccc7625fa0f304b755c7fcd6fcd355a1931b79cfee5f6513a263c4e4076e4b3",
+    "fetched_at": "2026-12-04T20:21:47.328590+00:00",
+    "transport": "http"
+  }
+}

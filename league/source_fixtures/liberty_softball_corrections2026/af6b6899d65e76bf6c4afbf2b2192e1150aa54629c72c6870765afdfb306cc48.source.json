@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "url": "https://buffalostateathletics.com/sports/softball/schedule/2026?grid=true",
+  "fetched_at": "2026-12-05T22:20:10.284335+00:00",
+  "sha256": "af6b6899d65e76bf6c4afbf2b2192e1150aa54629c72c6870765afdfb306cc48",
+  "file": "af6b6899d65e76bf6c4afbf2b2192e1150aa54629c72c6870765afdfb306cc48.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "metadata_file": "af6b6899d65e76bf6c4afbf2b2192e1150aa54629c72c6870765afdfb306cc48.source.json",
+  "requested_url": "https://buffalostateathletics.com/sports/softball/schedule/2026?grid=true",
+  "transport": "http",
+  "merge_origin": {
+    "directory": "C:\\Users\\Rylan Wade\\Desktop\\fantasy_D3_baseball\\.local\\full-2026-final-captures",
+    "index": "url-5c8a0a700e39880f2441e42cd19ade7977e80ff5e90827a5f8b86a235d063e6d.index.json",
+    "requested_url": "https://buffalostateathletics.com/sports/softball/schedule/2026?grid=true",
+    "final_url": "https://buffalostateathletics.com/sports/softball/schedule/2026?grid=true",
+    "sha256": "af6b6899d65e76bf6c4afbf2b2192e1150aa54629c72c6870765afdfb306cc48",
+    "fetched_at": "2026-12-05T22:20:10.284335+00:00",
+    "transport": "http"
+  }
+}

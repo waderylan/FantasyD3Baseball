@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "url": "https://athletics.carleton.edu/sports/softball/schedule/2026?grid=true",
+  "fetched_at": "2026-12-04T19:04:31.493423+00:00",
+  "sha256": "3520b6b5ca76c63e2d0e121bb65164675578b4a010ed41e07ab76cfd84d4fdf9",
+  "file": "3520b6b5ca76c63e2d0e121bb65164675578b4a010ed41e07ab76cfd84d4fdf9.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "metadata_file": "3520b6b5ca76c63e2d0e121bb65164675578b4a010ed41e07ab76cfd84d4fdf9.source.json",
+  "requested_url": "https://athletics.carleton.edu/sports/softball/schedule/2026?grid=true",
+  "transport": "http",
+  "merge_origin": {
+    "directory": "C:\\Users\\Rylan Wade\\Desktop\\fantasy_d3_source_audit\\.local\\full-2026-captures-a",
+    "index": "url-18c4a75120c4ba61191da380dbc9a29df50fb47dd667e28a27eae858794c9517.index.json",
+    "requested_url": "https://athletics.carleton.edu/sports/softball/schedule/2026?grid=true",
+    "final_url": "https://athletics.carleton.edu/sports/softball/schedule/2026?grid=true",
+    "sha256": "3520b6b5ca76c63e2d0e121bb65164675578b4a010ed41e07ab76cfd84d4fdf9",
+    "fetched_at": "2026-12-04T19:04:31.493423+00:00",
+    "transport": "http"
+  }
+}

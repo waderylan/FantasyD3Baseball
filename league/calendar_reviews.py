@@ -1,9 +1,11 @@
 """Exact, source-reviewed calendar aliases; no statistical deduplication."""
+import copy
 import json
 from pathlib import Path
 
 
 REVIEW_MANIFEST = Path(__file__).parent / 'source_fixtures' / 'fixture_identity_reviews2026' / 'manifest.json'
+CORRECTION_MANIFEST = Path(__file__).parent / 'source_fixtures' / 'liberty_softball_corrections2026' / 'manifest.json'
 
 
 def reviewed_aliases():
@@ -12,6 +14,10 @@ def reviewed_aliases():
 
 def reviewed_replacements():
     return json.loads(REVIEW_MANIFEST.read_text(encoding='utf-8')).get('replacements', [])
+
+
+def reviewed_fixture_corrections():
+    return json.loads(CORRECTION_MANIFEST.read_text(encoding='utf-8'))['corrections']
 
 
 def matches_reviewed_facts(game, facts):
@@ -35,6 +41,18 @@ def apply_reviewed_calendar_aliases(records):
     Every published fixture field must still match the reviewed capture. Changed
     records remain separate and require renewed source review.
     """
+    for review in reviewed_fixture_corrections():
+        game = records.get(review['event'])
+        if (not game or game.get('source_event_id') != review['event']
+                or game.get('sport') != review['sport'] or game['date'].year != review['season']
+                or not matches_reviewed_facts(game, review['legacy_facts'])):
+            continue
+        game['source_details']['reviewed_fixture_correction'] = {
+            'original': {key: copy.deepcopy(game[key]) for key in review['updates']},
+            'original_facts': copy.deepcopy(review['legacy_facts']),
+            'primary_sha256': review['primary_sha256'], 'primary_url': game['box_score_url'],
+            'native_evidence': copy.deepcopy(review['native_evidence']), 'reason': review['reason']}
+        game.update(copy.deepcopy(review['updates']))
     for review in reviewed_aliases():
         kept, duplicate = records.get(review['event']), records.get(review['legacy_event'])
         if not kept or not duplicate:
@@ -67,6 +85,10 @@ def validate_reviewed_replacement(game, content):
         if (canonical_url(game['box_score_url']) != review['canonical_url']
                 or hashlib.sha256(content).hexdigest() != review['canonical_sha256']):
             raise SourceError('Reviewed school fixture source changed; preserve existing statistics for renewed review.')
+    correction = (game.get('source_details') or {}).get('reviewed_fixture_correction')
+    if correction and (canonical_url(game['box_score_url']) != correction['primary_url']
+                       or hashlib.sha256(content).hexdigest() != correction['primary_sha256']):
+        raise SourceError('Reviewed corrected fixture source changed; preserve existing statistics for renewed review.')
 
 
 def reviewed_schedule_retirements(conference, games, *, sport, start, end, quarantined=()):

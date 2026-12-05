@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "url": "https://athletics.ithaca.edu/sports/softball/schedule/2026?grid=true",
+  "fetched_at": "2026-12-04T20:22:31.457651+00:00",
+  "sha256": "087cb4cfbf8e650efeddf895519081ccf003c2b971bbb7ab7f64be77e251a552",
+  "file": "087cb4cfbf8e650efeddf895519081ccf003c2b971bbb7ab7f64be77e251a552.html.gz",
+  "content_type": "text/html; charset=utf-8",
+  "metadata_file": "087cb4cfbf8e650efeddf895519081ccf003c2b971bbb7ab7f64be77e251a552.source.json",
+  "requested_url": "https://athletics.ithaca.edu/sports/softball/schedule/2026?grid=true",
+  "transport": "http",
+  "merge_origin": {
+    "directory": "C:\\Users\\Rylan Wade\\Desktop\\fantasy_d3_source_audit\\.local\\full-2026-captures-a",
+    "index": "url-ef33e434808d5a2d4cf98e6207c4ef19eae56aaa076c4a79f3d945cfbf7d8622.index.json",
+    "requested_url": "https://athletics.ithaca.edu/sports/softball/schedule/2026?grid=true",
+    "final_url": "https://athletics.ithaca.edu/sports/softball/schedule/2026?grid=true",
+    "sha256": "087cb4cfbf8e650efeddf895519081ccf003c2b971bbb7ab7f64be77e251a552",
+    "fetched_at": "2026-12-04T20:22:31.457651+00:00",
+    "transport": "http"
+  }
+}
