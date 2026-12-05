@@ -4,6 +4,7 @@
 .identity__initials { font-size: .78rem; font-weight: 700; line-height: 1; }
 .identity__media img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
 .identity__media img.is-loaded { opacity: 1; }
+.identity__media:has(> img.is-loaded) > .identity__initials { visibility: hidden; }
 .identity--school .identity__media { border-radius: var(--radius-sm); background: var(--surface-muted); }
 .identity--school .identity__media img { object-fit: contain; padding: 3px; }
 .identity--school .identity__initials { font-size: .65rem; }
