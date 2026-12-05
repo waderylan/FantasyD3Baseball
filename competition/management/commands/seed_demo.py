@@ -3,6 +3,7 @@ import datetime
 import random
 from itertools import cycle
 
+from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
@@ -28,8 +29,13 @@ class Command(BaseCommand):
         parser.add_argument('--reset', action='store_true', help='Rebuild explicitly selected demo league IDs; retain their sample catalog.')
         parser.add_argument('--league-id', action='append', type=int, dest='league_ids', help='Demo league ID to reset; repeat for both sports. Requires --reset.')
 
-    @transaction.atomic
     def handle(self, *args, **options):
+        if getattr(settings, 'SIMULATION_MODE', False):
+            raise CommandError('Sample demo data cannot be created in a live-source simulation.')
+        return self._handle(*args, **options)
+
+    @transaction.atomic
+    def _handle(self, *args, **options):
         selected = options['league_ids'] or []
         if options['reset'] != bool(selected):
             raise CommandError('Use --reset with an explicit --league-id for each demo league to rebuild.')

@@ -3,6 +3,8 @@ from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
+from django.core.management import call_command
+from django.core.management.base import CommandError
 from django.http import HttpResponse
 from django.test import RequestFactory, TestCase, override_settings
 from django.utils import timezone
@@ -85,6 +87,17 @@ class BusinessTimeTests(TestCase):
 
 
 class ClockMiddlewareTests(TestCase):
+    @override_settings(SIMULATION_MODE=True)
+    def test_demo_urls_and_seed_command_cannot_create_fictional_source_rows(self):
+        with self.assertNumQueries(0), self.assertRaisesMessage(CommandError, 'cannot be created'):
+            call_command('seed_demo')
+        with patch('simulation.middleware.require_simulation_instance'):
+            for path in ('/demo', '/demo/', '/demo/switch/', '/demo/exit/'):
+                request = RequestFactory().get(path, REMOTE_ADDR='127.0.0.1', HTTP_HOST='localhost')
+                with self.assertNumQueries(0):
+                    result = SimulationClockMiddleware(lambda request: self.fail('Demo route must not execute'))(request)
+                self.assertEqual(result.status_code, 404)
+
     def test_normal_mode_makes_no_clock_query_and_rejects_client_time_override(self):
         def response(request):
             return HttpResponse(str(clock.localdate()))

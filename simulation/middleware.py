@@ -3,7 +3,7 @@ import ipaddress
 from urllib.parse import urlsplit
 
 from django.conf import settings
-from django.http import HttpResponseForbidden
+from django.http import HttpResponseForbidden, HttpResponseNotFound
 from django.core.exceptions import DisallowedHost
 
 from fantasy_baseball import clock
@@ -26,6 +26,8 @@ class SimulationClockMiddleware:
             local = False
         if not local:
             return HttpResponseForbidden('Simulation access requires a local connection.')
+        if request.path_info == '/demo' or request.path_info.startswith('/demo/'):
+            return HttpResponseNotFound('Sample demo data is unavailable in live-source simulations.')
         run = current_run()
         request.simulation_run = run
         request.simulation_current_at = run.current_at if run else None
