@@ -62,6 +62,58 @@ class PlayerProfileStorageTests(TestCase):
         saved.refresh_from_db()
         self.assertEqual(saved.high_school, 'Central High School')
 
+    def school_update(self, school='Plainfield South HS'):
+        return self.profile(height_inches=None, weight_lbs='', hometown='', roster_position='', bio='', high_school=school)
+
+    def test_identical_source_repair_clears_only_proven_empty_combined_hometown(self):
+        for hometown in ['/', '/ Plainfield South HS']:
+            with self.subTest(hometown=hometown):
+                stored = store_player_profile(self.player, self.profile(hometown=hometown, high_school=''))
+                stored_id = stored.pk
+                saved = store_player_profile(self.player, self.school_update())
+                self.assertEqual(saved.pk, stored_id)
+                self.assertEqual(saved.hometown, '')
+                self.assertNotIn('hometown', saved.source_fields)
+                self.assertEqual(saved.high_school, 'Plainfield South HS')
+                self.assertEqual(saved.bio, 'Played baseball at Central High School.')
+                self.assertEqual(saved.height_inches, Decimal('72.50'))
+                self.assertIn('height_inches', saved.source_fields)
+
+    def test_hometown_repair_requires_unchanged_hash_url_and_exact_old_raw_evidence(self):
+        for changed in ['hash', 'url', 'raw_value', 'old_season']:
+            with self.subTest(changed=changed):
+                stored = store_player_profile(self.player, self.profile(hometown='/ Plainfield South HS', high_school=''))
+                update = self.school_update()
+                if changed == 'hash':
+                    update['source_fields']['high_school']['source_sha256'] = 'b' * 64
+                elif changed == 'url':
+                    update['source_fields']['high_school']['source_url'] = 'https://athletics.example/sports/baseball/roster/2026'
+                else:
+                    evidence = copy.deepcopy(stored.source_fields)
+                    evidence['hometown']['raw_value' if changed == 'raw_value' else 'season'] = 'other raw value' if changed == 'raw_value' else 2025
+                    PlayerProfile.objects.filter(pk=stored.pk).update(source_fields=evidence)
+                saved = store_player_profile(self.player, update)
+                self.assertEqual(saved.hometown, '/ Plainfield South HS')
+                self.assertIn('hometown', saved.source_fields)
+
+    def test_missing_town_still_preserves_valid_towns_and_unproven_school_suffixes(self):
+        for hometown in ['Albany, N.Y.', '/ Different School', '/ Plainfield South HS Annex']:
+            with self.subTest(hometown=hometown):
+                store_player_profile(self.player, self.profile(hometown=hometown))
+                saved = store_player_profile(self.player, self.school_update())
+                self.assertEqual(saved.hometown, hometown)
+                self.assertIn('hometown', saved.source_fields)
+
+    def test_invalid_update_cannot_trigger_hometown_repair(self):
+        stored = store_player_profile(self.player, self.profile(hometown='/', high_school=''))
+        update = self.school_update()
+        update['source_fields']['high_school']['season'] = 2027
+        with self.assertRaises(SourceError):
+            store_player_profile(self.player, update)
+        stored.refresh_from_db()
+        self.assertEqual(stored.hometown, '/')
+        self.assertIn('hometown', stored.source_fields)
+
     def test_rejects_wrong_season_sport_unverified_evidence_and_nonfinite_values(self):
         cases = []
         for key, value in [('season', 2027), ('sport', 'softball'), ('retrieved_at', 'bad'),

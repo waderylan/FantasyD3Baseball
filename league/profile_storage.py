@@ -114,6 +114,30 @@ def validate_player_profile(player, profile, *, season=None):
     return result
 
 
+def _clear_reviewed_hometown_delimiter(stored, incoming):
+    """Repair only a proven empty combined-column value from identical source bytes."""
+    if incoming.get('hometown') not in (None, ''):
+        return
+    old = stored.hometown
+    stripped = old.strip()
+    published_school = incoming.get('high_school')
+    if not (stripped == '/' or (stripped.startswith('/') and published_school
+                                and stripped[1:].strip() == published_school)):
+        return
+    evidence = stored.source_fields.get('hometown')
+    if (not isinstance(evidence, dict) or evidence.get('raw_value') != old
+            or type(evidence.get('season')) is not int or evidence['season'] != stored.player.season):
+        return
+    # The new parser must have read this same unchanged official page for a
+    # validated fact. A blank or a later source response cannot erase history.
+    if not any(evidence.get('source_url') == source['source_url']
+               and evidence.get('source_sha256') == source['source_sha256']
+               for source in incoming['source_fields'].values()):
+        return
+    stored.hometown = ''
+    stored.source_fields = {field: source for field, source in stored.source_fields.items() if field != 'hometown'}
+
+
 @transaction.atomic
 def store_player_profile(player, profile, *, season=None):
     """Upsert validated metadata and preserve previously sourced absent fields."""
@@ -122,6 +146,7 @@ def store_player_profile(player, profile, *, season=None):
     if values is None:
         return None
     stored = PlayerProfile.objects.filter(player=player).first() or PlayerProfile(player=player)
+    _clear_reviewed_hometown_delimiter(stored, values)
     if (values['retrieved_at'] is None and stored.source_url == values['source_url']
             and stored.source_sha256 == values['source_sha256']):
         values.pop('retrieved_at')
