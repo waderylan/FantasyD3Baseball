@@ -39,10 +39,10 @@ def parse_document_rows(text, *, team_heading, season, source_url, expected_play
         raise SourceError('Roster document has no explicit end to its player table.')
     records, seen_names, seen_numbers = [], set(), set()
     for line in lines[start:stop]:
-        match = re.fullmatch(r'(\d{1,3}) (.+?) (Fy\.|Fr\.|So\.|Jr\.|Sr\.|Gr\.) ([A-Z0-9/]+) [LRBS]/[LRBS] .+', line)
+        match = re.fullmatch(r'(\d{1,3}) (.+?) (Fy\.|Fr\.|So\.|Jr\.|Sr\.|Gr\.) ([A-Z0-9/]+) [LRBS]/[LRBS] (.+)', line)
         if not match:
             raise SourceError(f'Unsupported or incomplete document roster row: {line!r}.')
-        number, name, year, position = match.groups()
+        number, name, year, position, hometown = match.groups()
         first, last = _split_full_name(name)
         key = (normalize_name(first), normalize_name(last))
         if key in seen_names or number in seen_numbers:
@@ -51,7 +51,8 @@ def parse_document_rows(text, *, team_heading, season, source_url, expected_play
         seen_numbers.add(number)
         records.append({'first_name': first, 'last_name': last, 'position': parse_position(position),
                         'class_year': _class_year(year), 'season': season, 'source_id': '',
-                        'source_url': source_url, 'photo_url': '', '_jersey': number})
+                        'source_url': source_url, 'photo_url': '', '_jersey': number,
+                        '_profile_position': position, '_profile_hometown': hometown, '_document_row': line})
     if len(records) != expected_players:
         raise SourceError(f'Roster document contains {len(records)} players; expected {expected_players}.')
     return records
@@ -72,8 +73,10 @@ def parse_roster_document(content, *, review, season, sport):
         raise
     except Exception as exc:
         raise SourceError('Cannot parse the reviewed official roster PDF.') from exc
-    return parse_document_rows(text, team_heading=review['team_heading'], season=season,
-                               source_url=review['url'], expected_players=review['players'])
+    records = parse_document_rows(text, team_heading=review['team_heading'], season=season,
+                                 source_url=review['url'], expected_players=review['players'])
+    from league.profile_documents import attach_document_profiles
+    return attach_document_profiles(records, review=review, season=season)
 
 
 def _enrich_identities(records, content, *, source_url, season, sport):
@@ -108,6 +111,9 @@ def recover_document_roster(*, athletics_url, season, sport, capture_dir=None, r
     content = fetch_source(review['url'], capture_dir=capture_dir, refresh=refresh,
                            maximum_bytes=8_000_000, expected_hosts={urlsplit(review['url']).hostname})
     records = parse_roster_document(content, review=review, season=season, sport=sport)
+    from league.profile_documents import stamp_document_retrieval
+    for record in records:
+        stamp_document_retrieval(record['profile'], capture_dir=capture_dir)
     stats_url = f'https://{host}/sports/{sport}/stats/{season}'
     stats = fetch_source(stats_url, capture_dir=capture_dir, refresh=refresh,
                          expected_hosts=school_source_hosts(athletics_url))

@@ -62,7 +62,16 @@ def discover_roster_source(*, athletics_url, existing_url, season, sport, captur
     expected_hosts = school_source_hosts(athletics_url or existing_url)
     def result(url, records, provenance, logo_url='', content=None):
         summary = {'url': url, 'players': len(records), 'photos': sum(bool(player['photo_url']) for player in records), 'logo_url': logo_url}
-        if include_profiles:
+        document_profiles = [record.get('profile', {}) for record in records]
+        if include_profiles and document_profiles and all(
+                profile.get('source_fields') and all('document_page' in evidence
+                    for evidence in profile['source_fields'].values()) for profile in document_profiles):
+            from league.profile_documents import PROFILE_FIELDS
+            summary['profile_counts'] = {field: sum(profile.get(field) not in (None, '')
+                for profile in document_profiles) for field in PROFILE_FIELDS}
+            summary['profile_warnings'] = [{'player': f"{record['first_name']} {record['last_name']}", **warning}
+                for record in records for warning in record['profile'].get('_warnings', [])]
+        elif include_profiles:
             from league.player_profiles import enrich_roster_profiles
             try:
                 if content is None:

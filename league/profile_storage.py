@@ -16,11 +16,17 @@ _RANGES = {'height_inches': (36, 100), 'weight_lbs': (40, 600)}
 _LENGTHS = {'hometown': 200, 'roster_position': 80, 'bio': 100_000}
 
 
-def _source(url, digest, hosts):
+def _source(url, digest, hosts, *, player=None, field=None, evidence=None):
     url = canonical_url(url)
-    require_source_host(url, hosts)
     if len(url) > 500 or not isinstance(digest, str) or not re.fullmatch(r'[a-fA-F0-9]{64}', digest):
         raise SourceError('Profile evidence requires a bounded source URL and SHA-256 digest.')
+    try:
+        require_source_host(url, hosts)
+    except SourceError:
+        from league.profile_documents import reviewed_document_source
+        if player is None or not reviewed_document_source(player, field=field,
+                source_url=url, digest=digest.lower(), evidence=evidence or {}):
+            raise
     return url, digest.lower()
 
 
@@ -33,7 +39,13 @@ def validate_player_profile(player, profile, *, season=None):
         raise SourceError('Player profile season does not match its player record.')
     if profile.get('sport', player.real_team.sport) != player.real_team.sport:
         raise SourceError('Player profile sport does not match its program.')
-    hosts = school_source_hosts(player.source_url) | school_source_hosts(player.real_team.roster_url)
+    # A PDF-only athlete may use a shared storage URL as their source identity.
+    # That URL must never authorize every file served from the storage host.
+    from league.roster_documents import DOCUMENTS
+    document_hosts = set().union(*(school_source_hosts(item['url']) for item in DOCUMENTS.values()))
+    hosts = school_source_hosts(player.real_team.roster_url) - document_hosts
+    if not hosts:
+        hosts = school_source_hosts(player.source_url) - document_hosts
     if not hosts:
         raise SourceError('Player profile requires a verified official school source.')
     evidence = profile.get('source_fields', {})
@@ -63,16 +75,30 @@ def validate_player_profile(player, profile, *, season=None):
         source = evidence.get(field)
         if not isinstance(source, dict) or source.get('season') != season or isinstance(source.get('season'), bool):
             raise SourceError(f'{field} needs evidence for the requested player season.')
-        url, digest = _source(source.get('source_url', ''), source.get('source_sha256', ''), hosts)
+        url, digest = _source(source.get('source_url', ''), source.get('source_sha256', ''), hosts,
+            player=player, field=field, evidence=source)
         raw = source.get('raw_value')
         if not isinstance(raw, str) or not raw.strip() or len(raw) > 100_000:
             raise SourceError(f'{field} needs the published raw value.')
+        if source.get('document_page') is not None and value != raw:
+            raise SourceError('Reviewed-document metadata must match its published raw value.')
         result[field] = value
         result['source_fields'][field] = {**source, 'source_url': url, 'source_sha256': digest}
     if not result['source_fields']:
         return None
-    result['source_url'], result['source_sha256'] = _source(
-        profile.get('source_url', ''), profile.get('source_sha256', ''), hosts)
+    top_url, top_sha = profile.get('source_url', ''), profile.get('source_sha256', '')
+    try:
+        result['source_url'], result['source_sha256'] = _source(top_url, top_sha, hosts)
+    except SourceError:
+        for field, source in result['source_fields'].items():
+            try:
+                result['source_url'], result['source_sha256'] = _source(top_url, top_sha, hosts,
+                    player=player, field=field, evidence=source)
+                break
+            except SourceError:
+                continue
+        else:
+            raise SourceError('Player profile source is not a reviewed official document.')
     retrieved_at = profile.get('retrieved_at')
     if isinstance(retrieved_at, str):
         try:
@@ -84,7 +110,7 @@ def validate_player_profile(player, profile, *, season=None):
     if retrieved_at is not None and (not hasattr(retrieved_at, 'utcoffset') or timezone.is_naive(retrieved_at)):
         raise SourceError('Profile retrieval timestamp must include a timezone.')
     # Retrieval is evidence time, independent of the simulator business clock.
-    result['retrieved_at'] = retrieved_at or timezone.now()
+    result['retrieved_at'] = retrieved_at
     return result
 
 
@@ -96,6 +122,9 @@ def store_player_profile(player, profile, *, season=None):
     if values is None:
         return None
     stored = PlayerProfile.objects.filter(player=player).first() or PlayerProfile(player=player)
+    if (values['retrieved_at'] is None and stored.source_url == values['source_url']
+            and stored.source_sha256 == values['source_sha256']):
+        values.pop('retrieved_at')
     values['source_fields'] = {**stored.source_fields, **values['source_fields']}
     for field, value in values.items():
         setattr(stored, field, value)
