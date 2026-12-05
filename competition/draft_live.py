@@ -22,6 +22,8 @@ from .views import available, context, filtered_players, member, posted_id
 
 
 SORTS = {'points', 'name', 'games', 'average', 'slugging', 'ops', 'hr', 'rbi', 'outs', 'so', 'era', 'whip'}
+HITTING_SORTS = {'average', 'slugging', 'ops', 'hr', 'rbi'}
+PITCHING_SORTS = {'outs', 'era', 'whip'}
 
 
 def _writable(request, league):
@@ -84,7 +86,10 @@ def room_context(request, league):
                      'queued': player.pk in queued_ids})
     sort = request.GET.get('sort', 'points')
     sort = sort if sort in SORTS else 'points'
-    ascending = request.GET.get('direction') == 'asc'
+    incompatible_sort = sort in (PITCHING_SORTS if stat_view == 'hitting' else HITTING_SORTS)
+    if incompatible_sort:
+        sort = 'points'
+    ascending = not incompatible_sort and request.GET.get('direction') == 'asc'
     if 'direction' not in request.GET and sort in {'name', 'era', 'whip'}:
         ascending = True
 
@@ -120,6 +125,9 @@ def room_context(request, league):
     query.pop('version', None)
     hitting_query, pitching_query = query.copy(), query.copy()
     hitting_query['view'], pitching_query['view'] = 'hitting', 'pitching'
+    for view_query, incompatible in ((hitting_query, PITCHING_SORTS), (pitching_query, HITTING_SORTS)):
+        if view_query.get('sort') in incompatible:
+            view_query['sort'], view_query['direction'] = 'points', 'desc'
     own_roster = list(RosterEntry.objects.filter(league=league, team=request.team,
         released_at__isnull=True).select_related('player__real_team')) if request.team else []
     own_roster.sort(key=lambda entry: (list(services.SLOT_LIMITS).index(entry.slot_type), entry.slot_number))

@@ -1,5 +1,6 @@
 """Live draft state, authorization, privacy, and current-season research."""
 import datetime as dt
+from urllib.parse import parse_qs
 from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
@@ -70,6 +71,25 @@ class LiveDraftTests(TestCase):
         response = self.client.get(self.url('draft_state'), {'stats': 'current', 'version': payload['version']})
         self.assertTrue(response.json()['unchanged'])
         self.assertNotIn('sections', response.json())
+
+    def test_stat_view_links_reset_invisible_sorts_and_preserve_filters(self):
+        for view, sort, target, query_key in (
+            ('hitting', 'ops', 'pitching', 'pitching_view_query'),
+            ('pitching', 'era', 'hitting', 'hitting_view_query'),
+        ):
+            filters = {'stats': 'current', 'q': 'Player', 'school': str(self.school.pk),
+                       'view': view, 'sort': sort, 'direction': 'asc'}
+            response = self.client.get(self.url('draft'), filters)
+            query = parse_qs(response.context[query_key])
+            self.assertEqual(query['sort'], ['points'])
+            self.assertEqual(query['direction'], ['desc'])
+            self.assertEqual(query['view'], [target])
+            for name in ('stats', 'q', 'school'):
+                self.assertEqual(query[name], [filters[name]])
+            # Direct URLs receive the same visible-column sorting rule.
+            response = self.client.get(self.url('draft'), {**filters, 'view': target})
+            self.assertEqual(response.context['sort'], 'points')
+            self.assertEqual(response.context['direction'], 'desc')
 
     def test_other_clients_see_picks_and_snake_order_without_html_page_reload(self):
         self.start()
