@@ -71,7 +71,7 @@ def _card_schedule_rows(soup, *, source_url, season, sport):
     for row in soup.select('li.sidearm-schedule-game'):
         result = row.select_one('.sidearm-schedule-game-result')
         result_text = result.get_text(' ', strip=True) if result else ''
-        match = re.fullmatch(r'([WLT]),\s*(\d+)\s*-\s*(\d+)(?:\s*\([^)]*\)|\s*-?\s*\d+\s+innings?)?', result_text, re.I)
+        match = re.fullmatch(r'([WLT]),\s*(\d+)\s*-\s*(\d+)(?:\s*\([^)]*\)|\s*(?:[-,]\s*)?(?:F/)?\d+\s+inn(?:ings?)?\.?)?', result_text, re.I)
         if not match:
             if re.match(r'^[WLT]\s*,', result_text, re.I):
                 raise SourceError('School schedule card has a malformed final score.')
@@ -83,10 +83,10 @@ def _card_schedule_rows(soup, *, source_url, season, sport):
             raise SourceError('Completed school schedule card has no native game ID.')
         date_cell = row.select_one('.sidearm-schedule-game-opponent-date')
         spans = [span for span in date_cell.find_all('span', recursive=False) if not span.get('class')] if date_cell else []
-        if len(spans) != 2:
-            raise SourceError('School schedule card has no explicit date and time fields.')
+        if not 1 <= len(spans) <= 2:
+            raise SourceError('School schedule card has no unambiguous date and time fields.')
         date_text = spans[0].get_text(' ', strip=True)
-        date_match = re.fullmatch(r'([A-Za-z]+)\.?\s+(\d{1,2})(?:,\s*(\d{4}))?\s*\(([A-Za-z]{3})\.?\)', date_text)
+        date_match = re.fullmatch(r'([A-Za-z]+)\.?\s+(\d{1,2})(?:,\s*(\d{4}))?(?:\s*\(([A-Za-z]{3})\.?\))?', date_text)
         if not date_match:
             raise SourceError(f'School schedule card has an unsupported date {date_text!r}.')
         month_name, day, explicit_year, weekday = date_match.groups()
@@ -97,7 +97,7 @@ def _card_schedule_rows(soup, *, source_url, season, sport):
             date = dt.date(int(explicit_year or season), month, int(day))
         except (StopIteration, ValueError) as exc:
             raise SourceError('School schedule card has an invalid date.') from exc
-        if date.year != season or date.strftime('%a').lower() != weekday.lower():
+        if date.year != season or (weekday and date.strftime('%a').lower() != weekday.lower()):
             raise SourceError('School schedule card date conflicts with the requested season or weekday.')
         locations = [side for side in ('home', 'away', 'neutral')
                      if 'sidearm-schedule-' + side + '-game' in row.get('class', [])]
@@ -114,7 +114,8 @@ def _card_schedule_rows(soup, *, source_url, season, sport):
                                  for link in row.select('.sidearm-schedule-game-links-boxscore a[href]')))
         if len(urls) > 1:
             raise SourceError('School schedule card lists conflicting box scores.')
-        record = {'date': date, 'time': spans[1].get_text(' ', strip=True), 'at': locations[0],
+        record = {'source_event_id': identity, 'date': date,
+                  'time': spans[1].get_text(' ', strip=True) if len(spans) == 2 else '', 'at': locations[0],
                   'opponent': opponent, 'school_score': school_score, 'opponent_score': opponent_score,
                   'box_score_url': urls[0] if urls else ''}
         if identity in records and records[identity] != record:
@@ -168,7 +169,8 @@ def parse_school_schedule(content, *, source_url, season, sport):
             urls = list(dict.fromkeys(canonical_url(urljoin(source_url, link['href'])) for link in links))
             if len(urls) > 1:
                 raise SourceError('School schedule row lists conflicting box scores.')
-            records.append({'date': date, 'time': cells[index['time']].get_text(' ', strip=True),
+            records.append({'source_event_id': row.get('data-game-id', ''), 'date': date,
+                            'time': cells[index['time']].get_text(' ', strip=True),
                             'at': cells[index['at']].get_text(' ', strip=True).lower(),
                             'opponent': cells[index['opponent']].get_text(' ', strip=True),
                             'school_score': school_score, 'opponent_score': opponent_score,

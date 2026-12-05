@@ -54,7 +54,8 @@ class ReviewedSoftballOpponentTests(SimpleTestCase):
                     self.assertEqual(hashlib.sha256(body).hexdigest(), evidence['schedule_sha256'])
                     rows = parse_school_schedule(body, source_url=evidence['schedule_url'], season=2026, sport='softball')
                     expected = dict(evidence['schedule_row'], date=game['date'])
-                    self.assertIn(expected, rows)
+                    published_rows = [{key: row[key] for key in expected} for row in rows]
+                    self.assertIn(expected, published_rows)
                     if evidence.get('box_score_url'):
                         native = captured(evidence['box_score_url'])
                         self.assertEqual(hashlib.sha256(native).hexdigest(), evidence['box_sha256'])

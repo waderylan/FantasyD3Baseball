@@ -142,3 +142,46 @@ class ScoredSchoolRecoveryTests(SimpleTestCase):
         for link in soup.select('li[data-game-id="10073"] .sidearm-schedule-game-links-boxscore a'):
             link['href'] = 'https://foreign.example.edu/boxscore/10073'
         self.assertEqual(self.recover(self.game('sciac:baseball:61762'), {CMS_BASEBALL: str(soup)}), [])
+
+    def test_actual_missing_times_and_published_innings_suffixes_preserve_raw_scores(self):
+        cases = (
+            ('https://letsgopioneers.com/sports/baseball/schedule/2026', '8020', 11, 1),
+            ('https://athletics.millikin.edu/sports/baseball/schedule/2026', '7252', 18, 5),
+            ('https://athletics.carthage.edu/sports/baseball/schedule/2026', '12147', 1, 13),
+            ('https://hopkinssports.com/sports/baseball/schedule/2026', '24927', 6, 9),
+            ('https://bridgewatereagles.com/sports/softball/schedule/2026', '10536', 0, 11),
+        )
+        for url, identity, school_score, opponent_score in cases:
+            sport = 'softball' if '/softball/' in url else 'baseball'
+            with self.subTest(url=url):
+                rows = parse_school_schedule(self.bodies[url], source_url=url, season=2026, sport=sport)
+                row = next(row for row in rows if row['source_event_id'] == identity)
+                self.assertEqual((row['school_score'], row['opponent_score']), (school_score, opponent_score))
+                if 'carthage' in url or 'hopkins' in url:
+                    self.assertEqual(row['time'], '')
+
+    def test_single_game_can_recover_without_a_time_but_doubleheader_cannot(self):
+        url = 'https://athletics.carthage.edu/sports/baseball/schedule/2026'
+        with patch('league.source_recovery._school_urls', side_effect=lambda game, side: [url] if side == 'away' else []), \
+                patch('league.source_recovery.fetch_source', return_value=self.bodies[url]):
+            recovered = list(iter_boxscore_recoveries(self.game('sciac:baseball:61764')))
+        self.assertEqual(len(recovered), 1)
+        self.assertTrue(recovered[0]['box_score_url'].endswith('/12147'))
+        soup = BeautifulSoup(self.bodies[CMS_SOFTBALL], 'html.parser')
+        for identity in ('9958', '10072'):
+            cell = soup.select_one(f'li[data-game-id="{identity}"] .sidearm-schedule-game-opponent-date')
+            cell.find_all('span', recursive=False)[1].decompose()
+        self.assertEqual(self.recover(self.game('sciac:softball:61781'), {CMS_SOFTBALL: str(soup)}), [])
+
+    def test_explicit_month_and_day_with_verified_season_do_not_require_a_weekday(self):
+        soup = BeautifulSoup(self.bodies[CMS_BASEBALL], 'html.parser')
+        cell = soup.select_one('li[data-game-id="10073"] .sidearm-schedule-game-opponent-date span')
+        cell.string = 'Mar 14'
+        recovered = self.recover(self.game('sciac:baseball:61762'), {CMS_BASEBALL: str(soup)})
+        self.assertEqual(len(recovered), 1)
+        self.assertTrue(recovered[0]['box_score_url'].endswith('/10073'))
+
+    def test_actual_contradictory_school_decisions_remain_rejected(self):
+        url = 'https://godiplomats.com/sports/softball/schedule/2026'
+        with self.assertRaisesMessage(SourceError, 'decision conflicts'):
+            parse_school_schedule(self.bodies[url], source_url=url, season=2026, sport='softball')
