@@ -10,6 +10,7 @@ from django.contrib.auth import get_user_model, login
 from django.core.exceptions import ImproperlyConfigured, ValidationError
 from django.core.paginator import Paginator
 from django.db import transaction
+from django.db.models import Q
 from django.http import Http404, HttpResponseForbidden, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
@@ -101,7 +102,8 @@ def context(run, *, setup_form=None):
             'pitching': PitchingGameLog.objects.filter(game__date__year=run.season).count()},
         'days_paginator': days,
         'leagues': League.objects.prefetch_related('teams').order_by('sport', 'pk'),
-        'actors': get_user_model().objects.filter(is_active=True).order_by('username'),
+        'actors': get_user_model().objects.filter(is_active=True).filter(
+            Q(fantasy_teams__isnull=False) | Q(is_superuser=True)).distinct().order_by('username'),
         'actions': display_actions(run.actions.select_related('actor', 'league').order_by('-pk')[:30]),
         'source_progress': source_progress(run),
         'wall_now': timezone.now()}

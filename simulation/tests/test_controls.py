@@ -81,6 +81,9 @@ class SimulationControlTests(TestCase):
         outsider = get_user_model().objects.create_user('unassigned')
         league = League.objects.create(name='Simulation league', commissioner=member, season=2026)
         Team.objects.create(league=league, owner=member, name='Team')
+        operator = get_user_model().objects.create_user('sim-operator', is_staff=True, is_superuser=True)
+        actors = self.client.get('/simulation/').context['actors']
+        self.assertEqual(set(actors), {member, operator})
         self.assertEqual(self.client.post('/simulation/view-as/', {'user_id': outsider.pk}).status_code, 404)
         response = self.client.post('/simulation/view-as/', {'user_id': member.pk})
         self.assertEqual(response.status_code, 302)
