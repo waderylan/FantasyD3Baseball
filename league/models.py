@@ -345,3 +345,50 @@ class ScheduledGame(models.Model):
 
     def __str__(self):
         return f"{self.away_team_name} @ {self.home_team_name} ({self.date})"
+
+
+class PlayerCareerSeason(models.Model):
+    """Source-published annual totals; never substitutes for dated game logs."""
+    player = models.ForeignKey(Player, on_delete=models.PROTECT, related_name='career_seasons')
+    season = models.PositiveSmallIntegerField()
+    source_player_id = models.CharField(max_length=150, blank=True)
+    publisher = models.CharField(max_length=20)
+    school_name = models.CharField(max_length=150, blank=True)
+    hitting = models.JSONField(default=dict, blank=True)
+    pitching = models.JSONField(default=dict, blank=True)
+    fielding = models.JSONField(default=dict, blank=True)
+    raw_data = models.JSONField(default=dict)
+    identity_evidence = models.JSONField(default=dict)
+    source_url = models.URLField(max_length=1000)
+    bio_source_url = models.URLField(max_length=1000)
+    source_sha256 = models.CharField(max_length=64)
+    bio_sha256 = models.CharField(max_length=64)
+    retrieved_at = models.DateTimeField()
+
+    class Meta:
+        ordering = ['-season', 'player_id']
+        constraints = [models.UniqueConstraint(fields=['player', 'season'], name='league_unique_career_season'),
+            models.CheckConstraint(condition=models.Q(season__gte=1900, season__lte=2200), name='league_career_season_range')]
+
+
+class PlayerCareerLink(models.Model):
+    """Audited evidence associates existing school/season IDs without replacing them."""
+    player = models.ForeignKey(Player, on_delete=models.PROTECT, related_name='career_links_from')
+    other_player = models.ForeignKey(Player, on_delete=models.PROTECT, related_name='career_links_to')
+    source_url = models.URLField(max_length=1000)
+    source_sha256 = models.CharField(max_length=64)
+    evidence = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['player', 'other_player'], name='league_unique_career_link'),
+            models.CheckConstraint(condition=models.Q(player__lt=models.F('other_player')), name='league_ordered_career_link')]
+
+    def clean(self):
+        if self.player_id and self.other_player_id:
+            if self.player_id >= self.other_player_id:
+                raise ValidationError('Career link IDs must be distinct and ordered.')
+            if self.player.real_team.sport != self.other_player.real_team.sport:
+                raise ValidationError('Career identities must have the same sport.')
+            if self.player.season == self.other_player.season:
+                raise ValidationError('A career cannot contain two roster identities for the same season.')

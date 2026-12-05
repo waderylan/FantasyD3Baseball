@@ -1,0 +1,128 @@
+"""Verified career identities and historical annual summaries.
+
+Published annual totals have no historical as-of date. Only completed business
+years are visible; current-season screens always use dated imported game logs.
+"""
+import re
+from decimal import Decimal
+
+from django.core.exceptions import PermissionDenied, ValidationError
+from django.db import transaction
+from django.db.models import Q
+
+from fantasy_baseball import clock
+from .models import Player, PlayerCareerLink, PlayerCareerSeason
+from .player_statistics import player_totals, totals_from_raw
+from .sources import SourceError, canonical_url, require_source_host, school_source_hosts
+
+
+def _related_ids(player_ids):
+    found, frontier = set(player_ids), set(player_ids)
+    while frontier:
+        links = PlayerCareerLink.objects.filter(Q(player_id__in=frontier) | Q(other_player_id__in=frontier))
+        related = {pk for pair in links.values_list('player_id', 'other_player_id') for pk in pair}
+        frontier = related - found
+        found.update(frontier)
+        if len(found) > 1000:
+            raise ValidationError('Career identity group exceeds the review limit.')
+    return found
+
+
+def _empty(player):
+    return {'season': player.season - 1, 'player': None, 'hitting': {}, 'pitching': {},
+            'school': None, 'school_name': '', 'source_url': '', 'summary_only': False}
+
+
+def _snapshot_row(snapshot):
+    sport = snapshot.player.real_team.sport
+    hitting = totals_from_raw(snapshot.hitting, 'hitting', sport=sport) if snapshot.hitting else {}
+    pitching = totals_from_raw(snapshot.pitching, 'pitching', sport=sport) if snapshot.pitching else {}
+    for kind, totals in (('hitting', hitting), ('pitching', pitching)):
+        raw = snapshot.hitting if kind == 'hitting' else snapshot.pitching
+        for metric, value in raw.get('published_rates', {}).items():
+            if metric in totals and totals[metric] is None and value is not None:
+                totals[metric] = Decimal(str(value))
+    return {'season': snapshot.season, 'player': None, 'hitting': hitting, 'pitching': pitching,
+            'school': snapshot.player.real_team if snapshot.school_name else None,
+            'school_name': snapshot.school_name, 'source_url': snapshot.source_url,
+            'summary_only': True, 'retrieved_at': snapshot.retrieved_at}
+
+
+def career_statistics(player):
+    """Return verified annual lines, newest first, without inventing season rosters."""
+    ids = _related_ids([player.pk])
+    people = list(Player.objects.filter(pk__in=ids, real_team__sport=player.real_team.sport,
+        season__lte=clock.current_year()).select_related('real_team').order_by('-season', 'pk'))
+    totals = player_totals(people)
+    rows = {}
+    for person in people:
+        line = totals[person.pk]
+        if not any(line[kind].get('games') for kind in ('hitting', 'pitching')):
+            continue
+        rows[person.season] = {'season': person.season, 'player': person,
+            'hitting': line['hitting'], 'pitching': line['pitching'], 'school': person.real_team,
+            'school_name': person.real_team.name, 'source_url': person.source_url, 'summary_only': False}
+    for snapshot in PlayerCareerSeason.objects.filter(player_id__in=ids,
+            player__real_team__sport=player.real_team.sport, season__lt=clock.current_year()).select_related(
+                'player__real_team').order_by('retrieved_at', 'pk'):
+        row = _snapshot_row(snapshot)
+        row['player'] = next((person for person in people if person.season == snapshot.season and
+            person.real_team_id == snapshot.player.real_team_id and person.source_id == snapshot.source_player_id), None)
+        rows[snapshot.season] = row
+    return [rows[year] for year in sorted(rows, reverse=True)]
+
+
+def previous_season_statistics(players):
+    """Map current IDs to source-proven previous-year stats, including summary-only rows."""
+    players = list(players)
+    output = {player.pk: _empty(player) for player in players}
+    # Batch snapshot reads for a draft page; most players need no identity graph
+    # traversal because their current biography publishes the historical table.
+    eligible = {player.pk: player for player in players if player.season - 1 < clock.current_year()}
+    snapshots = PlayerCareerSeason.objects.filter(player_id__in=eligible,
+        season__lt=clock.current_year()).select_related('player__real_team').order_by('retrieved_at', 'pk')
+    for snapshot in snapshots:
+        if snapshot.season == eligible[snapshot.player_id].season - 1:
+            output[snapshot.player_id] = _snapshot_row(snapshot)
+    linked = set(PlayerCareerLink.objects.filter(Q(player_id__in=eligible) | Q(other_player_id__in=eligible))
+        .values_list('player_id', flat=True)) | set(PlayerCareerLink.objects.filter(
+            Q(player_id__in=eligible) | Q(other_player_id__in=eligible)).values_list('other_player_id', flat=True))
+    for player in players:
+        if player.pk in eligible and player.pk in linked and not output[player.pk]['source_url']:
+            for row in career_statistics(player):
+                if row['season'] == player.season - 1:
+                    output[player.pk] = row
+                    break
+    return output
+
+
+@transaction.atomic
+def link_career_players(player, other_player, *, source_url, source_sha256, evidence, actor=None):
+    """Trusted CLI or meta commissioner assertion; names never establish identity."""
+    if actor is not None and not (actor.is_active and actor.is_staff and actor.is_superuser):
+        raise PermissionDenied('Only the meta commissioner may link source identities.')
+    if player.pk == other_player.pk or player.real_team.sport != other_player.real_team.sport:
+        raise ValidationError('Select two distinct source identities for the same sport.')
+    source_url = canonical_url(source_url)
+    hosts = school_source_hosts(player.source_url or player.real_team.roster_url) | school_source_hosts(
+        other_player.source_url or other_player.real_team.roster_url) | {'ncaa.org', 'www.ncaa.org', 'stats.ncaa.org'}
+    require_source_host(source_url, hosts)
+    if not re.fullmatch(r'[0-9a-f]{64}', source_sha256 or '') or not isinstance(evidence, str) or not 12 <= len(evidence.strip()) <= 4000:
+        raise ValidationError('Provide the captured official source checksum and an explicit identity explanation.')
+    # Lock the actual player rows; do not trust a caller's stale season/sport.
+    locked = list(Player.objects.select_for_update().filter(pk__in=[player.pk, other_player.pk])
+        .select_related('real_team').order_by('pk'))
+    if len(locked) != 2 or locked[0].real_team.sport != locked[1].real_team.sport:
+        raise ValidationError('Source identities are unavailable or have different sports.')
+    group = Player.objects.filter(pk__in=_related_ids([item.pk for item in locked])).values_list('season', flat=True)
+    years = list(group)
+    if len(years) != len(set(years)):
+        raise ValidationError('The linked career would contain two identities for the same season.')
+    link, created = PlayerCareerLink.objects.get_or_create(player=locked[0], other_player=locked[1],
+        defaults={'source_url': source_url, 'source_sha256': source_sha256, 'evidence': evidence.strip()})
+    if created:
+        from competition.models import SiteAudit
+        SiteAudit.objects.create(actor=actor, action='career_identity_link', reason=evidence.strip(),
+            after={'link_id': link.pk, 'player_id': locked[0].pk, 'other_player_id': locked[1].pk,
+                   'source_url': source_url, 'source_sha256': source_sha256})
+    return link
