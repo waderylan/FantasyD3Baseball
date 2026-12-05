@@ -154,13 +154,16 @@ def _candidates(sources, teams, annual_ids):
                 key = (sport, 'host', _host(row['athletics_url'])) if row.get('athletics_url') and not conflicts else (sport, 'name', normalize_name(label))
             group = groups.setdefault(key, {'sport': sport, 'status': status, 'team_id': team_id, 'labels': set(),
                                             'athletics_urls': set(), 'appearances': 0, 'school_ids': set(), 'evidence': []})
+            if status == 'ambiguous':
+                group['status'] = 'ambiguous'
             group['labels'].add(label)
             if row.get('athletics_url'):
                 group['athletics_urls'].add(row['athletics_url'])
             group['appearances'] += 1
             if source.get('team_id'):
                 group['school_ids'].add(source['team_id'])
-            group['evidence'].append({'source_url': source.get('source_url', ''), 'source_team_id': source.get('team_id'),
+            group['evidence'].append({'source_url': source.get('source_url', ''), 'source_sha256': source.get('sha256', ''),
+                                      'source_kind': source['kind'] if 'kind' in source else '', 'source_team_id': source.get('team_id'),
                                       'conference': source['conference'], 'label': label, **row})
     output = []
     for group in groups.values():
@@ -204,6 +207,26 @@ def discover_schedule_opponents(*, season, sport='all', conferences=None, team_i
             source = {'kind': 'conference', 'conference': conference.slug, 'sport': selected_sport,
                       'source_url': url, 'opponents': [], 'status': 'error'}
             try:
+                if conference.adapter == 'presto':
+                    from .presto_calendar import calendar_url as presto_url, parse_presto_calendar
+                    if not url:
+                        raise SourceError('No conference calendar source is configured.')
+                    url = presto_url(url, season)
+                    source['source_url'] = url
+                    body = cached_fetch(url, capture_dir=capture_dir, offline=offline, refresh=refresh)
+                    errors = []
+                    games = parse_presto_calendar(body, conference_slug=conference.slug, source_url=url,
+                        sport=selected_sport, start=dt.date(season, 1, 1), end=dt.date(season, 12, 31), errors=errors)
+                    source.update(status='partial' if errors else 'ok', parser_errors=errors, sha256=hashlib.sha256(body).hexdigest())
+                    for game in games:
+                        for side in ('away', 'home'):
+                            source['opponents'].append({'label': game[side + '_team_name'], 'athletics_url': '',
+                                'date_label': game['date'].isoformat(), 'box_score_url': game.get('box_score_url', ''),
+                                'source_event_id': game['source_event_id']})
+                    if not games:
+                        source.update(status='error', error='No calendar games found; coverage is unresolved.')
+                    sources.append(source)
+                    continue
                 if conference.adapter != 'sidearm' or not url:
                     raise SourceError('No supported conference calendar source is configured.')
                 start, end = dt.date(season, 1, 1), dt.date(season, 12, 31)

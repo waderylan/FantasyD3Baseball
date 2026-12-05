@@ -43,6 +43,11 @@ def parse_standings(content, *, source_url, season, sport):
 
 
 def standings_for_season(conference, *, season, sport, capture_dir=None, refresh=True):
+    if conference.adapter == 'presto':
+        if conference.slug != 'sunyac':
+            raise SourceError('No reviewed Presto membership source for this conference.')
+        from league.presto_calendar import sunyac_standings_for_season
+        return sunyac_standings_for_season(season=season, sport=sport, capture_dir=capture_dir, refresh=refresh)
     url = conference.website_url.rstrip('/') + '/standings.aspx?' + urllib.parse.urlencode({'path': sport})
     content = fetch_source(url, capture_dir=capture_dir, refresh=refresh)
     try:
@@ -148,6 +153,7 @@ def discover_conference(conference, *, season, sport, capture_dir=None, refresh=
                         include_profiles=False, include_profile_bios=False):
     from league.catalog_sources import ROSTER_POSITION_CORRECTIONS
     standings_url, members = standings_for_season(conference, season=season, sport=sport, capture_dir=capture_dir, refresh=refresh)
+    prefer_registry_metadata = prefer_registry_metadata or conference.adapter == 'presto'
     calendar_errors = []
     school_metadata = {}
     if prefer_registry_metadata:

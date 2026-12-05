@@ -1,0 +1,191 @@
+{
+  "season": 2026,
+  "conference": "sunyac",
+  "evidence": {
+    "baseball_standings": {
+      "url": "https://sunyacsports.com/sports/bsb/2025-26/standings",
+      "capture": "a37a08bf3d2e8079f5ade03d0933fea70c5cdfbf13421924942a18fca87823d5-23461e2fdf3d9243.source.json"
+    },
+    "softball_schedule": {
+      "url": "https://www.cortlandreddragons.com/sports/softball/schedule/2026",
+      "capture": "5baaa6f3772d4f9fbbb9ee55efc5e6da2fd8e74a35364db7e6784edd120e2f59-2283a03b524b33da.source.json"
+    },
+    "softball_standings_rejected": {
+      "url": "https://sunyacsports.com/sports/sball/2025-26/standings",
+      "capture": "83da438b4d94ce68b141872b20879a9d99beab6de93f6193139b6027a4946a44-0e848cdc2fedcfbc.source.json"
+    },
+    "softball_program": {
+      "url": "https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/cortlandreddragons.com/documents/2026/4/16/2026_program_vs._Morrisville_4-18.pdf",
+      "capture": "6a8157c2be4eae26c5ff5c792457470785fd7c29c5bd09423eea2905635aaa5a-dbb2dd946f20b85d.source.json"
+    },
+    "baseball_calendar": {
+      "url": "https://sunyacsports.com/sports/bsb/2025-26/schedule",
+      "capture": "a6765eac36b4d75c8bf28ab266b2478e3739062f82916a08dc214daa40e9a4db-5f69436518df71c1.source.json"
+    },
+    "softball_calendar": {
+      "url": "https://sunyacsports.com/sports/sball/2025-26/schedule",
+      "capture": "2620b2f0137c1650d385a3428a1cc52bdb485362b9b687af26ec1579869e55f2-be39031875f387a0.source.json"
+    }
+  },
+  "rosters": [
+    {
+      "name": "SUNY Cortland",
+      "abbreviation": "SUNCORT",
+      "host": "www.cortlandreddragons.com",
+      "sport": "baseball",
+      "url": "https://www.cortlandreddragons.com/sports/baseball/roster/2026",
+      "capture": "60edb3a8be18f2fede73f797cec56a036ea3c50f290904e182967be0a3c55d95-c74a15adbe63d8e2.source.json",
+      "players": 44
+    },
+    {
+      "name": "SUNY Cortland",
+      "abbreviation": "SUNCORT",
+      "host": "www.cortlandreddragons.com",
+      "sport": "softball",
+      "url": "https://www.cortlandreddragons.com/sports/softball/roster/2026",
+      "capture": "b4b574c8a478c1299144cd689679e832a4cd65d5f8999ee6bdaf49f5b1d49a7b-9b87f790fa53686f.source.json",
+      "players": 24
+    },
+    {
+      "name": "SUNY Oswego",
+      "abbreviation": "SUNOSW",
+      "host": "oswegolakers.com",
+      "sport": "baseball",
+      "url": "https://oswegolakers.com/sports/baseball/roster/2026",
+      "capture": "2493ec88d2d6c8284fd8387765c6024d10b85da7442b2b331c21aeef3580b1ec-ffda9741583166d5.source.json",
+      "players": 41
+    },
+    {
+      "name": "SUNY Oswego",
+      "abbreviation": "SUNOSW",
+      "host": "oswegolakers.com",
+      "sport": "softball",
+      "url": "https://oswegolakers.com/sports/softball/roster/2026",
+      "capture": "7f313f9ec8582109a60df70b09ff208cf61b0bc5db3980d0869a2d4049001be2-e2151ddbc9c31ae3.source.json",
+      "players": 25
+    },
+    {
+      "name": "SUNY New Paltz",
+      "abbreviation": "SUNNP",
+      "host": "nphawks.com",
+      "sport": "baseball",
+      "url": "https://nphawks.com/sports/baseball/roster/2026",
+      "capture": "1cba7bfc0e0bfbb08bbd546da03651cfb4c412ebeefcca925abb3608f3425dab-caeaf9b9f209b2f2.source.json",
+      "players": 38
+    },
+    {
+      "name": "SUNY New Paltz",
+      "abbreviation": "SUNNP",
+      "host": "nphawks.com",
+      "sport": "softball",
+      "url": "https://nphawks.com/sports/softball/roster/2026",
+      "capture": "e7c88d3de70ceda9509630fd82dceb62bae836c2356e96593f2774832d82e729-04c884970ef833a1.source.json",
+      "players": 21
+    },
+    {
+      "name": "SUNY Oneonta",
+      "abbreviation": "SUNONE",
+      "host": "oneontaathletics.com",
+      "sport": "baseball",
+      "url": "https://oneontaathletics.com/sports/baseball/roster/2026",
+      "capture": "f70bb27786f8d57cfef5d297967f5b85289555cae69000f0b49f2037be0168b0-b3307210959a5d3b.source.json",
+      "players": 44
+    },
+    {
+      "name": "SUNY Oneonta",
+      "abbreviation": "SUNONE",
+      "host": "oneontaathletics.com",
+      "sport": "softball",
+      "url": "https://oneontaathletics.com/sports/softball/roster/2026",
+      "capture": "61c2ee5a7717ac3a8d5a90593a1d879188cd1ca1a9c8b0fc573bb2db920d8d8e-e558a24512718a8c.source.json",
+      "players": 19
+    },
+    {
+      "name": "SUNY Fredonia",
+      "abbreviation": "SUNFRED",
+      "host": "fredoniabluedevils.com",
+      "sport": "baseball",
+      "url": "https://fredoniabluedevils.com/sports/baseball/roster/2026",
+      "capture": "b872196c57429ab378206fa3232f20bbdad1c06b6f14e0fa14105d2aefc85f73-98b6c7cf8d570bb3.source.json",
+      "players": 43
+    },
+    {
+      "name": "SUNY Fredonia",
+      "abbreviation": "SUNFRED",
+      "host": "fredoniabluedevils.com",
+      "sport": "softball",
+      "url": "https://fredoniabluedevils.com/sports/softball/roster/2026",
+      "capture": "d6757647bbbab605c4f632f88049c4218467bb9c6f232c95f5c0de3e880efaf9-84102557b924d755.source.json",
+      "players": 25
+    },
+    {
+      "name": "SUNY Plattsburgh",
+      "abbreviation": "SUNPLAT",
+      "host": "gocardinalsports.com",
+      "sport": "baseball",
+      "url": "https://gocardinalsports.com/sports/baseball/roster/2026",
+      "capture": "ef05b70134214acf345df5e7ecf64649de12e8a6fddc17b06069f6b17034588c-436fbb131420a26d.source.json",
+      "players": 46
+    },
+    {
+      "name": "SUNY Plattsburgh",
+      "abbreviation": "SUNPLAT",
+      "host": "gocardinalsports.com",
+      "sport": "softball",
+      "url": "https://gocardinalsports.com/sports/softball/roster/2026",
+      "capture": "a9644b10269b098d051d3deac63e722be3ff2d546964b22e8ede0ffd85b498c5-de7b19700c31f49e.source.json",
+      "players": 20
+    },
+    {
+      "name": "SUNY Canton",
+      "abbreviation": "SUNCANT",
+      "host": "rooathletics.com",
+      "sport": "baseball",
+      "url": "https://rooathletics.com/sports/baseball/roster/2026",
+      "capture": "d1dd0cee64ceddbda380a8dc52db37847ad4fb5e6c5bd86868d91cfe5a789988-786f54e09dfc4b9f.source.json",
+      "players": 34
+    },
+    {
+      "name": "SUNY Canton",
+      "abbreviation": "SUNCANT",
+      "host": "rooathletics.com",
+      "sport": "softball",
+      "url": "https://rooathletics.com/sports/softball/roster/2026",
+      "capture": "b76da93ed11030771f5bbc892c010410fb9ed7b4abbaca74d0e493adb2e6570c-83201931001aaa58.source.json",
+      "players": 16
+    },
+    {
+      "name": "Buffalo State University",
+      "abbreviation": "SUNBUFF",
+      "host": "buffalostateathletics.com",
+      "sport": "softball",
+      "url": "https://buffalostateathletics.com/sports/softball/roster/2026",
+      "capture": "18e5a7bd74ba0cfbbec8d607ccf2c64c219222aeb80f6e42667b2c47d6b9ba93-b8ef0661b1fc5160.source.json",
+      "players": 18
+    },
+    {
+      "name": "SUNY Morrisville",
+      "abbreviation": "SUNMOR",
+      "host": "morrisvillemustangs.com",
+      "sport": "softball",
+      "url": "https://morrisvillemustangs.com/sports/softball/roster/2026",
+      "capture": "57336245014b256f5b71f1f87016c43a9e97f14fa86bfda8eefaf697358891c1-1b2f76cca0af13ac.source.json",
+      "players": 16
+    },
+    {
+      "name": "SUNY Potsdam",
+      "abbreviation": "SUNPOTS",
+      "host": "potsdambears.com",
+      "sport": "softball",
+      "url": "https://potsdambears.com/sports/softball/roster/2026",
+      "capture": "20749dd76f2a81f9c8311b3e402bdc43455b639137a945f16ce1d2df1b5bf116-42ad479357479495.source.json",
+      "players": 17
+    }
+  ],
+  "notes": [
+    "Baseball membership comes from the seven actual 2026 standings rows.",
+    "Softball membership is the ten programs in the April 18 2026 official Cortland game program standings, cross checked against eighteen explicitly SUNYAC-marked Cortland schedule fixtures.",
+    "The current conference softball 2025-26 standings payload is rejected: twelve zero-record rows contain future 2026-27 entrants.",
+    "Roster replay does not establish complete season statistics or schedule ingestion."
+  ]
+}

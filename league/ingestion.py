@@ -82,6 +82,15 @@ def selected_conferences(slugs):
 
 
 def discover_games(conference, *, sport, start, end, capture_dir=None, refresh=False, source_errors=None):
+    if conference.adapter == 'presto':
+        from league.presto_calendar import calendar_url, parse_presto_calendar
+        configured = conference.softball_calendar_url if sport == 'softball' else conference.calendar_url
+        if not configured:
+            raise SourceError(f'No {sport} calendar source configured for {conference}.')
+        url = calendar_url(configured, start.year)
+        content = fetch_source(url, capture_dir=capture_dir, refresh=refresh)
+        return parse_presto_calendar(content, conference_slug=conference.slug, source_url=url,
+                                     sport=sport, start=start, end=end, errors=source_errors)
     if conference.adapter != 'sidearm':
         raise SourceError(f'Unsupported source adapter {conference.adapter!r}.')
     calendar_url = conference.softball_calendar_url if sport == 'softball' else conference.calendar_url
