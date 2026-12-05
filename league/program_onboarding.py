@@ -94,7 +94,8 @@ def _snapshot(team):
 
 
 def build_program_plan(*, season, sport, conferences):
-    from league.catalog_sources import CONFERENCES, conference_defaults, conference_teams, school_aliases
+    from league.catalog_sources import (CONFERENCES, conference_defaults, conference_teams, school_aliases,
+                                        conference_membership_source)
     if season != 2026 or sport not in {'baseball', 'softball', 'all'} or not conferences:
         raise SourceError('Explicit verified 2026 conference and sport scope is required.')
     slugs = list(CONFERENCES) if list(conferences) == ['all'] else list(conferences)
@@ -112,7 +113,7 @@ def build_program_plan(*, season, sport, conferences):
                 proof = {'conference': slug, 'season': season, 'sport': game_sport, 'name': name,
                     'abbreviation': abbreviation, 'athletics_url': 'https://' + host,
                     'aliases': school_aliases(name, abbreviation),
-                    'standings_url': f'{conf.website_url}/standings.aspx?path={game_sport}'}
+                    'standings_url': conference_membership_source(slug, game_sport, season)}
                 proof['registry_sha256'] = hashlib.sha256(json.dumps(proof, sort_keys=True).encode()).hexdigest()
                 try:
                     rows = identity_candidates(name=name, abbreviation=abbreviation, sport=game_sport,

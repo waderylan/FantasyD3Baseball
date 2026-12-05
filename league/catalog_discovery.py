@@ -277,6 +277,9 @@ def apply_discovery(conference, report, *, capture_dir=None, allow_removals=Fals
                                                                    defaults={'conference': conference, 'sport': report['sport'], 'source_url': report['standings_url']})
         if membership.conference_id != conference.pk or membership.sport != report['sport']:
             raise SourceError(f'{team} already has conflicting season membership.')
+        if membership.source_url != report['standings_url']:
+            membership.source_url = report['standings_url']
+            membership.save(update_fields=['source_url'])
         players = member['roster'].get('records')
         if not players:
             raise SourceError('Discovery has no validated roster records. Run discovery again before applying it.')

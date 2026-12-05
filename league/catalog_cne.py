@@ -24,6 +24,10 @@ CNE_CONFERENCES = {
     'cne': {
         'name': 'Conference of New England',
         'website_url': 'https://cnesports.org',
+        'membership_sources': {
+            ('baseball', 2026): 'https://cnesports.org/standings.aspx?path=baseball&standings=308',
+            ('softball', 2026): 'https://cnesports.org/standings.aspx?path=softball&standings=309',
+        },
         'teams': _BASEBALL,
         'softball_teams': [*_BASEBALL, ('University of New England', 'CNEUNE', 'athletics.une.edu')],
     },

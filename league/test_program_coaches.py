@@ -54,6 +54,9 @@ class ProgramCoachingSlotsTests(TestCase):
             self.assertEqual(len(ids), 265)
             self.assertEqual(Coach.objects.filter(kind='program', real_team__sport='baseball').count(), 131)
             self.assertEqual(Coach.objects.filter(kind='program', real_team__sport='softball').count(), 134)
+            from .catalog_sunyac import SUNYAC_PROGRAM_URL
+            self.assertEqual(set(ConferenceMembership.objects.filter(conference__slug='sunyac', sport='softball').values_list('source_url', flat=True)),
+                             {SUNYAC_PROGRAM_URL})
             call_command('setup_catalog', season=2026, sport='all', stdout=io.StringIO())
             call_command('sync_program_coaches', season=2026, sport='all', stdout=io.StringIO())
         self.assertEqual(set(Coach.objects.filter(kind='program').values_list('pk', flat=True)), ids)

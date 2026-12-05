@@ -4,7 +4,7 @@ from unittest.mock import patch
 from django.test import TestCase
 
 from .catalog_discovery import apply_discovery, discover_conference
-from .models import Conference, RealTeam
+from .models import Conference, ConferenceMembership, RealTeam
 from .sources import canonical_url
 
 
@@ -18,6 +18,8 @@ class DiscoveryMediaTests(TestCase):
             'class_year': 'SO', 'season': 2026, 'source_id': '42',
             'source_url': 'https://athletics.example/sports/baseball/roster/alex-test/42', 'photo_url': ''}]}
         member = {'label': team.name, 'schedule_url': 'https://conference.example/schedule/1', 'logo_url': ''}
+        membership = ConferenceMembership.objects.create(team=team, conference=conference, season=2026,
+            sport='baseball', source_url='https://conference.example/standings')
         logo = 'https://conference.example/images/Example Primary (1).png'
         game = {'away_team_name': team.name, 'away_source': {'athletics_url': 'https://athletics.example/', 'logo_url': logo, 'aliases': []},
                 'home_team_name': 'Other College', 'home_source': {'aliases': []}}
@@ -31,6 +33,8 @@ class DiscoveryMediaTests(TestCase):
         team.refresh_from_db()
         self.assertEqual(team.logo_url, report['members'][0]['logo_url'])
         self.assertEqual(team.players.get().source_id, '42')
+        membership.refresh_from_db()
+        self.assertEqual(membership.source_url, 'https://conference.example/2026/baseball')
 
     def test_path_encoding_keeps_existing_escapes_and_game_identifiers(self):
         url = 'https://example.edu/Logo Primary%20(1).png?id=a%2Fb%2Bc&game=2'
