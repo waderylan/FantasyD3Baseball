@@ -90,6 +90,10 @@ class ResearchForm(forms.Form):
         params.setdefault('min_ab', '10')
         params.setdefault('min_ip', '3')
         params.setdefault('min_games', '1')
+        inactive = (('min_ops', 'min_slg') if params.get('kind') == 'pitching' else
+                    ('max_whip', 'min_k_bb', 'max_era') if params.get('kind') == 'hitting' else ())
+        for key in inactive:
+            params.pop(key, None)
         if 'columns' not in params:
             defaults = DEFAULT_COLUMNS.get(params.get('kind'), DEFAULT_COLUMNS['hitting'])
             if hasattr(params, 'setlist'):
@@ -172,8 +176,9 @@ def qualified(stats, data):
         from league.sources import parse_outs
         if stats['outs'] < parse_outs(str(data.get('min_ip') or '0')):
             return False
-    for form_key, metric, lower in [('max_whip', 'whip', False), ('min_k_bb', 'k_bb', True),
-            ('max_era', 'era', False), ('min_ops', 'ops', True), ('min_slg', 'slugging', True)]:
+    thresholds = [('min_ops', 'ops', True), ('min_slg', 'slugging', True)] if kind == 'hitting' else [
+        ('max_whip', 'whip', False), ('min_k_bb', 'k_bb', True), ('max_era', 'era', False)]
+    for form_key, metric, lower in thresholds:
         threshold = data.get(form_key)
         if threshold is None:
             continue

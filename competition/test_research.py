@@ -220,3 +220,19 @@ class ResearchTests(TestCase):
                 self.assertEqual(region.get('role'), 'region', path)
                 self.assertEqual(region.get('tabindex'), '0', path)
                 self.assertTrue(region.get('aria-label') or region.get('aria-labelledby'), path)
+
+    def test_changing_a_saved_search_kind_clears_only_inactive_thresholds(self):
+        from .stat_feed import canonical_filters
+        filters, _ = canonical_filters(self.params(min_slg='0.5', min_ops='0.8'))
+        changed = {**filters, 'kind': 'pitching', 'metric': 'era', 'max_whip': '1.2'}
+        changed.pop('columns', None)
+        canonical, form = canonical_filters(changed)
+        self.assertNotIn('min_slg', canonical)
+        self.assertNotIn('min_ops', canonical)
+        self.assertEqual(canonical['max_whip'], '1.2')
+        self.assertTrue(research.qualified({'games': 3, 'outs': 12, 'whip': Decimal('1')}, form.cleaned_data))
+        unchanged, _ = canonical_filters(canonical)
+        self.assertEqual(unchanged['max_whip'], '1.2')
+        response = self.client.get('/stats/', self.params(max_whip='1.2'))
+        self.assertEqual(response.status_code, 200)
+        self.assertNotContains(response, 'id="id_max_whip"')

@@ -82,6 +82,8 @@
       const metric = select.form.querySelector('[name=metric]');
       if (metric) metric.remove();
       select.form.querySelectorAll('[name=columns]').forEach(input => input.remove());
+      const inactive = select.value === 'pitching' ? ['min_ops', 'min_slg'] : ['max_whip', 'min_k_bb', 'max_era'];
+      inactive.forEach(name => select.form.querySelectorAll(`[name=${name}]`).forEach(input => input.remove()));
       select.form.requestSubmit();
     });
   });

@@ -13,9 +13,10 @@
     <div>{{ form.mode.label_tag }}{{ form.mode }}</div><div>{{ form.order.label_tag }}{{ form.order }}</div>
     <div>{{ form.start.label_tag }}{{ form.start }}</div><div>{{ form.end.label_tag }}{{ form.end }}</div>
     <div>{{ form.min_ab.label_tag }}{{ form.min_ab }}</div><div>{{ form.min_ip.label_tag }}{{ form.min_ip }}</div>
-    <div>{{ form.min_games.label_tag }}{{ form.min_games }}</div><div>{{ form.max_whip.label_tag }}{{ form.max_whip }}</div>
+    <div>{{ form.min_games.label_tag }}{{ form.min_games }}</div>
+    {% if form.kind.value == 'pitching' %}<div>{{ form.max_whip.label_tag }}{{ form.max_whip }}</div>
     <div>{{ form.min_k_bb.label_tag }}{{ form.min_k_bb }}</div><div>{{ form.max_era.label_tag }}{{ form.max_era }}</div>
-    <div>{{ form.min_ops.label_tag }}{{ form.min_ops }}</div><div>{{ form.min_slg.label_tag }}{{ form.min_slg }}</div>
+    {% else %}<div>{{ form.min_ops.label_tag }}{{ form.min_ops }}</div><div>{{ form.min_slg.label_tag }}{{ form.min_slg }}</div>{% endif %}
   </div>
 </details>
 <details class="research-columns"{% if form.columns.errors %} open{% endif %}><summary>Columns</summary><div class="research-column-options">{{ form.columns }}</div>{{ form.columns.errors }}</details>
