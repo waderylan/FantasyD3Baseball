@@ -1,0 +1,1 @@
+{% if status == 'new' %}Setup{% elif status == 'bootstrap' %}Preparing leagues{% elif status == 'partial' %}Source review{% elif status == 'failed' %}Needs attention{% else %}{{ status|capfirst }}{% endif %}

@@ -19,6 +19,7 @@ from zoneinfo import ZoneInfo
 
 from competition.models import League, Team
 from league.models import HittingGameLog, PitchingGameLog, Player, RealGame, ScheduledGame
+from league.catalog_sources import CONFERENCES
 from .forms import AdvanceForm, SetupForm, ViewAsForm
 from .isolation import current_run, require_simulation_instance
 from .models import Day, Run
@@ -100,6 +101,8 @@ def context(run, *, setup_form=None):
             'games': RealGame.objects.filter(date__year=run.season).count(),
             'hitting': HittingGameLog.objects.filter(game__date__year=run.season).count(),
             'pitching': PitchingGameLog.objects.filter(game__date__year=run.season).count()},
+        'display_conferences': [CONFERENCES.get(slug, {}).get('name', slug)
+            for slug in run.config.get('conferences', [])],
         'has_source_gaps': run.source_summary.get('status') == 'partial' or run.days.filter(
             source_summary__status='partial').exists(),
         'days_paginator': days,

@@ -1,0 +1,14 @@
+{% extends 'admin/base.html' %}{% load static %}
+{% block title %}{{ title }} | Fantasy D3 administration{% endblock %}
+{% block dark-mode-vars %}<link rel="stylesheet" href="{% static 'competition/theme.css' %}"><script src="{% static 'competition/theme.js' %}" defer></script>{% endblock %}
+{% block responsive %}{{ block.super }}<link rel="stylesheet" href="{% static 'competition/admin-theme.css' %}">{% endblock %}
+{% block branding %}<div id="site-name"><a href="{% url 'admin:index' %}">Fantasy D3 <span class="admin-area-name">Administration</span></a></div>{% endblock %}
+{% block welcome-msg %}<strong>{{ user.get_username }}</strong>{% endblock %}
+{% block userlinks %}
+  <a href="{% url 'competition:site_console' %}">League administration</a>
+  <a href="{% url 'competition:leagues' %}">Back to site</a>
+  {% if user.has_usable_password %}<a href="{% url 'admin:password_change' %}">Change password</a>{% endif %}
+  <form id="logout-form" method="post" action="{% url 'admin:logout' %}">{% csrf_token %}<button type="submit">Log out</button></form>
+  <button type="button" class="admin-theme-toggle" data-theme-toggle>Dark mode</button>
+{% endblock %}
+{% block nav-global %}{% if user.is_anonymous %}<button type="button" class="admin-theme-toggle" data-theme-toggle>Dark mode</button>{% endif %}{% endblock %}

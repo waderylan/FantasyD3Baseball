@@ -1,0 +1,88 @@
+/* Native Django administration uses the site's shared palette and typography. */
+:root,
+html[data-theme="light"],
+html[data-theme="dark"] {
+  --primary: var(--primary-bg);
+  --secondary: var(--primary-bg);
+  --accent: var(--text);
+  --body-fg: var(--text);
+  --body-bg: var(--bg);
+  --body-quiet-color: var(--muted);
+  --body-medium-color: var(--muted);
+  --body-loud-color: var(--text);
+  --header-color: var(--header-text);
+  --header-branding-color: var(--header-text);
+  --header-link-color: var(--header-text);
+  --breadcrumbs-fg: var(--muted);
+  --breadcrumbs-link-fg: var(--blue);
+  --breadcrumbs-bg: var(--surface);
+  --link-fg: var(--blue);
+  --link-hover-color: var(--text);
+  --link-selected-fg: var(--text);
+  --hairline-color: var(--border);
+  --border-color: var(--border);
+  --error-fg: var(--danger, var(--text));
+  --message-success-bg: var(--surface-muted);
+  --message-warning-bg: var(--surface-muted);
+  --message-error-bg: var(--surface-muted);
+  --darkened-bg: var(--surface-muted);
+  --selected-bg: var(--surface-muted);
+  --selected-row: var(--surface-muted);
+  --close-button-bg: var(--primary-bg);
+  --close-button-hover-bg: var(--primary-hover);
+  --button-bg: var(--primary-bg);
+  --button-fg: var(--primary-text);
+  --button-hover-bg: var(--primary-hover);
+  --default-button-bg: var(--button-bg);
+  --default-button-hover-bg: var(--button-hover-bg);
+  --delete-button-bg: var(--primary-bg);
+  --delete-button-hover-bg: var(--primary-hover);
+  --font-family-primary: var(--font-sans);
+}
+
+body { font-family: var(--font-sans); font-size: var(--text-base); line-height: 1.5; }
+#header { gap: var(--space-4); padding: var(--space-4) var(--space-6); }
+#site-name { font-family: var(--font-sans); font-weight: 750; font-size: var(--text-lg); }
+#site-name a { display: inline-flex; flex-wrap: wrap; gap: var(--space-3); align-items: baseline; }
+.admin-area-name { font-size: var(--text-sm); font-weight: 400; }
+#user-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-3); font-size: var(--text-sm); letter-spacing: normal; text-transform: none; }
+#user-tools a, #user-tools button, #logout-form button { min-height: var(--control-height); display: inline-flex; align-items: center; padding: var(--space-2); font: inherit; }
+#header .admin-theme-toggle { border: 1px solid currentColor; border-radius: var(--radius); background: transparent; color: var(--header-link-color); }
+#header a:focus-visible, #header button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+div.breadcrumbs { padding: var(--space-3) var(--space-6); font-size: var(--text-sm); }
+#content { padding: var(--space-6); min-width: 0; }
+#content h1 { font-size: var(--text-title); line-height: 1.2; font-weight: 750; }
+#content h2, .module h2, .module caption { font-size: var(--text-base); letter-spacing: normal; text-transform: none; }
+.module { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.module h2, .module caption, .inline-group h2 { background: var(--surface-muted); color: var(--text); }
+.module caption a, .module caption a:link, .module caption a:visited { color: var(--text); }
+.module table { margin: 0; }
+tbody tr { background: var(--surface); }
+thead th, .row1, .row2, #changelist .paginator, .submit-row { background: var(--surface); }
+th, td { font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+th a, th a:link, th a:visited { color: var(--blue); }
+#content input:not([type="checkbox"]):not([type="radio"]), #content select, #content button, #content textarea { min-height: var(--control-height); font: inherit; border-radius: var(--radius); }
+#content input[type="checkbox"], #content input[type="radio"] { accent-color: var(--button-bg); }
+input, textarea, select, .form-row { color: var(--text); }
+input, textarea, select { background: var(--surface); border-color: var(--border); }
+.object-tools a, .object-tools a:link, .object-tools a:visited { min-height: var(--control-height); display: inline-flex; align-items: center; border-radius: var(--radius); background-color: var(--button-bg); color: var(--button-fg); font-family: var(--font-sans); letter-spacing: normal; text-transform: none; }
+.object-tools a:hover { background-color: var(--button-hover-bg); }
+#changelist-filter h2 { padding: var(--space-3); }
+#changelist-filter { background: var(--surface); border-inline-start: 1px solid var(--border); }
+#changelist-filter li.selected a { color: var(--text); }
+.help, p.help, form p.help, div.help, .quiet { color: var(--muted); }
+#nav-sidebar { background: var(--surface); border-color: var(--border); }
+#nav-sidebar .current-model { background: var(--surface-muted); }
+.toggle-nav-sidebar { background: var(--surface); color: var(--blue); border-color: var(--border); }
+.login #container { min-width: 0; width: min(100% - var(--space-8), 30rem); border: 1px solid var(--border); border-radius: var(--radius-lg); }
+.login #content { padding: var(--space-6); }
+.login #header { padding: var(--space-5) var(--space-6); }
+.login #login-form .submit-row { padding: var(--space-3) 0 0; text-align: left; }
+
+@media (max-width: 767px) {
+  #header { align-items: flex-start; padding: var(--space-4); }
+  #user-tools { justify-content: flex-start; gap: var(--space-1) var(--space-2); }
+  #content { padding: var(--space-4); }
+  div.breadcrumbs { padding: var(--space-3) var(--space-4); }
+  #changelist .actions select { max-width: 100%; }
+}
