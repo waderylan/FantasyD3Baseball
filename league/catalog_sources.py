@@ -112,6 +112,7 @@ SOURCE_HOST_ALIASES = {
     'stkatesathletics.com': ['St. Catherine', "St. Kate's", "St. Catherine's U"],
     'uwwsports.com': ['Wis.-Whitewater', 'UW-Whitewater', 'University of Wisconsin Whitewater'],
     'tcnjathletics.com': ['TCNJ', 'The College of New Jersey'],
+    'owlsathletics.com': ['MUW', 'Mississippi University for Women'],
     'uwoshkoshtitans.com': ['Wis.-Oshkosh', 'UW-Oshkosh'],
 }
 
