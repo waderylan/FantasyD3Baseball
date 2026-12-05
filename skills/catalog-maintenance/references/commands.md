@@ -15,6 +15,13 @@ uv run python manage.py backtest_sources --report .local/catalog-run/source-repl
 uv run python manage.py discover_programs --sport baseball --output .local/catalog-run/discovery-baseball.json --capture-dir .local/catalog-run/captures
 ```
 
+- Discover additional opponents through existing annual programs. Reports retain unsupported or unavailable school schedules and quarantined conference records. Candidates require official division/membership/roster checks before catalog setup:
+
+```powershell
+uv run python manage.py discover_schedule_opponents --season 2026 --sport all --workers 4 --capture-dir .local/catalog-run/schedules --report .local/catalog-run/opponents.json
+uv run python manage.py discover_schedule_opponents --season 2026 --sport all --workers 4 --offline --capture-dir .local/catalog-run/schedules --report .local/catalog-run/opponents-replay.json
+```
+
 - For a published future season, discover official conference membership and validate each roster source before applying. The following 2027 example must fail without writes when official 2027 sources are still unpublished. Read the preview report's member statuses, roster URLs, player/photo counts, failures, and `removed_team_ids` before applying:
 
 ```powershell

@@ -66,7 +66,7 @@ Weekly lineups lock at Monday midnight in `America/New_York`. Roster changes aft
 
 ## Conference catalog
 
-The verified 2026 registry includes **11 conferences, 105 baseball programs, and 105 softball programs**:
+The verified 2026 registry includes **14 conferences, 131 baseball programs, and 134 softball programs**:
 
 | Conference | Slug | Baseball | Softball |
 | --- | --- | ---: | ---: |
@@ -81,11 +81,18 @@ The verified 2026 registry includes **11 conferences, 105 baseball programs, and
 | NJAC | `njac` | 10 | 10 |
 | Little East | `littleeast` | 9 | 9 |
 | Southern California Intercollegiate Athletic Conference (SCIAC) | `sciac` | 9 | 8 |
-| **Total** | | **105** | **105** |
+| Conference of New England | `cne` | 10 | 11 |
+| Northwest Conference | `northwest` | 9 | 8 |
+| State University of New York Athletic Conference (SUNYAC) | `sunyac` | 7 | 10 |
+| **Total** | | **131** | **134** |
 
 Official standings establish membership separately for each sport. Directory discovery does not establish eligibility. The public coverage page reports what is actually imported, including pending positions; it does not claim every source is complete.
 
 SCIAC's 2026 baseball membership includes Caltech; its softball membership does not. Future members are not assigned 2026 membership.
+
+Explore lists verified annual programs and connects conferences, school rosters, player profiles, schedules, and imported box scores. League overview and standings show each fantasy team's credited regular-season batting, pitching, coaching, and fantasy-point totals.
+
+Use `discover_schedule_opponents` to crawl existing programs' official schedules and report potential additions. Candidates require separate division, membership, and roster verification before import. [Schedule discovery and expansion](docs/SCHEDULE_EXPANSION_2026.md) records the source evidence and repeatable commands for CNE, Northwest, and SUNYAC.
 
 ## Catalog maintenance
 

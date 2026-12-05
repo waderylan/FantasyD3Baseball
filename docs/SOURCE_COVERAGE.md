@@ -1,16 +1,23 @@
 # Source coverage and validation
 
-- Checked December 4, 2026, against captured official 2026 conference and school sources. Baseball and softball have separate season memberships, rosters, and statistics.
+- Checked December 5, 2026, against captured official 2026 conference and school sources. Baseball and softball have separate season memberships, rosters, and statistics.
 
 ## Membership and player identities
 
-- Eleven configured conferences provide twenty-two sport-specific feeds: Liberty, NESCAC, Centennial, NEWMAC, ODAC, WIAC, CCIW, Empire 8, NJAC, Little East, and SCIAC.
-- The catalog contains 210 verified annual memberships: 105 baseball and 105 softball programs.
-- Published roster sources provide 6,336 identities across 208 available programs. Verified played-athlete statistics add 46 season identities: 43 from the ten-conference audit and three from SCIAC softball discovery. The combined source evidence covers 6,382 identities. The migrated local catalog also preserves one sourced historical Liberty player absent from the current roster, for 6,383 real player records.
+- Fourteen configured conferences provide twenty-eight sport-specific schedule sources: Liberty, NESCAC, Centennial, NEWMAC, ODAC, WIAC, CCIW, Empire 8, NJAC, Little East, SCIAC, CNE, Northwest, and SUNYAC. Twenty-six sources use Sidearm; SUNYAC uses two Presto conference schedules.
+- The catalog contains 265 verified annual memberships: 131 baseball and 134 softball programs.
+- Published roster sources provide 8,059 identities across 263 available programs. Verified played-athlete statistics add 46 season identities: 43 from the ten-conference audit and three from SCIAC softball discovery. The combined source evidence covers 8,105 identities. The migrated local catalog also preserves one sourced historical Liberty player absent from the current roster, for 8,106 real player records.
 - Fifty-two players retain `UNK` positions and remain ineligible for drafting. A season identity can support historical game matching without an invented position.
 - NJCU baseball and softball roster sources remain unavailable and are blocked rather than replaced with another school. The ten-conference supplement audit parsed 189 of its 193 program sources; the two Sage and two NJCU statistics routes remain blocked. Its coverage does not include SCIAC supplement discovery.
 - Ninety-three statistics rows across 21 programs lack verified biography links. Those rows are not proof of 93 distinct missing athletes and are not guessed into the catalog.
 - [Roster source evidence](../league/source_fixtures/roster_audit2026/manifest.json) records official membership/roster URLs, capture digests, biography recovery, and unavailable sources. Athlete images use available source URLs with initials as a fallback.
+
+## Schedule-based expansion
+
+- CNE, Northwest, and SUNYAC add 55 annual programs and 1,723 primary roster identities: 1,087 baseball and 636 softball players. All 55 requested-season rosters were fetched, parsed, and replayed from captured official sources.
+- Their complete conference calendars provide 1,704 schedule contexts: CNE 675, Northwest 483, and SUNYAC 546. Published cancellations, postponements, upcoming games, and in-progress games retain those statuses. These counts describe schedule records, not completed box-score imports.
+- SUNYAC softball membership comes from an official 2026 Cortland program, independently checked against its conference-marked 2026 schedule. The conference's current softball standings page mixes future entrants and is rejected as membership evidence.
+- [Schedule discovery and expansion](SCHEDULE_EXPANSION_2026.md) records the opponent crawl, per-sport membership counts, validated roster/source formats, local import checks, and remaining source gaps. [Northwest evidence](NORTHWEST_2026.md) lists its separate rosters, school schedules, redirects, and position correction.
 
 ## SCIAC source validation
 
