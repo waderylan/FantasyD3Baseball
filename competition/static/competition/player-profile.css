@@ -1,0 +1,30 @@
+.college-profile { min-width: 0; padding-block: var(--space-6) var(--space-12); }
+.profile-back { margin-bottom: var(--space-6); }
+.profile-heading { display: flex; align-items: center; gap: var(--space-5); margin-bottom: var(--space-5); }
+.profile-portrait { width: 112px; height: 136px; flex-basis: 112px; border-radius: var(--radius); }
+.profile-portrait .identity__initials { font-size: var(--text-xl); }
+.profile-heading h1 { margin-bottom: var(--space-2); }
+.profile-heading p { margin-block: var(--space-2) 0; color: var(--muted); }
+.profile-heading-copy { min-width: 0; }
+.profile-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--space-5); margin-block: var(--space-6); padding-block: var(--space-5); border-block: 1px solid var(--border); }
+.profile-facts div { min-width: 0; }
+.profile-facts dt { color: var(--muted); font-size: var(--text-sm); margin-bottom: var(--space-1); }
+.profile-facts dd { margin: 0; overflow-wrap: anywhere; }
+.profile-bio { max-width: 78ch; overflow-wrap: anywhere; }
+.profile-bio p { white-space: pre-line; }
+.profile-source { margin-top: var(--space-3); font-size: var(--text-sm); }
+.profile-stats { margin-top: var(--space-8); }
+.profile-stats h2 { margin-bottom: var(--space-2); }
+.profile-stats h3 { margin-block: var(--space-6) var(--space-3); }
+.profile-stats td, .profile-stats th { white-space: nowrap; }
+.profile-stats tbody th { color: var(--text); background: var(--surface); font-weight: 500; }
+.profile-game-subtitle { display: block; color: var(--muted); font-size: var(--text-xs); }
+.profile-empty { padding-block: var(--space-4); color: var(--muted); }
+.profile-pagination { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-top: var(--space-3); font-size: var(--text-sm); }
+.profile-pagination a { display: inline-flex; align-items: center; min-height: var(--control-height); }
+@media (max-width: 600px) {
+  .profile-portrait { width: 80px; height: 104px; flex-basis: 80px; }
+  .profile-heading { align-items: flex-start; gap: var(--space-3); }
+  .profile-heading h1 { font-size: var(--text-xl); }
+  .profile-facts { grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+}

@@ -2,8 +2,10 @@
 from django import forms
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
-from django.db.models import Exists, F, OuterRef, Q, Subquery
-from django.shortcuts import redirect, render
+from decimal import Decimal
+
+from django.db.models import Count, Exists, F, IntegerField, OuterRef, Q, Subquery, Sum
+from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_safe
 
@@ -28,6 +30,11 @@ class PlayerCatalogForm(forms.Form):
                                          required=False, empty_label='All conferences')
     school = forms.ModelChoiceField(queryset=RealTeam.objects.none(), required=False, empty_label='All schools')
     position = forms.ChoiceField(required=False, choices=[('', 'All positions'), *POSITION_CHOICES])
+    hometown = forms.CharField(label='Hometown', max_length=100, required=False)
+    min_height = forms.DecimalField(label='Minimum height (in)', min_value=36, max_value=100, decimal_places=2, max_digits=5, required=False)
+    max_height = forms.DecimalField(label='Maximum height (in)', min_value=36, max_value=100, decimal_places=2, max_digits=5, required=False)
+    min_weight = forms.DecimalField(label='Minimum weight (lb)', min_value=40, max_value=600, decimal_places=2, max_digits=6, required=False)
+    max_weight = forms.DecimalField(label='Maximum weight (lb)', min_value=40, max_value=600, decimal_places=2, max_digits=6, required=False)
 
     def __init__(self, data):
         super().__init__(data)
@@ -43,6 +50,14 @@ class PlayerCatalogForm(forms.Form):
             memberships = memberships.filter(conference__slug=conference)
         self.fields['school'].queryset = RealTeam.objects.filter(
             pk__in=memberships.values('team_id')).order_by('name', 'sport')
+
+    def clean(self):
+        data = super().clean()
+        for measure in ('height', 'weight'):
+            lower, upper = data.get(f'min_{measure}'), data.get(f'max_{measure}')
+            if lower is not None and upper is not None and lower > upper:
+                self.add_error(f'max_{measure}', 'Maximum must be at least the minimum.')
+        return data
 
 
 @never_cache
@@ -61,15 +76,68 @@ def player_catalog(request):
         if data['conference']:
             memberships = memberships.filter(conference=data['conference'])
         scope = memberships.filter(team_id=OuterRef('real_team_id'))
-        players = Player.objects.filter(season=data['season']).filter(Exists(scope)).select_related('real_team').annotate(
+        players = Player.objects.filter(season=data['season']).filter(Exists(scope)).select_related('real_team', 'profile').annotate(
             catalog_conference=Subquery(scope.values('conference__name')[:1]))
         if data['school']:
             players = players.filter(real_team=data['school'])
         if data['position']:
             players = players.filter(position=data['position'])
+        if data['hometown']:
+            players = players.filter(profile__hometown__icontains=data['hometown'])
+        for key, lookup in (('min_height', 'height_inches__gte'), ('max_height', 'height_inches__lte'),
+                            ('min_weight', 'weight_lbs__gte'), ('max_weight', 'weight_lbs__lte')):
+            if data[key] is not None:
+                players = players.filter(**{f'profile__{lookup}': data[key]})
         for word in data['q'].split():
             players = players.filter(Q(first_name__icontains=word) | Q(last_name__icontains=word))
     page = Paginator(players.order_by('last_name', 'first_name', 'real_team__name', 'pk'), 40).get_page(params.get('page'))
     params.pop('page', None)
     return render(request, 'competition/player_catalog.html',
         {'form': form, 'page': page, 'query': params.urlencode()}, status=200 if form.is_valid() else 400)
+
+
+def _height_display(value):
+    if value is None:
+        return ''
+    feet = int(value // 12)
+    inches = format(value % 12, 'f').rstrip('0').rstrip('.') if value % 12 else '0'
+    return f'{feet}\u2032 {inches}\u2033'
+
+
+def _totals(logs, fields):
+    return logs.aggregate(games=Count('pk'), **{field: Sum(field, default=0, output_field=IntegerField()) for field in fields})
+
+
+@never_cache
+@login_required
+@require_safe
+def player_profile(request, player_id):
+    if getattr(request, 'demo_mode', False):
+        return redirect('competition:players', league_id=request.demo_league_id)
+    memberships = roster_memberships(OuterRef('season')).filter(team_id=OuterRef('real_team_id'))
+    player = get_object_or_404(
+        Player.objects.filter(Exists(memberships)).select_related('real_team', 'profile').annotate(
+            catalog_conference=Subquery(memberships.values('conference__name')[:1])), pk=player_id)
+    profile = getattr(player, 'profile', None)
+    # Shared school game logs only. League-specific corrections and ownership stay inside that league.
+    game_scope = Q(game__home_team=player.real_team) | Q(game__away_team=player.real_team)
+    sport_scope = Q(game__home_team__sport=player.real_team.sport, game__away_team__sport=player.real_team.sport)
+    hitting = player.hitting_logs.filter(game_scope, sport_scope, game__date__year=player.season,
+                                         game__date__lte=clock.localdate())
+    pitching = player.pitching_logs.filter(game_scope, sport_scope, game__date__year=player.season,
+                                           game__date__lte=clock.localdate())
+    batting_totals = _totals(hitting, ('ab', 'runs', 'hits', 'doubles', 'triples', 'hr', 'rbi', 'bb', 'so', 'sb', 'cs', 'hbp'))
+    pitching_totals = _totals(pitching, ('outs', 'hits', 'runs', 'er', 'bb', 'so', 'hr', 'win', 'loss', 'save_game'))
+    batting_totals['average'] = Decimal(batting_totals['hits']) / batting_totals['ab'] if batting_totals['ab'] else None
+    pitching_totals['ip'] = f"{pitching_totals['outs'] // 3}.{pitching_totals['outs'] % 3}"
+    # College softball uses seven-inning ERA; college baseball uses nine innings.
+    innings = 7 if player.real_team.sport == 'softball' else 9
+    pitching_totals['era'] = Decimal(pitching_totals['er'] * innings * 3) / pitching_totals['outs'] if pitching_totals['outs'] else None
+    related = ('game__away_team', 'game__home_team')
+    hitting_page = Paginator(hitting.select_related(*related).order_by('-game__date', '-game__game_number', '-pk'), 40).get_page(request.GET.get('hpage'))
+    pitching_page = Paginator(pitching.select_related(*related).order_by('-game__date', '-game__game_number', '-pk'), 40).get_page(request.GET.get('ppage'))
+    return render(request, 'competition/player_profile.html', {
+        'player': player, 'profile': profile, 'height_display': _height_display(profile.height_inches) if profile else '',
+        'batting_totals': batting_totals, 'pitching_totals': pitching_totals,
+        'hitting_page': hitting_page, 'pitching_page': pitching_page,
+    })

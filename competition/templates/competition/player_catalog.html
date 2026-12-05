@@ -11,19 +11,22 @@
       <div class="catalog-season-field">{{ form.season.label_tag }}{{ form.season }}{{ form.season.errors }}</div>
       <div class="catalog-search-actions"><button type="submit">Search players</button><a class="filter-reset" href="{% url 'competition:player_catalog' %}">Clear filters</a></div>
     </div>
-    <details class="catalog-advanced"{% if form.conference.value or form.school.value or form.position.value or form.errors %} open{% endif %}>
-      <summary>Filters{% if form.conference.value or form.school.value or form.position.value %} applied{% endif %}</summary>
+    <details class="catalog-advanced"{% if form.conference.value or form.school.value or form.position.value or form.hometown.value or form.min_height.value or form.max_height.value or form.min_weight.value or form.max_weight.value or form.errors %} open{% endif %}>
+      <summary>Filters{% if form.conference.value or form.school.value or form.position.value or form.hometown.value or form.min_height.value or form.max_height.value or form.min_weight.value or form.max_weight.value %} applied{% endif %}</summary>
       <div class="catalog-advanced-fields">
         <div>{{ form.conference.label_tag }}{{ form.conference }}{{ form.conference.errors }}</div>
         <div>{{ form.school.label_tag }}{{ form.school }}{{ form.school.errors }}</div>
         <div>{{ form.position.label_tag }}{{ form.position }}{{ form.position.errors }}</div>
+        <div>{{ form.hometown.label_tag }}{{ form.hometown }}{{ form.hometown.errors }}</div>
+        <fieldset class="catalog-range"><legend>Height</legend><div>{{ form.min_height.label_tag }}{{ form.min_height }}{{ form.min_height.errors }}</div><div>{{ form.max_height.label_tag }}{{ form.max_height }}{{ form.max_height.errors }}</div></fieldset>
+        <fieldset class="catalog-range"><legend>Weight</legend><div>{{ form.min_weight.label_tag }}{{ form.min_weight }}{{ form.min_weight.errors }}</div><div>{{ form.max_weight.label_tag }}{{ form.max_weight }}{{ form.max_weight.errors }}</div></fieldset>
       </div>
     </details>
   </form>
   <div class="catalog-results-heading"><p class="catalog-result-count" role="status">{{ page.paginator.count|floatformat:'0g' }} player{{ page.paginator.count|pluralize }}</p>{% if form.cleaned_data.season %}<p class="muted">{{ form.cleaned_data.season }} rosters</p>{% endif %}</div>
   <div class="coverage-table-wrap"><table class="coverage-table catalog-table">
     <caption class="sr-only">College player rosters</caption><thead><tr><th scope="col">Player</th><th scope="col">Position</th><th scope="col">School</th><th scope="col">Sport</th><th scope="col">Conference</th><th scope="col" class="number">Year</th></tr></thead>
-    <tbody>{% for player in page %}<tr><th scope="row">{% include 'competition/partials/player_identity.html' with player=player player_url='' %}</th><td>{{ player.get_position_display }}</td><td>{% include 'competition/partials/team_identity.html' with team=player.real_team team_url='' %}</td><td>{{ player.real_team.get_sport_display }}</td><td>{{ player.catalog_conference }}</td><td class="number">{{ player.season }}</td></tr>
+    <tbody>{% for player in page %}<tr><th scope="row">{% url 'competition:player_profile' player.id as player_url %}{% include 'competition/partials/player_identity.html' with player=player player_url=player_url %}</th><td>{{ player.get_position_display }}</td><td>{% include 'competition/partials/team_identity.html' with team=player.real_team team_url='' %}</td><td>{{ player.real_team.get_sport_display }}</td><td>{{ player.catalog_conference }}</td><td class="number">{{ player.season }}</td></tr>
     {% empty %}<tr><td colspan="6"><div class="catalog-empty"><strong>No players match these filters.</strong><p>Try another name or clear the filters.</p><a href="{% url 'competition:player_catalog' %}">Clear filters</a></div></td></tr>{% endfor %}</tbody>
   </table></div>
   {% if page.has_other_pages %}<nav class="public-pagination" aria-label="Player pages"><span>{% if page.has_previous %}<a href="?{{ query }}&amp;page={{ page.previous_page_number }}">Previous</a>{% endif %}</span><span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span><span>{% if page.has_next %}<a href="?{{ query }}&amp;page={{ page.next_page_number }}">Next</a>{% endif %}</span></nav>{% endif %}
