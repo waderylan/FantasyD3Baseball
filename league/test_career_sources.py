@@ -16,7 +16,7 @@ from django.test import TestCase
 from django.utils import timezone
 
 from fantasy_baseball import clock
-from .career_sources import collect_player_career, parse_sidearm_career, sidearm_identity
+from .career_sources import collect_player_career, parse_presto_career, parse_sidearm_career, sidearm_identity
 from .career_storage import store_player_career
 from .careers import previous_season_statistics
 from .management.commands.restore_source_cache import restore_cache
@@ -145,3 +145,22 @@ class OfficialCareerSourceTests(TestCase):
         with self.assertRaises(CommandError):
             call_command('sync_player_careers', apply=True, actor='ordinary-manager', **arguments)
         self.assertEqual(PlayerCareerSeason.objects.get().hitting['hits'], 43)
+
+    def test_presto_rejects_missing_or_conflicting_historical_identity(self):
+        from bs4 import BeautifulSoup
+        player = self.players['Lucibello']
+        bio, _ = read_capture(ROOT / MANIFEST['captures'][player.source_url]['metadata'])
+        for mutation in ('missing', 'conflict'):
+            soup = BeautifulSoup(bio, 'html.parser')
+            anchors = [anchor for table in soup.select('table')
+                if table.caption and 'Career Stats' in table.caption.get_text()
+                for anchor in table.select('tbody tr > :first-child a[href]')
+                if anchor.get_text(strip=True) == '2024-25']
+            self.assertGreater(len(anchors), 1)
+            if mutation == 'missing':
+                anchors[0].unwrap()
+            else:
+                anchors[-1]['href'] = anchors[-1]['href'].rsplit('/', 1)[0] + '/different_athlete'
+            with self.assertRaises(SourceError):
+                parse_presto_career(str(soup), player=player)
+

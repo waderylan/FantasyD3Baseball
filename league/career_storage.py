@@ -13,11 +13,8 @@ from .models import Player, PlayerCareerSeason
 from .sources import SourceError, canonical_url, require_source_host, school_source_hosts
 
 
-@transaction.atomic
-def store_player_career(player, report, *, actor=None):
-    if actor is not None and not (actor.is_active and actor.is_staff and actor.is_superuser):
-        raise PermissionDenied('Only the meta commissioner may import career source facts.')
-    player = _real_players().select_for_update().select_related('real_team').get(pk=player.pk)
+def validate_player_career_report(player, report):
+    """Validate source evidence and every annual row without writing data."""
     if not isinstance(report, dict) or report.get('player_id') != player.pk or not isinstance(report.get('seasons'), list):
         raise SourceError('Career report does not identify this roster athlete.')
     hosts = school_source_hosts(player.real_team.roster_url)
@@ -75,6 +72,16 @@ def store_player_career(player, report, *, actor=None):
             raise SourceError('Career retrieval evidence requires an aware wall-clock timestamp.')
         values['retrieved_at'] = stamp
         validated.append((year, values))
+    return validated
+
+
+@transaction.atomic
+def store_player_career(player, report, *, actor=None):
+    if actor is not None and not (actor.is_active and actor.is_staff and actor.is_superuser):
+        raise PermissionDenied('Only the meta commissioner may import career source facts.')
+    player = _real_players().select_for_update().select_related('real_team').get(pk=player.pk)
+    validated = validate_player_career_report(player, report)
+    years = {year for year, values in validated}
     # The entire athlete report has passed validation before any write.
     before = list(PlayerCareerSeason.objects.filter(player=player, season__in=years).values('id', 'season', 'source_sha256'))
     changed = 0

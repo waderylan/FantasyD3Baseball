@@ -223,7 +223,7 @@ def parse_presto_career(content, *, player):
         headers = [node.get_text(' ', strip=True).upper() for node in table.select('thead tr:last-child th')]
         if len(headers) != len(set(headers)):
             raise SourceError('Career table repeats statistic headers.')
-        rows, total_values = [], {}
+        rows, total_values, seen_years = [], {}, set()
         for row in table.select('tbody tr'):
             cells = row.find_all(['th', 'td'], recursive=False)
             if len(cells) != len(headers):
@@ -250,8 +250,13 @@ def parse_presto_career(content, *, player):
             year = int(year_match[1]) + 1
             if year > player.season:
                 raise SourceError('Career table contains a season after the verified biography.')
+            if year in seen_years:
+                raise SourceError('Career table repeats an annual identity.')
+            seen_years.add(year)
             anchor = cells[0].find('a', href=True)
             href = canonical_url(urljoin(player.source_url, anchor['href'])) if anchor else ''
+            if not href:
+                raise SourceError('Career annual row has no explicit historical player link.')
             if href:
                 require_source_host(href, school_source_hosts(player.source_url))
                 if f'/{year-1}-{str(year)[-2:]}/' not in urlsplit(href).path:
@@ -259,6 +264,8 @@ def parse_presto_career(content, *, player):
             packet = results.setdefault(year, {'season': year, 'source_player_id': '', 'hitting': {}, 'pitching': {}, 'fielding': {},
                 'raw_data': {}, 'identity_evidence': {'career_row_url': href}})
             if href:
+                if packet['identity_evidence'].get('career_row_url') != href:
+                    raise SourceError('Career tables disagree about the athlete identity for the same year.')
                 packet['source_player_id'] = urlsplit(href).path.rstrip('/').split('/')[-1]
             rows.append((packet, values))
         # A numeric career total can establish otherwise dashed annual values.
@@ -452,4 +459,6 @@ def collect_player_career(player, *, capture_dir, refresh=False, years=None):
                 'reason': 'Annual pitch tracking is incomplete for the published workload.'}
             pitching['pitches'] = pitching['strikes'] = None
         report['seasons'].append(packet)
+    from .career_storage import validate_player_career_report
+    validate_player_career_report(player, report)
     return report
