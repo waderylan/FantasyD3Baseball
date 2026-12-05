@@ -66,14 +66,15 @@ def room_context(request, league):
     queued_ids = {item.player_id for item in queued}
     candidates = list(filtered_players(request, available(league)))
     stats_mode = _selection(request, league)
+    stat_view = request.GET.get('view', 'pitching' if request.GET.get('position') == 'P' else 'hitting')
+    stat_view = stat_view if stat_view in {'hitting', 'pitching'} else 'hitting'
     stats = season_statistics(candidates, league, previous=stats_mode == 'previous')
     rows = []
     current_points = scoring.player_point_totals(candidates, league, end_date=clock.localdate()) if stats_mode == 'current' else {}
     for player in candidates:
         line = stats.get(player.pk, {})
         hitting, pitching = line.get('hitting', {}), line.get('pitching', {})
-        known_games = [line['games'] for line in (hitting, pitching) if line.get('games') is not None]
-        games = max(known_games) if known_games else None
+        games = (pitching if stat_view == 'pitching' else hitting).get('games')
         has_hitting, has_pitching = has_statistics(hitting, 'hitting'), has_statistics(pitching, 'pitching')
         has_stats = has_hitting or has_pitching
         rows.append({'player': player, 'historical_player': line.get('player'), 'hitting': hitting,
@@ -94,7 +95,7 @@ def room_context(request, league):
             return None
         if sort in {'points', 'games'}:
             return row[sort]
-        return row['pitching'].get(sort) if sort in {'outs', 'so', 'era', 'whip'} else row['hitting'].get(sort)
+        return row[stat_view].get(sort) if sort == 'so' else row['pitching'].get(sort) if sort in {'outs', 'era', 'whip'} else row['hitting'].get(sort)
 
     populated = [row for row in rows if value(row) is not None]
     missing = [row for row in rows if value(row) is None]
@@ -117,6 +118,8 @@ def room_context(request, league):
     query = request.GET.copy()
     query.pop('page', None)
     query.pop('version', None)
+    hitting_query, pitching_query = query.copy(), query.copy()
+    hitting_query['view'], pitching_query['view'] = 'hitting', 'pitching'
     own_roster = list(RosterEntry.objects.filter(league=league, team=request.team,
         released_at__isnull=True).select_related('player__real_team')) if request.team else []
     own_roster.sort(key=lambda entry: (list(services.SLOT_LIMITS).index(entry.slot_type), entry.slot_number))
@@ -127,6 +130,7 @@ def room_context(request, league):
         writable=writable, can_pick=can_pick, queued=queued, queue_enabled=queue_enabled,
         queue_editable=queue_enabled and league.status in {'setup', 'drafting'}, own_roster=own_roster,
         stats_mode=stats_mode, stats_year=league.season - int(stats_mode == 'previous'),
+        stat_view=stat_view, hitting_view_query=hitting_query.urlencode(), pitching_view_query=pitching_query.urlencode(),
         sort=sort, direction='asc' if ascending else 'desc',
         schools=services.eligible_players(league).values('real_team_id', 'real_team__name').distinct().order_by('real_team__name'),
         start_form=forms.DraftStartForm(initial={'rounds': league.roster_size}),
@@ -221,11 +225,24 @@ def draft_research(request, league):
         raise Http404('Player not found in this league.')
     previous = _selection(request, league) == 'previous'
     statistics = season_statistics(players, league, previous=previous)
+    draft = Draft.objects.filter(league=league).first()
+    on_clock = league.teams.filter(pk=draft.on_clock_team_id).first() if draft else None
+    writable = _writable(request, league)
+    can_pick = bool(writable and draft and draft.status == 'live' and on_clock and (
+        league.commissioner_id == request.user.pk or (request.team and request.team.pk == on_clock.pk)))
+    queue_editable = bool(writable and request.team and league.status in {'setup', 'drafting'}
+                          and operations.feature_enabled(league, 'draft_queue'))
+    queued_ids = {item.player_id for item in draft_tools.queued_players(request.team, actor=request.user)} if queue_editable else set()
+    owners = {entry.player_id: entry.team for entry in RosterEntry.objects.filter(league=league,
+        player_id__in=ids, released_at__isnull=True).select_related('team')}
     rows = [{'player': player, 'record': statistics.get(player.pk, {}),
+             'can_pick': can_pick and player.pk not in owners,
+             'queue_editable': queue_editable and player.pk not in owners,
+             'queued': player.pk in queued_ids, 'owned_by': owners.get(player.pk),
              'has_stats': any(has_statistics(statistics.get(player.pk, {}).get(kind, {}), kind)
                               for kind in ('hitting', 'pitching'))} for player in players]
     html = render_to_string('competition/draft/research.html', context(request, research_rows=rows,
-        stats_year=league.season - int(previous)), request=request)
+        stats_year=league.season - int(previous), draft=draft, on_clock=on_clock), request=request)
     response = JsonResponse({'html': html})
     response['Cache-Control'] = 'private, no-store'
     return response

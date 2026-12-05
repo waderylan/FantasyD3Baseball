@@ -104,3 +104,83 @@ class LiveDraftBrowserTests(StaticLiveServerTestCase):
                 for context in contexts:
                     context.close()
                 browser.close()
+
+    def test_phone_player_identity_actions_and_statistics_views(self):
+        with sync_playwright() as playwright:
+            browser = playwright.chromium.launch(channel='chrome', headless=True)
+            context = browser.new_context(viewport={'width': 390, 'height': 844})
+            context.add_cookies([self.cookies[0]])
+            page = context.new_page()
+            errors = []
+            page.on('pageerror', lambda error: errors.append(str(error)))
+            try:
+                url = self.live_server_url + reverse('competition:draft', args=[self.league.pk]) + '?stats=current'
+                page.goto(url)
+                expect(page.locator('[data-draft-connection]')).to_have_text('Connected')
+                row = page.locator(f'[data-player-row="{self.players[0].pk}"]')
+                label, checkbox = row.locator('label').bounding_box(), row.locator('input[type=checkbox]').bounding_box()
+                self.assertGreaterEqual(label['width'], 44)
+                self.assertGreaterEqual(label['height'], 44)
+                self.assertEqual(checkbox['width'], 16)
+                self.assertEqual(checkbox['height'], 16)
+                identity = row.locator('a.identity')
+                destination = identity.get_attribute('href')
+                # A modifier click retains its native link action. Untrusted
+                # dispatch avoids browser-dependent background tab behavior.
+                identity.evaluate('''element => {
+                    const event = new MouseEvent('click', {bubbles: true, cancelable: true, ctrlKey: true});
+                    element.dispatchEvent(event);
+                    window.modifierPrevented = event.defaultPrevented;
+                }''')
+                self.assertFalse(page.evaluate('window.modifierPrevented'))
+                self.assertIn('/players/', destination)
+                expect(page.locator('[data-draft-dialog]')).not_to_be_visible()
+                identity.click()
+                dialog = page.locator('[data-draft-dialog]')
+                expect(dialog).to_be_visible()
+                queue = dialog.get_by_role('button', name='Queue', exact=True)
+                expect(queue).to_be_visible()
+                box = queue.bounding_box()
+                self.assertGreaterEqual(box['height'], 44)
+                self.assertLessEqual(box['x'] + box['width'], 390)
+                screenshots = Path(settings.BASE_DIR) / '.local' / 'draft-review'
+                screenshots.mkdir(parents=True, exist_ok=True)
+                for theme in ('light', 'dark'):
+                    page.locator('html').evaluate('(element, theme) => element.dataset.theme = theme', theme)
+                    page.screenshot(path=str(screenshots / f'draft-research-390-{theme}.png'))
+                queue.click()
+                expect(dialog).not_to_be_visible()
+                self.assertEqual(page.url, url)
+                expect(page.locator(f'[data-queue-player="{self.players[0].pk}"]')).to_be_visible()
+                row.locator('a.identity').click()
+                dialog.locator('input[name="expected_pick"]').evaluate('(element) => element.value = "99"')
+                dialog.get_by_role('button', name='Draft for Browser home', exact=True).click()
+                expect(dialog.locator('[data-research-error]')).to_be_visible()
+                expect(dialog.locator('input[name="expected_pick"]')).to_have_value('1')
+                expect(row).to_have_count(1)
+                self.assertEqual(page.url, url)
+                dialog.get_by_role('button', name='Draft for Browser home', exact=True).click()
+                expect(dialog).not_to_be_visible()
+                expect(row).to_have_count(0)
+                self.assertEqual(page.url, url)
+                page.get_by_role('link', name='Pitching', exact=True).click()
+                expect(page.locator('.draft-stat-views [aria-current="page"]')).to_have_text('Pitching')
+                page.select_option('#draft-stats', 'previous')
+                expect(page.locator('.draft-stat-views [aria-current="page"]')).to_have_text('Pitching')
+                expect(page.locator('.draft-coverage')).to_contain_text('2025 imported stats')
+                page.get_by_role('link', name='Hitting', exact=True).click()
+                expect(page.locator('.draft-stat-views [aria-current="page"]')).to_have_text('Hitting')
+                expect(page.locator('.draft-coverage')).to_contain_text('2025 imported stats')
+                self.assertEqual(errors, [])
+                no_script = browser.new_context(java_script_enabled=False, viewport={'width': 390, 'height': 844})
+                no_script.add_cookies([self.cookies[0]])
+                fallback = no_script.new_page()
+                fallback.goto(url)
+                link = fallback.locator('[data-player-row] a.identity').first
+                target = link.get_attribute('href')
+                link.click()
+                self.assertIn(target, fallback.url)
+                no_script.close()
+            finally:
+                context.close()
+                browser.close()

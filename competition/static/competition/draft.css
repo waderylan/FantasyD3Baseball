@@ -58,3 +58,7 @@
 .draft-empty { list-style: none; }
 @media (max-width: 950px) { .draft-workspace { grid-template-columns: minmax(0, 1fr); } .draft-sidebar { border-inline-start: 0; padding-inline-start: 0; border-block-start: 1px solid var(--border); padding-block-start: var(--space-5); } .draft-sidebar > div { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--space-6); } .draft-roster { margin-block-start: 0; } }
 @media (max-width: 600px) { .draft-filter-options, .draft-sidebar > div { grid-template-columns: minmax(0, 1fr); } .draft-connection { gap: var(--space-2); } .draft-filters > .draft-search { flex-basis: 100%; } .draft-research { width: calc(100vw - var(--space-4)); padding: var(--space-3); } }
+
+.draft-research-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-block: var(--space-3); }
+.draft-research-actions form { margin: 0; }
+.draft-stat-views { margin-block-start: var(--space-3); }

@@ -20,13 +20,17 @@
   let audio;
   let researchTrigger;
   let researchFocusKey;
+  let researchController;
+  let researchIds = [];
   let resetScroll = false;
   try { sound.checked = localStorage.getItem(preferenceKey) === 'true'; } catch (_) { /* Browser storage is optional. */ }
 
   function showError(message, focus = false) {
-    errorBox.textContent = message;
-    errorBox.hidden = !message;
-    if (message && focus) errorBox.focus({preventScroll: true});
+    const target = dialog.open ? dialog.querySelector('[data-research-error]') || errorBox : errorBox;
+    if (!message) room.querySelectorAll('[data-research-error], [data-draft-error]').forEach(element => { element.hidden = true; element.textContent = ''; });
+    target.textContent = message;
+    target.hidden = !message;
+    if (message && focus) target.focus({preventScroll: true});
   }
 
   function beep() {
@@ -54,6 +58,9 @@
   }
 
   function syncSelections() {
+    room.querySelectorAll('[data-player-row] a.identity[href]').forEach(link => {
+      link.dataset.focusKey = `identity-${link.closest('[data-player-row]').dataset.playerRow}`;
+    });
     room.querySelectorAll('[data-compare-player]').forEach(input => { input.checked = selections.has(input.value); });
     room.querySelector('[data-compare]').disabled = selections.size === 0;
     room.querySelector('[data-compare-count]').textContent = selections.size ? `(${selections.size})` : '';
@@ -95,6 +102,7 @@
       }
     }
     tick();
+    if (dialog.open && researchIds.length) research(researchIds, null, true);
   }
 
   async function refresh(force = false) {
@@ -138,27 +146,52 @@
     refresh(true);
   }
 
-  async function research(ids, trigger) {
-    researchTrigger = trigger;
-    researchFocusKey = trigger?.dataset.focusKey;
+  function filterParams() {
+    const params = new URLSearchParams(new FormData(filters));
+    const view = new URLSearchParams(location.search).get('view');
+    if (view) params.set('view', view);
+    return params;
+  }
+
+  async function research(ids, trigger, refreshOnly = false) {
+    if (researchController) researchController.abort();
+    researchController = new AbortController();
+    const current = researchController;
+    if (!refreshOnly) {
+      researchIds = ids;
+      researchTrigger = trigger;
+      researchFocusKey = trigger?.dataset.focusKey;
+    }
     const target = room.querySelector('[data-research-content]');
-    target.textContent = 'Loading stats…';
+    const focusKey = dialog.contains(document.activeElement) ? document.activeElement.dataset.focusKey : null;
+    const errorFocused = document.activeElement?.matches('[data-research-error]');
+    const previousError = target.querySelector('[data-research-error]')?.textContent;
+    const scrollTop = dialog.scrollTop;
+    if (!refreshOnly) target.textContent = 'Loading stats…';
     if (!dialog.open) dialog.showModal();
     const url = new URL(room.dataset.researchUrl, location.origin);
     url.searchParams.set('players', ids.join(','));
     url.searchParams.set('stats', filters.elements.stats.value);
     try {
-      const response = await fetch(url, {credentials: 'same-origin', cache: 'no-store', headers: {'Accept': 'application/json'}});
+      const response = await fetch(url, {credentials: 'same-origin', cache: 'no-store', signal: current.signal, headers: {'Accept': 'application/json'}});
       if (!response.ok) throw new Error();
-      target.innerHTML = (await response.json()).html;
-    } catch (_) { target.textContent = 'Stats could not load. Close and try again.'; }
+      const data = await response.json();
+      if (researchController !== current || !dialog.open) return;
+      target.innerHTML = data.html;
+      if (refreshOnly) {
+        dialog.scrollTop = scrollTop;
+        if (previousError) showError(previousError, errorFocused);
+        const replacement = focusKey && [...target.querySelectorAll('[data-focus-key]')].find(element => element.dataset.focusKey === focusKey);
+        if (replacement) replacement.focus({preventScroll: true});
+      }
+    } catch (error) { if (error.name !== 'AbortError' && !refreshOnly) target.textContent = 'Stats could not load. Close and try again.'; }
   }
 
   room.addEventListener('submit', async event => {
     const form = event.target;
     if (form === filters) {
       event.preventDefault();
-      navigate(new URLSearchParams(new FormData(filters)));
+      navigate(filterParams());
       return;
     }
     if (!form.matches('[data-draft-command]')) return;
@@ -166,6 +199,7 @@
     if (busy) return;
     if (!navigator.onLine) { showError('You are offline. Reconnect before changing the draft.', true); return; }
     busy = true;
+    if (researchController) researchController.abort();
     if (controller) controller.abort();
     clearTimeout(pollTimer);
     const button = event.submitter;
@@ -176,6 +210,11 @@
       const data = response.headers.get('content-type')?.includes('application/json') ? await response.json() : {};
       if (!response.ok) throw new Error(data.error || (response.status === 403 ? 'Your session expired or this action is unavailable. Reload and sign in again.' : 'The draft changed. Try again.'));
       form.querySelectorAll('[data-draft-dirty]').forEach(input => { delete input.dataset.draftDirty; });
+      if (dialog.contains(form)) {
+        const action = new FormData(form).get('action');
+        if (action === 'pick') selections.delete(new FormData(form).get('player_id'));
+        if (action === 'pick' || researchIds.length === 1) dialog.close();
+      }
     } catch (error) { showError(error.message || 'Connection lost. Check the updated draft before trying again.', true); }
     finally {
       busy = false;
@@ -191,7 +230,7 @@
     const input = event.target;
     if (filters.contains(input) && input.tagName === 'SELECT') {
       if (input.name === 'sort') filters.elements.direction.value = ['name', 'era', 'whip'].includes(input.value) ? 'asc' : 'desc';
-      navigate(new URLSearchParams(new FormData(filters)));
+      navigate(filterParams());
     }
     if (input.matches('[data-compare-player]')) {
       if (input.checked && selections.size >= 2) { input.checked = false; showError('Choose up to two players to compare.'); return; }
@@ -200,8 +239,14 @@
     }
   });
   room.addEventListener('click', event => {
+    const identity = event.target.closest('[data-player-row] a.identity[href]');
+    if (identity && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey && event.button === 0) {
+      event.preventDefault();
+      research([identity.closest('[data-player-row]').dataset.playerRow], identity);
+      return;
+    }
     const pageLink = event.target.closest('[data-draft-page]');
-    if (pageLink && !event.ctrlKey && !event.metaKey && !event.shiftKey && event.button === 0) { event.preventDefault(); navigate(new URL(pageLink.href).searchParams); }
+    if (pageLink && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey && event.button === 0) { event.preventDefault(); navigate(new URL(pageLink.href).searchParams); }
     const player = event.target.closest('[data-research-player]');
     if (player) research([player.dataset.researchPlayer], player);
     const compare = event.target.closest('[data-compare]');
@@ -209,6 +254,8 @@
     if (event.target.closest('[data-close-research]')) dialog.close();
   });
   dialog.addEventListener('close', () => {
+    if (researchController) researchController.abort();
+    researchIds = [];
     const replacement = researchFocusKey && [...room.querySelectorAll('[data-focus-key]')].find(element => element.dataset.focusKey === researchFocusKey);
     const target = researchTrigger?.isConnected ? researchTrigger : replacement || room.querySelector('[data-research-player]') || filters.elements.q;
     target.focus({preventScroll: true});
