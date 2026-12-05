@@ -1,10 +1,16 @@
 {% extends 'competition/base.html' %}
 {% block content %}
-<div class="heading"><h1>{{ league.name }}</h1><span class="badge">{{ league.season }} · {{ league.get_status_display }}</span></div>
-<p class="muted">{% for conference in league.conferences.all %}{{ conference.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
-{% if league.status == 'setup' %}<div class="message">{% if is_commissioner %}Invite friends from Commissioner, then start your draft.{% else %}Your commissioner will start the draft when everyone has joined.{% endif %}</div>{% endif %}
-{% if draft.status == 'live' or draft.status == 'paused' %}<div class="message">Draft {{ draft.get_status_display|lower }}. <a href="{% url 'competition:draft' league.id %}">Open draft room</a></div>{% endif %}
-{% if current_week %}<p><strong>Week {{ current_week.number }}</strong> · {{ current_week.start_date|date:'M j' }}–{{ current_week.end_date|date:'M j' }} <a href="{% url 'competition:schedule' league.id %}">View matchups</a></p>{% elif upcoming_week %}<p>Scoring starts {{ upcoming_week.start_date|date:'M j, Y' }}.</p>{% endif %}
-<h2>Teams</h2><div class="table-wrap"><table><thead><tr><th>Team</th><th>Manager</th></tr></thead><tbody>{% for team in teams %}<tr><td><a href="{% url 'competition:roster' league.id team.id %}">{{ team.name }}</a></td><td>{% if demo_mode %}Sample manager{% else %}{{ team.owner.username }}{% if team.owner_id == league.commissioner_id %} <span class="badge">Commissioner</span>{% endif %}{% endif %}</td></tr>{% endfor %}</tbody></table></div>
-<h2>Recent activity</h2><div class="panel"><ul class="activity-list">{% for item in activities %}<li>{{ item.description }}<time>{{ item.created_at|date:'M j, g:i A' }}</time></li>{% empty %}<li>No activity yet.</li>{% endfor %}</ul></div>
+<div class="league-page league-overview">
+  <div class="heading"><h1>Overview</h1><span class="league-status">{{ league.get_status_display }}</span></div>
+  {% if league.status == 'setup' %}<div class="message">{% if is_commissioner %}Invite friends from Commissioner, then start your draft.{% else %}Your commissioner will start the draft when everyone has joined.{% endif %}</div>{% endif %}
+  {% if draft.status == 'live' or draft.status == 'paused' %}<div class="message">Draft {{ draft.get_status_display|lower }}. <a href="{% url 'competition:draft' league.id %}">Open draft room</a></div>{% endif %}
+  {% if current_week %}
+  <section class="league-period" aria-labelledby="period-heading"><div><h2 id="period-heading">Week {{ current_week.number }}</h2><p>{{ current_week.start_date|date:'M j' }}&ndash;{{ current_week.end_date|date:'M j, Y' }}</p></div><a class="btn secondary" href="{% url 'competition:schedule' league.id %}">View matchups</a></section>
+  {% elif upcoming_week %}<section class="league-period"><div><h2>Next scoring week</h2><p>Scoring starts {{ upcoming_week.start_date|date:'M j, Y' }}.</p></div><a href="{% url 'competition:schedule' league.id %}">Fantasy schedule</a></section>{% endif %}
+  <div class="league-overview-columns">
+    <section class="league-section"><h2>Teams</h2><div class="table-wrap"><table><caption class="sr-only">Teams and managers in {{ league.name }}</caption><thead><tr><th scope="col">Team</th><th scope="col">Manager</th></tr></thead><tbody>{% for team in teams %}<tr><td><a href="{% url 'competition:roster' league.id team.id %}">{{ team.name }}</a></td><td>{% if demo_mode %}Sample manager{% else %}{{ team.owner.username }}{% if team.owner_id == league.commissioner_id %}<small class="league-row-note">Commissioner</small>{% endif %}{% endif %}</td></tr>{% empty %}<tr><td colspan="2">No teams have joined yet.</td></tr>{% endfor %}</tbody></table></div></section>
+    <section class="league-section"><h2>Recent activity</h2><ul class="activity-list">{% for item in activities %}<li>{{ item.description }}<time>{{ item.created_at|date:'M j, g:i A' }}</time></li>{% empty %}<li>No activity yet.</li>{% endfor %}</ul></section>
+  </div>
+  <section class="league-section league-source-summary"><h2>Player pool</h2><p>{% for conference in league.conferences.all %}{{ conference.name }}{% if not forloop.last %}, {% endif %}{% empty %}No conferences selected.{% endfor %}</p>{% if is_commissioner %}<a href="{% url 'competition:settings' league.id %}">Manage conferences and league settings</a>{% endif %}</section>
+</div>
 {% endblock %}

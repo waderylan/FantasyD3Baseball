@@ -1,0 +1,48 @@
+/* League-specific layout; colors and controls use the shared theme. */
+.league-page { min-width: 0; }
+.league-page .league-section { margin-block: var(--space-8); min-width: 0; }
+.league-page .league-section > h2:first-child { margin-block-start: 0; }
+.league-status { color: var(--muted); font-size: var(--text-sm); }
+.league-period, .league-section-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4); }
+.league-period { padding-block: var(--space-6); border-block: 1px solid var(--border); margin-block: var(--space-6); }
+.league-period h2, .league-period p, .league-section-heading h2 { margin: 0; }
+.league-overview-columns { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--space-8); }
+.league-overview-columns > .league-section { margin-block-start: var(--space-2); }
+.league-source-summary { border-block-start: 1px solid var(--border); padding-block-start: var(--space-6); }
+.league-row-note { display: block; margin-block-start: var(--space-1); color: var(--muted); font-size: var(--text-xs); }
+.league-inline-note { display: inline-block; margin-inline-start: var(--space-4); }
+.league-page .league-slot-number { width: 4.5rem; flex: 0 0 4.5rem; }
+.league-page .lineup-form { flex-wrap: nowrap; min-width: 17rem; }
+.league-page .lineup-form select { min-width: 5.5rem; width: auto; }
+.league-matchup-score { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--space-6); text-align: center; padding: var(--space-8); }
+.league-matchup-score h2 { font-size: var(--text-lg); margin: 0; }
+.league-score { font-size: clamp(var(--text-title), 5vw, 3.5rem); font-weight: 750; font-variant-numeric: tabular-nums; line-height: 1.2; margin-block: var(--space-3); }
+.league-versus { color: var(--muted); font-size: var(--text-sm); }
+.league-matchup-lineups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
+.league-section-heading { margin-block-end: var(--space-3); }
+.league-page .league-notification { padding-block: var(--space-5); border-block-end: 1px solid var(--border); }
+.league-page .league-notification h2 { font-size: var(--text-lg); margin: 0; }
+.league-page .league-notification p { margin-block: var(--space-2); }
+.league-page .league-notification time { color: var(--muted); font-size: var(--text-sm); }
+.league-page .league-table-actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); }
+.league-page .league-table-actions form { margin: 0; }
+.league-page .league-rule-note { max-width: 78ch; color: var(--muted); font-size: var(--text-sm); }
+.league-page .league-facts { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-8); padding: 0; margin-block: var(--space-5); }
+.league-page .league-facts div { min-width: 8rem; }
+.league-page .league-facts dt { color: var(--muted); font-size: var(--text-sm); }
+.league-page .league-facts dd { margin: var(--space-1) 0 0; font-weight: 650; font-variant-numeric: tabular-nums; }
+.league-page .league-draft-summary { margin-block: var(--space-5); }
+.league-page .league-draft-summary h2 { margin-block: 0 var(--space-2); }
+.league-page .league-draft-order { padding-inline-start: var(--space-5); }
+.league-page .league-draft-order li { padding-block: var(--space-2); }
+.league-page .league-draft-history { margin-block-start: var(--space-8); }
+.league-page .league-draft-history > summary { margin-block-end: var(--space-4); }
+.league-page .league-draft-tools { margin-block: var(--space-5); }
+.league-page .league-draft-tools form + form { margin-block-start: var(--space-6); padding-block-start: var(--space-5); border-block-start: 1px solid var(--border); }
+.league-page .league-form-section + .league-form-section { margin-block-start: var(--space-8); }
+.league-page .league-commissioner-section { margin-block-start: var(--space-8); padding-block-start: var(--space-6); border-block-start: 1px solid var(--border); }
+.league-page .league-trade-players { list-style: none; padding: 0; margin-block: var(--space-4); }
+.league-page .league-trade-players li { padding-block: var(--space-3); }
+.league-page .league-position-list { display: flex; gap: var(--space-4); list-style: none; padding: 0; }
+@media (max-width: 900px) { .league-overview-columns, .league-matchup-lineups { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); } }
+@media (max-width: 600px) { .league-matchup-score { padding: var(--space-5) var(--space-3); gap: var(--space-3); } .league-matchup-score h2 { font-size: var(--text-base); } .league-period { align-items: flex-start; } .league-page .league-inline-note { display: block; margin: var(--space-2) 0 0; } }

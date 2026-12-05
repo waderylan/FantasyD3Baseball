@@ -1,2 +1,7 @@
 {% extends 'competition/base.html' %}
-{% block content %}<h1>Fantasy schedule</h1>{% for week in weeks %}<h2>Week {{ week.number }} <small>{{ week.start_date|date:'M j' }}–{{ week.end_date|date:'M j' }}</small></h2><div class="table-wrap"><table><thead><tr><th>Team</th><th>Opponent</th><th></th></tr></thead><tbody>{% for matchup in week.matchups.all %}<tr><td>{{ matchup.home.name }}</td><td>{{ matchup.away.name|default:'Bye' }}</td><td><a href="{% url 'competition:matchup' league.id matchup.id %}">View matchup</a></td></tr>{% endfor %}</tbody></table></div>{% empty %}<div class="empty">The commissioner can create a schedule after teams have joined.</div>{% endfor %}{% endblock %}
+{% block content %}
+<div class="league-page">
+<div class="heading"><h1>Fantasy schedule</h1><a href="{% url 'competition:standings' league.id %}">Standings</a></div>
+{% for week in weeks %}<section class="league-section"><div class="league-section-heading"><h2>Week {{ week.number }}</h2><span class="muted">{{ week.start_date|date:'M j' }}&ndash;{{ week.end_date|date:'M j, Y' }}</span></div><div class="table-wrap"><table><caption class="sr-only">Fantasy matchups for week {{ week.number }}</caption><thead><tr><th scope="col">Team</th><th scope="col">Opponent</th><th scope="col"><span class="sr-only">Matchup details</span></th></tr></thead><tbody>{% for matchup in week.matchups.all %}<tr><td>{{ matchup.home.name }}</td><td>{{ matchup.away.name|default:'Bye' }}</td><td><a href="{% url 'competition:matchup' league.id matchup.id %}">View matchup</a></td></tr>{% endfor %}</tbody></table></div></section>{% empty %}<div class="empty">The commissioner can create a schedule after teams have joined.</div>{% endfor %}
+</div>
+{% endblock %}

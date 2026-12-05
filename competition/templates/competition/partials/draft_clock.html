@@ -1,7 +1,7 @@
 {% load static %}
 {% if clock_enabled and pick_clock.timeout_seconds %}
-<section class="panel" aria-label="Pick timer">
-  <h2>Pick timer</h2>
+<section class="league-draft-timer" aria-label="Pick timer">
+  <h2>Pick deadline</h2>
   {% if draft.status == 'live' and pick_clock.deadline %}
     <p><strong data-draft-deadline="{{ pick_clock.deadline|date:'c' }}">Deadline {{ pick_clock.deadline|date:'g:i:s A T' }}</strong></p>
     <p class="helptext">After time expires, an automatic pick is pending. Refresh to see the next pick.</p>
@@ -12,7 +12,7 @@
 <script defer src="{% static 'competition/draft_clock.js' %}"></script>
 {% endif %}
 {% if is_commissioner and not demo_mode %}
-<details class="panel"><summary>Pick timer settings</summary>
+<details class="league-draft-tools"><summary>Pick timer settings</summary>
   {% if not clock_enabled %}<p>Enable Draft clock in <a href="{% url 'competition:controls' league.id %}">League controls</a> to use a timer.</p>{% endif %}
   <form method="post" action="{% url 'competition:draft_clock_settings' league.id %}">{% csrf_token %}{{ clock_form.as_p }}<button>Save timer</button></form>
 </details>
