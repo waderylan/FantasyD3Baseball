@@ -8,7 +8,7 @@ from django.urls import reverse
 
 from competition.models import League
 from league.models import (Coach, Conference, ConferenceMembership, HittingGameLog,
-                           PitchingGameLog, Player, RealGame, RealTeam, ScheduledGame)
+                           PitchingGameLog, Player, PlayerProfile, RealGame, RealTeam, ScheduledGame)
 
 
 @override_settings(STORAGES={'default': {'BACKEND': 'django.core.files.storage.FileSystemStorage'},
@@ -29,7 +29,7 @@ class CatalogAdminPermissionsTests(TestCase):
         membership = ConferenceMembership.objects.create(conference=conference, team=home, season=2026)
         player = Player.objects.create(first_name='Pat', last_name='Player', position='IF', real_team=home)
         game = RealGame.objects.create(date=dt.date(2026, 4, 1), home_team=home, away_team=away)
-        cls.records = [conference, home, membership, player, game,
+        cls.records = [conference, home, membership, player, PlayerProfile.objects.create(player=player), game,
                        HittingGameLog.objects.create(player=player, game=game),
                        PitchingGameLog.objects.create(player=player, game=game),
                        Coach.objects.create(first_name='Chris', last_name='Coach', real_team=home),

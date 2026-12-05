@@ -139,7 +139,7 @@ class IdentityMediaTests(SimpleTestCase):
                 self.assertEqual(safe_image_url(url), '')
 
     def test_missing_and_unsafe_images_keep_readable_names_and_initials(self):
-        school = RealTeam(name='Example College', abbreviation='EX')
+        school = RealTeam(name='Example College', abbreviation='INTERNAL-EXBASE')
         player = Player(first_name='Avery', last_name='Hitter', real_team=school, photo_url='javascript:alert(1)')
         html = render_to_string('competition/partials/player_identity.html', {'player': player, 'show_school': True})
         self.assertIn('Avery Hitter', html)
@@ -147,7 +147,8 @@ class IdentityMediaTests(SimpleTestCase):
         self.assertIn('>AH</span>', html)
         self.assertNotIn('<img', html)
         school_html = render_to_string('competition/partials/team_identity.html', {'team': school})
-        self.assertIn('>EX</span>', school_html)
+        self.assertIn('>EC</span>', school_html)
+        self.assertNotIn('INTERNAL-EXBASE', school_html)
         self.assertIn('Example College', school_html)
 
     def test_remote_image_has_fixed_dimensions_lazy_loading_and_name_link(self):
