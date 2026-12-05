@@ -73,6 +73,7 @@ Weekly lineups lock at Monday midnight in `America/New_York`. Roster changes aft
 - **Hot / cold** compares qualified players with the preceding period. **Weekly report** (`/stats/weekly/`) shows best/worst performances, improvement, and standout games for a selected week.
 - Player profiles and `/players/<id>/analysis/` show weighted rolling trends, advanced rates, monthly and opponent splits, additional fielding/pitching statistics, and per-field coverage. Listed home/away splits use published fixture orientation.
 - **Compare** (`/stats/compare/`) shows up to four players, percentiles within the selected peer filters, and similar statistical profiles.
+- **My feed** (`/stats/feed/`) keeps private player follows, saved filters, and in-app alerts for new games or search matches. Select one of your leagues to see its ownership, scoring, and available roster actions. See [feed and alert processing](docs/STAT_FEED.md).
 - Verified career tables connect completed annual summaries and explicitly linked season identities. Annual source totals stay separate from dated game logs; they never create appearances for trend charts or historical fantasy scoring. See [career collection](docs/PLAYER_CAREERS.md).
 - SLG, ISO, WHIP and K/BB use existing raw fields. OBP/OPS, percentage rates, and other statistics appear when their required source fields are known. Missing optional fields stay unknown; partial pitch tracking does not become zero. See [additional source statistics](docs/EXTRA_STATISTICS.md).
 - Shared research uses real source facts. Fantasy scoring, ownership, queues, and corrections remain inside the selected league. Coverage is limited to imported games and verified sources, rather than a claim of complete national coverage.
@@ -184,6 +185,7 @@ A partial import or source disagreement must fail this audit. Capture and replay
 - [Live draft and local processors](docs/DRAFT.md)
 - [Verified careers and previous-season statistics](docs/PLAYER_CAREERS.md)
 - [Additional published game statistics](docs/EXTRA_STATISTICS.md)
+- [Private statistics feed and alerts](docs/STAT_FEED.md)
 - [Roles and operating procedures](docs/OPERATIONS.md)
 - [Waiver claims and bidding budgets](docs/WAIVERS.md)
 - [Playoff seeding and results](docs/PLAYOFFS.md)

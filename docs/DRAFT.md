@@ -2,7 +2,7 @@
 
 - Open **Draft** inside a league. The room updates picks, available players, queues, rosters, and the draft board automatically.
 - **Stats** switches between the league season and the preceding season. Last-season rows require a verified career summary or an explicitly linked historical roster identity. Unknown statistics display a dash.
-- **Stats** beside a player opens an in-room comparison of hitting and pitching totals. Select up to two players and choose **Compare** for a side-by-side view.
+- Select a player's name or **Stats** to open research in the room. **Hitting / Pitching** changes the statistics shown. Select up to two players and choose **Compare** for a side-by-side view.
 - Queues belong to the current manager in the selected league. Another manager and an inspecting administrator cannot read them.
 - **Turn sound** is optional. A visible turn notice works independently of sound. Search text, filters, open settings, and keyboard focus survive updates.
 - **Draft settings** contains the custom order, timer, undo, and optional commissioner autopick. Undo pauses the draft and requires a reason.
