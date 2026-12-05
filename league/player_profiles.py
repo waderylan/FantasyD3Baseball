@@ -3,6 +3,8 @@ import copy
 import datetime as dt
 import hashlib
 import re
+import json
+from pathlib import Path
 from decimal import Decimal
 from urllib.parse import urljoin, urlsplit
 
@@ -60,8 +62,7 @@ def parse_weight(value):
 
 def _profile(raw, *, content, source_url, season):
     digest = hashlib.sha256(content if isinstance(content, bytes) else content.encode()).hexdigest()
-    profile = {'source_url': canonical_url(source_url), 'source_sha256': digest,
-               'source_fields': {}, 'retrieved_at': dt.datetime.now(dt.timezone.utc).isoformat()}
+    profile = {'source_url': canonical_url(source_url), 'source_sha256': digest, 'source_fields': {}}
     for field in PROFILE_FIELDS:
         value = raw.get(field, '')
         if field == 'bio':
@@ -71,10 +72,12 @@ def _profile(raw, *, content, source_url, season):
         if value.lower() in _EMPTY:
             continue
         original = value
-        if field == 'height_inches':
-            value = parse_height(value)
-        elif field == 'weight_lbs':
-            value = parse_weight(value)
+        if field in {'height_inches', 'weight_lbs'}:
+            try:
+                value = parse_height(value) if field == 'height_inches' else parse_weight(value)
+            except SourceError as exc:
+                profile.setdefault('_warnings', []).append({'field': field, 'raw_value': original, 'error': str(exc)})
+                continue
         elif field == 'roster_position':
             if _STAFF.search(value):
                 raise SourceError('A roster profile identifies a staff role instead of an athlete.')
@@ -182,7 +185,17 @@ def parse_roster_profiles(content, *, source_url, season, sport, records):
 def parse_biography_profile(content, *, source_url, season, sport, player_name, source_id):
     """Current measurements and bio require the requested roster year, not an archive link."""
     soup = BeautifulSoup(content, 'html.parser')
-    if not roster_season_matches(soup, season=season, sport=sport):
+    # Presto publishes the year as structured canonical and active biography
+    # navigation rather than a roster heading. Both must pin the same athlete,
+    # sport and academic year as the link on the verified primary roster.
+    presto_path = f'/sports/{"bsb" if sport == "baseball" else "sball"}/{season-1}-{str(season)[-2:]}/bios/{source_id}'
+    canonical = soup.select_one('link[rel="canonical"][href]')
+    bio_tab = soup.select_one('.bio-wrap #bio-tab[href]')
+    presto = bool(soup.select_one('.bio-wrap') and canonical and bio_tab
+                  and urlsplit(canonical['href']).path == presto_path
+                  and urlsplit(urljoin(source_url, bio_tab['href'])).path == presto_path
+                  and urlsplit(source_url).path == presto_path)
+    if not presto and not roster_season_matches(soup, season=season, sport=sport):
         raise SourceError(f'Biography does not identify the requested {season} {sport} roster.')
     names = soup.select('.sidearm-roster-player-heading .sidearm-roster-player-name')
     if not names:
@@ -197,7 +210,7 @@ def parse_biography_profile(content, *, source_url, season, sport, player_name, 
     raw = {}
     labels = {'height': 'height_inches', 'ht.': 'height_inches', 'weight': 'weight_lbs', 'wt.': 'weight_lbs',
               'hometown': 'hometown', 'home town': 'hometown', 'position': 'roster_position', 'pos.': 'roster_position'}
-    for label in soup.select('.sidearm-roster-player-fields .sidearm-roster-player-field-label'):
+    for label in soup.select('.sidearm-roster-player-fields .sidearm-roster-player-field-label, .sidearm-roster-player-fields dt, .bio-wrap .bio-card dt'):
         key = label.get_text(' ', strip=True).lower().rstrip(':')
         sibling = label.find_next_sibling()
         value = sibling.get_text(' ', strip=True) if sibling else ''
@@ -207,13 +220,41 @@ def parse_biography_profile(content, *, source_url, season, sport, player_name, 
             pair = value.split('/')
             if len(pair) == 2:
                 raw['height_inches'], raw['weight_lbs'] = pair
-    bio = soup.select_one('.sidearm-roster-player-bio, .player-bio .biography, .bio-wrap .biography')
+    bio = soup.select_one('.sidearm-roster-player-bio, .player-bio .biography, .bio-wrap .biography, .bio-wrap #bio')
     if bio:
-        for node in bio.select('script,style,button,.sidearm-roster-player-bio-button,h2,h3'):
+        for node in bio.select('script,style,button,.sidearm-roster-player-bio-button,h1,h2,h3,h4,h5,h6'):
             node.decompose()
         paragraphs = bio.select('p,li')
         raw['bio'] = '\n\n'.join(node.get_text(' ', strip=True) for node in paragraphs) if paragraphs else bio.get_text(' ', strip=True)
+        raw['bio'] = re.sub(r'^Biography\s*', '', raw['bio'])
     return _profile(raw, content=content, source_url=source_url, season=season)
+
+
+def _stamp_retrieval(profile, *, capture_dir, requested_url):
+    """Use the captured response's wall time, including when replaying old HTML."""
+    if not capture_dir:
+        return
+    root = Path(capture_dir)
+    index = root / ('url-' + hashlib.sha256(canonical_url(requested_url).encode()).hexdigest() + '.index.json')
+    if not index.exists():
+        return
+    pointer = json.loads(index.read_text(encoding='utf-8'))
+    filename = pointer.get('metadata', '')
+    if not filename or Path(filename).name != filename:
+        raise SourceError('Invalid profile source cache metadata path.')
+    metadata = json.loads((root / filename).read_text(encoding='utf-8'))
+    if metadata.get('sha256') != profile['source_sha256']:
+        raise SourceError('Profile source cache evidence changed during extraction.')
+    fetched_at = metadata.get('fetched_at')
+    try:
+        timestamp = dt.datetime.fromisoformat(fetched_at)
+    except (TypeError, ValueError) as exc:
+        raise SourceError('Invalid captured profile retrieval time.') from exc
+    if timestamp.utcoffset() is None:
+        raise SourceError('Captured profile retrieval time needs a timezone.')
+    profile['retrieved_at'] = fetched_at
+    for evidence in profile['source_fields'].values():
+        evidence['retrieved_at'] = fetched_at
 
 
 def enrich_roster_profiles(content, records, *, source_url, season, sport, include_bios=False,
@@ -222,6 +263,11 @@ def enrich_roster_profiles(content, records, *, source_url, season, sport, inclu
     warnings = []
     bio_requests = 0
     for record in output:
+        if record.get('profile'):
+            _stamp_retrieval(record['profile'], capture_dir=capture_dir, requested_url=source_url)
+        for warning in record.get('profile', {}).pop('_warnings', []):
+            warnings.append({'player': _name(record), 'source_id': record.get('source_id', ''),
+                             'source_url': source_url, **warning})
         if not include_bios or not record.get('source_url'):
             continue
         if bio_limit is not None and bio_requests >= bio_limit:
@@ -234,6 +280,10 @@ def enrich_roster_profiles(content, records, *, source_url, season, sport, inclu
                                expected_hosts=school_source_hosts(source_url))
             profile = parse_biography_profile(bio, source_url=bio_url, season=season, sport=sport,
                                               player_name=_name(record), source_id=record.get('source_id', ''))
+            _stamp_retrieval(profile, capture_dir=capture_dir, requested_url=bio_url)
+            for warning in profile.pop('_warnings', []):
+                warnings.append({'player': _name(record), 'source_id': record.get('source_id', ''),
+                                 'source_url': bio_url, **warning})
             # Roster list fields are the primary season facts. A bio supplements only omissions.
             previous = record.get('profile', {})
             for field in PROFILE_FIELDS:
@@ -245,5 +295,6 @@ def enrich_roster_profiles(content, records, *, source_url, season, sport, inclu
             warnings.append({'player': _name(record), 'source_id': record.get('source_id', ''),
                              'source_url': bio_url, 'error': str(exc)})
     return {'records': output, 'warnings': warnings, 'biography_requests': bio_requests,
+            'biographies_unrequested': sum(bool(record.get('source_url')) for record in output) - bio_requests,
             'counts': {field: sum(record.get('profile', {}).get(field) not in (None, '') for record in output)
                        for field in PROFILE_FIELDS}}

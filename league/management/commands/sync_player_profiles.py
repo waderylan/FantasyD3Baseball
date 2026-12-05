@@ -80,7 +80,8 @@ class Command(BaseCommand):
                     raise SourceError('No existing season roster identities; import the verified roster first.')
                 if not team.roster_url:
                     raise SourceError('No configured official roster URL.')
-                url = team.roster_url.format(season=season)
+                from league.catalog_sources import roster_source_url
+                url = roster_source_url(team.roster_url, season=season, sport=team.sport)
                 content = fetch_source(url, capture_dir=options['capture_dir'], refresh=options['refresh'],
                                        expected_hosts=school_source_hosts(url))
                 enriched = enrich_roster_profiles(content, records, source_url=url, season=season, sport=team.sport,
@@ -90,6 +91,7 @@ class Command(BaseCommand):
                 item.update(status='partial' if enriched['warnings'] else 'ok', source_url=url,
                             selected_players=len(records), profiles_found=len(prepared), counts=enriched['counts'],
                             biography_requests=enriched['biography_requests'],
+                            biographies_unrequested=enriched['biographies_unrequested'],
                             warnings=enriched['warnings'], records=enriched['records'])
                 if options['apply']:
                     from league.profile_storage import store_player_profile
