@@ -34,9 +34,12 @@ def validate_config(*, season, start_date, end_date, conferences, sports, seed=1
         raise ValidationError('Use 1-18 players per team.')
     if type(regular_weeks) is not int or not 1 <= regular_weeks <= 40:
         raise ValidationError('Use 1-40 regular weeks.')
-    first_week_date = first_week_date or start_date + dt.timedelta(days=7)
-    if type(first_week_date) is not dt.date or first_week_date < start_date or first_week_date.year != season:
-        raise ValidationError('First fantasy week must begin on or after the simulation start within the selected year.')
+    first_week_date = first_week_date or start_date + dt.timedelta(days=(7 - start_date.weekday()) % 7 or 7)
+    if (type(first_week_date) is not dt.date or first_week_date <= start_date
+            or first_week_date.weekday() != 0 or first_week_date.year != season):
+        raise ValidationError('First fantasy week must begin on a Monday after the simulation start within the selected year.')
+    if (first_week_date + dt.timedelta(weeks=regular_weeks, days=-1)).year != season:
+        raise ValidationError('The final regular week must end within the selected season.')
     if type(allow_partial_sources) is not bool or type(allow_unknown_positions) is not bool:
         raise ValidationError('Partial source coverage and unknown positions require explicit boolean flags.')
     return {'conferences': conferences, 'sports': sports, 'seed': seed, 'teams_per_league': teams_per_league,

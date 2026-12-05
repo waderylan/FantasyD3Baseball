@@ -5,6 +5,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from django.core.exceptions import ImproperlyConfigured
+from django.core.exceptions import ValidationError
 from django.test import SimpleTestCase
 from django.utils import timezone
 
@@ -72,3 +73,13 @@ class ClockIsolationTests(SimpleTestCase):
             with self.assertRaises(FileExistsError):
                 create_workspace(base_dir=base, name='new-run', season=2026, start_date=start, end_date=end, config=config)
             self.assertEqual((workspace / 'simulation-instance.json').read_bytes(), marker)
+
+    def test_schedule_defaults_to_a_future_monday_and_stays_inside_its_season(self):
+        arguments = {'season': 2026, 'start_date': dt.date(2026, 1, 1), 'end_date': dt.date(2026, 12, 31),
+                     'conferences': ['liberty'], 'sports': ['baseball']}
+        self.assertEqual(validate_config(**arguments)['first_week_date'], '2026-01-05')
+        arguments['start_date'] = dt.date(2026, 1, 5)
+        self.assertEqual(validate_config(**arguments)['first_week_date'], '2026-01-12')
+        for first, weeks in [(dt.date(2026, 1, 5), 12), (dt.date(2026, 1, 8), 12), (dt.date(2026, 12, 28), 1)]:
+            with self.assertRaises(ValidationError):
+                validate_config(**arguments, first_week_date=first, regular_weeks=weeks)
