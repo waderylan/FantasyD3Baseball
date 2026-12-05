@@ -16,6 +16,7 @@
   <div class="wrap header-inner">
     <a class="public-brand" href="{% url 'competition:landing' %}">Fantasy D3 <span>Baseball/Softball</span></a>
     <nav aria-label="Main navigation">
+      {% if user.is_authenticated and not request.demo_mode %}<a class="nav-link" href="{% url 'competition:player_catalog' %}"{% if request.resolver_match.url_name == 'player_catalog' %} aria-current="page"{% endif %}>Players</a>{% endif %}
       {% if request.simulation_run %}<a class="nav-link" href="{% url 'simulation:dashboard' %}">Season simulator</a>{% endif %}
       <a class="nav-link" href="{% url 'competition:public_leagues' %}">Public leagues</a>
       <a class="nav-link" href="{% url 'competition:coverage' %}"{% if request.resolver_match.url_name == 'coverage' %} aria-current="page"{% endif %}>Coverage</a>

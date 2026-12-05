@@ -1,0 +1,21 @@
+{% extends 'competition/public_base.html' %}{% load static %}
+{% block title %}Players | Fantasy D3{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'competition/media.css' %}"><link rel="stylesheet" href="{% static 'competition/catalog.css' %}"><script src="{% static 'competition/media.js' %}" defer></script>{% endblock %}
+{% block content %}
+<section class="wrap player-catalog">
+  <h1>Players</h1>
+  <p class="public-intro">Search college rosters by name, sport, conference, or school.</p>
+  <form method="get" class="coverage-filters catalog-filters">
+    {% for field in form %}<div{% if field.name == 'q' %} class="catalog-search"{% endif %}>{{ field.label_tag }}{{ field }}{{ field.errors }}</div>{% endfor %}
+    <button class="button">Search players</button><a class="filter-reset" href="{% url 'competition:player_catalog' %}">Clear filters</a>
+  </form>
+  <p class="catalog-result-count" role="status">{{ page.paginator.count }} player{{ page.paginator.count|pluralize }}</p>
+  <div class="coverage-table-wrap"><table class="coverage-table catalog-table">
+    <caption>College player rosters</caption><thead><tr><th>Player</th><th>Position</th><th>School</th><th>Sport</th><th>Conference</th><th>Year</th></tr></thead>
+    <tbody>{% for player in page %}<tr><td>{% include 'competition/partials/player_identity.html' with player=player player_url='' %}</td><td>{{ player.get_position_display }}</td><td>{% include 'competition/partials/team_identity.html' with team=player.real_team team_url='' %}</td><td>{{ player.real_team.get_sport_display }}</td><td>{{ player.catalog_conference }}</td><td>{{ player.season }}</td></tr>
+    {% empty %}<tr><td colspan="6">No players match these filters.</td></tr>{% endfor %}</tbody>
+  </table></div>
+  {% if page.has_other_pages %}<nav class="public-pagination" aria-label="Player pages"><span>{% if page.has_previous %}<a href="?{{ query }}&amp;page={{ page.previous_page_number }}">Previous</a>{% endif %}</span><span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span><span>{% if page.has_next %}<a href="?{{ query }}&amp;page={{ page.next_page_number }}">Next</a>{% endif %}</span></nav>{% endif %}
+  <p class="catalog-note">Position pending means the school has not published a verified position. Those players are unavailable for drafting. Fantasy availability and scoring appear inside each league.</p>
+</section>
+{% endblock %}
