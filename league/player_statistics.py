@@ -7,7 +7,7 @@ import datetime as dt
 from collections import defaultdict
 from decimal import Decimal
 
-from django.db.models import Exists, F, OuterRef, Q
+from django.db.models import Count, Exists, F, IntegerField, Max, Min, OuterRef, Q, Sum
 
 from fantasy_baseball import clock
 from .models import ConferenceMembership, HittingGameLog, PitchingGameLog, Player, RealTeam
@@ -31,7 +31,7 @@ def eligible_players(season, sport=''):
 
 
 def _ratio(numerator, denominator):
-    return Decimal(numerator) / Decimal(denominator) if numerator is not None and denominator else None
+    return Decimal(numerator) / Decimal(denominator) if numerator is not None and denominator is not None and denominator > 0 else None
 
 
 def summarize(lines, kind, *, sport='baseball'):
@@ -73,6 +73,42 @@ def summarize(lines, kind, *, sport='baseball'):
         totals['k_bb_pct'] = _ratio((totals['so'] - totals['bb']) * 100, totals['batters_faced'])
         totals['strike_pct'] = _ratio(totals['strikes'] * 100, totals['pitches']) if totals['strikes'] is not None else None
         totals['pitches_per_inning'] = _ratio(totals['pitches'] * 3, totals['outs']) if totals['pitches'] is not None else None
+    return totals
+
+
+def totals_from_raw(raw, kind, *, sport='baseball'):
+    """Apply the same formulas to a source-proven annual summary.
+
+    Missing summary components stay unknown, including dependent rate statistics.
+    Annual summaries never manufacture dated appearances for rolling charts.
+    """
+    fields = HITTING_FIELDS if kind == 'hitting' else PITCHING_FIELDS
+    optional = HITTING_OPTIONAL if kind == 'hitting' else PITCHING_OPTIONAL
+    values = {key: raw.get(key) for key in (*fields, *optional)}
+    if any(value is not None and (not isinstance(value, (int, bool)) or value < 0) for value in values.values()):
+        raise ValueError('Annual statistic totals must be nonnegative whole numbers or unknown.')
+    totals = summarize([{**{key: values[key] or 0 for key in fields}, **{key: values[key] for key in optional}}], kind, sport=sport)
+    totals.update(values)
+    totals['games'] = raw.get('games', raw.get('gp'))
+    totals['games_started'] = raw.get('games_started', raw.get('gs'))
+    totals['known_games'] = {key: totals['games'] if totals['games'] is not None and values[key] is not None else 0 for key in optional}
+    if kind == 'hitting':
+        dependencies = {'singles': ('hits', 'doubles', 'triples', 'hr'),
+            'total_bases': ('hits', 'doubles', 'triples', 'hr'), 'average': ('hits', 'ab'), 'avg': ('hits', 'ab'),
+            'slugging': ('hits', 'doubles', 'triples', 'hr', 'ab'), 'slg': ('hits', 'doubles', 'triples', 'hr', 'ab'),
+            'iso': ('doubles', 'triples', 'hr', 'ab'), 'obp': ('hits', 'bb', 'hbp', 'ab', 'sac_flies'),
+            'ops': ('hits', 'bb', 'hbp', 'ab', 'sac_flies', 'doubles', 'triples', 'hr'),
+            'babip': ('hits', 'hr', 'ab', 'so', 'sac_flies'), 'k_pct': ('so', 'plate_appearances'),
+            'bb_pct': ('bb', 'plate_appearances'), 'fielding_pct': ('putouts', 'assists', 'errors')}
+    else:
+        dependencies = {'ip': ('outs',), 'era': ('er', 'outs'), 'whip': ('hits', 'bb', 'outs'),
+            'k_bb': ('so', 'bb'), 'k_per_game': ('so', 'outs'), 'bb_per_game': ('bb', 'outs'),
+            'k_pct': ('so', 'batters_faced'), 'bb_pct': ('bb', 'batters_faced'),
+            'k_bb_pct': ('so', 'bb', 'batters_faced'), 'strike_pct': ('strikes', 'pitches'),
+            'pitches_per_inning': ('pitches', 'outs')}
+    for metric, required in dependencies.items():
+        if any(values[key] is None for key in required):
+            totals[metric] = None
     return totals
 
 
@@ -129,17 +165,74 @@ def player_game_lines(players, *, start_date=None, end_date=None, as_of=None, sp
 
 
 def player_totals(players, *, start_date=None, end_date=None, as_of=None, split='all'):
+    """Aggregate in SQL so a catalog page does not load a season of appearance rows."""
+    if split not in SPLITS:
+        raise ValueError('Unknown statistical split.')
     players = list(players)
-    lines = player_game_lines(players, start_date=start_date, end_date=end_date, as_of=as_of, split=split)
-    return {p.pk: {kind: summarize(lines[p.pk][kind], kind, sport=p.real_team.sport)
-                   for kind in ('hitting', 'pitching')} for p in players}
+    output = {p.pk: {kind: summarize([], kind, sport=p.real_team.sport)
+                    for kind in ('hitting', 'pitching')} for p in players}
+    through = min(as_of or clock.localdate(), clock.localdate())
+    through = min(through, end_date) if end_date else through
+    groups = defaultdict(list)
+    for player in players:
+        groups[player.season, player.real_team.sport].append(player)
+    for (season, sport), group in groups.items():
+        first = max(start_date or dt.date(season, 1, 1), dt.date(season, 1, 1))
+        last = min(through, dt.date(season, 12, 31))
+        if first > last:
+            continue
+        members = dict(ConferenceMembership.objects.filter(season=season, sport=sport,
+            team__sport=sport, conference__is_sample=False).exclude(team__conference__is_sample=True)
+            .values_list('team_id', 'conference_id'))
+        samples = set(RealTeam.objects.filter(sport=sport).filter(Q(conference__is_sample=True) |
+            Q(conference_memberships__season=season, conference_memberships__conference__is_sample=True))
+            .values_list('pk', flat=True))
+        indexed = {p.pk: p for p in group if p.real_team_id in members and p.real_team_id not in samples}
+        if not indexed:
+            continue
+        conference_games = Q(pk__in=[])
+        if split in ('conference', 'nonconference'):
+            for conference_id in set(members.values()):
+                teams = [team for team, conf in members.items() if conf == conference_id]
+                conference_games |= Q(game__home_team_id__in=teams, game__away_team_id__in=teams)
+        for kind, model, fields, extras in (
+            ('hitting', HittingGameLog, HITTING_FIELDS, HITTING_OPTIONAL),
+            ('pitching', PitchingGameLog, PITCHING_FIELDS, PITCHING_OPTIONAL),
+        ):
+            available = {field.name for field in model._meta.fields}
+            optional = [key for key in extras if key in available]
+            logs = model.objects.filter(Q(game__home_team_id=F('player__real_team_id')) |
+                Q(game__away_team_id=F('player__real_team_id')), player_id__in=indexed,
+                player__season=season, game__date__range=(first, last), game__home_team__sport=sport,
+                game__away_team__sport=sport).exclude(Q(game__home_team_id__in=samples) |
+                    Q(game__away_team_id__in=samples) | Q(game__home_team_id=F('game__away_team_id')))
+            if split == 'home':
+                logs = logs.filter(game__home_team_id=F('player__real_team_id'))
+            elif split == 'away':
+                logs = logs.filter(game__away_team_id=F('player__real_team_id'))
+            elif split == 'conference':
+                logs = logs.filter(conference_games)
+            elif split == 'nonconference':
+                logs = logs.exclude(conference_games)
+            aggregates = {key + '_known': Count(key) for key in optional}
+            aggregates.update({key: Sum(key, output_field=IntegerField()) for key in (*fields, *optional)})
+            for raw in logs.order_by().values('player_id').annotate(
+                    games=Count('pk'), first_game=Min('game__date'), last_game=Max('game__date'), **aggregates):
+                known = {key: raw.get(key + '_known', 0) for key in extras}
+                for key in extras:
+                    if known[key] != raw['games']:
+                        raw[key] = None
+                stats = summarize([raw], kind, sport=sport)
+                stats.update(games=raw['games'], first_game=raw['first_game'], last_game=raw['last_game'], known_games=known)
+                output[raw['player_id']][kind] = stats
+    return output
 
 
-def rolling_series(player, *, kind='hitting', metric='average', window=5, start_date=None, end_date=None):
+def rolling_series(player, *, kind='hitting', metric='average', window=5, start_date=None, end_date=None, lines=None):
     """One point per appearance, with an accessible raw sample behind each point."""
     if kind not in ('hitting', 'pitching') or type(window) is not int or not 1 <= window <= 30:
         raise ValueError('Choose hitting or pitching and a window of 1–30 appearances.')
-    rows = player_game_lines([player], start_date=start_date, end_date=end_date)[player.pk][kind]
+    rows = player_game_lines([player], start_date=start_date, end_date=end_date)[player.pk][kind] if lines is None else lines
     result = []
     for index, row in enumerate(rows):
         sample = rows[max(0, index + 1 - window):index + 1]
