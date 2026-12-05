@@ -118,21 +118,34 @@ def discover_roster_source(*, athletics_url, existing_url, season, sport, captur
     raise SourceError(f'No verified {season} {sport} roster source. Attempts: {failures}')
 
 
-def discover_conference(conference, *, season, sport, capture_dir=None, refresh=True, allow_unknown_positions=False):
+def discover_conference(conference, *, season, sport, capture_dir=None, refresh=True, allow_unknown_positions=False,
+                        prefer_registry_metadata=False):
     from league.catalog_sources import ROSTER_POSITION_CORRECTIONS
     standings_url, members = standings_for_season(conference, season=season, sport=sport, capture_dir=capture_dir, refresh=refresh)
     calendar_errors = []
-    games = discover_games(conference, sport=sport, start=dt.date(season, 1, 1), end=dt.date(season, 12, 31), capture_dir=capture_dir, refresh=refresh, source_errors=calendar_errors)
     school_metadata = {}
-    for game in games:
-        for side in ('away', 'home'):
-            name = game[side + '_team_name']
-            metadata = game[side + '_source']
-            school_metadata.setdefault(name, metadata)
+    if prefer_registry_metadata:
+        # A registry row supplies a school's verified identity and source host,
+        # never its annual membership. The freshly fetched standings above
+        # independently select which programs belong in this requested year.
+        from league.catalog_sources import CONFERENCES, conference_teams, school_aliases
+        if conference.slug not in CONFERENCES:
+            raise SourceError('No verified school metadata registry for this conference.')
+        for name, abbreviation, domain in conference_teams(conference.slug, sport):
+            school_metadata[name] = {'aliases': school_aliases(name, abbreviation),
+                                     'athletics_url': f'https://{domain}/', 'abbreviation': abbreviation}
+    else:
+        games = discover_games(conference, sport=sport, start=dt.date(season, 1, 1), end=dt.date(season, 12, 31), capture_dir=capture_dir, refresh=refresh, source_errors=calendar_errors)
+        for game in games:
+            for side in ('away', 'home'):
+                name = game[side + '_team_name']
+                metadata = game[side + '_source']
+                school_metadata.setdefault(name, metadata)
     report = {'conference': conference.slug, 'season': season, 'sport': sport,
               'standings_url': standings_url, 'members': [], 'removed_team_ids': [], 'failures': 0,
               'allow_unknown_positions': allow_unknown_positions}
     report['calendar_source_errors'] = calendar_errors
+    report['metadata_mode'] = 'registry' if prefer_registry_metadata else 'calendar'
     found_ids = set()
     for member in members:
         item = {**member, 'status': 'error'}
@@ -155,6 +168,8 @@ def discover_conference(conference, *, season, sport, capture_dir=None, refresh=
             if len(candidates) > 1:
                 raise SourceError('School has conflicting official calendar identities.')
             metadata = candidates[0][1] if candidates else {}
+            abbreviation = (existing.abbreviation if existing else metadata.get('abbreviation')
+                            or 'X' + hashlib.sha256((sport + name).encode()).hexdigest()[:8].upper())
             athletics_url = metadata.get('athletics_url') or ''
             if not athletics_url and existing and existing.roster_url:
                 parsed = urllib.parse.urlsplit(existing.roster_url)
@@ -167,7 +182,7 @@ def discover_conference(conference, *, season, sport, capture_dir=None, refresh=
             exact_aliases = list(dict.fromkeys([member['label'], *metadata.get('aliases', []),
                                                *(existing.aliases if existing else [])]))
             candidate = resolve_program(name=name,
-                abbreviation=existing.abbreviation if existing else 'X' + hashlib.sha256((sport + name).encode()).hexdigest()[:8].upper(),
+                abbreviation=abbreviation,
                 sport=sport, season=season, conference=conference, athletics_url=roster['url'], aliases=exact_aliases,
                 existing_id=existing.pk if existing else None)
             if candidate.pk:
@@ -180,7 +195,7 @@ def discover_conference(conference, *, season, sport, capture_dir=None, refresh=
                 if roster['unverified_database_players']:
                     raise SourceError(f'Existing player records absent from the official roster: {roster["unverified_database_players"]}')
             item.update(status='ready', team_id=existing.pk if existing else None, name=name,
-                        abbreviation=existing.abbreviation if existing else 'X' + hashlib.sha256((sport + name).encode()).hexdigest()[:8].upper(),
+                        abbreviation=existing.abbreviation if existing else abbreviation,
                         aliases=list(dict.fromkeys([member['label'], *metadata.get('aliases', []), *(existing.aliases if existing else [])])),
                         roster=roster, position_corrections=corrections)
         except SourceError as exc:

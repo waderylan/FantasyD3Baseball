@@ -1,0 +1,239 @@
+"""Exercise normal live-source paths using an HTTP fixture server substitute."""
+import datetime as dt
+import hashlib
+import io
+import json
+import tempfile
+import urllib.error
+import urllib.parse
+from pathlib import Path
+from unittest.mock import patch
+
+from django.core.exceptions import ImproperlyConfigured
+from django.db import connection, transaction
+from django.test import TransactionTestCase
+
+from league.catalog_discovery import discover_roster_source
+from league.catalog_sources import conference_teams
+from league.models import ConferenceMembership, HittingGameLog, Player, RealGame, RealTeam, ScheduledGame
+from league.sources import SourceError, canonical_url, read_capture
+from simulation.models import Run
+from simulation.source_pipeline import bootstrap_sources, ingest_source_day, _source_lock
+
+
+FIXTURES = Path(__file__).resolve().parents[2] / 'league' / 'source_fixtures'
+ROSTERS = FIXTURES / 'sciac_rosters2026'
+SOURCES = FIXTURES / 'sciac2026'
+ROSTER_MANIFEST = json.loads((ROSTERS / 'manifest.json').read_text())
+SOURCE_MANIFEST = json.loads((SOURCES / 'manifest.json').read_text())
+
+
+class Response(io.BytesIO):
+    status = 200
+
+    def __init__(self, body, url, content_type='text/html'):
+        super().__init__(body)
+        self.url = url
+        self.headers = {'Content-Type': content_type}
+
+    def geturl(self):
+        return self.url
+
+
+class SourcePipelineTests(TransactionTestCase):
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        self.workspace = Path(self.directory.name)
+        self.run = Run.objects.create(name='source-test', season=2026, start_date=dt.date(2026, 1, 1),
+            end_date=dt.date(2026, 12, 31), current_at=dt.datetime(2026, 1, 1, 12, tzinfo=dt.timezone.utc),
+            workspace_path=str(self.workspace), config={'conferences': ['sciac'], 'sports': ['baseball']})
+        self.responses = {}
+        for root, manifest in ((SOURCES, SOURCE_MANIFEST), (ROSTERS, ROSTER_MANIFEST)):
+            for url, info in manifest['captures'].items():
+                body, metadata = read_capture(root / info['metadata'])
+                self.responses[canonical_url(url)] = (body, info.get('final_url', metadata['url']), metadata['content_type'])
+        self.requests = []
+        self.api_events = None
+        self.day = None
+        self.failed_url = None
+
+    def artifact_directory(self, run, *parts):
+        root = self.workspace / 'artifacts' / f'run-{run.pk}'
+        target = root.joinpath(*parts)
+        target.mkdir(parents=True, exist_ok=True)
+        return target
+
+    def open_response(self, request, **kwargs):
+        self.assertFalse(connection.in_atomic_block, 'HTTP occurred under a database transaction')
+        url = canonical_url(request.full_url)
+        self.requests.append(url)
+        if self.failed_url and url == canonical_url(self.failed_url):
+            raise urllib.error.HTTPError(url, 503, 'Unavailable', {}, None)
+        if '/services/responsive-calendar.ashx?' in url and self.api_events is not None:
+            query = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)
+            self.assertEqual(query['start'], [self.day.isoformat()])
+            self.assertEqual(query['end'], [self.day.isoformat() + ' 23:59:59'])
+            return Response(json.dumps(self.api_events).encode(), url, 'application/json')
+        if url not in self.responses:
+            raise urllib.error.HTTPError(url, 404, 'No fixture', {}, None)
+        body, final_url, content_type = self.responses[url]
+        return Response(body, final_url, content_type)
+
+    def live_fixture_transport(self):
+        self.enterContext(patch('simulation.source_pipeline.require_simulation_instance', return_value=self.workspace))
+        self.enterContext(patch('simulation.source_pipeline.artifact_directory', side_effect=self.artifact_directory))
+        self.enterContext(patch('league.sources._public_url'))
+        self.enterContext(patch('league.sources.time.sleep'))
+        opener = self.enterContext(patch('league.sources.urllib.request.build_opener'))
+        opener.return_value.open.side_effect = self.open_response
+
+    def test_ordinary_database_and_open_transactions_are_rejected_before_http(self):
+        with self.assertRaises(ImproperlyConfigured):
+            bootstrap_sources(self.run)
+        self.live_fixture_transport()
+        with transaction.atomic(), self.assertRaisesRegex(SourceError, 'outside database transactions'):
+            bootstrap_sources(self.run)
+        self.assertEqual(self.requests, [])
+
+    def test_fresh_standings_and_rosters_bootstrap_canonical_identities_without_calendars_or_logs(self):
+        self.live_fixture_transport()
+        result = bootstrap_sources(self.run)
+        self.assertEqual(result['status'], 'ok', result['errors'])
+        self.assertEqual(result['counts']['programs_applied'], 9)
+        self.assertEqual(set(RealTeam.objects.values_list('abbreviation', flat=True)),
+                         {row[1] for row in conference_teams('sciac', 'baseball')})
+        self.assertEqual(ConferenceMembership.objects.filter(season=2026, sport='baseball').count(), 9)
+        self.assertGreater(Player.objects.count(), 250)
+        self.assertEqual((ScheduledGame.objects.count(), RealGame.objects.count(), HittingGameLog.objects.count()), (0, 0, 0))
+        self.assertFalse(any('calendar' in url for url in self.requests))
+        self.assertEqual(len(self.requests), 10)
+        self.assertEqual(sum(step['request_count'] for step in result['steps']), 10)
+        path = Path(result['report_path'])
+        self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), result['report_sha256'])
+        again = bootstrap_sources(self.run)
+        self.assertEqual(again['status'], 'ok')
+        self.assertEqual(len(self.requests), 10)
+
+    def test_strict_bootstrap_keeps_other_rosters_unapplied_when_one_program_fails(self):
+        self.live_fixture_transport()
+        def source(**kwargs):
+            if 'cmsathletics.org' in kwargs['athletics_url']:
+                raise SourceError('Verified school roster is unavailable.')
+            return discover_roster_source(**kwargs)
+        with patch('league.catalog_discovery.discover_roster_source', side_effect=source):
+            result = bootstrap_sources(self.run)
+        self.assertEqual(result['status'], 'partial')
+        self.assertEqual(Player.objects.count(), 0)
+        self.assertEqual(RealTeam.objects.count(), 0)
+        self.assertEqual(ConferenceMembership.objects.count(), 0)
+        self.assertTrue(any('Claremont' in error.get('program', '') for error in result['errors']))
+
+    def test_explicit_partial_bootstrap_imports_only_ready_programs_and_retains_coverage_on_resume(self):
+        self.run.config['allow_partial_sources'] = True
+        self.run.save(update_fields=['config'])
+        self.live_fixture_transport()
+        def source(**kwargs):
+            if 'cmsathletics.org' in kwargs['athletics_url']:
+                raise SourceError('Roster points to a different school; blocked.')
+            return discover_roster_source(**kwargs)
+        with patch('league.catalog_discovery.discover_roster_source', side_effect=source):
+            result = bootstrap_sources(self.run)
+        self.assertEqual(result['status'], 'partial')
+        self.assertEqual(result['counts']['programs_applied'], 8)
+        self.assertEqual(RealTeam.objects.count(), 8)
+        self.assertFalse(RealTeam.objects.filter(abbreviation='SCICMS').exists())
+        calls = len(self.requests)
+        resumed = bootstrap_sources(self.run)
+        self.assertEqual(resumed['status'], 'partial')
+        self.assertEqual(resumed['errors'], result['errors'])
+        self.assertEqual(len(self.requests), calls)
+        self.assertNotEqual(resumed['report_path'], result['report_path'])
+        self.assertTrue(Path(result['report_path']).exists())
+
+    def prepare_day(self):
+        self.live_fixture_transport()
+        result = bootstrap_sources(self.run)
+        self.assertEqual(result['status'], 'ok', result['errors'])
+        self.case = next(row for row in SOURCE_MANIFEST['boxscores'] if row['game']['source_event_id'] == 'sciac:baseball:60022')
+        feed = next(row for row in SOURCE_MANIFEST['feeds'] if row['sport'] == 'baseball')
+        raw, _ = read_capture(SOURCES / feed['api_capture'])
+        self.api_events = [row for row in json.loads(raw) if str(row['id']) == '60022']
+        self.day = dt.date.fromisoformat(self.case['game']['date'])
+        self.run.current_at = dt.datetime.combine(self.day, dt.time(12), dt.timezone.utc)
+        self.run.save(update_fields=['current_at'])
+
+    def test_day_calls_normal_commands_with_fresh_exact_window_and_box_only_stats(self):
+        self.prepare_day()
+        result = ingest_source_day(self.run, self.day)
+        self.assertEqual(result['status'], 'ok', result['errors'])
+        self.assertEqual([row['command'] for row in result['steps']], ['scrape_schedule', 'scrape_stats'])
+        self.assertEqual(result['counts']['boxscores_attempted'], 1)
+        self.assertEqual(result['counts']['games_persisted'], 1)
+        self.assertEqual(RealGame.objects.count(), 1)
+        self.assertGreater(HittingGameLog.objects.count(), 0)
+        self.assertFalse(RealGame.objects.exclude(date=self.day).exists())
+        self.assertFalse(any('stats.aspx' in url for url in self.requests))
+        calls, rows = len(self.requests), list(HittingGameLog.objects.values())
+        resumed = ingest_source_day(self.run, self.day)
+        self.assertEqual(resumed['status'], 'ok')
+        self.assertTrue(all(step['resumed'] for step in resumed['steps']))
+        self.assertEqual(calls, len(self.requests))
+        self.assertEqual(rows, list(HittingGameLog.objects.values()))
+
+    def test_failed_day_requires_explicit_retry_and_preserves_earlier_attempt_evidence(self):
+        self.prepare_day()
+        self.failed_url = self.case['url']
+        failed = ingest_source_day(self.run, self.day)
+        self.assertEqual(failed['status'], 'partial')
+        self.assertEqual(RealGame.objects.count(), 0)
+        calls = len(self.requests)
+        ingest_source_day(self.run, self.day)
+        self.assertEqual(calls, len(self.requests))
+        self.failed_url = None
+        success = ingest_source_day(self.run, self.day, retry_failed=True)
+        self.assertEqual(success['status'], 'ok', success['errors'])
+        self.assertTrue(success['steps'][0]['resumed'])
+        self.assertEqual(success['steps'][1]['attempt'], 2)
+        self.assertTrue(Path(failed['steps'][1]['report_path']).exists())
+        self.assertTrue(Path(success['steps'][1]['report_path']).exists())
+
+    def test_future_or_unbootstrapped_day_and_preloaded_games_are_blocked(self):
+        self.live_fixture_transport()
+        with self.assertRaisesRegex(SourceError, 'controller day'):
+            ingest_source_day(self.run, dt.date(2026, 1, 2))
+        with self.assertRaisesRegex(SourceError, 'bootstrap'):
+            ingest_source_day(self.run, dt.date(2026, 1, 1))
+        home = RealTeam.objects.create(name='Home', abbreviation='H')
+        away = RealTeam.objects.create(name='Away', abbreviation='A')
+        RealGame.objects.create(home_team=home, away_team=away, date=dt.date(2026, 7, 1))
+        with self.assertRaisesRegex(SourceError, 'empty game catalog'):
+            bootstrap_sources(self.run)
+        self.assertEqual(self.requests, [])
+
+    def test_file_lock_prevents_two_source_workers_and_releases_after_failure(self):
+        root = self.workspace / 'lock-test'
+        root.mkdir()
+        with self.assertRaisesRegex(ValueError, 'worker failed'):
+            with _source_lock(root):
+                with self.assertRaisesRegex(SourceError, 'Another source worker'):
+                    with _source_lock(root):
+                        self.fail('Concurrent worker acquired source lock')
+                raise ValueError('worker failed')
+        with _source_lock(root):
+            pass
+
+    def test_changed_scope_and_tampered_checkpoint_are_rejected_before_new_http(self):
+        self.live_fixture_transport()
+        result = bootstrap_sources(self.run)
+        calls = len(self.requests)
+        self.run.config['sports'] = ['softball']
+        self.run.save(update_fields=['config'])
+        with self.assertRaisesRegex(SourceError, 'scope changed'):
+            bootstrap_sources(self.run)
+        self.run.config['sports'] = ['baseball']
+        self.run.save(update_fields=['config'])
+        Path(result['steps'][-1]['report_path']).write_text('{}')
+        with self.assertRaisesRegex(SourceError, 'checksum'):
+            bootstrap_sources(self.run)
+        self.assertEqual(len(self.requests), calls)
