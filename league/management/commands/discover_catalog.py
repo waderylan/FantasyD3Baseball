@@ -22,6 +22,8 @@ class Command(BaseCommand):
         parser.add_argument('--allow-removals', action='store_true')
         parser.add_argument('--use-cache', action='store_true', help='Reuse captures instead of refreshing official standings and rosters.')
         parser.add_argument('--allow-unknown-positions', action='store_true')
+        parser.add_argument('--include-played-identities', action='store_true',
+                            help='Verify school season-stat identity links and stage athletes omitted from primary rosters; imports metadata only.')
 
     def handle(self, *args, **options):
         if not 1900 <= options['season'] <= 2200:
@@ -35,7 +37,8 @@ class Command(BaseCommand):
             try:
                 report = discover_conference(conference, season=options['season'], sport=options['sport'],
                                                capture_dir=options['capture_dir'], refresh=not options['use_cache'],
-                                               allow_unknown_positions=options['allow_unknown_positions'])
+                                               allow_unknown_positions=options['allow_unknown_positions'],
+                                               include_played_identities=options['include_played_identities'])
                 if options['apply']:
                     apply_discovery(conference, report, capture_dir=options['capture_dir'], allow_removals=options['allow_removals'])
                     report['applied'] = True

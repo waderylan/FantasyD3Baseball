@@ -119,7 +119,7 @@ def discover_roster_source(*, athletics_url, existing_url, season, sport, captur
 
 
 def discover_conference(conference, *, season, sport, capture_dir=None, refresh=True, allow_unknown_positions=False,
-                        prefer_registry_metadata=False):
+                        prefer_registry_metadata=False, include_played_identities=False):
     from league.catalog_sources import ROSTER_POSITION_CORRECTIONS
     standings_url, members = standings_for_season(conference, season=season, sport=sport, capture_dir=capture_dir, refresh=refresh)
     calendar_errors = []
@@ -179,6 +179,15 @@ def discover_conference(conference, *, season, sport, capture_dir=None, refresh=
                                              season=season, sport=sport, capture_dir=capture_dir,
                                              position_overrides={key: value['position'] for key, value in corrections.items()}, refresh=refresh,
                                              allow_unknown_positions=allow_unknown_positions, include_records=True)
+            if include_played_identities:
+                from league.roster_supplements import complete_roster_identities
+                primary = roster['records']
+                source_team = RealTeam(name=name, abbreviation=abbreviation, sport=sport, roster_url=roster['url'])
+                completed = complete_roster_identities(source_team, primary, season=season, capture_dir=capture_dir,
+                    refresh=refresh, allow_unknown_positions=allow_unknown_positions)
+                roster.update(primary_players=len(primary), records=completed['records'], players=len(completed['records']),
+                              photos=sum(bool(record.get('photo_url')) for record in completed['records']),
+                              played_identity_discovery={key: value for key, value in completed.items() if key != 'records'})
             exact_aliases = list(dict.fromkeys([member['label'], *metadata.get('aliases', []),
                                                *(existing.aliases if existing else [])]))
             candidate = resolve_program(name=name,

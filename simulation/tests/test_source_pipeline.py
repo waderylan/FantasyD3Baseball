@@ -17,8 +17,9 @@ from league.catalog_discovery import discover_roster_source
 from league.catalog_sources import conference_teams
 from league.models import ConferenceMembership, HittingGameLog, Player, RealGame, RealTeam, ScheduledGame
 from league.sources import SourceError, canonical_url, fetch_source, read_capture
+from django.core.management import call_command
 from simulation.models import Run
-from simulation.source_pipeline import bootstrap_sources, ingest_source_day, _source_lock, _stage, _io_path
+from simulation.source_pipeline import bootstrap_sources, ingest_source_day, _source_lock, _stage, _io_path, _scope
 
 
 FIXTURES = Path(__file__).resolve().parents[2] / 'league' / 'source_fixtures'
@@ -87,6 +88,11 @@ class SourcePipelineTests(TransactionTestCase):
         self.enterContext(patch('league.sources.time.sleep'))
         opener = self.enterContext(patch('league.sources.urllib.request.build_opener'))
         opener.return_value.open.side_effect = self.open_response
+        # These transport fixtures cover primary rosters and game imports.
+        # Dedicated staged-identity tests exercise actual school statistics and
+        # unavailable biographies; keep that independent source cohort separate.
+        self.metadata_completer = self.enterContext(patch('league.roster_supplements.complete_roster_identities',
+            side_effect=lambda team, records, **kwargs: {'records': records, 'fixture_metadata_stub': True}))
 
     def test_ordinary_database_and_open_transactions_are_rejected_before_http(self):
         with self.assertRaises(ImproperlyConfigured):
@@ -100,6 +106,8 @@ class SourcePipelineTests(TransactionTestCase):
         self.live_fixture_transport()
         result = bootstrap_sources(self.run)
         self.assertEqual(result['status'], 'ok', result['errors'])
+        self.assertEqual(result['roster_discovery_policy'], 2)
+        self.assertEqual(self.metadata_completer.call_count, 9)
         self.assertEqual(result['counts']['programs_applied'], 9)
         self.assertEqual(set(RealTeam.objects.values_list('abbreviation', flat=True)),
                          {row[1] for row in conference_teams('sciac', 'baseball')})
@@ -324,3 +332,36 @@ class SourcePipelineTests(TransactionTestCase):
         self.assertEqual(progress['status'], 'resumed')
         self.assertEqual(progress['request_count'], 1)
         self.assertEqual(first['report_sha256'], resumed['report_sha256'])
+
+    def test_fresh_policy_two_does_not_reuse_primary_only_discovery_checkpoint(self):
+        self.live_fixture_transport()
+        root = self.artifact_directory(self.run, 'sources')
+        old = _stage(root, 'discover-sciac-baseball', _scope(self.run),
+                     lambda *args: {'status': 'ok', 'errors': [], 'data': {'primary_only_fixture': True}})
+        result = bootstrap_sources(self.run)
+        self.assertEqual(result['status'], 'ok', result['errors'])
+        self.assertEqual(result['roster_discovery_policy'], 2)
+        self.assertGreater(len(self.requests), 0)
+        self.assertTrue(result['steps'][0]['stage'].startswith('discover-v2-'))
+        self.assertEqual(hashlib.sha256(Path(old['report_path']).read_bytes()).hexdigest(), old['report_sha256'])
+
+    def test_completed_policy_one_run_keeps_its_original_daily_scope_and_reports_policy_one(self):
+        self.live_fixture_transport()
+        root = self.artifact_directory(self.run, 'sources')
+        scope = _scope(self.run)
+        call_command('setup_catalog', season=2026, conference=['sciac'], sources_only=True, stdout=io.StringIO())
+        discovery = _stage(root, 'discover-sciac-baseball', scope,
+                           lambda *args: {'status': 'ok', 'errors': [], 'counts': {'programs_ready': 9}})
+        applied = _stage(root, 'bootstrap-apply', scope,
+                         lambda *args: {'status': 'ok', 'errors': [], 'counts': {'programs_applied': 9}})
+        before = (discovery['report_sha256'], applied['report_sha256'])
+        resumed = bootstrap_sources(self.run)
+        self.assertEqual(resumed['roster_discovery_policy'], 1)
+        self.assertEqual(self.requests, [])
+        self.api_events = []
+        self.day = self.run.start_date
+        result = ingest_source_day(self.run, self.day)
+        self.assertEqual(result['status'], 'ok', result['errors'])
+        self.assertEqual(result['roster_discovery_policy'], 1)
+        self.assertEqual(before, tuple(hashlib.sha256(Path(row['report_path']).read_bytes()).hexdigest()
+                                       for row in (discovery, applied)))

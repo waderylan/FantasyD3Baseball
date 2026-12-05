@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "season": 2026,
+  "sport": "softball",
+  "school": "California Lutheran University",
+  "captures": {
+    "https://clusports.com/sports/softball/stats/2026": {
+      "metadata": "20eb6427d1f7d1a152e489e295b0d199c4468c4e8774a095c5e42b16e778a36b-67021f667a1b18e0.source.json",
+      "final_url": "https://clusports.com/sports/softball/stats/2026"
+    },
+    "https://clusports.com/sports/softball/roster/2026": {
+      "metadata": "74d04b308c1873c562f27016368236fdb68cca6cedbd45dc194be7f6ffda8520-2e5b55ee1a4b20c7.source.json",
+      "final_url": "https://clusports.com/sports/softball/roster/2026"
+    }
+  },
+  "identity": {
+    "first_name": "Nadia",
+    "last_name": "Collins",
+    "season": 2026,
+    "source_id": "8448",
+    "source_url": "https://clusports.com/sports/softball/roster/nadia-collins/8448",
+    "statistics_url": "https://clusports.com/sports/softball/stats/2026",
+    "appearances": 4,
+    "display_names": [
+      {
+        "first_name": "Nadia",
+        "last_name": "Collins"
+      }
+    ]
+  },
+  "failed_responses": [
+    {
+      "status": 404,
+      "requested_url": "https://clusports.com/sports/softball/roster/nadia-collins/8448",
+      "final_url": "https://clusports.com/404-1.aspx?url=%2froster.aspx%3frp_id%3d8448%26",
+      "capture": "42f8052c0a9d06035166a656ac03be7aeaa6544d41df34c8e930d3d190cb09e0-87b413e25552b14d.source.json"
+    }
+  ]
+}

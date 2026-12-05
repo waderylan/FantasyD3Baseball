@@ -2,6 +2,7 @@
 import re
 import hashlib
 import json
+from types import SimpleNamespace
 from urllib.parse import urljoin, urlsplit
 
 from bs4 import BeautifulSoup
@@ -23,10 +24,16 @@ class SupplementIdentityError(SourceError):
 def biography_season_identity(content, *, source_id, season, sport, player_name):
     """Read explicit Sidearm season selectors without executing source scripts."""
     soup = BeautifulSoup(content, 'html.parser')
+    heading = soup.select_one('h2.sidearm-roster-player-heading .sidearm-roster-player-name')
+    if heading is not None and normalize_name(heading.get_text(' ', strip=True)) != normalize_name(player_name):
+        raise SupplementIdentityError('Biography identity does not match the linked athlete.')
+    headings = ' '.join(tag.get_text(' ', strip=True) for tag in soup.select('title,h1,h2,table caption'))
+    sports = set(re.findall(r'\b(baseball|softball)\b', headings, re.I))
+    if sports and sport not in {value.lower() for value in sports}:
+        raise SupplementIdentityError('Biography identifies another sport.')
     selectors = soup.select('a.sidearm-link-dropdown-link-stats-season[data-params]')
     if not selectors:
         return {'source_id': source_id}
-    heading = soup.select_one('h2.sidearm-roster-player-heading .sidearm-roster-player-name')
     if heading is None or normalize_name(heading.get_text(' ', strip=True)) != normalize_name(player_name):
         raise SupplementIdentityError('Season selector biography does not match the linked athlete.')
     requested, linked, observed = set(), False, []
@@ -164,11 +171,31 @@ def discover_stat_identities(team, *, season, capture_dir=None, refresh=False):
     raise SourceError(f'No verified {season} {team.sport} statistics source: {failures}')
 
 
-def supplement_records(team, identities, *, season, capture_dir=None, refresh=False, allow_unknown_positions=False):
+def supplement_records(team, identities, *, season, capture_dir=None, refresh=False, allow_unknown_positions=False,
+                       primary_records=None):
     """Prepare additions and safe UNK enrichment; never rename verified athletes."""
     prepared, evidence, aliases = [], [], []
-    existing = {player.source_id: player for player in Player.objects.filter(real_team=team, season=season).exclude(source_id='')}
+    if primary_records is None:
+        existing = {player.source_id: player for player in Player.objects.filter(real_team=team, season=season).exclude(source_id='')}
+    else:
+        existing = {}
+        for index, record in enumerate(primary_records):
+            if record['season'] != season:
+                raise SupplementIdentityError('Primary roster contains another season.')
+            if record['position'] not in {'P', 'C', 'IF', 'OF', 'UNK'}:
+                raise SupplementIdentityError('Primary roster contains an unsupported player position or staff role.')
+            if record['source_id']:
+                if record['source_id'] in existing:
+                    raise SupplementIdentityError('Primary roster repeats an athlete source ID.')
+                existing[record['source_id']] = SimpleNamespace(**record, pk=-(index + 1))
     for identity in identities:
+        if identity['season'] != season:
+            raise SupplementIdentityError('Played-athlete identity is outside the requested season.')
+        require_source_host(identity['source_url'], school_source_hosts(team.roster_url))
+        if (not isinstance(identity['source_id'], str) or not re.fullmatch(r'[1-9]\d*', identity['source_id'])
+                or not re.fullmatch(rf'/sports/{team.sport}/roster/[^/]+/{re.escape(identity["source_id"])}/?',
+                                    urlsplit(identity['source_url']).path)):
+            raise SupplementIdentityError('Played-athlete biography path, sport and source ID disagree.')
         player = existing.get(identity['source_id'])
         if player:
             for name in identity['display_names']:
@@ -223,6 +250,56 @@ def supplement_records(team, identities, *, season, capture_dir=None, refresh=Fa
         prepared.append(record)
         evidence.append({**proof, 'result': 'unknown_position' if record['position'] == 'UNK' else 'verified_position'})
     return {'records': prepared, 'provenance': evidence, 'alias_candidates': aliases}
+
+
+def complete_roster_identities(team, primary_records, *, season, capture_dir=None, refresh=False,
+                               allow_unknown_positions=False):
+    """Stage roster-only metadata from a fresh school's played-athlete links.
+
+    Cumulative statistical values never enter the returned player records.
+    Primary roster IDs, names and known positions remain authoritative.
+    """
+    source = discover_stat_identities(team, season=season, capture_dir=capture_dir, refresh=refresh)
+    if source['unresolved_rows']:
+        raise SourceError(f'Unresolved played-athlete identities: {source["unresolved_rows"]}')
+    prepared = supplement_records(team, source['identities'], season=season, capture_dir=capture_dir,
+                                  refresh=refresh, allow_unknown_positions=allow_unknown_positions,
+                                  primary_records=primary_records)
+    merged = [dict(record) for record in primary_records]
+    added = enriched = 0
+    for record in prepared['records']:
+        by_id = [index for index, original in enumerate(merged)
+                 if original['source_id'] and original['source_id'] == record['source_id']]
+        blank_names = [index for index, original in enumerate(merged) if not original['source_id']
+                       and normalize_name(original['first_name']) == normalize_name(record['first_name'])
+                       and normalize_name(original['last_name']) == normalize_name(record['last_name'])]
+        matches = by_id or blank_names
+        known_name_conflicts = [original for original in merged if original['source_id']
+                               and original['source_id'] != record['source_id']
+                               and normalize_name(original['first_name']) == normalize_name(record['first_name'])
+                               and normalize_name(original['last_name']) == normalize_name(record['last_name'])]
+        if known_name_conflicts and not by_id:
+            raise SupplementIdentityError('Played-athlete name conflicts with a known primary roster source ID.')
+        if len(matches) > 1:
+            raise SupplementIdentityError('Supplement does not identify a unique primary roster row.')
+        if matches:
+            index = matches[0]
+            original = merged[index]
+            update = {**original}
+            for key in ('source_id', 'source_url', 'photo_url'):
+                if record.get(key) and not original.get(key):
+                    update[key] = record[key]
+            if original['position'] == 'UNK' and record['position'] != 'UNK':
+                update['position'] = record['position']
+            merged[index] = update
+            enriched += update != original
+        else:
+            merged.append(record)
+            added += 1
+    return {'records': merged, 'added': added, 'enriched': enriched, 'statistics_url': source['url'],
+            'statistics_sha256': source['sha256'], 'played_identities': len(source['identities']),
+            'source_failures': source['source_failures'], 'provenance': prepared['provenance'],
+            'alias_candidates': prepared['alias_candidates']}
 
 
 @transaction.atomic
